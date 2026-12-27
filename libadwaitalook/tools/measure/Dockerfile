@@ -4,7 +4,8 @@
 
 # GTK 4 and libadwaita in a fixed version of Fedora, to measure the theme with
 # measure.py (docs/adwaita-look.md, "Measuring again").
-FROM registry.fedoraproject.org/fedora:43@sha256:540a478fc25d266a6c63f13050b6dfd6232e9937c8af9025e7eb3c4e6e7d8a51
+# From Docker Hub: Dependabot may not ask Fedora's own registry.
+FROM docker.io/library/fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5
 
 RUN dnf -y install --setopt=install_weak_deps=False \
       gtk4 libadwaita adwaita-icon-theme adwaita-sans-fonts mesa-dri-drivers \
