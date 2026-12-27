@@ -94,8 +94,10 @@ ADD_EXECUTABLE_RE = re.compile(r"^[ \t]*add_executable\(", re.M)
 CMAKE_TOKEN_RE = re.compile(r'"((?:\\.|[^"\\])*)"|#[^\n]*|([()])|([^\s()"#]+)')
 # CTest names a GoogleTest test like GoogleTest does: "Suite.Name", with an
 # instance prefix and a parameter suffix for parameterized and typed tests
-# ("Prefix/Suite.Name/0", "Suite/0.Name").
-GTEST_NAME_RE = re.compile(r"^(?:\w+/)?(\w+)(?:/\w+)?\.(\w+)(?:/\w+)?$")
+# ("Prefix/Suite.Name/0", "Suite/0.Name"). A package's TEST_PREFIX, the name
+# of its test executable and a dot, may stand before it
+# ("libyarulook-tests.look.Suite.Name").
+GTEST_NAME_RE = re.compile(r"^(?:[\w-]+\.)*(?:\w+/)?([A-Za-z_]\w*)(?:/\w+)?\.(\w+)(?:/\w+)?$")
 QUESTIONS = [
     ("What is tested?", re.compile(r"What is tested:")),
     ("How is success measured?", re.compile(r"Success criteria:")),
