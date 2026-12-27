@@ -25,7 +25,7 @@ set(LIBYARULOOK_BUILD_TESTS ON)
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
 # "+" in front means checked out at another commit than this checkout records,
 # "U" a merge conflict. A warning, not an error: during an update
-# (docs/guide/submodules.md) that is intended.
+# (cmake-canonical/docs/guide/submodules.md) that is intended.
 find_package(Git QUIET)
 if(Git_FOUND AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
   execute_process(COMMAND ${GIT_EXECUTABLE} submodule status --recursive
@@ -44,7 +44,7 @@ if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/external/NewGUI/libngui/CMakeLists.txt
   else()
     message(FATAL_ERROR "external/NewGUI is empty: this source tree is no git "
                         "checkout but an archive made without submodules. Use "
-                        "a clone or a complete archive (docs/guide/submodules.md).")
+                        "a clone or a complete archive (cmake-canonical/docs/guide/submodules.md).")
   endif()
 endif()
 # Only NewGUI's package libngui, with what the tests need: the test kit and

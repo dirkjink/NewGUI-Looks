@@ -58,7 +58,7 @@ NewGUI-Looks/
 ├── CMakePresets.policy.json  # build policy: warnings, -Werror, static/shared, tidy, asan
 ├── vcpkg.json                # vcpkg manifest: the ports of the tests (feature "tests")
 ├── vcpkg-configuration.json  # vcpkg registry, pinned to the commit NewGUI uses
-├── docs/                     # the documentation: the looks, specification, guide, decision records
+├── docs/                     # the documentation: the looks and the dependencies
 ├── external/NewGUI/          # NewGUI, a git submodule
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
@@ -68,26 +68,21 @@ NewGUI-Looks/
 
 ```sh
 git submodule update --init --recursive
-export VCPKG_ROOT=~/vcpkg                         # vcpkg setup: docs/guide/vcpkg.md
+export VCPKG_ROOT=~/vcpkg                         # vcpkg setup: see the guide of the template
 cmake --workflow --preset ci                      # static, Release, -Werror, all tests
 cmake --preset tidy && cmake --build --preset tidy   # clang-tidy, findings are errors
 ```
 
 Every other check and preset, and how to run it locally:
-[docs/guide/quality.md](docs/guide/quality.md#locally). CI runs them on
-every pull request; [docs/spec/enforcement.md](docs/spec/enforcement.md)
-lists each check and the rules it enforces.
+[quality checks](https://dirkjink.github.io/cmake-canonical/guide/quality/#locally) of
+the template. CI runs them on every pull request.
 
 ## Documentation
 
-The rules are in the **specification** ([docs/spec/](docs/spec/index.md)):
-each rule has an ID and names what enforces it, from the
-[layout](docs/spec/layout.md) to the [repository](docs/spec/repository.md);
-[CONVENTION.md](CONVENTION.md) sums up the most important ones on one page. The
-**guide** ([docs/guide/](docs/guide/index.md)) explains them and leads by
-task to what to read: [adding code](docs/guide/adding-a-package.md),
-[dependencies](docs/guide/dependencies.md), [releasing](docs/guide/releasing.md)
-and more. How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). License:
-[MIT](LICENSE), stated in every file ([licensing](docs/guide/licensing.md)). The docs
-site, with the test evidence, the coverage report and the API reference,
-is published at <https://dirkjink.github.io/NewGUI-Looks/>.
+The workspace is set up from the template
+[cmake-canonical](https://github.com/dirkjink/cmake-canonical), which states and
+explains the rules; [CONVENTION.md](CONVENTION.md) leads to them.
+[Dependencies](docs/dependencies.md) lists the submodules. How to contribute:
+[CONTRIBUTING.md](CONTRIBUTING.md). License: [MIT](LICENSE), stated in every
+file. The docs site, with the test evidence, the coverage report and the API
+reference, is published at <https://dirkjink.github.io/NewGUI-Looks/>.

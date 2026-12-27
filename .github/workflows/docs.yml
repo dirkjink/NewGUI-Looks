@@ -58,7 +58,7 @@ jobs:
 
       # From the signed Ubuntu archive; the version is fixed per Ubuntu
       # release (1.9.8 on 24.04, the minimum that
-      # libyarulook/cmake/libyarulook-api-docs.cmake asks for, docs/spec/toolset.md).
+      # libyarulook/cmake/libyarulook-api-docs.cmake asks for, cmake-canonical/docs/spec/toolset.md).
       - name: Install Doxygen
         run: .github/scripts/apt-install.sh doxygen
 
@@ -141,7 +141,7 @@ jobs:
       # asserted by path, so the list cannot drift from the navigation.
       - name: Assert the pages made it into the site
         run: |
-          pages=$(python3 .github/scripts/check-docs.py --nav-pages)
+          pages=$(python3 .github/scripts/nav-pages.py)
           test -n "$pages"
           for page in $pages; do
             test -f "site/$page" || { echo "::error::missing page: $page"; exit 1; }
@@ -202,7 +202,7 @@ jobs:
         run: |
           mkdocs --version
           mkdocs build --strict
-          pages=$(python3 .github/scripts/check-docs.py --nav-pages)
+          pages=$(python3 .github/scripts/nav-pages.py)
           test -n "$pages"
           for page in $pages; do
             test -f "site/$page" || { echo "::error::missing page: $page"; exit 1; }

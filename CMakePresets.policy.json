@@ -25,7 +25,7 @@
     {
       "name": "vcpkg",
       "hidden": true,
-      "description": "vcpkg toolchain in manifest mode, inherited by base. Needs VCPKG_ROOT; see docs/guide/vcpkg.md.",
+      "description": "vcpkg toolchain in manifest mode, inherited by base. Needs VCPKG_ROOT; see cmake-canonical/docs/guide/vcpkg.md.",
       "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
     },
     {

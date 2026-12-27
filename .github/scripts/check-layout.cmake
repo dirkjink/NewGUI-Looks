@@ -2,14 +2,14 @@
 #
 # SPDX-License-Identifier: MIT
 
-# Checks the layout rules of the specification (docs/spec/layout.md,
+# Checks the layout rules of the specification (cmake-canonical/docs/spec/layout.md,
 # presets.md, dependencies.md, CODE-38 of code.md, and PLAT-4 and PLAT-5 of
 # platform.md) on the layout
 # layout.cmake finds. Every finding is printed with the ID of the rule it
 # violates,
 #   layout: [<rule ID>] <path>: <what is wrong>
 # and any finding fails the script. A project without workspaces/ that
-# follows the rules passes unchanged. docs/spec/enforcement.md, "Layout
+# follows the rules passes unchanged. cmake-canonical/docs/spec/enforcement.md, "Layout
 # checker", lists the rules checked here:
 #
 # LAY-1   every directory at workspace level is special or a package; a
@@ -741,7 +741,7 @@ foreach(path IN LISTS packages)
     string(REGEX MATCHALL "${not_name}${find_command}(${package_word}|${dependency_word})[ \t\r\n]*\\([ \t\r\n]*[A-Za-z0-9_.+-]+" calls "\n${text}")
     foreach(call IN LISTS calls)
       string(REGEX MATCH "\\([ \t\r\n]*(.*)" unused "${call}")
-      # Compared in lower case: find_package(LibHello CONFIG) also looks
+      # Compared in lower case: find_package(LibYaruLook CONFIG) also looks
       # for libyarulook-config.cmake and finds the package libyarulook.
       string(TOLOWER "${CMAKE_MATCH_1}" name)
       if(NOT name IN_LIST all_names_lower)
@@ -899,7 +899,7 @@ if(count GREATER 0)
   foreach(text IN LISTS findings)
     message("layout: ${text}")
   endforeach()
-  message(FATAL_ERROR "layout: ${count} finding(s); the rules: docs/spec/ (layout.md, presets.md, dependencies.md, code.md, platform.md)")
+  message(FATAL_ERROR "layout: ${count} finding(s); the rules: cmake-canonical/docs/spec/ (layout.md, presets.md, dependencies.md, code.md, platform.md)")
 endif()
 list(LENGTH nested nested_count)
 list(LENGTH packages package_count)

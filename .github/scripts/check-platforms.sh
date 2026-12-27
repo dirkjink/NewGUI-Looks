@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: MIT
 # Builds and tests every platform directory of every package, not only the
-# one that "auto" picks (docs/spec/platform.md, PLAT-2 and PLAT-3). The
+# one that "auto" picks (cmake-canonical/docs/spec/platform.md, PLAT-2 and PLAT-3). The
 # switches come from the build, never from a list here: the preset "ci"
 # configures the workspace once, and every cache variable <PKG>_PLATFORM
 # with a STRINGS property (CMakeCache.txt: <PKG>_PLATFORM-STRINGS) is one
@@ -18,7 +18,7 @@
 # - a value outside STRINGS stops the configuration with an error (PLAT-2).
 #
 # Linux is the only platform supported at present
-# (docs/spec/toolset.md, TOOL-2), so
+# (cmake-canonical/docs/spec/toolset.md, TOOL-2), so
 # every value must build and pass here; a directory that cannot is code no
 # supported platform tests. A workspace without a switch passes.
 #
@@ -34,7 +34,7 @@ if [ $# -gt 1 ]; then
   exit 2
 fi
 trees=${1:-build/platforms}
-: "${VCPKG_ROOT:?VCPKG_ROOT is not set (docs/guide/vcpkg.md)}"
+: "${VCPKG_ROOT:?VCPKG_ROOT is not set (cmake-canonical/docs/guide/vcpkg.md)}"
 invalid=not-a-platform
 
 group() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::group::$*"; else echo "== $*"; fi; }
@@ -92,7 +92,7 @@ for row in "${switches[@]}"; do
 done
 
 if [ "$failures" -gt 0 ]; then
-  echo "platforms: $failures finding(s); the rules: docs/spec/platform.md" >&2
+  echo "platforms: $failures finding(s); the rules: cmake-canonical/docs/spec/platform.md" >&2
   exit 1
 fi
 echo "platforms: ok (${#switches[@]} switch(es))"
