@@ -21,6 +21,7 @@ include(CTest)
 # The package enables its tests by default only when top-level; in the
 # workspace we want them.
 set(LIBYARULOOK_BUILD_TESTS ON)
+set(LIBADWAITALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
 # "+" in front means checked out at another commit than this checkout records,
@@ -64,3 +65,4 @@ endblock()
 
 # --- Packages -------------------------------------------------------------------
 add_subdirectory(libyarulook)
+add_subdirectory(libadwaitalook)

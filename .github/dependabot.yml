@@ -59,3 +59,15 @@ updates:
       zensical:
         patterns:
           - "zensical*"
+  # The container the Adwaita look is measured in
+  # (libadwaitalook/tools/measure/Dockerfile): the digest of its base image. A newer
+  # Fedora brings another libadwaita, whose values the look does not have yet:
+  # that step is taken by hand (docs/adwaita-look.md).
+  - package-ecosystem: docker
+    directory: /libadwaitalook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
