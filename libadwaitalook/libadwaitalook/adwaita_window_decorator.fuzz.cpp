@@ -13,6 +13,7 @@
 #include <libngui/gfx/extension/backend.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
+#include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
@@ -100,7 +101,8 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* bytes,
   //   its drawing, and the parts at arbitrary points.
   // Success criteria: Nothing crashes or runs into undefined behavior
   //   (ASan, UBSan); the bounds hold the content; every button, the title
-  //   bar and the areas that resize lie in the bounds; a point in the middle of
+  //   bar, the shape the content is cut to and the areas that resize lie in the
+  //   bounds; a point in the middle of
   //   a non-empty content is no part of the frame; a point the frame calls a
   //   button lies in that button.
   // Why it matters: The window hands the frame its size and title as they
@@ -130,6 +132,9 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* bytes,
     const gfx::Rect rect = frame->button_rect(button);
     check(is_empty(rect) || inside(rect, bounds));
   }
+  const gfx::RRect shape = frame->content_shape();
+  check(is_empty(shape.rect) || inside(shape.rect, bounds));
+  check(shape.radii.bl >= 0 && shape.radii.br >= 0);
   const gfx::Rect bar = frame->title_bar_rect();
   check(is_empty(bar) || inside(bar, bounds));
   for (const look::WindowDecorator::ResizeArea& area : frame->resize_areas()) {

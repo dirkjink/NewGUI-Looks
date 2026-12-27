@@ -115,6 +115,24 @@ float AdwaitaWindowDecorator::bar_width() const {
   return std::max(content_size().w, needed);
 }
 
+float AdwaitaWindowDecorator::bottom_radius() const {
+  return has_title_bar()
+             ? std::max(0.0F, std::min({corner_radius, content_size().h,
+                                        bar_width() / 2}))
+             : 0;
+}
+
+gfx::RRect AdwaitaWindowDecorator::content_shape() const {
+  if (!has_title_bar()) {
+    return WindowDecorator::content_shape();
+  }
+  // as wide as the title bar: the corners are the window's, also where the
+  // content is narrower
+  const float radius = bottom_radius();
+  return {.rect = {0, 0, bar_width(), content_size().h},
+          .radii = {.tl = 0, .tr = 0, .br = radius, .bl = radius}};
+}
+
 gfx::Rect AdwaitaWindowDecorator::frame_rect() const {
   const gfx::Size size = content_size();
   if (!has_border()) {
@@ -282,31 +300,39 @@ void AdwaitaWindowDecorator::draw(DrawContext& context) {
   const Palette& palette = context.palette;
   gfx::Canvas& canvas = context.canvas;
   const float radius = has_title_bar() ? corner_radius : 0;
-  const auto top_rounded = [](const gfx::Rect& rect, float by) {
-    return gfx::RRect{.rect = rect,
-                      .radii = {.tl = by, .tr = by, .br = 0, .bl = 0}};
+  const float bottom = bottom_radius();
+  // the window's shape, grown by the outline where that is asked for
+  const auto shape = [radius, bottom](const gfx::Rect& rect, float by) {
+    const float above = radius > 0 ? radius + by : 0;
+    const float below = bottom > 0 ? bottom + by : 0;
+    return gfx::RRect{
+        .rect = rect,
+        .radii = {.tl = above, .tr = above, .br = below, .bl = below}};
   };
 
   // the shadow of the window inside its outline, not under the content
   const gfx::Size size = content_size();
   canvas.save();
-  const gfx::Rect content{0, 0, size.w, size.h};
-  if (!content.is_empty()) {
-    canvas.clip_out_rect(content);
+  // but in the squares of its round corners, where the shadow shows
+  for (const gfx::Rect& content :
+       {gfx::Rect{0, 0, size.w, size.h - bottom},
+        gfx::Rect{bottom, size.h - bottom, size.w - bottom, size.h}}) {
+    if (!content.is_empty()) {
+      canvas.clip_out_rect(content);
+    }
   }
   const gfx::Rect inside = frame.inset_by_copy(outline_width, outline_width);
-  draw_shadow(canvas, top_rounded(inside.is_empty() ? frame : inside, radius),
+  draw_shadow(canvas, shape(inside.is_empty() ? frame : inside, 0),
               is_focus() ? active_shadow : inactive_shadow);
   canvas.restore();
 
-  const gfx::RRect outer =
-      top_rounded(frame, radius > 0 ? radius + outline_width : 0);
+  const gfx::RRect outer = shape(frame, outline_width);
   const Shade& line = is_focus() ? outline : inactive_outline;
   if (inside.is_empty()) {
     canvas.fill_rrect(outer, {.color = line.for_palette(palette)});
     return;
   }
-  canvas.fill_ring(outer, top_rounded(inside, radius),
+  canvas.fill_ring(outer, shape(inside, 0),
                    {.color = line.for_palette(palette)});
   if (!has_title_bar()) {
     return;
@@ -314,7 +340,7 @@ void AdwaitaWindowDecorator::draw(DrawContext& context) {
 
   const gfx::Rect bar{0, -title_bar_height, bar_width(), 0};
   canvas.fill_rrect(
-      top_rounded(bar, radius),
+      {.rect = bar, .radii = {.tl = radius, .tr = radius, .br = 0, .bl = 0}},
       {.color = palette.get(is_focus() ? ColorRole::window_tab
                                        : ColorRole::window_inactive_tab)});
   canvas.fill_rect(
@@ -323,8 +349,11 @@ void AdwaitaWindowDecorator::draw(DrawContext& context) {
                                        : ColorRole::window_inactive_border)});
   // a title bar wider than its content: the window goes on below it
   if (bar.x1 > size.w && size.h > 0) {
-    canvas.fill_rect({std::max(0.0F, size.w), 0, bar.x1, size.h},
-                     {.color = palette.get(ColorRole::panel_background)});
+    canvas.save();
+    canvas.clip_rect({std::max(0.0F, size.w), 0, bar.x1, size.h});
+    canvas.fill_rrect(content_shape(),
+                      {.color = palette.get(ColorRole::panel_background)});
+    canvas.restore();
   }
   for (const Region button : buttons) {
     draw_button(context, button);
