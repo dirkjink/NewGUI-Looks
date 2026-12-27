@@ -70,7 +70,7 @@ the font in use, rounded to whole pixels; lines, radii and bars do not.
 | Group frame | radius 12 |
 | Menu | radius 15, selection 6 in from the sides, radius 9 |
 | Scroll bar | thumb 8; over the content 3 until the mouse is on it |
-| Window, title bar | radius 15 at the top; 47 high, buttons 24 wide, 37 apart: minimize, maximize, close |
+| Window, title bar | radius 15 at every corner; 47 high, buttons 24 wide, 37 apart: minimize, maximize, close |
 
 ## Differences from the theme {#differences}
 
@@ -86,8 +86,6 @@ the font in use, rounded to whole pixels; lines, radii and bars do not.
   draws them in the regular weight. The group label is bold, as in every look
   of NewGUI; the theme has it in the regular weight.
 - **Column titles** have the usual text color; the theme's are gray.
-- **Bottom corners** of windows are square: NewGUI fills the content to its
-  corners.
 - **Font and animations.** The look keeps NewGUI's font, not Adwaita Sans, and
   changes of state are immediate, as in every look.
 

@@ -9,6 +9,7 @@
 #include <libngui/gfx/extension/backend.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
+#include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/skia_backend.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
@@ -158,6 +159,69 @@ TEST(AdwaitaWindowTest, DrawsTheTitleBarOfTheTheme) {
     EXPECT_LE(std::abs(at(30, -1).r - check.line), 1);
     EXPECT_EQ(at(150, 100), (test::Rgba8{255, 255, 255, 255}));
   }
+}
+
+TEST(AdwaitaWindowTest, RoundsTheBottomCorners) {
+  // What is tested: the frame of a titled window with a black content that is
+  //   cut to content_shape(), as NewGUI does: a content 300 wide, one narrower
+  //   than the title bar's buttons, and one lower than the corners; and the
+  //   shape of a window without a title bar.
+  // Success criteria: the shape's bottom corners have the radius 15, or what
+  //   fits; the outermost pixel of each bottom corner shows neither content
+  //   nor the window's color, but the shadow; the middle of the bottom edge
+  //   shows the content. Without a title bar the content is not cut.
+  // Why it matters: the theme's windows are round at every corner; content
+  //   left standing in one would stick out over the outline.
+  struct Case {
+    gfx::Size size;
+    float width;
+    float radius;
+  };
+  for (const Case& check :
+       {Case{.size = {300, 200}, .width = 300, .radius = 15},
+        Case{.size = {60, 200}, .width = 120, .radius = 15},
+        Case{.size = {300, 6}, .width = 300, .radius = 6}}) {
+    SCOPED_TRACE(check.size.w);
+    const auto frame = make_frame(WindowLook::titled);
+    frame->set_content_size(check.size);
+    const gfx::RRect shape = frame->content_shape();
+    EXPECT_EQ(shape.rect, (gfx::Rect{0, 0, check.width, check.size.h}));
+    EXPECT_EQ(shape.radii.bl, check.radius);
+    EXPECT_EQ(shape.radii.br, check.radius);
+    EXPECT_EQ(shape.radii.tl, 0);
+
+    const gfx::Rect bounds = frame->bounds();
+    gfx::Canvas canvas(bounds);
+    const gfx::extension::Caps caps;
+    const look::Palette palette = adwaitalook::adwaita_palette(false);
+    look::DrawContext context{.canvas = canvas,
+                              .caps = caps,
+                              .palette = palette,
+                              .text = text::TextSystem::get_default(),
+                              .scale = 1};
+    frame->draw(context);
+    canvas.save();
+    canvas.clip_rrect(shape);
+    canvas.fill_rect({0, 0, check.size.w, check.size.h},
+                     {.color = {0, 0, 0, 1}});
+    canvas.restore();
+    gfx::SkiaBackend backend;
+    const auto image = test::render_to_image(backend, *canvas.finish());
+    ASSERT_TRUE(image.has_value());
+    const auto at = [&](float x, float y) {
+      return image->at(static_cast<std::int32_t>(x - bounds.x0),
+                       static_cast<std::int32_t>(y - bounds.y0));
+    };
+    const float bottom = check.size.h - 1;
+    for (const float x : {0.0F, check.width - 1}) {
+      const test::Rgba8 corner = at(x, bottom);
+      EXPECT_GT(corner.r, 180) << x;
+      EXPECT_LT(corner.r, 245) << x;
+    }
+    EXPECT_EQ(at(check.size.w / 2, bottom), (test::Rgba8{0, 0, 0, 255}));
+  }
+  EXPECT_TRUE(
+      make_frame(WindowLook::bordered)->content_shape().rect.is_empty());
 }
 
 }  // namespace
