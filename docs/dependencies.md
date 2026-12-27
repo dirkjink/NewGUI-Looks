@@ -5,7 +5,7 @@ The submodules of this repository. The rules for them are the
 
 | Path | Version | Commit | License | Upstream | Linked by |
 | --- | --- | --- | --- | --- | --- |
-| external/NewGUI | 0.1.0, untagged (main of 2026-12-27) | 49c27d776bd8f89ec09b15c85126803397136dbb | MIT | https://github.com/dirkjink/NewGUI.git | libyarulook (library PUBLIC, plugin PRIVATE) |
+| external/NewGUI | 0.1.0, untagged (main of 2026-12-27) | 49c27d776bd8f89ec09b15c85126803397136dbb | MIT | https://github.com/dirkjink/NewGUI.git | libyarulook, libadwaitalook (library PUBLIC, plugin PRIVATE) |
 
 NewGUI deviates from
 [DEP-15](https://dirkjink.github.io/cmake-canonical/spec/dependencies/#dep-15):

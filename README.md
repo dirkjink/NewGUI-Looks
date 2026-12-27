@@ -19,9 +19,11 @@ plugins to load.
 | Look | ID | Package | What it is |
 | --- | --- | --- | --- |
 | [Yaru](docs/yaru-look.md) | `yaru` | `libyarulook` | the look of the Ubuntu desktop (GTK 4, Ubuntu 24.04), light and dark, with any accent color |
+| [Adwaita](docs/adwaita-look.md) | `adwaita` | `libadwaitalook` | the look of the GNOME desktop (GTK 4 with libadwaita 1.8), light and dark, with any accent color |
 
-The Yaru look is original code written from measurements of the theme; it
-contains no part of Yaru, which is under the GPL.
+The looks are original code written from measurements of the themes. They contain
+no part of Yaru, which is under the GPL, or of libadwaita, which is under the
+LGPL.
 
 ## Using a look
 
@@ -60,6 +62,7 @@ NewGUI-Looks/
 ├── vcpkg-configuration.json  # vcpkg registry, pinned to the commit NewGUI uses
 ├── docs/                     # the documentation: the looks and the dependencies
 ├── external/NewGUI/          # NewGUI, a git submodule
+├── libadwaitalook/           # the Adwaita look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
 ```

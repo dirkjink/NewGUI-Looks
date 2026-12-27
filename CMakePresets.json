@@ -16,7 +16,8 @@
         "docs-policy"
       ],
       "cacheVariables": {
-        "LIBYARULOOK_BUILD_API_DOCS": "ON"
+        "LIBYARULOOK_BUILD_API_DOCS": "ON",
+        "LIBADWAITALOOK_BUILD_API_DOCS": "ON"
       }
     },
     {
@@ -26,7 +27,8 @@
         "fuzz-policy"
       ],
       "cacheVariables": {
-        "LIBYARULOOK_FUZZING": "ON"
+        "LIBYARULOOK_FUZZING": "ON",
+        "LIBADWAITALOOK_FUZZING": "ON"
       }
     }
   ],
@@ -36,7 +38,8 @@
       "configurePreset": "docs",
       "targets": [
         "all",
-        "libyarulook_api_docs"
+        "libyarulook_api_docs",
+        "libadwaitalook_api_docs"
       ]
     },
     {
