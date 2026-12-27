@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
 # Python tools of the build workflow, with every dependency, pinned by hash:
 # a compromised release on PyPI cannot reach CI unnoticed. Dependabot
 # (.github/dependabot.yml) proposes updates. codespell checks the spelling,
-# reuse the copyright and license lines (docs/guide/licensing.md); the other
+# reuse the copyright and license lines (cmake-canonical/docs/guide/licensing.md); the other
 # packages are reuse's dependencies, resolved with
 #   printf 'codespell==2.4.3\nreuse==6.3.0\n' > in.txt
 #   pip-compile --generate-hashes --strip-extras in.txt

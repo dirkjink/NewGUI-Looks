@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
@@ -7,9 +7,9 @@
 # Python scripts (layout.py). The rules themselves are checked by
 # check-layout.cmake; this script lists what it finds, valid or not.
 #
-#   {"nested": [{"path": "workspaces/greet", "name": "greet"}],
-#    "packages": [{"path": "workspaces/greet/libgreet", "name": "libgreet",
-#                  "workspace": "workspaces/greet", "kind": "library",
+#   {"nested": [{"path": "workspaces/swatch", "name": "swatch"}],
+#    "packages": [{"path": "workspaces/swatch/libswatch", "name": "libswatch",
+#                  "workspace": "workspaces/swatch", "kind": "library",
 #                  "tests": true}, ...]}
 #
 # Packages come in build order: a producer before its consumers.

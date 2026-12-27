@@ -1,3 +1,0 @@
-# Input of the tests in CMakeLists.txt: {name} is missing in line 3.
-namespace example
-hello = Hello!

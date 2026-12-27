@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 """Copy the project documents from the repository root into docs/project/.
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 OUTPUT = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/project")
-REPO_URL = "https://github.com/dirkjink/cmake-canonical"
+REPO_URL = "https://github.com/dirkjink/NewGUI-Looks"
 DOCUMENTS = [
     "SECURITY.md",
     "CONVENTION.md",

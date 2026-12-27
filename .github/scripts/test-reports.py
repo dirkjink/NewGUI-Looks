@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 """Regression tests for the scripts that report on the repository: the
@@ -76,6 +76,14 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(SystemExit) as raised:
             catalog.extract_rationales()
         self.assertIn("Suite.AVeryLongName has no rationale block", str(raised.exception))
+
+    def test_names_ctest_gives_googletest_tests(self):
+        for name in ("Suite.Name", "Prefix/Suite.Name/0", "Suite/0.Name",
+                     "libyarulook-tests.look.Suite.Name",
+                     "libyarulook-tests.look.Prefix/Suite.Name/0"):
+            match = catalog.GTEST_NAME_RE.match(name)
+            self.assertIsNotNone(match, name)
+            self.assertEqual(match.groups(), ("Suite", "Name"), name)
 
     def test_a_packages_fuzz_macro_is_a_fuzz_target(self):
         self.in_repo({"lib/x.fuzz.cpp": "LIBX_FUZZ_TARGET(Parse) {\n" + self.BLOCK + "}\n"})

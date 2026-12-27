@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 """Run clang-tidy on what a pull request changes, not on the whole build.
@@ -93,7 +93,7 @@ SOURCE_SUFFIXES = {".c", ".cc", ".cpp", ".cxx"}
 # Foreign code keeps its upstream style; the build does not analyze it.
 SKIPPED_DIRECTORIES = ("third_party/", "external/")
 # The layout checker's fixtures: trees that no build compiles, ignored
-# entirely (docs/guide/nested-workspaces.md, "Checks").
+# entirely (cmake-canonical/docs/guide/nested-workspaces.md, "Checks").
 FIXTURES = ".github/layout-fixtures/"
 # Below a package's build directory: what the build generates from an input,
 # at the path of that input in the package (rule CMK-19).

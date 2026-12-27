@@ -18,13 +18,14 @@
       "cacheVariables": {
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "CMAKE_C_EXTENSIONS": "OFF",
-        "CMAKE_CXX_EXTENSIONS": "OFF"
+        "CMAKE_CXX_EXTENSIONS": "OFF",
+        "VCPKG_MANIFEST_FEATURES": "tests"
       }
     },
     {
       "name": "vcpkg",
       "hidden": true,
-      "description": "vcpkg toolchain in manifest mode, inherited by base. Needs VCPKG_ROOT; see docs/guide/vcpkg.md.",
+      "description": "vcpkg toolchain in manifest mode, inherited by base. Needs VCPKG_ROOT; see cmake-canonical/docs/guide/vcpkg.md.",
       "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
     },
     {
@@ -104,15 +105,15 @@
     },
     {
       "name": "asan",
-      "displayName": "Debug, static, AddressSanitizer + UndefinedBehaviorSanitizer",
+      "displayName": "Debug, static, AddressSanitizer + UndefinedBehaviorSanitizer (without vptr: Skia of vcpkg has no RTTI)",
       "inherits": [
         "dev"
       ],
       "cacheVariables": {
-        "CMAKE_C_FLAGS": "$env{WARNING_FLAGS} -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined",
-        "CMAKE_CXX_FLAGS": "$env{WARNING_FLAGS} -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined",
-        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined",
-        "CMAKE_SHARED_LINKER_FLAGS": "-fsanitize=address,undefined"
+        "CMAKE_C_FLAGS": "$env{WARNING_FLAGS} -fsanitize=address,undefined -fno-sanitize=vptr -fno-omit-frame-pointer -fno-sanitize-recover=undefined",
+        "CMAKE_CXX_FLAGS": "$env{WARNING_FLAGS} -fsanitize=address,undefined -fno-sanitize=vptr -fno-omit-frame-pointer -fno-sanitize-recover=undefined",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined -fno-sanitize=vptr",
+        "CMAKE_SHARED_LINKER_FLAGS": "-fsanitize=address,undefined -fno-sanitize=vptr"
       }
     },
     {

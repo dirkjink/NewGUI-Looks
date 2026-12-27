@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
 # Writes the source archive of HEAD with the contents of all submodules:
 #   source-archive.sh <prefix> <output.tar.gz>
 # git archive alone, like GitHub's download archives, leaves each submodule
-# an empty directory (docs/guide/submodules.md, "Source archives"). Here every
+# an empty directory (cmake-canonical/docs/guide/submodules.md, "Source archives"). Here every
 # submodule is archived with the same prefix plus its path and appended.
 # Without submodules the bytes equal
 #   git archive --format=tar --prefix=<prefix>/ HEAD | gzip -9n

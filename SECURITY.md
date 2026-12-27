@@ -9,7 +9,7 @@ release on, only the latest release receives fixes.
 
 Please do **not** report vulnerabilities as public issues. Report them
 privately through
-[GitHub Security Advisories](https://github.com/dirkjink/cmake-canonical/security/advisories/new).
+[GitHub Security Advisories](https://github.com/dirkjink/NewGUI-Looks/security/advisories/new).
 
 Helpful details:
 
@@ -30,7 +30,7 @@ time for a fix before you disclose the vulnerability.
   SBOM (SPDX 2.3) of the workspace and its shipped vcpkg dependencies and
   fails when one of them is affected by an advisory known to
   [OSV](https://osv.dev/), on every change and weekly. The SBOM is attached
-  to every run as an artifact (`docs/guide/vcpkg.md`, "The SBOM" and
+  to every run as an artifact (`cmake-canonical/docs/guide/vcpkg.md`, "The SBOM" and
   "Vulnerability scan"). Dependabot proposes updates of the vcpkg registry baseline, the
   SHA-pinned actions and the hash-pinned Python tools
   (`.github/dependabot.yml`), and opens a security update as soon as an
@@ -54,9 +54,9 @@ time for a fix before you disclose the vulnerability.
   (`*.intoto.jsonl`), verifiable with
   [slsa-verifier](https://github.com/slsa-framework/slsa-verifier). The
   source archive is reproducible, so the provenance holds for every rebuilt
-  copy (`docs/guide/releasing.md`).
+  copy (`cmake-canonical/docs/guide/releasing.md`).
 - **Code that processes outside data is fuzzed.** Such code gets a libFuzzer
-  target with its invariants (`docs/spec/testing.md`, TEST-8). The Fuzz workflow
+  target with its invariants (`cmake-canonical/docs/spec/testing.md`, TEST-8). The Fuzz workflow
   explores every target nightly with AddressSanitizer and
   UndefinedBehaviorSanitizer; every test run with static libraries
   replays the checked-in corpus and findings, and fails without them.

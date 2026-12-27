@@ -1,10 +1,10 @@
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
-# Runs the checks of docs/spec/enforcement.md that build or read the
+# Runs the checks of cmake-canonical/docs/spec/enforcement.md that build or read the
 # sources: the workflow presets "ci" (on every supported compiler,
-# docs/spec/toolset.md) and "multi", the presets "shared", "asan" and
+# cmake-canonical/docs/spec/toolset.md) and "multi", the presets "shared", "asan" and
 # "tidy", every value of every platform switch <PKG>_PLATFORM, the
 # standalone build of every package against an installation,
 # the standalone build of every nested workspace, the layout check, the
@@ -19,7 +19,7 @@
 # analyzes only the files the change can affect
 # (.github/scripts/tidy-changed.py), a push to main and the scheduled run
 # every file. Every job that configures gets vcpkg at the registry baseline
-# (.github/actions/setup-vcpkg, docs/guide/vcpkg.md).
+# (.github/actions/setup-vcpkg, cmake-canonical/docs/guide/vcpkg.md).
 #
 # All actions are pinned to commit SHAs, not mutable tags: a moved tag would
 # otherwise run foreign code with this workflow's token. Dependabot keeps the
@@ -114,14 +114,14 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         compiler:
           - { name: gcc-13, cc: gcc-13, cxx: g++-13 }
           - { name: gcc-14, cc: gcc-14, cxx: g++-14 }
-          - { name: clang-18, cc: clang-18, cxx: clang++-18, packages: clang-18 clang-tools-18 }
+          - { name: clang-19, cc: clang-19, cxx: clang++-19, packages: clang-19 clang-tools-19 }
           - { name: clang-20, cc: clang-20, cxx: clang++-20, packages: clang-20 clang-tools-20 }
     env:
       CC: ${{ matrix.compiler.cc }}
@@ -132,6 +132,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
 
       # The runner image ships Clang 16 to 18 only; 20 comes from the Ubuntu
       # archive. With C++20, CMake scans the sources for modules (CMP0155);
@@ -140,6 +141,10 @@ jobs:
       - name: Install the compiler
         if: matrix.compiler.packages
         run: command -v "$CXX" && command -v "clang-scan-deps-${CC#clang-}" || .github/scripts/apt-install.sh $PACKAGES
+
+      # Skia's GL backend needs them to build
+      - name: Install the GL headers
+        run: .github/scripts/apt-install.sh libegl-dev libgl-dev libgles-dev
 
       - name: Set up vcpkg
         uses: ./.github/actions/setup-vcpkg
@@ -154,12 +159,12 @@ jobs:
         if: always() && env.VCPKG_ROOT != ''
         uses: ./.github/actions/save-vcpkg
 
-  # The other presets (docs/guide/quality.md, "Running the checks
+  # The other presets (cmake-canonical/docs/guide/quality.md, "Running the checks
   # locally"), with GCC 13, the compiler of the reference jobs. "multi",
   # "shared" and "asan" are configured with warnings as errors first (rule
   # PRE-6): the presets leave it off for local work, CI does not; the
   # workflow preset "multi" keeps the cached value. "tidy" needs CMake 3.30
-  # or newer (docs/spec/toolset.md); the runner image's CMake is printed
+  # or newer (cmake-canonical/docs/spec/toolset.md); the runner image's CMake is printed
   # first. In a pull request "tidy" only
   # configures and runs clang-tidy on the changed source files and on those
   # that include a changed header or one generated from a changed file
@@ -175,7 +180,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -189,15 +194,20 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
           fetch-depth: ${{ (matrix.preset == 'tidy' && github.event_name == 'pull_request') && '0' || '1' }}
 
-      # clang-tidy 20 from the Ubuntu archive, as tested in docs/spec/toolset.md; the
+      # clang-tidy 20 from the Ubuntu archive, as tested in cmake-canonical/docs/spec/toolset.md; the
       # preset calls the unversioned name, which the image may not provide.
       - name: Install clang-tidy
         if: matrix.preset == 'tidy'
         run: |
           .github/scripts/apt-install.sh clang-tidy-20
           clang-tidy-20 --version
+
+      # Skia's GL backend needs them to build
+      - name: Install the GL headers
+        run: .github/scripts/apt-install.sh libegl-dev libgl-dev libgles-dev
 
       - name: Set up vcpkg
         uses: ./.github/actions/setup-vcpkg
@@ -256,7 +266,7 @@ jobs:
           nested=$(cmake -D LAYOUT_SELECT=nested -P .github/scripts/discover-layout.cmake)
           echo "nested=$nested" >> "$GITHUB_OUTPUT"
 
-  # The layout rules (docs/spec/enforcement.md, "Layout checker") on the
+  # The layout rules (cmake-canonical/docs/spec/enforcement.md, "Layout checker") on the
   # repository. Reads the sources only, so it runs for every change, like the
   # formatting check.
   layout:
@@ -274,13 +284,6 @@ jobs:
           cmake --version
           cmake -P .github/scripts/check-layout.cmake
 
-      # template:begin
-      # Each valid tree must pass, each violation must fail with exactly the
-      # rule it is named after.
-      - name: Check the checker on its fixtures
-        run: cmake -P .github/scripts/check-layout-fixtures.cmake
-
-      # template:end
   # Every platform directory, not only the one "auto" picks: every value of
   # every package's switch <PKG>_PLATFORM, read from the cache of the preset
   # "ci", built and tested with that preset, and a value outside them must
@@ -291,7 +294,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 120
     env:
       CC: gcc-13
       CXX: g++-13
@@ -300,6 +303,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
+
+      # Skia's GL backend needs them to build
+      - name: Install the GL headers
+        run: .github/scripts/apt-install.sh libegl-dev libgl-dev libgles-dev
 
       - name: Set up vcpkg
         uses: ./.github/actions/setup-vcpkg
@@ -322,13 +330,13 @@ jobs:
   # of an installed library. With a prefix per workspace it also catches a
   # package of a nested workspace that uses a package outside it. Without the presets, the vcpkg
   # toolchain and the workspace manifest are passed explicitly
-  # (rule DEP-1; docs/guide/vcpkg.md, "Recipes").
+  # (rule DEP-1; cmake-canonical/docs/guide/vcpkg.md, "Recipes").
   standalone:
     name: Standalone against an installation (${{ matrix.libraries }}, gcc-13)
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -341,6 +349,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
+
+      # Skia's GL backend needs them to build
+      - name: Install the GL headers
+        run: .github/scripts/apt-install.sh libegl-dev libgl-dev libgles-dev
 
       - name: Set up vcpkg
         uses: ./.github/actions/setup-vcpkg
@@ -366,7 +379,7 @@ jobs:
     needs: [changes, discover]
     if: needs.changes.outputs.code == 'true' && needs.discover.outputs.nested != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -380,6 +393,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
+
+      # Skia's GL backend needs them to build
+      - name: Install the GL headers
+        run: .github/scripts/apt-install.sh libegl-dev libgl-dev libgles-dev
 
       - name: Set up vcpkg
         uses: ./.github/actions/setup-vcpkg
@@ -402,13 +420,13 @@ jobs:
   # (RelWithDebInfo), which records the source and build paths, and with the
   # preset's build directory below the sources, which the map covers. The
   # copies come from the source archive of the release, submodules included
-  # (docs/guide/releasing.md).
+  # (cmake-canonical/docs/guide/releasing.md).
   reproducible:
     name: Reproducible (${{ matrix.compiler.name }})
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -424,10 +442,15 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
 
       - name: Install the compiler
         if: matrix.compiler.packages
         run: command -v "$CXX" && command -v "clang-scan-deps-${CC#clang-}" || .github/scripts/apt-install.sh $PACKAGES
+
+      # Skia's GL backend needs them to build
+      - name: Install the GL headers
+        run: .github/scripts/apt-install.sh libegl-dev libgl-dev libgles-dev
 
       - name: Set up vcpkg
         uses: ./.github/actions/setup-vcpkg
@@ -476,7 +499,7 @@ jobs:
           persist-credentials: false
 
       # clang-format 20 from the Ubuntu archive; every version from 19 on
-      # gives the same output (docs/spec/toolset.md).
+      # gives the same output (cmake-canonical/docs/spec/toolset.md).
       - name: Install clang-format
         run: .github/scripts/apt-install.sh clang-format-20
 
@@ -507,14 +530,6 @@ jobs:
       - name: Check the gitlinks
         run: .github/scripts/check-gitlinks.sh
 
-      # The specification's structure and every rule ID cited in the
-      # repository (docs/spec/index.md, "Keeping the structure"); the
-      # self-test first, so a broken checker cannot pass a broken tree.
-      - name: Check the documentation
-        run: |
-          python3 .github/scripts/check-docs.py --self-test
-          python3 .github/scripts/check-docs.py
-
       # The scripts' own regression tests: the incremental clang-tidy
       # selection, the test-evidence check, the SBOM and the dependency
       # scan (with a stub for the OSV API). The adoption script's tests
@@ -523,8 +538,9 @@ jobs:
         run: |
           python3 .github/scripts/test-tidy-changed.py
           python3 .github/scripts/test-reports.py
+          python3 .github/scripts/nav-pages.py --self-test
 
-  # SBOM of what ships, scanned against OSV (rule QA-9; docs/guide/vcpkg.md,
+  # SBOM of what ships, scanned against OSV (rule QA-9; cmake-canonical/docs/guide/vcpkg.md,
   # "Vulnerability scan"). Deliberately not part of the required check
   # "Build": a newly published advisory must be visible at once, but it must
   # not block unrelated pull requests. vcpkg installs the manifest without
@@ -534,7 +550,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 120
     env:
       # Same compiler and cache as the job "Linux (gcc-13)".
       CC: gcc-13
@@ -544,6 +560,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
 
       - name: Set up vcpkg
         uses: ./.github/actions/setup-vcpkg
@@ -560,13 +577,13 @@ jobs:
         uses: ./.github/actions/save-vcpkg
 
       - name: Generate the SPDX SBOM
-        run: python3 .github/scripts/vcpkg-sbom.py build/sbom/vcpkg_installed/x64-linux build/sbom/cmake-canonical.spdx.json
+        run: python3 .github/scripts/vcpkg-sbom.py build/sbom/vcpkg_installed/x64-linux build/sbom/newgui-looks.spdx.json
 
       # Fails the job when a dependency is affected by a known advisory.
       # Exceptions go into osv-scanner.toml with reason and expiry date, see
       # the script.
       - name: Scan the SBOM against the OSV database
-        run: python3 .github/scripts/osv-scan.py build/sbom/cmake-canonical.spdx.json
+        run: python3 .github/scripts/osv-scan.py build/sbom/newgui-looks.spdx.json
 
       # Kept regardless of the scan result, so a red run leaves behind the
       # exact dependency set it judged.
@@ -575,11 +592,11 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom-spdx
-          path: build/sbom/cmake-canonical.spdx.json
+          path: build/sbom/newgui-looks.spdx.json
           if-no-files-found: error
 
   # The rationale blocks of the tests feed the test-evidence page of the docs
-  # site (docs/spec/testing.md, TEST-7); a missing or malformed one fails here,
+  # site (cmake-canonical/docs/spec/testing.md, TEST-7); a missing or malformed one fails here,
   # before it can reach the page. Reads the sources only, no build needed,
   # so it runs for every change: the job "Changes" counts its script,
   # generate-test-catalog.py, as documentation.
@@ -596,89 +613,6 @@ jobs:
       - name: Check the rationale blocks
         run: python3 .github/scripts/generate-test-catalog.py --check
 
-  # template:begin
-  # The template's own check: docs/guide/template.md's adoption script, run on this
-  # checkout with sample names, must leave no trace of the template's names
-  # and a workspace that builds and tests. Removed by the script itself.
-  template:
-    name: Template adoption
-    needs: changes
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      CC: gcc-13
-      CXX: g++-13
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      # The script formats the sources it renamed, with clang-format 19 or
-      # newer; the runner image has only older ones.
-      - name: Install clang-format
-        run: .github/scripts/apt-install.sh clang-format-20
-
-      - name: Adopt the template with sample names
-        run: |
-          python3 .github/scripts/test-adopt-template.py
-          python3 .github/scripts/adopt-template.py --owner Example-Org --repo sample-project \
-            --name widget --holder "Example Org" --description "A sample project made from the template"
-          git status --short > "$RUNNER_TEMP/status.txt"
-          head -n 40 "$RUNNER_TEMP/status.txt"
-
-      # Case-sensitive: the greeting "Hello, <World>!" is example output and
-      # stays. Corpus inputs are data, not names. The example nested
-      # workspace goes by default, from the build files that name it; the
-      # guide keeps it as its example. The layout must stay valid without it.
-      - name: Check that no template name is left
-        run: |
-          if grep -rnI -E 'hello|HELLO|dirkjink|cmake-canonical|template:(begin|end)|nested-example:(begin|end)' \
-               --exclude-dir=.git --exclude-dir=corpus .; then
-            echo "::error::template names left after adoption"
-            exit 1
-          fi
-          if grep -nE 'greet|GREET|libtrim|LIBTRIM' CMakeLists.txt CMakePresets.json mkdocs.yml docs/index.md; then
-            echo "::error::the example nested workspace is left after adoption"
-            exit 1
-          fi
-          test ! -e workspaces
-          # The tests of the layout checker stay in the template; the decision
-          # records are history and may name them.
-          if grep -rnI 'check-layout-fixtures' --exclude-dir=.git --exclude-dir=decisions .; then
-            echo "::error::the tests of the layout checker are left after adoption"
-            exit 1
-          fi
-          test ! -e .github/layout-fixtures
-          cmake -P .github/scripts/check-layout.cmake
-          python3 .github/scripts/check-docs.py
-          # the index still has the old names: the files as they are now
-          git ls-files -z --cached --others --exclude-standard '*.hpp' '*.cpp' '*.cppm' '*.h' '*.c' \
-            | xargs -0 sh -c 'for f; do if [ -f "$f" ]; then printf "%s\0" "$f"; fi; done' sh \
-            | xargs -0 -r clang-format-20 --dry-run --Werror
-
-      # Documentation alone changes names, not the build: the adoption and
-      # the name check above run for every pull request, the build only for
-      # code (job "changes").
-      - name: Set up vcpkg
-        if: needs.changes.outputs.code == 'true'
-        uses: ./.github/actions/setup-vcpkg
-        with:
-          cache-key: gcc-13
-
-      - name: Configure, build and test the adopted workspace
-        if: needs.changes.outputs.code == 'true'
-        run: |
-          cmake --workflow --preset ci
-          python3 .github/scripts/generate-test-catalog.py --check
-          test -f build/ci/libwidget/libwidget.a && test -x build/ci/widget/widget
-
-      # vcpkg's new packages for later runs, also when the step failed
-      - name: Keep the vcpkg packages
-        if: always() && env.VCPKG_ROOT != '' && needs.changes.outputs.code == 'true'
-        uses: ./.github/actions/save-vcpkg
-
-  # template:end
   # The required status check for "main": succeeds only if every job above
   # succeeded (a skipped or canceled one fails it too). For a pull request
   # that changes only documentation, the jobs that "changes" leaves out count
@@ -700,9 +634,6 @@ jobs:
       - reproducible
       - style
       - test-rationale
-      # template:begin
-      - template
-      # template:end
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

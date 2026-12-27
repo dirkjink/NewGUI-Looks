@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 """Write the SBOM of the workspace: its packages and their vcpkg dependencies.
 
-The root package is the workspace (cmake-canonical), versioned by the
+The root package is the workspace (newgui-looks), versioned by the
 project() call in the top-level CMakeLists.txt. It CONTAINS every package of
 the repository, those of nested workspaces (workspaces/<name>/) included,
 in build order as the layout discovery finds them (layout.py), each with the
@@ -50,9 +50,9 @@ from pathlib import Path
 
 from layout import discover
 
-NAME = "cmake-canonical"
-REPO_URL = "https://github.com/dirkjink/cmake-canonical"
-COPYRIGHT = "Copyright (c) 2026 dirkjink"
+NAME = "newgui-looks"
+REPO_URL = "https://github.com/dirkjink/NewGUI-Looks"
+COPYRIGHT = "Copyright (c) 2026 The NewGUI Authors"
 BUILD_TOOL_PREFIX = "vcpkg-"
 # Host-only dependencies of ports, used while building, not linked.
 BUILD_TOOL_PORTS = {"pkgconf"}
@@ -164,7 +164,7 @@ def main() -> None:
         {
             "referenceCategory": "PACKAGE-MANAGER",
             "referenceType": "purl",
-            "referenceLocator": f"pkg:github/dirkjink/cmake-canonical@v{version}",
+            "referenceLocator": f"pkg:github/dirkjink/NewGUI-Looks@v{version}",
         }
     ]
     packages = [root]

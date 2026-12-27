@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
@@ -6,7 +6,7 @@
 # as .editorconfig asks for. A shell script checked out with CRLF fails to
 # run ("$'\r': command not found"), and the files stay byte-identical in
 # every checkout. Linux is the preferred platform and the only one supported
-# at present (docs/spec/toolset.md, TOOL-2), so no file needs CRLF.
+# at present (cmake-canonical/docs/spec/toolset.md, TOOL-2), so no file needs CRLF.
 * text=auto eol=lf
 
 # Fuzz corpus files are inputs, exact to the byte: no line-ending conversion.

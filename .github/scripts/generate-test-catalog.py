@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 """Generate the "Test evidence" docs page from the CTest results.
@@ -8,7 +8,7 @@ Reads the JUnit report of the test run (<build>/test-results.xml, written by
 the test preset "docs") - the authoritative record of what actually ran -
 and enriches each test with its rationale block: the "What is tested /
 Success criteria / Why it matters" comment run that opens the test
-(docs/spec/testing.md, TEST-7). Writes docs/tests/test-evidence.md, which the
+(cmake-canonical/docs/spec/testing.md, TEST-7). Writes docs/tests/test-evidence.md, which the
 Docs workflow feeds into the site.
 
 Where a test's rationale block lives:
@@ -68,13 +68,13 @@ BUILD_DIR = Path(ARGS[0] if len(ARGS) > 0 else "build/docs")
 OUTPUT = Path(ARGS[1] if len(ARGS) > 1 else "docs/tests/test-evidence.md")
 JUNIT = BUILD_DIR / "test-results.xml"
 COMPILE_COMMANDS = BUILD_DIR / "compile_commands.json"
-REPO_URL = "https://github.com/dirkjink/cmake-canonical"
-SITE_URL = "https://dirkjink.github.io/cmake-canonical"
+REPO_URL = "https://github.com/dirkjink/NewGUI-Looks"
+SITE_URL = "https://dirkjink.github.io/NewGUI-Looks"
 # Code that is not developed here, foreign or our own (rule DEP-22):
 # its tests, if any, are not part of the evidence.
 EXCLUDED_DIRS = ("third_party/", "external/")
 # The layout checker's fixtures: trees no build compiles, whose sources
-# are no tests (docs/guide/nested-workspaces.md, "Checks").
+# are no tests (cmake-canonical/docs/guide/nested-workspaces.md, "Checks").
 FIXTURES = ".github/layout-fixtures/"
 
 # GoogleTest's test definitions; the body starts after the first "{".
@@ -84,7 +84,7 @@ TEST_HEAD_RE = re.compile(r"^\s*(?:TEST|TEST_F|TEST_P|TYPED_TEST|TYPED_TEST_P)\(
 MAIN_RE = re.compile(r"^\s*int\s+main\s*\(")
 # libFuzzer's entry point, with extern "C" in C++, without it in C, or a
 # package's macro that defines it
-# (LIBHELLO_FUZZ_TARGET(Name) { ... }, rule TEST-8).
+# (LIBYARULOOK_FUZZ_TARGET(Name) { ... }, rule TEST-8).
 FUZZ_RE = re.compile(r'^\s*(?:(?:extern\s+"C"\s+)?int\s+(LLVMFuzzerTestOneInput)|([A-Z][A-Z0-9_]*_FUZZ_TARGET))\s*\(')
 # A program below tests/ whose main() is no test but the input of one, which
 # the comment names (rule TEST-7).
@@ -94,8 +94,10 @@ ADD_EXECUTABLE_RE = re.compile(r"^[ \t]*add_executable\(", re.M)
 CMAKE_TOKEN_RE = re.compile(r'"((?:\\.|[^"\\])*)"|#[^\n]*|([()])|([^\s()"#]+)')
 # CTest names a GoogleTest test like GoogleTest does: "Suite.Name", with an
 # instance prefix and a parameter suffix for parameterized and typed tests
-# ("Prefix/Suite.Name/0", "Suite/0.Name").
-GTEST_NAME_RE = re.compile(r"^(?:\w+/)?(\w+)(?:/\w+)?\.(\w+)(?:/\w+)?$")
+# ("Prefix/Suite.Name/0", "Suite/0.Name"). A package's TEST_PREFIX, the name
+# of its test executable and a dot, may stand before it
+# ("libyarulook-tests.look.Suite.Name").
+GTEST_NAME_RE = re.compile(r"^(?:[\w-]+\.)*(?:\w+/)?([A-Za-z_]\w*)(?:/\w+)?\.(\w+)(?:/\w+)?$")
 QUESTIONS = [
     ("What is tested?", re.compile(r"What is tested:")),
     ("How is success measured?", re.compile(r"Success criteria:")),
@@ -302,7 +304,7 @@ def extract_rationales():
     if problems:
         sys.exit(
             "error: tests whose rationale block is missing or breaks the shape of"
-            " rule TEST-7 of docs/spec/testing.md (the three labels, in order, then a bare `//`"
+            " rule TEST-7 of cmake-canonical/docs/spec/testing.md (the three labels, in order, then a bare `//`"
             " line before any stage line):\n  " + "\n  ".join(problems)
         )
     return by_name, by_source
@@ -395,7 +397,7 @@ def main() -> None:
         by_package[key].append((name, status, seconds, rationale, source))
     if missing:
         sys.exit(
-            "error: tests without a rationale block (docs/spec/testing.md, TEST-7):\n  "
+            "error: tests without a rationale block (cmake-canonical/docs/spec/testing.md, TEST-7):\n  "
             + "\n  ".join(missing)
         )
 
@@ -412,7 +414,7 @@ def main() -> None:
         f"The run executed **{total}** ({totals['failures']} failed,"
         f" {totals['skipped']} skipped) in {totals['time']:.2f} s, with GCC on Linux"
         " (preset `docs`). How the rationale blocks are written:"
-        " [TEST-7](../spec/testing.md#test-7)."
+        " [TEST-7](https://dirkjink.github.io/cmake-canonical/spec/testing/#test-7)."
         f" The coverage of the same run: [coverage report]({SITE_URL}/coverage/)."
     )
     out.append("")

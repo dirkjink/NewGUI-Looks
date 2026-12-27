@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
@@ -34,7 +34,7 @@ indent_size = 2
 indent_style = space
 indent_size = 4
 
-# Fuzz corpus files are inputs, exact to the byte (docs/spec/testing.md, TEST-8).
+# Fuzz corpus files are inputs, exact to the byte (cmake-canonical/docs/spec/testing.md, TEST-8).
 [**/fuzz/corpus/**]
 charset = unset
 end_of_line = unset
