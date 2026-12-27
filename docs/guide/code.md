@@ -115,9 +115,9 @@ the format check enforces the order and no review has to *(tested: with
 the includes of six sources shuffled, clang-format 19 to 22 restored
 each)*:
 
-- **The own header** is found by its name: `libhello.cpp`,
-  `libhello.test.cpp` and `text.fuzz.cpp` include it as
-  `<…/libhello.hpp>` and `<…/text.hpp>` (`IncludeIsMainRegex: "$"`,
+- **The own header** is found by its name: `libyarulook.cpp`,
+  `libyarulook.test.cpp` and `text.fuzz.cpp` include it as
+  `<…/libyarulook.hpp>` and `<…/text.hpp>` (`IncludeIsMainRegex: "$"`,
   `MainIncludeChar: AngleBracket`, since clang-format 19). Not by its
   directory: a header of another package with the file's name would be
   taken for its own, so a library's main header is named like the
@@ -221,7 +221,7 @@ Where Google differs, for comparison:
 
 | Entity | Here | Google |
 | --- | --- | --- |
-| Internal namespace | `details` (`hello::details`) | `internal_<file>`, e.g. `gshoe::internal_widget` |
+| Internal namespace | `details` (`yarulook::details`) | `internal_<file>`, e.g. `gshoe::internal_widget` |
 | Function, method | `pick_name()` | `PickName()` |
 | Enumerator | `Color::dark_red` (like `std::errc::invalid_argument`) | `kDarkRed` |
 | Constant | `max_items` (like `std::dynamic_extent`) | `kMaxItems` |
@@ -242,22 +242,22 @@ them; they are review rules.
   start with the library name without the `lib` prefix.
 - **One nested level, in the directory of the same name**
   ([CODE-15](../spec/code.md#code-15)): the include then shows where a
-  declaration lives (`hello::core` in `<libhello/core/text.hpp>`). One
+  declaration lives (`yarulook::core` in `<libyarulook/core/text.hpp>`). One
   level is the limit because unqualified lookup searches every enclosing
   namespace, so each level adds names that a later header can capture
   (Abseil, Tip of the Week #130).
 - **Directories that only sort open no namespace**
   ([CODE-16](../spec/code.md#code-16)): they separate by visibility or
   platform, not by API. `private` cannot be mirrored anyway: it is a
-  keyword, and `namespace hello::private` does not compile *(tested)*.
+  keyword, and `namespace yarulook::private` does not compile *(tested)*.
   P1204R0 names the `details/` and `private/` directories
   ([LAY-4](../spec/layout.md#lay-4)), but no namespace for them; the
   namespace `details` is this convention's choice.
 - **`details` and `extension` below an area**
   ([CODE-17](../spec/code.md#code-17)), in a library with several areas:
-  `hello::core::details` holds the internals of `hello::core`, in
-  `libhello/core/details/` and `libhello/core/private/`; it is no API, as
-  `hello::details` is not. `hello::core::extension` holds the API for
+  `yarulook::core::details` holds the internals of `yarulook::core`, in
+  `libyarulook/core/details/` and `libyarulook/core/private/`; it is no API, as
+  `yarulook::details` is not. `yarulook::core::extension` holds the API for
   those who **implement** instead of call: the abstract interfaces of a
   backend, a platform or a plugin. Its headers are public and documented,
   and it may get a weaker stability promise than the rest of the API,
@@ -266,20 +266,20 @@ them; they are review rules.
   to be implemented would look no different from those meant to be
   called. Two fixed names keep the captures of nested levels predictable.
   Relative lookup stops at the nearer namespace of the same name: inside
-  `hello::core`, `details::helper()` finds `hello::core::details` and does
-  not go on to `hello::details::helper()`. GCC and Clang stop with "no
-  member named 'helper' in namespace 'hello::core::details'" *(tested)*;
+  `yarulook::core`, `details::helper()` finds `yarulook::core::details` and does
+  not go on to `yarulook::details::helper()`. GCC and Clang stop with "no
+  member named 'helper' in namespace 'yarulook::core::details'" *(tested)*;
   only a function with the same name and a matching signature in the
   nearer namespace would be called silently instead. Hence the fully
   qualified name for another area's `details`.
 - **No well-known names** ([CODE-18](../spec/code.md#code-18)): inside
-  `hello`, unqualified `testing::` finds `hello::testing` first and stops
+  `yarulook`, unqualified `testing::` finds `yarulook::testing` first and stops
   there *(tested)* (Google C++ Style Guide, Namespace Names).
 - **Programs have a namespace of their own**
-  ([CODE-19](../spec/code.md#code-19)): P1204R0 would allow `hello`, but
+  ([CODE-19](../spec/code.md#code-19)): P1204R0 would allow `yarulook`, but
   a function that the program and a shared library both define in one
   namespace silently replaces the library's own: in the test, the
-  library's `greet()` called the program's `hello::helper()`. A static
+  library's `greet()` called the program's `yarulook::helper()`. A static
   build stops with "multiple definition" instead *(both tested)*.
 
 ## C names {#c-names}
@@ -298,7 +298,7 @@ returned or stored as `bool` *(tested with clang-tidy 20)*. The example of a C p
 is `workspaces/greet/libtrim/` ([adding one](adding-a-package.md#c-package)).
 
 **Public names** ([CODE-39](../spec/code.md#code-39)) name the package and
-the module, as `hello::core` does in C++. Typedefs and enumerators need
+the module, as `yarulook::core` does in C++. Typedefs and enumerators need
 the prefix as much as functions: they clash as soon as one source file
 includes the headers of two libraries. Members do not, because every
 struct has a member namespace of its own. A main type named like its
@@ -378,10 +378,10 @@ checks where such a check exists; the rest is review.
 ## Exports {#exports}
 
 A library builds with hidden visibility ([CMK-8](../spec/cmake.md#cmk-8)),
-so only symbols marked with its export macro (`LIBHELLO_EXPORT` from
-`<libhello/export.hpp>`) are ABI ([CODE-25](../spec/code.md#code-25)):
-`LIBHELLO_EXPORT std::string greet(...);` for a function,
-`class LIBHELLO_EXPORT Parser` for a class as a whole. A polymorphic class
+so only symbols marked with its export macro (`LIBYARULOOK_EXPORT` from
+`<libyarulook/export.hpp>`) are ABI ([CODE-25](../spec/code.md#code-25)):
+`LIBYARULOOK_EXPORT std::string greet(...);` for a function,
+`class LIBYARULOOK_EXPORT Parser` for a class as a whole. A polymorphic class
 is marked so that its vtable and type information come from the library
 alone; with libstdc++, `dynamic_cast` and `catch` still work across the
 boundary without the mark *(tested)*, but that depends on the standard
@@ -444,7 +444,7 @@ Doxygen (target `<pkg>_api_docs`, preset `docs`,
 on a documented function that lacks `\param` for a parameter or `\return`
 for its value (`WARN_NO_PARAMDOC`), so the reference on the docs site
 stays complete ([CODE-36](../spec/code.md#code-36)) *(tested: without the
-`\param` of `hello::greet()` the target fails)*. A reference that
+`\param` of `yarulook::greet()` the target fails)*. A reference that
 silently skips what nobody documented looks complete and is not. The
 internal headers and the `details` namespaces are not part of the
 supported API, so they stay out.

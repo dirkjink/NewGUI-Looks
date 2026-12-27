@@ -8,9 +8,9 @@ PLAT-4 and PLAT-6 were changed in place, as no project used them yet.
 
 ## Context
 
-Code that depends on the build target was covered in pieces. `libhello`
+Code that depends on the build target was covered in pieces. `libyarulook`
 chooses between `posix/` and `generic/` with the cache variable
-`LIBHELLO_PLATFORM`, but that switch was an example in the structure
+`LIBYARULOOK_PLATFORM`, but that switch was an example in the structure
 guide, with no rule. How a conditionally added directory is built is
 CMK-11, the POSIX feature macro and the fallback of a compiler builtin
 are in CODE-2, and the supported platforms are TOOL-2. Where a file
@@ -57,7 +57,7 @@ navigation in `mkdocs.yml`, the guide's index, and a section of
 - `docs/spec/code.md` and the code guide point to the area for code that
   depends on the build target.
 - The layout checker reports PLAT-4 and PLAT-5; the compiler stops at a
-  mistyped flag or a missing include (PLAT-5); `libhello` carries the
+  mistyped flag or a missing include (PLAT-5); `libyarulook` carries the
   header and its tests as the example (PLAT-6).
 - A project made from the template inherits the area. One that does not
   branch on the build target removes the header and its tests

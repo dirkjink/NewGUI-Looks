@@ -1,56 +1,73 @@
-# CMake layout based on P1204R0 (Canonical Project Structure)
+# NewGUI-Looks
 
 <!-- The build badge shows the required check "Build" on main, not the
      workflow: that also fails for a job on which "Build" does not depend,
      such as the dependency scan, or a macOS job that gets no runner in a
      project that has one and lets "Build" only warn about it (build.yml). -->
-[![Build](https://img.shields.io/github/check-runs/dirkjink/cmake-canonical/main?nameFilter=Build&label=Build)](https://github.com/dirkjink/cmake-canonical/actions/workflows/build.yml?query=branch%3Amain)
-[![CodeQL](https://github.com/dirkjink/cmake-canonical/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/dirkjink/cmake-canonical/actions/workflows/codeql.yml)
-[![Docs](https://github.com/dirkjink/cmake-canonical/actions/workflows/docs.yml/badge.svg?branch=main)](https://dirkjink.github.io/cmake-canonical/)
-[![Coverage](https://dirkjink.github.io/cmake-canonical/coverage/badge.svg)](https://dirkjink.github.io/cmake-canonical/coverage/)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dirkjink/cmake-canonical/badge)](https://scorecard.dev/viewer/?uri=github.com/dirkjink/cmake-canonical)
+[![Build](https://img.shields.io/github/check-runs/dirkjink/NewGUI-Looks/main?nameFilter=Build&label=Build)](https://github.com/dirkjink/NewGUI-Looks/actions/workflows/build.yml?query=branch%3Amain)
+[![CodeQL](https://github.com/dirkjink/NewGUI-Looks/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/dirkjink/NewGUI-Looks/actions/workflows/codeql.yml)
+[![Docs](https://github.com/dirkjink/NewGUI-Looks/actions/workflows/docs.yml/badge.svg?branch=main)](https://dirkjink.github.io/NewGUI-Looks/)
+[![Coverage](https://dirkjink.github.io/NewGUI-Looks/coverage/badge.svg)](https://dirkjink.github.io/NewGUI-Looks/coverage/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dirkjink/NewGUI-Looks/badge)](https://scorecard.dev/viewer/?uri=github.com/dirkjink/NewGUI-Looks)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![C++](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/cpp/20)
+[![C++](https://img.shields.io/badge/C%2B%2B-23-00599C?logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/cpp/23)
 
-A workspace of independent packages. Each package follows the P1204R0 layout
-and builds, tests and installs on its own; the top-level `CMakeLists.txt` only
-composes them. Groups of packages that may later move into a repository of
-their own live in nested workspaces below `workspaces/`, which build on their
-own too.
+Looks for [NewGUI](https://github.com/dirkjink/NewGUI): the drawing of its
+controls, its colors and its window frames, as libraries to link and as
+plugins to load.
 
-<!-- template:begin -->
-**A template repository.** Start a project with *Use this template*, then
-give it its names with `.github/scripts/adopt-template.py` and apply the
-repository settings with `.github/scripts/configure-repository.sh`:
-[docs/guide/template.md](docs/guide/template.md). An existing project takes
-over layout and infrastructure with its history:
-[docs/guide/migration.md](docs/guide/migration.md).
+| Look | ID | Package | What it is |
+| --- | --- | --- | --- |
+| [Yaru](docs/yaru-look.md) | `yaru` | `libyarulook` | the look of the Ubuntu desktop (GTK 4, Ubuntu 24.04), light and dark, with any accent color |
 
-<!-- template:end -->
+The Yaru look is original code written from measurements of the theme; it
+contains no part of Yaru, which is under the GPL.
+
+## Using a look
+
+Without changing the application, as a plugin (it must be built with the same
+compiler and NewGUI version as the application, and both must use NewGUI as a
+shared library, or [icons on buttons are missing](docs/yaru-look.md#plugin-icons)):
+
+```sh
+NGUI_LOOK_PATH=<directory of ngui-look-yaru.so> NGUI_CONTROL_LOOK=yaru NGUI_WINDOW_FRAMES=look <application>
+```
+
+Linked into the application:
+
+```cmake
+find_package(libyarulook 0.1 CONFIG REQUIRED)
+target_link_libraries(app PRIVATE yarulook::yarulook)
+```
+
+```cpp
+#include <libyarulook/yaru_look.hpp>
+
+yarulook::register_yaru_look(ngui::look::LookRegistry::get_default());
+```
+
+## Layout
+
+The workspace follows the P1204R0 layout (Canonical Project Structure): each
+look is a package that builds, tests and installs on its own.
 
 ```
-workspace/
-├── CMakeLists.txt            # composes the nested workspaces and packages, nothing else
+NewGUI-Looks/
+├── CMakeLists.txt            # adds NewGUI, then the packages
 ├── CMakePresets.json         # includes the policy; presets docs and fuzz with the packages' options
-├── CMakePresets.policy.json  # build policy: warnings, -Werror, static/shared, tidy, asan; same in every workspace
-├── vcpkg.json                # vcpkg manifest: the dependencies of every package, nested ones included
-├── vcpkg-configuration.json  # vcpkg registry, pinned to a commit
-├── CONVENTION.md             # the most important conventions on one page, with their rule IDs
-├── CONTRIBUTING.md           # how to contribute; points to the specification and the guide
-├── LICENSE  LICENSES/        # the project's license; the text of every license a file names
-├── REUSE.toml                # copyright and license of the files without a header
-├── SECURITY.md               # how to report a vulnerability; security measures in place
-├── docs/                     # the documentation: specification, guide, decision records
-├── libhello/                 # library package
-├── hello/                    # program package
-├── workspaces/               # nested workspaces, nothing else (removed by the adoption)
-│   └── greet/                # a workspace of its own: phrasec/, libgreet/, libtrim/ (in C), greet/, presets, manifest
+├── CMakePresets.policy.json  # build policy: warnings, -Werror, static/shared, tidy, asan
+├── vcpkg.json                # vcpkg manifest: the ports of the tests (feature "tests")
+├── vcpkg-configuration.json  # vcpkg registry, pinned to the commit NewGUI uses
+├── docs/                     # the documentation: the looks, specification, guide, decision records
+├── external/NewGUI/          # NewGUI, a git submodule
+├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
 ```
 
 ## Quick start
 
 ```sh
+git submodule update --init --recursive
 export VCPKG_ROOT=~/vcpkg                         # vcpkg setup: docs/guide/vcpkg.md
 cmake --workflow --preset ci                      # static, Release, -Werror, all tests
 cmake --preset tidy && cmake --build --preset tidy   # clang-tidy, findings are errors
@@ -73,4 +90,4 @@ task to what to read: [adding code](docs/guide/adding-a-package.md),
 and more. How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). License:
 [MIT](LICENSE), stated in every file ([licensing](docs/guide/licensing.md)). The docs
 site, with the test evidence, the coverage report and the API reference,
-is published at <https://dirkjink.github.io/cmake-canonical/>.
+is published at <https://dirkjink.github.io/NewGUI-Looks/>.

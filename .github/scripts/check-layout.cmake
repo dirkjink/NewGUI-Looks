@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
@@ -742,7 +742,7 @@ foreach(path IN LISTS packages)
     foreach(call IN LISTS calls)
       string(REGEX MATCH "\\([ \t\r\n]*(.*)" unused "${call}")
       # Compared in lower case: find_package(LibHello CONFIG) also looks
-      # for libhello-config.cmake and finds the package libhello.
+      # for libyarulook-config.cmake and finds the package libyarulook.
       string(TOLOWER "${CMAKE_MATCH_1}" name)
       if(NOT name IN_LIST all_names_lower)
         continue()

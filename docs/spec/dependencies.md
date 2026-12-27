@@ -375,11 +375,15 @@ The submodules of this repository ([DEP-23](#dep-23)).
 
 | Path | Version | Commit | License | Upstream | Linked by |
 | --- | --- | --- | --- | --- | --- |
-| – | – | – | – | – | – |
+| external/NewGUI | 0.1.0, untagged (main of 2026-12-27) | 49c27d776bd8f89ec09b15c85126803397136dbb | MIT | https://github.com/dirkjink/NewGUI.git | libyarulook (library PUBLIC, plugin PRIVATE) |
+
+NewGUI deviates from [DEP-15](#dep-15): the look needs an interface version
+(28) that no release tag has yet. The pin moves to a tag with the first release
+that has it.
 
 <!--
 Example row:
-| third_party/warny | v1.2.0 | 88616f50df94fe4b963466d1e4c89cf0d37a9b3e | MIT | https://git.example.org/libs/warny.git | libhello (PRIVATE) |
+| third_party/warny | v1.2.0 | 88616f50df94fe4b963466d1e4c89cf0d37a9b3e | MIT | https://git.example.org/libs/warny.git | libyarulook (PRIVATE) |
 -->
 
 *Commit* is the full SHA that `git submodule status` shows. *Linked by*

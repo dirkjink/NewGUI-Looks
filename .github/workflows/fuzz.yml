@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
@@ -76,7 +76,7 @@ jobs:
     needs: targets
     if: needs.targets.outputs.targets != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -92,12 +92,17 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
 
       # Clang 20 of the Ubuntu archive (docs/spec/toolset.md), with the runtimes of
       # libFuzzer and the sanitizers, and clang-scan-deps for CMake's module
       # scan.
       - name: Install the compiler
         run: .github/scripts/apt-install.sh clang-20 clang-tools-20 libclang-rt-20-dev
+
+      # Skia's GL backend needs them to build
+      - name: Install the GL headers
+        run: .github/scripts/apt-install.sh libegl-dev libgl-dev libgles-dev
 
       - name: Set up vcpkg
         uses: ./.github/actions/setup-vcpkg

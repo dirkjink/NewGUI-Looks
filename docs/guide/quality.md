@@ -40,13 +40,13 @@ python3 .github/scripts/generate-test-catalog.py --check   # every test has a ra
 # Fuzzing (Clang only): libFuzzer + ASan + UBSan; every static test run replays the corpus anyway
 CC=clang-20 CXX=clang++-20 cmake --preset fuzz && cmake --build --preset fuzz
 mkdir -p /tmp/corpus   # libFuzzer adds new inputs to the first directory, which must exist
-build/fuzz/libhello/libhello.core.text.fuzz -max_total_time=60 /tmp/corpus libhello/fuzz/corpus/libhello.core.text.fuzz
+build/fuzz/libyarulook/libyarulook.core.text.fuzz -max_total_time=60 /tmp/corpus libyarulook/fuzz/corpus/libyarulook.core.text.fuzz
 
 # Docs site locally, after the docs workflow preset; in a venv with
 # pip install --require-hashes -r .github/docs-requirements.txt
 # one --filter per package's source directory, as the Docs workflow takes
 # them from the layout discovery
-gcovr --root . --filter 'libhello/libhello/' --filter 'hello/hello/' \
+gcovr --root . --filter 'libyarulook/libyarulook/' --filter 'yarulook/yarulook/' \
       --filter 'workspaces/greet/phrasec/phrasec/' --filter 'workspaces/greet/libgreet/libgreet/' \
       --filter 'workspaces/greet/libtrim/libtrim/' --filter 'workspaces/greet/greet/greet/' \
       --exclude '.*\.test\.(c|cpp)$' --exclude '.*\.fuzz\.(c|cpp)$' \
@@ -78,11 +78,11 @@ cmake -P .github/scripts/check-layout.cmake
 # One package on its own, then its functional tests against the installation;
 # without a preset, pass the vcpkg toolchain and the manifest of its workspace
 TC=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake
-cmake -S libhello -B build/libhello -G Ninja --toolchain $TC -DVCPKG_MANIFEST_DIR=$PWD
-cmake --build build/libhello && cmake --install build/libhello --prefix /opt/hello
-cmake -S libhello/tests -B build/libhello-tests -G Ninja --toolchain $TC \
-      -DVCPKG_MANIFEST_DIR=$PWD -DCMAKE_PREFIX_PATH=/opt/hello
-cmake --build build/libhello-tests && ctest --test-dir build/libhello-tests
+cmake -S libyarulook -B build/libyarulook -G Ninja --toolchain $TC -DVCPKG_MANIFEST_DIR=$PWD
+cmake --build build/libyarulook && cmake --install build/libyarulook --prefix /opt/yarulook
+cmake -S libyarulook/tests -B build/libyarulook-tests -G Ninja --toolchain $TC \
+      -DVCPKG_MANIFEST_DIR=$PWD -DCMAKE_PREFIX_PATH=/opt/yarulook
+cmake --build build/libyarulook-tests && ctest --test-dir build/libyarulook-tests
 ```
 
 The site build needs the generated pages first: the test evidence
@@ -238,16 +238,16 @@ configuring. The files the build generates are built first, with their
 generators; the selected files need no other build.
 
 On the template *(tested)*: a naming violation in
-`libhello/libhello/details/format.hpp` fails in the three source files that
-include it; a changed `hello/hello/utility.cpp` is analyzed alone; a change
-to `docs/` analyzes nothing; a change to `libhello/CMakeLists.txt` or
-`libhello/libhello/posix/CMakeLists.txt` builds the whole preset; a changed
+`libyarulook/libyarulook/details/format.hpp` fails in the three source files that
+include it; a changed `yarulook/yarulook/utility.cpp` is analyzed alone; a change
+to `docs/` analyzes nothing; a change to `libyarulook/CMakeLists.txt` or
+`libyarulook/libyarulook/posix/CMakeLists.txt` builds the whole preset; a changed
 `texts.phrases` analyzes `libgreet.cpp`, which includes the header
 generated from it, and a changed header of its generator that source and
-the generator's own; code added to `hello/CMakeLists.txt` analyzes the
-three files of `hello/`, and to `libhello/tests/CMakeLists.txt` the one
-below it; a comment added to `hello/CMakeLists.txt`,
-`libhello/CMakeLists.txt` or `libhello-config.cmake.in` analyzes nothing.
+the generator's own; code added to `yarulook/CMakeLists.txt` analyzes the
+three files of `yarulook/`, and to `libyarulook/tests/CMakeLists.txt` the one
+below it; a comment added to `yarulook/CMakeLists.txt`,
+`libyarulook/CMakeLists.txt` or `libyarulook-config.cmake.in` analyzes nothing.
 
 Locally, after `cmake --preset tidy`, the same selection checks a branch
 against `main`; it analyzes the working tree:

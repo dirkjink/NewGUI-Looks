@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
@@ -44,7 +44,7 @@ jobs:
   build:
     name: Build site
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 120
     env:
       # The coverage notes must be read by the gcov of the same compiler.
       CC: gcc-13
@@ -54,12 +54,17 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: recursive
 
       # From the signed Ubuntu archive; the version is fixed per Ubuntu
       # release (1.9.8 on 24.04, the minimum that
-      # libhello/cmake/libhello-api-docs.cmake asks for, docs/spec/toolset.md).
+      # libyarulook/cmake/libyarulook-api-docs.cmake asks for, docs/spec/toolset.md).
       - name: Install Doxygen
         run: .github/scripts/apt-install.sh doxygen
+
+      # Skia's GL backend needs them to build
+      - name: Install the GL headers
+        run: .github/scripts/apt-install.sh libegl-dev libgl-dev libgles-dev
 
       - name: Set up vcpkg
         uses: ./.github/actions/setup-vcpkg
@@ -102,7 +107,7 @@ jobs:
           gcovr --root . "${filters[@]}" \
             --exclude '.*\.test\.(c|cpp)$' --exclude '.*\.fuzz\.(c|cpp)$' \
             --gcov-executable gcov-13 \
-            --html-details build/docs/coverage/index.html --html-title "cmake-canonical – Coverage" \
+            --html-details build/docs/coverage/index.html --html-title "newgui-looks – Coverage" \
             --json-summary build/docs/coverage-summary.json \
             --print-summary \
             build/docs

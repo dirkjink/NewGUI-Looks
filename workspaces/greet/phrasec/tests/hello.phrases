@@ -1,3 +1,0 @@
-# Input of the tests in CMakeLists.txt.
-namespace example
-hello = Hello, {name}!

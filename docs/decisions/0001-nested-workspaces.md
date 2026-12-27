@@ -43,7 +43,7 @@ reasons.
   `vcpkg-configuration.json`.
 - A **package** has no manifest of its own. A package built on its own sets
   `VCPKG_MANIFEST_DIR` to its **enclosing workspace**: the root for
-  `libhello`, `workspaces/greet` for `libgreet`.
+  `libyarulook`, `workspaces/greet` for `libgreet`.
 - **Is a nested workspace's manifest complete?** Its own standalone build
   in CI shows it: `cmake --workflow --preset ci` in `workspaces/<name>/`,
   and each of its packages built on its own against that manifest.
@@ -94,7 +94,7 @@ How this relates to the options of the first version:
   file and adds what names packages:
   - the configure presets `docs` and `fuzz`, which inherit `docs-policy`
     and `fuzz-policy` and add the options of the packages the workspace
-    builds (`LIBHELLO_BUILD_API_DOCS`, `LIBHELLO_FUZZING`, …);
+    builds (`LIBYARULOOK_BUILD_API_DOCS`, `LIBYARULOOK_FUZZING`, …);
   - the build preset `docs` with the API reference targets;
   - the test and workflow presets of `docs` and the build preset of `fuzz`.
 
@@ -310,25 +310,25 @@ afterwards.
 What the repository held on `main` (7d7abfe):
 
 - **Layout.** The root is the workspace. It has two packages: the library
-  `libhello` (export `hello::hello`) and the program `hello`. Each has its
+  `libyarulook` (export `yarulook::yarulook`) and the program `yarulook`. Each has its
   own `project()` and a `tests/` directory with a separate project for the
   functional tests. Special directories are `docs/`, `build/` (transient),
   and `third_party/` and `external/` for submodules. Neither of the last two
   exists yet.
 - **Root `CMakeLists.txt`.** It has an in-source guard,
-  `project(hello-workspace VERSION 0.1.0)`, `include(CTest)`, the test
+  `project(yarulook-workspace VERSION 0.1.0)`, `include(CTest)`, the test
   switches of both packages as normal variables, and `add_subdirectory()`
   with the producer first. It defines no targets.
 - **Packages.** `cmake_minimum_required(VERSION 3.28...4.4)` and an
   in-source guard come before `project()`. `PROJECT_IS_TOP_LEVEL` gates
   `include(CTest)` and the default of `<PKG>_BUILD_TESTS`. A package reaches
-  a sibling with `if(NOT TARGET hello::hello) find_package(libhello …)`.
+  a sibling with `if(NOT TARGET yarulook::yarulook) find_package(libyarulook …)`.
   There is no shared CMake code.
 - **`CMakePresets.json`** (schema 6, root only). It has the hidden building
   blocks `base` (inherits `vcpkg`), `vcpkg` and `flags`, and the visible
   presets `dev`, `shared`, `ci`, `multi`, `tidy`, `asan`, `docs` and `fuzz`.
-  `docs` sets `LIBHELLO_BUILD_API_DOCS`, and its build preset builds
-  `libhello_api_docs`; `fuzz` sets `LIBHELLO_FUZZING`.
+  `docs` sets `LIBYARULOOK_BUILD_API_DOCS`, and its build preset builds
+  `libyarulook_api_docs`; `fuzz` sets `LIBYARULOOK_FUZZING`.
 - **vcpkg.** The root `vcpkg.json` names the workspace and has **no
   dependencies**. `vcpkg-configuration.json` pins a `git` default registry.
   There are no overlay ports.
@@ -354,7 +354,7 @@ What the repository held on `main` (7d7abfe):
 | CI builds each package alone | With `-DVCPKG_MANIFEST_DIR=<root>`, the root manifest | Kept, generalized to the enclosing workspace (D1) |
 | Build policy in the root `CMakePresets.json` | The guide also says presets exist only in the root until a package moves out | Proposal R3 contradicted this. Resolved by D2 |
 | The root manifest lists the dependencies | It lists none | Only the fixtures exercise C5 with real ports (D7) |
-| Root presets are policy only | `docs` and `fuzz` name `libhello`'s options | Moved to the workspace file (D2) |
+| Root presets are policy only | `docs` and `fuzz` name `libyarulook`'s options | Moved to the workspace file (D2) |
 | An ADR convention may exist | None | No decision record (D3) |
 
 ### Facts checked

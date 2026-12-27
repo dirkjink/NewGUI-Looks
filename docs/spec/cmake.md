@@ -1,9 +1,9 @@
 # CMake
 
 Rules for the `CMakeLists.txt` of packages: targets, names, file sets,
-installation and export. The examples use the library package `libhello`
-(namespace `hello`, export `hello::hello`) and the program package
-`hello`; `<pkg>` stands for a package name, `<PKG>` for it in capitals,
+installation and export. The examples use the library package `libyarulook`
+(namespace `yarulook`, export `yarulook::yarulook`) and the program package
+`yarulook`; `<pkg>` stands for a package name, `<PKG>` for it in capitals,
 `<ns>` for the namespace. Keywords and the rule format:
 [specification](index.md). Reasons: [structure guide](../guide/structure.md).
 
@@ -73,17 +73,17 @@ The names of a library package `lib<name>` MUST follow this table:
 
 | Element | Name | Example |
 | --- | --- | --- |
-| package, directory, `project()`, CMake target, `find_package` name | `lib<name>` | `libhello` |
-| library file | `OUTPUT_NAME <name>` | `libhello.a`, `libhello.so.0.1` |
-| Debug library file | `DEBUG_POSTFIX d` | `libhellod.a` |
-| export and alias | `<ns>::<name>`, with `EXPORT_NAME <name>` and `NAMESPACE <ns>::` | `hello::hello` |
-| package configuration | `lib<name>-config.cmake`, `lib<name>-config-version.cmake` | `libhello-config.cmake` |
-| macros | `<PKG>_` prefix, the package name in capitals | `LIBHELLO_EXPORT` |
-| unit test targets | the source path relative to the package root, `/` replaced by `.`, `.cpp` dropped | `libhello.core.text.test` |
-| fuzz target targets | the same scheme | `libhello.core.text.fuzz` |
-| functional test targets | `<pkg>-tests.<test directory>` | `libhello-tests.basics` |
-| tests of a program | `<pkg>-tests.<what it checks>` | `hello-tests.default-name` |
-| test switch | `<PKG>_BUILD_TESTS` | `LIBHELLO_BUILD_TESTS` |
+| package, directory, `project()`, CMake target, `find_package` name | `lib<name>` | `libyarulook` |
+| library file | `OUTPUT_NAME <name>` | `libyarulook.a`, `libyarulook.so.0.1` |
+| Debug library file | `DEBUG_POSTFIX d` | `libyarulookd.a` |
+| export and alias | `<ns>::<name>`, with `EXPORT_NAME <name>` and `NAMESPACE <ns>::` | `yarulook::yarulook` |
+| package configuration | `lib<name>-config.cmake`, `lib<name>-config-version.cmake` | `libyarulook-config.cmake` |
+| macros | `<PKG>_` prefix, the package name in capitals | `LIBYARULOOK_EXPORT` |
+| unit test targets | the source path relative to the package root, `/` replaced by `.`, `.cpp` dropped | `libyarulook.core.text.test` |
+| fuzz target targets | the same scheme | `libyarulook.core.text.fuzz` |
+| functional test targets | `<pkg>-tests.<test directory>` | `libyarulook-tests.basics` |
+| tests of a program | `<pkg>-tests.<what it checks>` | `yarulook-tests.default-name` |
+| test switch | `<PKG>_BUILD_TESTS` | `LIBYARULOOK_BUILD_TESTS` |
 
 A program package carries no `lib` prefix and no `DEBUG_POSTFIX`.
 
@@ -174,9 +174,9 @@ The sources a build generates from an input of the package, such as a
 schema or a file in a language of our own, MUST be written below
 `${PROJECT_BINARY_DIR}/generated/`, at the path of the input relative to
 the package root and under its name, with the extension replaced or
-extended: `libhello/api/order.proto` becomes
-`generated/libhello/api/order.pb.h` and is included as
-`<libhello/api/order.pb.h>`. They MUST NOT be checked in; the only
+extended: `libyarulook/api/order.proto` becomes
+`generated/libyarulook/api/order.pb.h` and is included as
+`<libyarulook/api/order.pb.h>`. They MUST NOT be checked in; the only
 exception is [CMK-21](#cmk-21). Their headers MUST form the file set
 `tool_generated` of type `HEADERS` with
 `BASE_DIRS ${PROJECT_BINARY_DIR}/generated`: `PUBLIC`, and installed with

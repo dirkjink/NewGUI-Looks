@@ -175,7 +175,7 @@ dependencies fetches no registry and saves no registry cache.
   library in Release (`libfmtd.a`, `libfmt.a`) *(tested)*.
 - **Sanitizers** do not reach the dependencies: vcpkg builds them with its
   triplet's flags, not with the `asan` preset. The fmt library in the
-  `asan` tree contained no ASan symbols, `libhello` 53 *(tested)*. A
+  `asan` tree contained no ASan symbols, `libyarulook` 53 *(tested)*. A
   custom triplet with `-fsanitize` would change that (not tested).
 - **Inventory:** direct dependencies are in `vcpkg.json`, their versions
   follow from the baseline. vcpkg writes an SPDX file and the copyright
@@ -198,8 +198,8 @@ release ([releasing guide](releasing.md)).
 
 ```sh
 vcpkg install --triplet x64-linux --x-install-root=build/sbom/vcpkg_installed
-python3 .github/scripts/vcpkg-sbom.py build/sbom/vcpkg_installed/x64-linux build/sbom/cmake-canonical.spdx.json
-python3 .github/scripts/osv-scan.py build/sbom/cmake-canonical.spdx.json
+python3 .github/scripts/vcpkg-sbom.py build/sbom/vcpkg_installed/x64-linux build/sbom/newgui-looks.spdx.json
+python3 .github/scripts/osv-scan.py build/sbom/newgui-looks.spdx.json
 ```
 
 ## Vulnerability scan {#scan}
@@ -236,10 +236,10 @@ when the workspace provides `fmt::fmt` another way:
 if(NOT TARGET fmt::fmt)
   find_package(fmt CONFIG REQUIRED)
 endif()
-target_link_libraries(libhello PRIVATE fmt::fmt)
+target_link_libraries(libyarulook PRIVATE fmt::fmt)
 ```
 
-and in `libhello-config.cmake.in`: `find_dependency(fmt)`
+and in `libyarulook-config.cmake.in`: `find_dependency(fmt)`
 ([CMK-15](../spec/cmake.md#cmk-15)).
 
 **Update the baseline:**
@@ -256,11 +256,11 @@ installation:**
 
 ```sh
 TC=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake
-cmake -S libhello -B build/libhello -G Ninja --toolchain $TC -DVCPKG_MANIFEST_DIR=$PWD
-cmake --build build/libhello && cmake --install build/libhello --prefix /opt/hello
-cmake -S libhello/tests -B build/libhello-tests -G Ninja --toolchain $TC \
-      -DVCPKG_MANIFEST_DIR=$PWD -DCMAKE_PREFIX_PATH=/opt/hello
-cmake --build build/libhello-tests && ctest --test-dir build/libhello-tests
+cmake -S libyarulook -B build/libyarulook -G Ninja --toolchain $TC -DVCPKG_MANIFEST_DIR=$PWD
+cmake --build build/libyarulook && cmake --install build/libyarulook --prefix /opt/yarulook
+cmake -S libyarulook/tests -B build/libyarulook-tests -G Ninja --toolchain $TC \
+      -DVCPKG_MANIFEST_DIR=$PWD -DCMAKE_PREFIX_PATH=/opt/yarulook
+cmake --build build/libyarulook-tests && ctest --test-dir build/libyarulook-tests
 ```
 
 A package of a nested workspace takes that workspace's manifest:

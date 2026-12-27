@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
@@ -27,6 +27,9 @@
 # shared installation too: exports, RPATH and the installed package
 # configuration (rule TEST-3). Every ctest run fails when it finds no test,
 # so a test that drops out of the build cannot pass unnoticed.
+#
+# NewGUI (external/NewGUI, a submodule) is built and installed first: the
+# packages find it as their users do, with find_package(libngui).
 #
 # Every package must install its license, the same text as the LICENSE of
 # the repository, to share/licenses/<package>/ (rule LIC-4).
@@ -82,6 +85,18 @@ for ws in "${nested[@]}"; do
   nested_prefixes="$nested_prefixes;$(prefix_of "$ws")"
 done
 
+# The submodule dependency, installed into the prefix of the root packages
+# (rule DEP-21), with the test kit and Skia for their functional tests.
+newgui=external/NewGUI/libngui
+group "$newgui: build and install ($libraries)"
+cmake -S "$newgui" -B "$trees/$newgui" -G Ninja --toolchain "$toolchain" \
+  "-DVCPKG_MANIFEST_DIR=$root" -DVCPKG_MANIFEST_FEATURES=tests -DCMAKE_BUILD_TYPE=Release \
+  -DLIBNGUI_BUILD_TESTS=OFF -DLIBNGUI_BUILD_TESTKIT=ON -DLIBNGUI_WITH_SKIA=ON \
+  "-DBUILD_SHARED_LIBS=$shared" </dev/null
+cmake --build "$trees/$newgui" </dev/null
+cmake --install "$trees/$newgui" --prefix "$(prefix_of .)" </dev/null
+endgroup
+
 built=0
 for row in "${packages[@]}"; do
   IFS=$'\t' read -r path ws kind tests <<<"$row"
@@ -90,11 +105,12 @@ for row in "${packages[@]}"; do
   if [ "$ws" = . ]; then search="$prefix$nested_prefixes"; fi
   manifest=$root
   if [ "$ws" != . ]; then manifest=$root/$ws; fi
-  vcpkg_args=(--toolchain "$toolchain" "-DVCPKG_MANIFEST_DIR=$manifest")
+  # The tests' ports are a feature of the root manifest (vcpkg.json).
+  vcpkg_args=(--toolchain "$toolchain" "-DVCPKG_MANIFEST_DIR=$manifest" "-DVCPKG_MANIFEST_FEATURES=tests")
 
   group "$path: build, test and install ($kind, $libraries, manifest of workspace $ws)"
   # stdin from /dev/null: no configure step, build or test reads input.
-  cmake -S "$path" -B "$trees/$path" -G Ninja "${vcpkg_args[@]}" \
+  cmake -S "$path" -B "$trees/$path" -G Ninja "${vcpkg_args[@]}" -DCMAKE_BUILD_TYPE=Release \
     "-DCMAKE_PREFIX_PATH=$search" "-DBUILD_SHARED_LIBS=$shared" </dev/null
   cmake --build "$trees/$path" </dev/null
   ctest --test-dir "$trees/$path" --output-on-failure --no-tests=error </dev/null
@@ -108,7 +124,7 @@ for row in "${packages[@]}"; do
   if [ "$tests" = true ]; then
     group "$path/tests: against the installation"
     if [ "$kind" = library ]; then
-      cmake -S "$path/tests" -B "$trees/$path-tests" -G Ninja "${vcpkg_args[@]}" \
+      cmake -S "$path/tests" -B "$trees/$path-tests" -G Ninja "${vcpkg_args[@]}" -DCMAKE_BUILD_TYPE=Release \
         "-DCMAKE_PREFIX_PATH=$search" </dev/null
     else
       cmake -S "$path/tests" -B "$trees/$path-tests" -G Ninja \

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
@@ -14,21 +14,53 @@ endif()
 # rule REL-2). The packages keep their
 # own versions in their project() calls. Both languages, because the presets
 # set the flags of both; a package enables only the ones it uses.
-project(hello-workspace VERSION 0.1.0 LANGUAGES C CXX)
+project(yarulook-workspace VERSION 0.1.0 LANGUAGES C CXX)
 
 include(CTest)
 
-# Packages enable their tests by default only when top-level; in the
-# workspace we want all of them.
-set(LIBHELLO_BUILD_TESTS ON)
-set(HELLO_BUILD_TESTS ON)
+# The package enables its tests by default only when top-level; in the
+# workspace we want them.
+set(LIBYARULOOK_BUILD_TESTS ON)
 
-# Order matters only for if(NOT TARGET ...) lookups: producers first.
-# Nested workspaces come before the root's own packages: their packages
-# may be producers of the root's, never consumers (docs/spec/layout.md,
-# LAY-11). Each sets its own packages' test switches.
-# nested-example:begin
-add_subdirectory(workspaces/greet)
-# nested-example:end
-add_subdirectory(libhello)
-add_subdirectory(hello)
+# --- NewGUI (external/NewGUI) ---------------------------------------------------
+# "+" in front means checked out at another commit than this checkout records,
+# "U" a merge conflict. A warning, not an error: during an update
+# (docs/guide/submodules.md) that is intended.
+find_package(Git QUIET)
+if(Git_FOUND AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
+  execute_process(COMMAND ${GIT_EXECUTABLE} submodule status --recursive
+                  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+                  OUTPUT_VARIABLE submodule_status ERROR_QUIET)
+  if(submodule_status MATCHES "(^|\n)[+U]")
+    message(WARNING "A submodule is not at the recorded commit:\n"
+                    "${submodule_status}Unless you are updating it, run: "
+                    "git submodule update --init --recursive")
+  endif()
+endif()
+if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/external/NewGUI/libngui/CMakeLists.txt)
+  if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
+    message(FATAL_ERROR "Submodule external/NewGUI is missing. "
+                        "Run: git submodule update --init --recursive")
+  else()
+    message(FATAL_ERROR "external/NewGUI is empty: this source tree is no git "
+                        "checkout but an archive made without submodules. Use "
+                        "a clone or a complete archive (docs/guide/submodules.md).")
+  endif()
+endif()
+# Only NewGUI's package libngui, with what the tests need: the test kit and
+# Skia, which renders the look.
+block()
+  if(BUILD_TESTING)
+    set(LIBNGUI_BUILD_TESTKIT ON)
+    set(LIBNGUI_WITH_SKIA ON)
+  endif()
+  set(CMAKE_COMPILE_WARNING_AS_ERROR OFF)
+  set(CMAKE_C_CLANG_TIDY "")
+  set(CMAKE_CXX_CLANG_TIDY "")
+  string(APPEND CMAKE_C_FLAGS " -w")
+  string(APPEND CMAKE_CXX_FLAGS " -w")
+  add_subdirectory(external/NewGUI/libngui EXCLUDE_FROM_ALL SYSTEM)
+endblock()
+
+# --- Packages -------------------------------------------------------------------
+add_subdirectory(libyarulook)

@@ -11,16 +11,16 @@ the installation. The rules are in the specification
 | Location | `*.test.cpp` (`*.test.c` in C) next to the tested code | `tests/<name>/` in the package root |
 | Sees | internals too, e.g. `details/` | only the public API |
 | Project | part of the package project | own `project()` |
-| Links against | `libhello` or `hello_objects` | `hello::hello` from the build tree or the installation |
+| Links against | `libyarulook` or `yarulook_objects` | `yarulook::yarulook` from the build tree or the installation |
 | Runs for libraries | only in the static build | static and shared |
 
 ## Unit tests {#unit-tests}
 
 ```cmake
-# package root; libhello_add_unit_test() is shown in the structure guide, "Subdirectories"
-libhello_add_unit_test(libhello/libhello.test.cpp)
-libhello_add_unit_test(libhello/core/text.test.cpp)
-libhello_add_unit_test(libhello/details/format.test.cpp)
+# package root; libyarulook_add_unit_test() is shown in the structure guide, "Subdirectories"
+libyarulook_add_unit_test(libyarulook/libyarulook.test.cpp)
+libyarulook_add_unit_test(libyarulook/core/text.test.cpp)
+libyarulook_add_unit_test(libyarulook/details/format.test.cpp)
 ```
 
 **Why next to the code** ([TEST-1](../spec/testing.md#test-1)): P1204R0
@@ -46,7 +46,7 @@ pattern.** The sources then live in an object library that the library and
 its unit tests link against. This also works in the shared build (tested).
 Without `OBJECTS DESTINATION`, CMake exports the object library as
 `INTERFACE IMPORTED` and installs no `.o` files (tested). The price: a
-second target per library, PIC and `libhello_EXPORTS` by hand, and
+second target per library, PIC and `libyarulook_EXPORTS` by hand, and
 dependencies spread over two targets. This only pays off if the library
 never exists as a static one, as with plugins.
 
@@ -55,12 +55,12 @@ never exists as a static one, as with plugins.
 ```cmake
 cmake_minimum_required(VERSION 3.28...4.4)
 # in-source guard as in every project() file
-project(libhello-tests LANGUAGES CXX)
+project(libyarulook-tests LANGUAGES CXX)
 if(PROJECT_IS_TOP_LEVEL)
   include(CTest)
 endif()
-if(NOT TARGET hello::hello)
-  find_package(libhello 0.1 CONFIG REQUIRED)
+if(NOT TARGET yarulook::yarulook)
+  find_package(libyarulook 0.1 CONFIG REQUIRED)
 endif()
 ```
 
@@ -75,12 +75,12 @@ uncovers includes of a neighboring package's private headers, which
 compile in the workspace (tested).
 
 **Tests of a program call the program:** in the build tree through
-`$<TARGET_FILE:hello>`, built on its own through `find_program` in
-`CMAKE_PROGRAM_PATH` only (`NO_DEFAULT_PATH`, `NO_CACHE`: a `hello` in the
+`$<TARGET_FILE:yarulook>`, built on its own through `find_program` in
+`CMAKE_PROGRAM_PATH` only (`NO_DEFAULT_PATH`, `NO_CACHE`: a `yarulook` in the
 `PATH` or a stale cache entry would test another binary). The generator
 expression is also right in multi-config trees, where the program lies
 under `Debug/` or `Release/`; a fixed path such as
-`${CMAKE_BINARY_DIR}/hello` would break there. Each test runs the program
+`${CMAKE_BINARY_DIR}/yarulook` would break there. Each test runs the program
 through `tests/expect-output.cmake`, which checks the exit code and the
 whole output ([TEST-3](../spec/testing.md#test-3)). CTest's
 `PASS_REGULAR_EXPRESSION` would ignore the exit code: a program that
@@ -93,7 +93,7 @@ AddressSanitizer would pass *(tested)*.
 if(PROJECT_IS_TOP_LEVEL)
   include(CTest)
 endif()
-option(LIBHELLO_BUILD_TESTS "Build libhello unit and functional tests" ${PROJECT_IS_TOP_LEVEL})
+option(LIBYARULOOK_BUILD_TESTS "Build libyarulook unit and functional tests" ${PROJECT_IS_TOP_LEVEL})
 ```
 
 [TEST-4](../spec/testing.md#test-4): built on its own, a package tests
@@ -132,8 +132,8 @@ test; a program there that a test only builds or runs as its input, such
 as a program that must fail to link, names that test instead:
 
 ```cpp
-// Not a test: libhello-tests.no-link, which builds it and expects the link to fail.
-int main() { return hello::internal_function(); }
+// Not a test: libyarulook-tests.no-link, which builds it and expects the link to fail.
+int main() { return yarulook::internal_function(); }
 ```
 
 An `add_test()` that runs a program instead of a test source of its own
@@ -153,20 +153,20 @@ in C a `*.fuzz.c`, next to the code, like a unit test, registered through a seco
 package:
 
 ```cmake
-libhello_add_fuzz_target(libhello/core/text.fuzz.cpp)   # target libhello.core.text.fuzz
+libyarulook_add_fuzz_target(libyarulook/core/text.fuzz.cpp)   # target libyarulook.core.text.fuzz
 ```
 
 The same source runs two ways:
 
 - **regression, in every test run with static libraries** and with every
-  compiler, as the test `libhello.core.text.fuzz`: linked with
+  compiler, as the test `libyarulook.core.text.fuzz`: linked with
   `fuzz/regression_main.cpp`, it replays the empty input and every file in
   its corpus `fuzz/corpus/<target>/` (tested). A corpus that is missing,
   empty or unreadable fails the test, so a renamed target or a new one
   without inputs cannot replay nothing and pass
   ([TEST-8](../spec/testing.md#test-8)); the nightly job fails the same
   way;
-- **fuzzing, nightly** in the workflow `fuzz.yml`: with `LIBHELLO_FUZZING`
+- **fuzzing, nightly** in the workflow `fuzz.yml`: with `LIBYARULOOK_FUZZING`
   (preset `fuzz`, Clang only: enabled only when `CC` and `CXX` name Clang), it becomes a libFuzzer executable that runs
   with AddressSanitizer and UndefinedBehaviorSanitizer, one job per target
   (tested).
@@ -174,7 +174,7 @@ The same source runs two ways:
 ```sh
 CC=clang-20 CXX=clang++-20 cmake --preset fuzz && cmake --build --preset fuzz
 mkdir -p /tmp/corpus   # libFuzzer adds new inputs to the first directory, which must exist
-build/fuzz/libhello/libhello.core.text.fuzz -max_total_time=60 /tmp/corpus libhello/fuzz/corpus/libhello.core.text.fuzz
+build/fuzz/libyarulook/libyarulook.core.text.fuzz -max_total_time=60 /tmp/corpus libyarulook/fuzz/corpus/libyarulook.core.text.fuzz
 ```
 
 The standard entry point `LLVMFuzzerTestOneInput` needs no framework,

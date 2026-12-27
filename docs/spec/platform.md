@@ -77,11 +77,11 @@ build target and MAY be used anywhere.
 The platform configuration header MUST define each yes-or-no property of
 the target it knows as a function-like macro `<PKG>_FLAG_<NAME>()` that
 expands to `true` or `false` (in C to `1` or `0`), and the macro
-`<PKG>_IS(<NAME>)` that reads one (`LIBHELLO_IS(OS_LINUX)`). Every other
+`<PKG>_IS(<NAME>)` that reads one (`LIBYARULOOK_IS(OS_LINUX)`). Every other
 file MUST read a flag through `<PKG>_IS()` only, and MUST NOT test it with
 `#ifdef`, `#ifndef` or `defined()`. A property with a value, such as the
 compiler's version, MAY be a constant in the namespace `details`
-(`hello::details::compiler_version`).
+(`yarulook::details::compiler_version`).
 
 - *Enforced by:* [layout checker](enforcement.md#layout) (`#ifdef`,
   `#ifndef` and `defined()` of a flag);

@@ -22,7 +22,7 @@ repository/
 ├── CMakePresets.policy.json    # the build policy
 ├── vcpkg.json                  # superset of every nested manifest
 ├── vcpkg-configuration.json    # the registry pin
-├── libhello/  hello/           # the root's packages
+├── libyarulook/  yarulook/           # the root's packages
 └── workspaces/                 # nested workspaces, nothing else
     └── greet/                  # the name the repository gets after extraction
         ├── CMakeLists.txt      # project() and add_subdirectory(), no targets
@@ -176,61 +176,6 @@ own manifest is shown by its own standalone build instead. Both builds in
 CI are the real check of LAY-13 and DEP-1; the heuristics only report
 early, with a file name.
 
-<!-- template:begin -->
-**Tests of the checker.** `.github/scripts/check-layout-fixtures.cmake`
-runs it on the trees in `.github/layout-fixtures/`. `valid-nested`,
-`valid-flat` (a project without `workspaces/`), `valid-no-vcpkg` and
-`valid-submodules` must pass; every other fixture describes one violation
-as a change to a valid tree, is named after the rule it violates, and must
-fail with exactly that rule (`expect:` in its `fixture.txt`). What a file
-cannot express, `fixture.txt` adds after the tree's `git init`: a gitlink
-(`gitlink: <path>`) or a symbolic link (`symlink: <path> -> <target>`). `valid-nested` and the fixtures of
-DEP-2 and DEP-3 use real ports and features (`fmt`, `curl[ssl]`, `catch2`
-in a feature `tests`, an override of `fmt`), resolved by vcpkg at the
-pinned baseline (tested with `vcpkg install --dry-run`). The fixture tests
-run in CI only, in the job "Layout": the workspace defines no tests of its
-own, and the checker belongs to the repository's tooling, not to a
-package.
-
-**The fixtures are excluded explicitly.** Their trees break the rules on
-purpose, so they never count as part of the repository's layout:
-
-- The discovery drops every file below `.github/layout-fixtures/`
-  (`LAYOUT_EXCLUDED_TREES` in `layout.cmake`) before it looks for
-  workspaces and packages. The checker, the CI matrix, the standalone
-  build, the SBOM, the coverage filters, the API references, the
-  test-evidence page and the fuzz targets never see them, independent of
-  the rule that `.github/` is special.
-- The test-evidence check (`generate-test-catalog.py`, `FIXTURES`) and the
-  list of fuzz targets in `fuzz.yml` (a pathspec) find test sources with
-  `git ls-files` themselves and skip the tree: a fixture may hold a
-  `*.fuzz.cpp` and `*.fuzz.c`, which are no tests.
-- `tidy-changed.py` ignores a changed file there (`FIXTURES`): no build
-  compiles the fixtures, and their presets, manifests and build files
-  change nothing of the real build. The full clang-tidy run does not reach
-  them either, because it analyzes what `compile_commands.json` lists.
-- The vcpkg cache key (`.github/actions/setup-vcpkg`) and Dependabot watch
-  the manifests of the root and of `workspaces/*` only, never a fixture's.
-  A fixture's registry pin therefore stays where it is; the fixture tests
-  need no vcpkg.
-- Formatting, spelling and the documentation check do read them:
-  `clang-format` checks every tracked `*.cpp` and `*.hpp`, the few fixture
-  sources included, `codespell` reads every file, and `check-docs.py`
-  checks the rule IDs in their `fixture.txt`. Fixtures are written in the
-  repository's style like any other file.
-
-```sh
-cmake -P .github/scripts/check-layout-fixtures.cmake   # the checker's own tests
-```
-
-**Only the template has the fixtures.** The checker is developed and tested
-there, so the adoption script removes the fixtures and their runner from a
-project, while the checker stays. The scripts keep the exclusions, which have
-no effect then: that way they are the same files in the template and in a
-project. Who changes the checker in a project should change it in the template
-instead, or take over the fixtures too.
-
-<!-- template:end -->
 **In CI** (`.github/workflows/build.yml`): the job "Layout" runs the
 checker on every pull request. The job "Standalone
 against an installation" builds every package on its own, with its

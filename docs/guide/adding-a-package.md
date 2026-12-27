@@ -36,7 +36,7 @@ make it a package instead.
 
 ## A package {#package}
 
-The template's `libhello` and `hello` are complete examples; copy the one
+The template's `libyarulook` and `yarulook` are complete examples; copy the one
 of the same kind and rename. A package is done when every step holds and
 it has been built on its own and tested against its installation.
 
@@ -67,7 +67,7 @@ it has been built on its own and tested against its installation.
    ([PRE-1](../spec/presets.md#pre-1)).
 7. **Includes** everywhere `<package/…>`, also internally
    ([CODE-9](../spec/code.md#code-9)); a `.clang-format` in the package
-   root with its own prefix, copied from `libhello/.clang-format`
+   root with its own prefix, copied from `libyarulook/.clang-format`
    ([CODE-38](../spec/code.md#code-38)); a library's main header named
    like the package (`lib<name>/lib<name>.hpp`).
 8. **Other packages** only by export name

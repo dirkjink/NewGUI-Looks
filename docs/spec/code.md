@@ -87,7 +87,7 @@ not use (SF.10).
 ### CODE-9: Includes with the package prefix {#code-9}
 
 Every `#include` of a header of the workspace MUST use `<>` and the path
-with the package prefix (`<libhello/core/text.hpp>`); `""` MUST NOT be
+with the package prefix (`<libyarulook/core/text.hpp>`); `""` MUST NOT be
 used.
 
 - *Enforced by:* [review](enforcement.md#review)
@@ -145,7 +145,7 @@ C++ names MUST follow this table:
 
 | Entity | Convention | Example |
 | --- | --- | --- |
-| Namespace | `lower_case` | `hello`, `hello::core` |
+| Namespace | `lower_case` | `yarulook`, `yarulook::core` |
 | Class, struct, enum, union, type alias | `PascalCase` | `TextBuffer` |
 | Type template parameter | `PascalCase` | `T`, `Allocator` |
 | Concept | `lower_case` | `sortable_range` |
@@ -155,7 +155,7 @@ C++ names MUST follow this table:
 | Public data member | `lower_case` | `point.x` |
 | Enumerator (`enum class`) | `lower_case` | `Color::dark_red` |
 | Constant (`constexpr`, `const` global) | `lower_case` | `max_items` |
-| Macro | `UPPER_CASE` with the package prefix ([CMK-7](cmake.md#cmk-7)) | `LIBHELLO_EXPORT` |
+| Macro | `UPPER_CASE` with the package prefix ([CMK-7](cmake.md#cmk-7)) | `LIBYARULOOK_EXPORT` |
 
 - *Enforced by:* [clang-tidy](enforcement.md#clang-tidy)
 - *Rationale:* [Naming](../guide/code.md#naming)
@@ -172,7 +172,7 @@ for public and internal names alike.
 
 A nested namespace MUST exist only for a public part of the API, MUST be
 one level deep and MUST live in the subdirectory of the same name
-(`hello::core` in `libhello/core/`).
+(`yarulook::core` in `libyarulook/core/`).
 
 - *Enforced by:* [review](enforcement.md#review)
 - *Rationale:* [Namespaces and directories](../guide/code.md#namespaces)
@@ -181,7 +181,7 @@ one level deep and MUST live in the subdirectory of the same name
 
 `details/`, `private/` and platform directories (such as `posix/` and
 `generic/`) MUST NOT open a namespace of their own; their code MUST use
-the namespace `details` of the package (`hello::details`).
+the namespace `details` of the package (`yarulook::details`).
 
 - *Enforced by:* [review](enforcement.md#review)
 - *Rationale:* [Namespaces and directories](../guide/code.md#namespaces)
@@ -193,7 +193,7 @@ Below a nested namespace, the only namespaces allowed MUST be `details`
 `extension` (the API for implementing a backend, a platform or a plugin).
 An `extension` namespace is API: its headers are public. Code MUST name
 the `details` or `extension` of another area fully qualified from the
-package namespace (`hello::details::x` inside `hello::core`).
+package namespace (`yarulook::details::x` inside `yarulook::core`).
 
 - *Enforced by:* [review](enforcement.md#review)
 - *Rationale:* [Namespaces and directories](../guide/code.md#namespaces)

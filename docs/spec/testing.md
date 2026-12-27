@@ -87,12 +87,12 @@ comment line `// Not a test: <the test>` naming that test.
 
 ```cpp
 int main() {
-  // What is tested: hello::greet() builds the greeting around the name.
+  // What is tested: yarulook::greet() builds the greeting around the name.
   // Success criteria: greet("World") returns exactly "Hello, <World>!".
   // Why it matters: the greeting is the library's contract.
   //
   // When / Then
-  return hello::greet("World") == "Hello, <World>!" ? 0 : 1;
+  return yarulook::greet("World") == "Hello, <World>!" ? 0 : 1;
 }
 ```
 

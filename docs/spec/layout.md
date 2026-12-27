@@ -17,7 +17,7 @@ and build output. Keywords and the rule format:
   `CMakeLists.txt` calls `project()`. Its name starts with `lib` if it
   holds a library; otherwise it holds a program.
 - **Sub-area:** every other directory inside a package, such as
-  `libhello/libhello/core/` or `tests/`.
+  `libyarulook/libyarulook/core/` or `tests/`.
 - **Special directory:** a directory directly below a workspace that is
   neither a package nor a nested workspace: `docs/`, `third_party/`,
   `external/`, `build/`, `workspaces/`, `vcpkg-ports/`, `LICENSES/`, and

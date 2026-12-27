@@ -232,12 +232,12 @@ sources and headers):*
 separately, into the same prefix:
 
 ```sh
-cmake --install build/ci --prefix /opt/hello
-cmake --install build/ci/third_party/warny --prefix /opt/hello
+cmake --install build/ci --prefix /opt/yarulook
+cmake --install build/ci/third_party/warny --prefix /opt/yarulook
 ```
 
 `EXCLUDE_FROM_ALL` keeps it out of the workspace install; without the
-second command, `find_package(libhello)` against that prefix fails at
+second command, `find_package(libyarulook)` against that prefix fails at
 `find_dependency(warny)`; with it, the functional tests against the
 installation pass *(tested)*.
 
@@ -362,12 +362,12 @@ git config submodule.recurse true
 [DEP-20](../spec/dependencies.md#dep-20) reports it, *tested*):
 
 ```sh
-git worktree add ../hello-fix fix-branch
-git -C ../hello-fix submodule update --init --recursive
+git worktree add ../yarulook-fix fix-branch
+git -C ../yarulook-fix submodule update --init --recursive
 ```
 
 **Source archive** ([above](#source-archive)):
 
 ```sh
-.github/scripts/source-archive.sh hello-0.1.0 hello-0.1.0.tar.gz
+.github/scripts/source-archive.sh yarulook-0.1.0 yarulook-0.1.0.tar.gz
 ```

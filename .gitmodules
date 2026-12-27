@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
+#
+# SPDX-License-Identifier: MIT
+
+[submodule "external/NewGUI"]
+	path = external/NewGUI
+	url = ../NewGUI.git
+	shallow = true

@@ -1,7 +1,10 @@
 {
   "default-registry": {
     "kind": "git",
-    "baseline": "0e54c56a29db185d784a3afeb864b8ca822c1866",
+    "baseline": "277978ad2eddc3b05ecf288dcd33071968cd2f79",
     "repository": "https://github.com/microsoft/vcpkg"
-  }
+  },
+  "overlay-ports": [
+    "./external/NewGUI/vcpkg-ports"
+  ]
 }

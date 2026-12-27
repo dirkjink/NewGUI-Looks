@@ -5,9 +5,9 @@ a defined handling.
 
 | Limit | Effect | Handling |
 | --- | --- | --- |
-| Private headers reachable in the workspace | A neighboring package compiles with `<libhello/private/…>`; only the installation fails | [Standalone build](../spec/enforcement.md#standalone) against the installation; a staging workaround only if needed ([structure guide](structure.md#workspace)) |
+| Private headers reachable in the workspace | A neighboring package compiles with `<libyarulook/private/…>`; only the installation fails | [Standalone build](../spec/enforcement.md#standalone) against the installation; a staging workaround only if needed ([structure guide](structure.md#workspace)) |
 | Unit tests of libraries only in the static build | Internals of a shared library stay untested in the shared build | Functional tests in both variants; for pure shared libraries the `OBJECT` pattern ([testing guide](testing.md#unit-tests)) |
-| A missing export macro shows only in the shared build | `dev` and `ci` build static; a public function without `LIBHELLO_EXPORT` links there | Preset `shared` in CI; what is marked: [CODE-25](../spec/code.md#code-25) |
+| A missing export macro shows only in the shared build | `dev` and `ci` build static; a public function without `LIBYARULOOK_EXPORT` links there | Preset `shared` in CI; what is marked: [CODE-25](../spec/code.md#code-25) |
 | Static libraries pass `PRIVATE` dependencies on, shared ones do not | A program that uses a dependency of the library without linking it links statically, not shared | Every target links what it uses itself; preset `shared` in CI shows a link that only worked statically (tested) |
 | Preset warnings and clang-tidy hit embedded dependencies | Foreign code breaks the build under `-Werror` and in the preset `tidy` | `SYSTEM` + `block()` with `-w` and an empty `CMAKE_CXX_CLANG_TIDY` ([DEP-9](../spec/dependencies.md#dep-9)) |
 | The in-source guard leaves files behind | `CMakeCache.txt` and `CMakeFiles/` remain in the source tree | The error message names them for deletion ([CMK-2](../spec/cmake.md#cmk-2)) |
@@ -30,7 +30,7 @@ a defined handling.
   ([ADR-131](https://github.com/dirkjink/NewGUI/blob/main/docs/adr/131-export-macros-and-hidden-visibility.md)).
 - **macOS and Windows in the platform configuration header:** it
   recognizes them, and MSVC, but nothing is built or run there. The
-  test `libhello.private.platform_config.targets` compiles the header with
+  test `libyarulook.private.platform_config.targets` compiles the header with
   Clang's `--target` for them, syntax only, in the Clang builds; MSVC and
   GCC on macOS and MinGW are simulated by removing `__clang__`
   ([platform guide](platform.md#tests)). Cygwin and MSVC's `__cplusplus`

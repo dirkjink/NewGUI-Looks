@@ -9,7 +9,7 @@ release on, only the latest release receives fixes.
 
 Please do **not** report vulnerabilities as public issues. Report them
 privately through
-[GitHub Security Advisories](https://github.com/dirkjink/cmake-canonical/security/advisories/new).
+[GitHub Security Advisories](https://github.com/dirkjink/NewGUI-Looks/security/advisories/new).
 
 Helpful details:
 

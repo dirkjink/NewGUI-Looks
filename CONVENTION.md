@@ -14,10 +14,10 @@ each spec file.
 ```
 <workspace>/                  # the root, or workspaces/<name>/: composes, defines no target
 ├── CMakeLists.txt  CMakePresets.json  CMakePresets.policy.json  vcpkg.json
-├── libhello/                 # a package: one library (lib<name>) or one program
+├── libyarulook/                 # a package: one library (lib<name>) or one program
 │   ├── CMakeLists.txt  .clang-format
-│   ├── libhello/             # sources, headers, *.test.cpp, *.fuzz.cpp side by side
-│   │   ├── core/             # a nested namespace: hello::core
+│   ├── libyarulook/             # sources, headers, *.test.cpp, *.fuzz.cpp side by side
+│   │   ├── core/             # a nested namespace: yarulook::core
 │   │   ├── details/          # installed, no API promise
 │   │   └── private/          # never installed
 │   ├── cmake/  docs/  fuzz/corpus/
@@ -54,15 +54,15 @@ each spec file.
   `target_compile_features()` ([CMK-4](docs/spec/cmake.md#cmk-4) to
   [CMK-6](docs/spec/cmake.md#cmk-6)).
 - Names ([CMK-7](docs/spec/cmake.md#cmk-7)): package and target
-  `libhello`, export `hello::hello`, macros `LIBHELLO_*`, test switch
-  `LIBHELLO_BUILD_TESTS`, unit test `libhello.core.text.test` from its
+  `libyarulook`, export `yarulook::yarulook`, macros `LIBYARULOOK_*`, test switch
+  `LIBYARULOOK_BUILD_TESTS`, unit test `libyarulook.core.text.test` from its
   path.
 - Headers go into file sets and are installed only through them; the
   installation with its package configuration is the contract
   ([CMK-9](docs/spec/cmake.md#cmk-9), [CMK-14](docs/spec/cmake.md#cmk-14),
   [CMK-15](docs/spec/cmake.md#cmk-15)).
 - A package uses another only by its export name:
-  `if(NOT TARGET hello::hello) find_package(libhello … CONFIG REQUIRED) endif()`
+  `if(NOT TARGET yarulook::yarulook) find_package(libyarulook … CONFIG REQUIRED) endif()`
   ([CMK-13](docs/spec/cmake.md#cmk-13)).
 - Sources generated from a schema or a language of our own: the input lies
   beside the code in `<pkg>/<pkg>/`, the output below `generated/` in the
@@ -97,7 +97,7 @@ each spec file.
 - Files: `.cpp`, `.hpp`, `.test.cpp`, `.cppm`, `.c`, `.h`, `.test.c`, named
   `lower_case`; headers use `#pragma once` and compile on their own
   ([CODE-3](docs/spec/code.md#code-3) to [CODE-6](docs/spec/code.md#code-6)).
-- Includes always as `<libhello/core/text.hpp>`, never with `""`, in five
+- Includes always as `<libyarulook/core/text.hpp>`, never with `""`, in five
   groups: own header, same package, other packages, standard library,
   system ([CODE-9](docs/spec/code.md#code-9),
   [CODE-10](docs/spec/code.md#code-10)).
@@ -112,8 +112,8 @@ each spec file.
   uses alone is `static` ([CODE-20](docs/spec/code.md#code-20),
   [CODE-39](docs/spec/code.md#code-39),
   [CODE-40](docs/spec/code.md#code-40)).
-- Namespaces: `hello` for `libhello`, one nested level per public
-  subdirectory (`hello::core`), internals in `details`, programs in
+- Namespaces: `yarulook` for `libyarulook`, one nested level per public
+  subdirectory (`yarulook::core`), internals in `details`, programs in
   `<name>_app` ([CODE-14](docs/spec/code.md#code-14) to
   [CODE-19](docs/spec/code.md#code-19)).
 - RAII and no `new`/`delete`, the rule of zero, `explicit`, `override`,
@@ -128,13 +128,13 @@ each spec file.
 ## Platform code
 
 - Code for one platform lives in a directory of its own (`posix/`,
-  `generic/`), chosen by the cache variable `LIBHELLO_PLATFORM`; one
+  `generic/`), chosen by the cache variable `LIBYARULOOK_PLATFORM`; one
   declaration in `private/`, one definition and one unit test per
   directory ([PLAT-1](docs/spec/platform.md#plat-1) to
   [PLAT-3](docs/spec/platform.md#plat-3)).
 - Where `#if` is unavoidable, only `<pkg>/<pkg>/private/platform_config.hpp`
   tests the compiler's and the platform's macros; code reads its flags
-  with `#if LIBHELLO_IS(OS_LINUX)`, never with `#ifdef`
+  with `#if LIBYARULOOK_IS(OS_LINUX)`, never with `#ifdef`
   ([PLAT-4](docs/spec/platform.md#plat-4),
   [PLAT-5](docs/spec/platform.md#plat-5)).
 - The header is tested against the target CMake found, and a mistyped

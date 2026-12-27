@@ -25,7 +25,7 @@ important conventions, by area of the specification. It follows D1 of
   guide and to the files;
 - it uses none of the keywords of the specification in capitals.
 
-It names the example packages (`libhello`, `hello`), so that
+It names the example packages (`libyarulook`, `yarulook`), so that
 `adopt-template.py` turns it into the summary of the adopted project. The
 Docs workflow copies it to the site like `SECURITY.md`.
 

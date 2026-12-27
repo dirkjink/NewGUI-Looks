@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 """Scan the SBOM against the OSV database and fail on a known advisory.
@@ -35,7 +35,7 @@ from pathlib import Path
 OSV_BATCH = "https://api.osv.dev/v1/querybatch"
 GIT_LOCATION_RE = re.compile(r"^git\+(https://[^@]+?)(?:\.git)?@(.+)$")
 # The workspace and its packages: our own code, scanned by CodeQL, not OSV.
-OWN_LOCATION = "git+https://github.com/dirkjink/cmake-canonical.git"
+OWN_LOCATION = "git+https://github.com/dirkjink/NewGUI-Looks.git"
 COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 """Regression tests for the incremental clang-tidy file selection."""
@@ -81,7 +81,7 @@ class SelectionTests(unittest.TestCase):
         # as layout.py does; as build files outside every package they
         # already reach every file, without an entry in GLOBAL_PATTERNS.
         layout = {"nested": [],
-                  "packages": [{"path": "libhello", "kind": "library"}]}
+                  "packages": [{"path": "libyarulook", "kind": "library"}]}
         for file in (".github/scripts/layout.cmake", ".github/scripts/discover-layout.cmake"):
             self.assertTrue(tidy.is_build_file(file))
             self.assertIsNone(tidy.build_file_scope(file, layout))

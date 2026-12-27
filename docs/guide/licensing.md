@@ -10,7 +10,7 @@ rules of the repository; it is no legal advice.
 A new file starts with this header, in the comment syntax of its format:
 
 ```cpp
-// SPDX-FileCopyrightText: 2026 dirkjink
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
 //
 // SPDX-License-Identifier: MIT
 ```
@@ -24,7 +24,7 @@ reuse lint
 ```
 
 For a file name it does not know, such as `version.hpp.in` or
-`libhello.dox`, `annotate` needs the comment syntax: `--style cppsingle`
+`libyarulook.dox`, `annotate` needs the comment syntax: `--style cppsingle`
 for `//`, `--style python` for `#`.
 
 ## Headers and `REUSE.toml` {#headers}
@@ -141,7 +141,7 @@ library or program:
 
 ```cmake
 install(FILES LICENSE
-  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/libhello)
+  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/libyarulook)
 ```
 
 `CMAKE_INSTALL_DOCDIR` would be the other candidate, but it is a cache
@@ -213,18 +213,6 @@ A license that SPDX does not list, a proprietary one for example, gets the
 identifier `LicenseRef-<name>` and its text in
 `LICENSES/LicenseRef-<name>.txt`.
 
-<!-- template:begin -->
-## Code taken from the template {#template-code}
-
-The template is under the MIT License, which wants its copyright notice to
-stay in copies. For projects made from it, the copyright holder of
-cmake-canonical, dirkjink, permits more: **the notice
-`2026 dirkjink` may be replaced by the project's own, and the files may be
-put under another license.** The adoption script does just that. The
-permission covers dirkjink's copyright only: a line that names another
-holder stays ([LIC-5](../spec/licensing.md#lic-5)).
-
-<!-- template:end -->
 ## Checking {#checking}
 
 `reuse lint` runs in the job "Format, spelling and submodules"

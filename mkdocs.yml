@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 
@@ -7,11 +7,11 @@
 # (2027-05-05): use only settings both understand. Zensical ignores MkDocs
 # hooks and plugins it does not reimplement, without an error. Links that
 # leave docs/ are therefore written as GitHub URLs in the documents.
-site_name: cmake-canonical
-site_description: CMake workspace layout based on P1204R0 (Canonical Project Structure), a template for C++ projects
-site_url: https://dirkjink.github.io/cmake-canonical/
-repo_url: https://github.com/dirkjink/cmake-canonical
-repo_name: dirkjink/cmake-canonical
+site_name: newgui-looks
+site_description: "Looks for NewGUI as libraries and look plugins: Yaru, the look of the Ubuntu desktop"
+site_url: https://dirkjink.github.io/NewGUI-Looks/
+repo_url: https://github.com/dirkjink/NewGUI-Looks
+repo_name: dirkjink/NewGUI-Looks
 edit_uri: edit/main/docs/
 
 theme:
@@ -62,6 +62,7 @@ nav:
   # every page listed here (.github/scripts/check-docs.py --nav-pages).
   - Start:
       - Overview: index.md
+      - The Yaru look: yaru-look.md
       # SECURITY.md stays in the
       # repository root, where GitHub expects it, and CONVENTION.md beside it.
       # .github/scripts/generate-doc-pages.py copies them to docs/project/ with
@@ -105,10 +106,6 @@ nav:
       - The repository explained: guide/repository.md
       - Licensing: guide/licensing.md
       - Known limits: guide/known-limits.md
-      # template:begin
-      - Using this template: guide/template.md
-      - Migrating an existing project: guide/migration.md
-      # template:end
   # Decision records keep the reasons of a choice at the time it was made
   # (decision record 0002, D4).
   - Decisions:
@@ -123,9 +120,5 @@ nav:
       - Test evidence: tests/test-evidence.md
       # Copied into the site after the build: gcovr's HTML report and
       # Doxygen's HTML output, one reference per library package.
-      - Coverage report: https://dirkjink.github.io/cmake-canonical/coverage/
-      - "API reference: libhello": https://dirkjink.github.io/cmake-canonical/api/libhello/
-      # nested-example:begin
-      - "API reference: libgreet": https://dirkjink.github.io/cmake-canonical/api/libgreet/
-      - "API reference: libtrim": https://dirkjink.github.io/cmake-canonical/api/libtrim/
-      # nested-example:end
+      - Coverage report: https://dirkjink.github.io/NewGUI-Looks/coverage/
+      - "API reference: libyarulook": https://dirkjink.github.io/NewGUI-Looks/api/libyarulook/

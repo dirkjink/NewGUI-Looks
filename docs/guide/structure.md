@@ -9,8 +9,8 @@ CMake. The rules themselves are in the specification:
 of our own says "tested"; where it rests on the CMake documentation, the
 page is linked.
 
-**Reference implementation:** the template `cmake-canonical`, a workspace
-with the library `libhello` and the program `hello`, and the nested
+**Reference implementation:** the template `newgui-looks`, a workspace
+with the library `libyarulook` and the program `yarulook`, and the nested
 workspace `workspaces/greet/` with the library `libgreet` and the program
 `greet` ([nested workspaces](nested-workspaces.md)). All code excerpts
 come from it.
@@ -68,7 +68,7 @@ The workspace contains self-contained packages, a shared
 transient directory `build/`. Groups of packages that may later leave the
 repository live in nested workspaces below `workspaces/`. Between the
 packages there is exactly one kind of connection: the export name. The
-program package uses the library only through `hello::hello`, a name that
+program package uses the library only through `yarulook::yarulook`, a name that
 is the same in the workspace and after installation.
 
 ```
@@ -78,8 +78,8 @@ workspace/
 ├── CMakePresets.policy.json  # build policy; every preset inherits the vcpkg toolchain; same in every workspace
 ├── vcpkg.json                # vcpkg manifest: the workspace's dependencies
 ├── vcpkg-configuration.json  # vcpkg registry, pinned to a commit; overlay ports
-├── libhello/                 # library package
-├── hello/                    # program package
+├── libyarulook/                 # library package
+├── yarulook/                    # program package
 ├── workspaces/               # nested workspaces only
 │   └── greet/                # a workspace of its own: phrasec/, libgreet/, libtrim/, greet/, its presets and manifest
 ├── third_party/              # only with submodules: one directory per foreign dependency
@@ -109,23 +109,23 @@ like the package ([LAY-3](../spec/layout.md#lay-3)). Functional tests live
 in `tests/`.
 
 ```
-libhello/                       # package root: only build and project metadata
+libyarulook/                       # package root: only build and project metadata
 ├── .clang-format               # the package's include category (CODE-38)
 ├── CMakeLists.txt
 ├── LICENSE                    # copy of the repository's, installed with the package (LIC-4)
 ├── cmake/
-│   ├── libhello-config.cmake.in
-│   └── libhello-api-docs.cmake # API reference with Doxygen
+│   ├── libyarulook-config.cmake.in
+│   └── libyarulook-api-docs.cmake # API reference with Doxygen
 ├── data/                       # when needed: icons, fonts, translations
 ├── docs/
-│   └── libhello.dox            # main page and namespaces of the API reference
+│   └── libyarulook.dox            # main page and namespaces of the API reference
 ├── fuzz/
 │   ├── regression_main.cpp     # replays a fuzz target's corpus in every static test run
 │   └── corpus/<target>/
-├── libhello/                   # source directory = include prefix
-│   ├── libhello.hpp            # #include <libhello/libhello.hpp>
-│   ├── libhello.cpp
-│   ├── libhello.test.cpp       # unit test, its own executable
+├── libyarulook/                   # source directory = include prefix
+│   ├── libyarulook.hpp            # #include <libyarulook/libyarulook.hpp>
+│   ├── libyarulook.cpp
+│   ├── libyarulook.test.cpp       # unit test, its own executable
 │   ├── version.hpp.in          # generated into the binary dir
 │   ├── core/                   # see "Subdirectories"
 │   ├── details/                # publicly visible details, installed
@@ -141,7 +141,7 @@ libhello/                       # package root: only build and project metadata
 ```
 
 **Why the source directory is named like the package:** the include
-prefix `<libhello/…>` then follows directly from the directory structure.
+prefix `<libyarulook/…>` then follows directly from the directory structure.
 The package root stays free for metadata, and tools find the sources in a
 fixed place.
 
@@ -158,11 +158,11 @@ tool.
 package sets differently from the workspace: its include category
 ([CODE-38](../spec/code.md#code-38)), and for a C package the C style.
 
-**Why the main header is named like the package** (`libhello.hpp`, not
-`hello.hpp`): the program `hello/hello/hello.cpp` includes
-`<libhello/libhello.hpp>`, and the formatter tells a file's own header
+**Why the main header is named like the package** (`libyarulook.hpp`, not
+`yarulook.hpp`): the program `yarulook/yarulook/yarulook.cpp` includes
+`<libyarulook/libyarulook.hpp>`, and the formatter tells a file's own header
 only by its name ([include order](code.md#include-order)). A library
-header `hello.hpp` would have the name of the program's source and be
+header `yarulook.hpp` would have the name of the program's source and be
 taken for its own header *(tested)*. Package, source directory, include
 prefix and main header then share one name. The main header is a header
 like the others, not one that includes the whole library.
@@ -202,10 +202,10 @@ package's `CMakeLists.txt` lists all others
 ([CMK-11](../spec/cmake.md#cmk-11)).
 
 ```
-libhello/libhello/
-├── libhello.hpp  libhello.cpp  libhello.test.cpp
-├── core/                   # sub-namespace hello::core, listed centrally
-│   ├── text.hpp            # #include <libhello/core/text.hpp>
+libyarulook/libyarulook/
+├── libyarulook.hpp  libyarulook.cpp  libyarulook.test.cpp
+├── core/                   # sub-namespace yarulook::core, listed centrally
+│   ├── text.hpp            # #include <libyarulook/core/text.hpp>
 │   ├── text.cpp
 │   └── text.test.cpp
 ├── details/
@@ -222,10 +222,10 @@ libhello/libhello/
     └── platform.test.cpp
 ```
 
-**Includes with the full path.** `core/` gives `<libhello/core/text.hpp>`
-and the namespace `hello::core`. P1204R0 keeps subdirectories on
+**Includes with the full path.** `core/` gives `<libyarulook/core/text.hpp>`
+and the namespace `yarulook::core`. P1204R0 keeps subdirectories on
 installation: with the package root as `BASE_DIRS`, `text.hpp` ends up
-under `include/libhello/core/` (tested). When directory and namespace run
+under `include/libyarulook/core/` (tested). When directory and namespace run
 in parallel, every include reveals where the file lives.
 
 **Namespaces and directories.** The namespace determines the directory,
@@ -243,15 +243,15 @@ tree, but not every directory opens a namespace. The rules are
   enclosing namespaces from the inside out and stops at the first hit.
   Abseil (Tip of the Week #130) therefore considers it a mistake to mirror
   package paths in namespaces. Counter-check (tested): with an empty
-  `hello::testing`, code in `hello` no longer finds the type
-  `::testing::Fixture` ("'Fixture' is not a member of 'hello::testing'").
-- `private/` cannot be mirrored at all: `namespace hello::private` fails
+  `yarulook::testing`, code in `yarulook` no longer finds the type
+  `::testing::Fixture` ("'Fixture' is not a member of 'yarulook::testing'").
+- `private/` cannot be mirrored at all: `namespace yarulook::private` fails
   with "namespace name required before 'private'" (tested), because
   `private` is a keyword.
-- Programs use a namespace of their own (`hello_app`), deliberately
+- Programs use a namespace of their own (`yarulook_app`), deliberately
   deviating from P1204R0, which allows programs a namespace named after
-  the project, here also `hello`. Test: library and program both define
-  `hello::helper()`, and the library calls it in `greet()`. In the shared
+  the project, here also `yarulook`. Test: library and program both define
+  `yarulook::helper()`, and the library calls it in `greet()`. In the shared
   build, `greet()` called the program's function (symbol interposition),
   without a warning; in the static build, the linker stops with "multiple
   definition" (both tested).
@@ -259,9 +259,9 @@ tree, but not every directory opens a namespace. The rules are
   large library apart by area and marks the interfaces that are
   implemented rather than called. Its cost is the same capture that limits
   the depth, so only two fixed names are allowed, and relative lookup fails
-  loudly: inside `hello::core`, `details::helper()` finds
-  `hello::core::details` and stops ("no member named 'helper' in namespace
-  'hello::core::details'", GCC and Clang, tested).
+  loudly: inside `yarulook::core`, `details::helper()` finds
+  `yarulook::core::details` and stops ("no member named 'helper' in namespace
+  'yarulook::core::details'", GCC and Clang, tested).
 - Practice is divided (from our own knowledge, not verified): Boost
   mirrors directories (`boost/asio/ip/tcp.hpp` → `boost::asio::ip::tcp`),
   Abseil and LLVM do not (`absl/strings/str_cat.h` → `absl::StrCat`). The
@@ -272,17 +272,17 @@ tree, but not every directory opens a namespace. The rules are
 **The package lists the files of its subdirectories:**
 
 ```cmake
-target_sources(libhello
+target_sources(libyarulook
   PRIVATE
-    libhello/libhello.cpp
-    libhello/core/text.cpp
-    libhello/details/format.cpp
+    libyarulook/libyarulook.cpp
+    libyarulook/core/text.cpp
+    libyarulook/details/format.cpp
   PUBLIC FILE_SET HEADERS
     BASE_DIRS ${PROJECT_SOURCE_DIR}
     FILES
-      libhello/libhello.hpp
-      libhello/core/text.hpp
-      libhello/details/format.hpp
+      libyarulook/libyarulook.hpp
+      libyarulook/core/text.hpp
+      libyarulook/details/format.hpp
   ...)
 ```
 
@@ -294,30 +294,30 @@ platform code or an optional feature:
 
 ```cmake
 # package root
-set(LIBHELLO_PLATFORM "auto" CACHE STRING "Platform implementation: auto, posix or generic")
-set_property(CACHE LIBHELLO_PLATFORM PROPERTY STRINGS auto posix generic)
-if(LIBHELLO_PLATFORM STREQUAL "auto")
+set(LIBYARULOOK_PLATFORM "auto" CACHE STRING "Platform implementation: auto, posix or generic")
+set_property(CACHE LIBYARULOOK_PLATFORM PROPERTY STRINGS auto posix generic)
+if(LIBYARULOOK_PLATFORM STREQUAL "auto")
   if(UNIX)
-    set(libhello_platform posix)
+    set(libyarulook_platform posix)
   else()
-    set(libhello_platform generic)
+    set(libyarulook_platform generic)
   endif()
-elseif(LIBHELLO_PLATFORM MATCHES "^(posix|generic)$")
-  set(libhello_platform ${LIBHELLO_PLATFORM})
+elseif(LIBYARULOOK_PLATFORM MATCHES "^(posix|generic)$")
+  set(libyarulook_platform ${LIBYARULOOK_PLATFORM})
 else()
-  message(FATAL_ERROR "LIBHELLO_PLATFORM must be auto, posix or generic, not '${LIBHELLO_PLATFORM}'")
+  message(FATAL_ERROR "LIBYARULOOK_PLATFORM must be auto, posix or generic, not '${LIBYARULOOK_PLATFORM}'")
 endif()
-add_subdirectory(libhello/${libhello_platform})
+add_subdirectory(libyarulook/${libyarulook_platform})
 ```
 
 ```cmake
-# libhello/libhello/posix/CMakeLists.txt
-target_sources(libhello PRIVATE platform.cpp)
-libhello_add_unit_test(platform.test.cpp)
+# libyarulook/libyarulook/posix/CMakeLists.txt
+target_sources(libyarulook PRIVATE platform.cpp)
+libyarulook_add_unit_test(platform.test.cpp)
 ```
 
 An `add_subdirectory` behind a condition switches the directory's sources
-and unit tests on or off together. In the template, `LIBHELLO_PLATFORM`
+and unit tests on or off together. In the template, `LIBYARULOOK_PLATFORM`
 chooses between `posix/` and `generic/`. With `generic`, its test runs
 instead of the POSIX test, and an invalid value stops with a clear message
 (tested). The `CMakeLists.txt` in the subdirectory is not installed,
@@ -340,29 +340,29 @@ whoever deviates runs into one of three traps.
   header is installed as `include/core.hpp`, without the prefix.
 - **Source file properties:** `set_source_files_properties(… PROPERTIES …)`
   in the subdirectory does not reach the target from the package root.
-  Only with `TARGET_DIRECTORY libhello` does it take effect.
+  Only with `TARGET_DIRECTORY libyarulook` does it take effect.
 - **Directory-wide commands:** `add_compile_definitions()` in the
   subdirectory only applies to targets created there, so not to
-  `libhello`. Under principle 2, such commands do not belong there anyway.
+  `libyarulook`. Under principle 2, such commands do not belong there anyway.
 
 **Unit tests are registered through a function of the package:**
 
 ```cmake
-function(libhello_add_unit_test source)
-  if(NOT libhello_unit_tests)
+function(libyarulook_add_unit_test source)
+  if(NOT libyarulook_unit_tests)
     return()
   endif()
   file(RELATIVE_PATH test_name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
   string(REGEX REPLACE "\\.cpp$" "" test_name "${test_name}")
   string(REPLACE "/" "." test_name "${test_name}")
   add_executable(${test_name} ${source})
-  target_link_libraries(${test_name} PRIVATE libhello)
+  target_link_libraries(${test_name} PRIVATE libyarulook)
   add_test(NAME ${test_name} COMMAND ${test_name})
 endfunction()
 ```
 
 The path is relative to the calling directory, the target name relative
-to the package root. This gives `libhello.posix.platform.test`, with the
+to the package root. This gives `libyarulook.posix.platform.test`, with the
 same scheme as in the package root. The function checks the condition
 "only in the static build" in one place; in the shared build, `posix/`
 registers no unit test either (tested). It belongs to the package and is
@@ -378,21 +378,21 @@ apply unchanged.
 A package carries the `lib` prefix in its package, target and macro
 names, but not in the file name, the export or the namespace
 ([CMK-7](../spec/cmake.md#cmk-7)). Consumers therefore always see
-`hello::hello`, in the workspace as well as after installation.
+`yarulook::yarulook`, in the workspace as well as after installation.
 
 | Element | Example | Why |
 | --- | --- | --- |
-| Package, directory, `project()` | `libhello` | The prefix shows the package type and leaves room for a program `hello` (P1204R0) |
-| CMake target | `libhello` | Unique in the workspace, does not collide with the program target `hello` |
-| Library file | `libhello.a`, `libhello.so.0.1` | Without `OUTPUT_NAME hello`, `liblibhello.a` results (tested) |
-| Debug library | `libhellod.a` | Without `DEBUG_POSTFIX`, Release overwrites Debug in a multi-config installation (tested) |
-| Export and alias | `hello::hello` | The same name in the build tree and after installation; consumer code does not change |
-| `find_package` name | `libhello` | Matches the package name |
-| Macros | `LIBHELLO_EXPORT`, `LIBHELLO_VERSION_STR` | P1204R0: macros start with the full package name, free of collisions |
-| Namespace, modules | `hello`, `hello.core` | P1204R0: without `lib`, as consumers call the package |
-| Unit test targets | `libhello.details.format.test` | Unique and filterable with `ctest -R` |
-| Functional test targets | `libhello-tests.basics` | Clearly distinguishable from unit tests |
-| Test switch | `LIBHELLO_BUILD_TESTS` | Switchable per package, the name starts with the package name |
+| Package, directory, `project()` | `libyarulook` | The prefix shows the package type and leaves room for a program `yarulook` (P1204R0) |
+| CMake target | `libyarulook` | Unique in the workspace, does not collide with the program target `yarulook` |
+| Library file | `libyarulook.a`, `libyarulook.so.0.1` | Without `OUTPUT_NAME yarulook`, `liblibyarulook.a` results (tested) |
+| Debug library | `libyarulookd.a` | Without `DEBUG_POSTFIX`, Release overwrites Debug in a multi-config installation (tested) |
+| Export and alias | `yarulook::yarulook` | The same name in the build tree and after installation; consumer code does not change |
+| `find_package` name | `libyarulook` | Matches the package name |
+| Macros | `LIBYARULOOK_EXPORT`, `LIBYARULOOK_VERSION_STR` | P1204R0: macros start with the full package name, free of collisions |
+| Namespace, modules | `yarulook`, `yarulook.core` | P1204R0: without `lib`, as consumers call the package |
+| Unit test targets | `libyarulook.details.format.test` | Unique and filterable with `ctest -R` |
+| Functional test targets | `libyarulook-tests.basics` | Clearly distinguishable from unit tests |
+| Test switch | `LIBYARULOOK_BUILD_TESTS` | Switchable per package, the name starts with the package name |
 
 **Programs carry no prefix and no `DEBUG_POSTFIX`:** a program is invoked
 by its name, and an installation usually contains only one variant of it.
@@ -407,27 +407,27 @@ during the build add a fourth
 ([generated sources](generated-sources.md#output)).
 
 ```cmake
-target_sources(libhello
+target_sources(libyarulook
   PRIVATE
-    libhello/libhello.cpp
-    libhello/details/format.cpp
+    libyarulook/libyarulook.cpp
+    libyarulook/details/format.cpp
   PUBLIC FILE_SET HEADERS
     BASE_DIRS ${PROJECT_SOURCE_DIR}
     FILES
-      libhello/libhello.hpp
-      libhello/details/format.hpp
+      libyarulook/libyarulook.hpp
+      libyarulook/details/format.hpp
   PUBLIC FILE_SET generated TYPE HEADERS
     BASE_DIRS ${PROJECT_BINARY_DIR}
     FILES
-      ${PROJECT_BINARY_DIR}/libhello/export.hpp
-      ${PROJECT_BINARY_DIR}/libhello/version.hpp)
-# headers under libhello/private/ would go into:
+      ${PROJECT_BINARY_DIR}/libyarulook/export.hpp
+      ${PROJECT_BINARY_DIR}/libyarulook/version.hpp)
+# headers under libyarulook/private/ would go into:
 #   PRIVATE FILE_SET private TYPE HEADERS BASE_DIRS ${PROJECT_SOURCE_DIR} FILES ...
 ```
 
 **Public headers with the package root as base:** `BASE_DIRS` determines
 two things, the include path in the build tree and the relative path on
-installation. With the package root as base, `<libhello/libhello.hpp>` works
+installation. With the package root as base, `<libyarulook/libyarulook.hpp>` works
 in both cases, and `install(TARGETS … FILE_SET HEADERS)` installs the
 headers without an additional `install(FILES)`.
 
@@ -436,7 +436,7 @@ headers without an additional `install(FILES)`.
 the base dirs of a file set must not be nested. If `build/` lies below the
 source tree, a shared file set for source and binary dir stops at
 configure time (tested). Two file sets work, and the subfolder
-`libhello/` in the binary dir keeps the prefix.
+`libyarulook/` in the binary dir keeps the prefix.
 
 **Private headers in a `PRIVATE` file set:** the headers then visibly
 belong to the target, for IDEs and for dependencies, and are not
@@ -504,7 +504,7 @@ works when the package is added with `add_subdirectory`.
 **3. `project()` with a version** ([CMK-3](../spec/cmake.md#cmk-3)):
 
 ```cmake
-project(libhello VERSION 0.1.0 LANGUAGES CXX)
+project(libyarulook VERSION 0.1.0 LANGUAGES CXX)
 ```
 
 The one version feeds `SOVERSION`, `version.hpp` and the package version
@@ -516,53 +516,53 @@ for `find_package`.
 **5. The target without a type** ([CMK-8](../spec/cmake.md#cmk-8)):
 
 ```cmake
-add_library(libhello)
-add_library(hello::hello ALIAS libhello)
-set_target_properties(libhello PROPERTIES
-  OUTPUT_NAME               hello
-  EXPORT_NAME               hello
+add_library(libyarulook)
+add_library(yarulook::yarulook ALIAS libyarulook)
+set_target_properties(libyarulook PROPERTIES
+  OUTPUT_NAME               yarulook
+  EXPORT_NAME               yarulook
   DEBUG_POSTFIX             d
   VERSION                   ${PROJECT_VERSION}
-  SOVERSION                 ${libhello_soversion}
+  SOVERSION                 ${libyarulook_soversion}
   CXX_VISIBILITY_PRESET     hidden
   VISIBILITY_INLINES_HIDDEN ON)
 ```
 
 - Without a type, `BUILD_SHARED_LIBS` from the preset decides whether a
   static or a shared library results; the package does not fix this.
-- `hidden` exports only symbols marked `LIBHELLO_EXPORT`. On Linux, the
+- `hidden` exports only symbols marked `LIBYARULOOK_EXPORT`. On Linux, the
   same visibility then applies as with Windows DLLs, and accidental ABI
   promises disappear.
 - `SOVERSION` is the major version, during 0.x `0.<minor>`
-  (`libhello_soversion`, set next to `libhello_compatibility` from the
+  (`libyarulook_soversion`, set next to `libyarulook_compatibility` from the
   version), matching the package compatibility below.
 - The naming properties are explained under [Naming](#naming).
 
 **6. Generated files into the binary dir:**
 
 ```cmake
-generate_export_header(libhello
-  BASE_NAME        libhello
-  EXPORT_FILE_NAME ${PROJECT_BINARY_DIR}/libhello/export.hpp)
-configure_file(libhello/version.hpp.in ${PROJECT_BINARY_DIR}/libhello/version.hpp @ONLY)
+generate_export_header(libyarulook
+  BASE_NAME        libyarulook
+  EXPORT_FILE_NAME ${PROJECT_BINARY_DIR}/libyarulook/export.hpp)
+configure_file(libyarulook/version.hpp.in ${PROJECT_BINARY_DIR}/libyarulook/version.hpp @ONLY)
 ```
 
 Generated files do not belong in the source tree. The subfolder
-`libhello/` keeps the include prefix.
+`libyarulook/` keeps the include prefix.
 
 **7. The language standard as a requirement**
 ([CMK-6](../spec/cmake.md#cmk-6)):
 
 ```cmake
-target_compile_features(libhello PUBLIC cxx_std_20)
+target_compile_features(libyarulook PUBLIC cxx_std_20)
 if(NOT BUILD_SHARED_LIBS)
-  target_compile_definitions(libhello PUBLIC LIBHELLO_STATIC_DEFINE)
+  target_compile_definitions(libyarulook PUBLIC LIBYARULOOK_STATIC_DEFINE)
 endif()
 ```
 
 `cxx_std_20` as a `PUBLIC` requirement travels to every consumer, also
 after installation; `CMAKE_CXX_STANDARD` would only apply in the package's
-own build. `LIBHELLO_STATIC_DEFINE` empties the export macro in a static
+own build. `LIBYARULOOK_STATIC_DEFINE` empties the export macro in a static
 build; on Linux it only drops the visibility attribute, and it is what
 would keep consumers of a static library from `dllimport` on Windows, a
 platform the template does not support at present
@@ -572,16 +572,16 @@ platform the template does not support at present
 ([CMK-16](../spec/cmake.md#cmk-16)):
 
 ```cmake
-option(LIBHELLO_BUILD_API_DOCS "Add the target libhello_api_docs (requires Doxygen)" OFF)
+option(LIBYARULOOK_BUILD_API_DOCS "Add the target libyarulook_api_docs (requires Doxygen)" OFF)
 ...
-if(LIBHELLO_BUILD_API_DOCS)
-  include(cmake/libhello-api-docs.cmake)
+if(LIBYARULOOK_BUILD_API_DOCS)
+  include(cmake/libyarulook-api-docs.cmake)
 endif()
 ```
 
 Doxygen is needed only for the docs site; the preset `docs` switches the
 option on. The file belongs to the package (principle 1). It reads the
-public headers, the generated ones included, and `docs/libhello.dox`, and
+public headers, the generated ones included, and `docs/libyarulook.dox`, and
 fails on every undocumented element of the public API
 ([CODE-36](../spec/code.md#code-36)).
 
@@ -593,27 +593,27 @@ library that the program and its unit tests link against. Layout, include
 rules and in-source guard apply as for the library.
 
 ```cmake
-if(NOT TARGET hello::hello)
-  find_package(libhello 0.1 CONFIG REQUIRED)
+if(NOT TARGET yarulook::yarulook)
+  find_package(libyarulook 0.1 CONFIG REQUIRED)
 endif()
 
-add_library(hello_objects OBJECT)
-target_sources(hello_objects
-  PRIVATE hello/utility.cpp
-  PUBLIC FILE_SET HEADERS BASE_DIRS ${PROJECT_SOURCE_DIR} FILES hello/utility.hpp)
-target_compile_features(hello_objects PUBLIC cxx_std_20)
-target_link_libraries(hello_objects PUBLIC hello::hello)
+add_library(yarulook_objects OBJECT)
+target_sources(yarulook_objects
+  PRIVATE yarulook/utility.cpp
+  PUBLIC FILE_SET HEADERS BASE_DIRS ${PROJECT_SOURCE_DIR} FILES yarulook/utility.hpp)
+target_compile_features(yarulook_objects PUBLIC cxx_std_20)
+target_link_libraries(yarulook_objects PUBLIC yarulook::yarulook)
 
-add_executable(hello hello/hello.cpp)
-target_link_libraries(hello PRIVATE hello_objects)
+add_executable(yarulook yarulook/yarulook.cpp)
+target_link_libraries(yarulook PRIVATE yarulook_objects)
 
-file(RELATIVE_PATH hello_bin_to_lib
+file(RELATIVE_PATH yarulook_bin_to_lib
   ${CMAKE_INSTALL_FULL_BINDIR} ${CMAKE_INSTALL_FULL_LIBDIR})
-set_target_properties(hello PROPERTIES
-  INSTALL_RPATH $ORIGIN/${hello_bin_to_lib})
-install(TARGETS hello)
+set_target_properties(yarulook PROPERTIES
+  INSTALL_RPATH $ORIGIN/${yarulook_bin_to_lib})
+install(TARGETS yarulook)
 install(FILES LICENSE
-  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/hello)
+  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/yarulook)
 ```
 
 **Why an `OBJECT` library:** a test executable cannot link against
@@ -624,7 +624,7 @@ export costs. Its target is exported only if other packages run it in
 their build ([generators](generated-sources.md#generator)).
 
 **Why its header file set is `PUBLIC`:** `main()` and the unit tests both
-need the include path `<hello/…>`. The headers are not installed, because
+need the include path `<yarulook/…>`. The headers are not installed, because
 only the program is installed.
 
 **Why `if(NOT TARGET …)`** ([CMK-13](../spec/cmake.md#cmk-13)): in the
@@ -634,7 +634,7 @@ in both cases (tested).
 
 **Why a relative `INSTALL_RPATH`:** CMake removes the build RPATH on
 installation. The installed program therefore did not find
-`libhello.so.0.1`; this only showed up in the test against the installation.
+`libyarulook.so.0.1`; this only showed up in the test against the installation.
 With `$ORIGIN/../lib` it runs, even after moving the whole installation
 (tested). `file(RELATIVE_PATH)` takes differing `CMAKE_INSTALL_LIBDIR`
 values such as `lib64` into account. `$ORIGIN` is the Linux form, at
@@ -643,8 +643,8 @@ present the only supported platform ([TOOL-2](../spec/toolset.md#tool-2)).
 ## Installation and package export {#installation}
 
 An installed library provides a CMake package that
-`find_package(libhello)` finds and that provides the imported target
-`hello::hello` with all usage requirements
+`find_package(libyarulook)` finds and that provides the imported target
+`yarulook::yarulook` with all usage requirements
 ([CMK-14](../spec/cmake.md#cmk-14), [CMK-15](../spec/cmake.md#cmk-15)).
 The installation is relocatable and can hold Debug and Release side by
 side.
@@ -653,23 +653,23 @@ side.
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
-install(TARGETS libhello EXPORT libhello-targets
+install(TARGETS libyarulook EXPORT libyarulook-targets
   FILE_SET HEADERS
   FILE_SET generated)
-install(EXPORT libhello-targets
-  NAMESPACE   hello::
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libhello)
-configure_package_config_file(cmake/libhello-config.cmake.in
-  ${PROJECT_BINARY_DIR}/libhello-config.cmake
-  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libhello)
-write_basic_package_version_file(${PROJECT_BINARY_DIR}/libhello-config-version.cmake
-  COMPATIBILITY ${libhello_compatibility})
+install(EXPORT libyarulook-targets
+  NAMESPACE   yarulook::
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libyarulook)
+configure_package_config_file(cmake/libyarulook-config.cmake.in
+  ${PROJECT_BINARY_DIR}/libyarulook-config.cmake
+  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libyarulook)
+write_basic_package_version_file(${PROJECT_BINARY_DIR}/libyarulook-config-version.cmake
+  COMPATIBILITY ${libyarulook_compatibility})
 install(FILES
-    ${PROJECT_BINARY_DIR}/libhello-config.cmake
-    ${PROJECT_BINARY_DIR}/libhello-config-version.cmake
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libhello)
+    ${PROJECT_BINARY_DIR}/libyarulook-config.cmake
+    ${PROJECT_BINARY_DIR}/libyarulook-config-version.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libyarulook)
 install(FILES LICENSE
-  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/libhello)
+  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/libyarulook)
 ```
 
 The template of the package configuration:
@@ -677,9 +677,9 @@ The template of the package configuration:
 ```cmake
 @PACKAGE_INIT@
 include(CMakeFindDependencyMacro)
-# public dependencies of libhello, e.g. find_dependency(fmt 10)
-include("${CMAKE_CURRENT_LIST_DIR}/libhello-targets.cmake")
-check_required_components(libhello)
+# public dependencies of libyarulook, e.g. find_dependency(fmt 10)
+include("${CMAKE_CURRENT_LIST_DIR}/libyarulook-targets.cmake")
+check_required_components(libyarulook)
 ```
 
 - **Export instead of handwritten find modules:** `install(EXPORT)` writes
@@ -692,20 +692,20 @@ check_required_components(libhello)
   `SOVERSION`. Semantic versioning lets a new major version break the API
   and ABI, and every new minor version while the major version is 0. With
   `SOVERSION 0` and `SameMajorVersion`, a program built against 0.1 would
-  load a breaking 0.2 at run time, and `find_package(libhello 0.1)` would
+  load a breaking 0.2 at run time, and `find_package(libyarulook 0.1)` would
   accept 0.9.
 - **`find_dependency` for public dependencies:** the exported target
   refers to their targets. Without `find_dependency`,
-  `find_package(libhello)` fails at the consumer on unknown targets.
+  `find_package(libyarulook)` fails at the consumer on unknown targets.
 - **`GNUInstallDirs` for every destination:** distributions use different
   paths, such as `lib` or `lib64`. The variables follow the platform, and
   the RPATH computation in the program package uses the same values.
 - **`DEBUG_POSTFIX d`** (tested): without a postfix, Debug and Release
-  install the same `lib/libhello.a`. Afterwards,
-  `libhello-targets-debug.cmake` and `-release.cmake` pointed to the same
+  install the same `lib/libyarulook.a`. Afterwards,
+  `libyarulook-targets-debug.cmake` and `-release.cmake` pointed to the same
   Release file, and a Debug consumer silently linked against Release. With
-  the postfix, Debug links against `libhellod.a` and Release against
-  `libhello.a`.
+  the postfix, Debug links against `libyarulookd.a` and Release against
+  `libyarulook.a`.
 - **No absolute paths in the link interface:** according to
   [target\_link\_libraries](https://cmake.org/cmake/help/latest/command/target_link_libraries.html),
   populating `INTERFACE_LINK_LIBRARIES` with absolute paths is not
@@ -726,16 +726,16 @@ workspace; each can be built on its own (tested).
 ```cmake
 cmake_minimum_required(VERSION 3.28...4.4)
 # in-source guard as in every project() file
-project(hello-workspace VERSION 0.1.0 LANGUAGES C CXX)   # the release version
+project(yarulook-workspace VERSION 0.1.0 LANGUAGES C CXX)   # the release version
 
 include(CTest)
 
-set(LIBHELLO_BUILD_TESTS ON)
-set(HELLO_BUILD_TESTS ON)
+set(LIBYARULOOK_BUILD_TESTS ON)
+set(YARULOOK_BUILD_TESTS ON)
 
 add_subdirectory(workspaces/greet)   # nested workspaces first
-add_subdirectory(libhello)           # producers before consumers
-add_subdirectory(hello)
+add_subdirectory(libyarulook)           # producers before consumers
+add_subdirectory(yarulook)
 ```
 
 - **The workspace version is the release version:** see
@@ -743,8 +743,8 @@ add_subdirectory(hello)
 - **Why no targets in the workspace:** a target there would be part of no
   package and would be lost when a package is split off.
 - **Why producers come first** ([LAY-11](../spec/layout.md#lay-11)):
-  `if(NOT TARGET hello::hello)` only takes effect if `libhello` has
-  already been processed. Otherwise `hello` looks for an installation via
+  `if(NOT TARGET yarulook::yarulook)` only takes effect if `libyarulook` has
+  already been processed. Otherwise `yarulook` looks for an installation via
   `find_package` and finds none or an outdated one. Nested workspaces come
   before the root's own packages: their packages may be producers of the
   root's, never consumers ([LAY-13](../spec/layout.md#lay-13)).
@@ -756,7 +756,7 @@ add_subdirectory(hello)
   `include(../cmake/…)` would make every package depend on the workspace.
 - **Private headers stay reachable in the workspace:** a package's include
   path is its root, so a neighboring package also reaches
-  `<libhello/private/…>` (tested). Only the standalone build against the
+  `<libyarulook/private/…>` (tested). Only the standalone build against the
   installation fails, which is why CI runs it
   ([standalone build](../spec/enforcement.md#standalone)). A workaround is
   possible: copy public headers with `configure_file(COPYONLY)` into a
@@ -880,13 +880,13 @@ page is generated from. The flags themselves are in
   "include": ["CMakePresets.policy.json"],
   "configurePresets": [
     { "name": "docs", "inherits": ["docs-policy"],
-      "cacheVariables": { "LIBHELLO_BUILD_API_DOCS": "ON", "LIBGREET_BUILD_API_DOCS": "ON",
+      "cacheVariables": { "LIBYARULOOK_BUILD_API_DOCS": "ON", "LIBGREET_BUILD_API_DOCS": "ON",
                           "LIBTRIM_BUILD_API_DOCS": "ON" } },
     { "name": "fuzz", "inherits": ["fuzz-policy"],
-      "cacheVariables": { "LIBHELLO_FUZZING": "ON", "LIBTRIM_FUZZING": "ON" } }
+      "cacheVariables": { "LIBYARULOOK_FUZZING": "ON", "LIBTRIM_FUZZING": "ON" } }
   ],
   "buildPresets": [
-    { "name": "docs", "configurePreset": "docs", "targets": ["all", "libhello_api_docs", "libgreet_api_docs", "libtrim_api_docs"] },
+    { "name": "docs", "configurePreset": "docs", "targets": ["all", "libyarulook_api_docs", "libgreet_api_docs", "libtrim_api_docs"] },
     { "name": "fuzz", "configurePreset": "fuzz" }
   ]
 }
@@ -996,17 +996,12 @@ build/
 ├── multi/            # build-Debug.ninja, build-Release.ninja, …/Debug/, …/Release/
 ├── multi-install/    # both configurations; libraries carry DEBUG_POSTFIX "d"
 ├── tidy/  asan/  docs/  fuzz/   # and their *-install/ directories
-├── libhello/ …       # builds of single packages: cmake -S libhello -B build/libhello
+├── libyarulook/ …       # builds of single packages: cmake -S libyarulook -B build/libyarulook
 └── standalone/       # .github/scripts/standalone-build.sh: every package on its own
 
 workspaces/greet/build/<preset>/   # a nested workspace built on its own with its presets
 ```
 
-<!-- template:begin -->
-In the template there is also `build/layout-fixtures/`: the layout checker's
-fixture trees, put together for its tests.
-
-<!-- template:end -->
 - **One `build/` in the workspace instead of next to the source tree:**
   presets, IDEs and clangd find everything without additional
   configuration, and `.gitignore` needs one line. A dev container or Docker
@@ -1063,4 +1058,4 @@ The ignored paths are listed in `.gitignore`.
 - [HSF Training: Project Structure](https://hsf-training.github.io/hsf-training-cmake-webpage/06-projectstructure/index.html)
 - [Abseil Tip of the Week #130: Namespace Naming](https://abseil.io/tips/130), against deeply mirrored namespaces
 - [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html), section Namespace Names
-- Own tests with the template `cmake-canonical` (CMake 4.4.5, GCC 13.3 and 14.2, Clang 18.1, Linux)
+- Own tests with the template `newgui-looks` (CMake 4.4.5, GCC 13.3 and 14.2, Clang 18.1, Linux)

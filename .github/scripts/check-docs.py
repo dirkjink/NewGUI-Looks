@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 """Check the specification's structure and the rule IDs cited in the repository.
@@ -372,7 +372,7 @@ def self_test() -> int:
          'is not "none yet"'),
         ("check heading without anchor", variant(ENFORCEMENT, "### Review {#review}", "### Review"),
          "check heading must be"),
-        ("citation of a missing rule", add("hello/CMakeLists.txt", "# see LAY-9\n"),
+        ("citation of a missing rule", add("yarulook/CMakeLists.txt", "# see LAY-9\n"),
          "cites LAY-9, which does not exist"),
         ("citation of a withdrawn rule", add("README.md", "LAY-3\n"),
          "cites the withdrawn LAY-3 outside a Former IDs section"),

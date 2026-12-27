@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 dirkjink
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
 """Generate the "Test evidence" docs page from the CTest results.
@@ -68,8 +68,8 @@ BUILD_DIR = Path(ARGS[0] if len(ARGS) > 0 else "build/docs")
 OUTPUT = Path(ARGS[1] if len(ARGS) > 1 else "docs/tests/test-evidence.md")
 JUNIT = BUILD_DIR / "test-results.xml"
 COMPILE_COMMANDS = BUILD_DIR / "compile_commands.json"
-REPO_URL = "https://github.com/dirkjink/cmake-canonical"
-SITE_URL = "https://dirkjink.github.io/cmake-canonical"
+REPO_URL = "https://github.com/dirkjink/NewGUI-Looks"
+SITE_URL = "https://dirkjink.github.io/NewGUI-Looks"
 # Code that is not developed here, foreign or our own (rule DEP-22):
 # its tests, if any, are not part of the evidence.
 EXCLUDED_DIRS = ("third_party/", "external/")
@@ -84,7 +84,7 @@ TEST_HEAD_RE = re.compile(r"^\s*(?:TEST|TEST_F|TEST_P|TYPED_TEST|TYPED_TEST_P)\(
 MAIN_RE = re.compile(r"^\s*int\s+main\s*\(")
 # libFuzzer's entry point, with extern "C" in C++, without it in C, or a
 # package's macro that defines it
-# (LIBHELLO_FUZZ_TARGET(Name) { ... }, rule TEST-8).
+# (LIBYARULOOK_FUZZ_TARGET(Name) { ... }, rule TEST-8).
 FUZZ_RE = re.compile(r'^\s*(?:(?:extern\s+"C"\s+)?int\s+(LLVMFuzzerTestOneInput)|([A-Z][A-Z0-9_]*_FUZZ_TARGET))\s*\(')
 # A program below tests/ whose main() is no test but the input of one, which
 # the comment names (rule TEST-7).

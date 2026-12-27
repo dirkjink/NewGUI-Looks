@@ -41,12 +41,12 @@ sibling package:
 if(NOT TARGET warny::warny)
   find_package(warny 1.2 CONFIG REQUIRED)
 endif()
-target_link_libraries(libhello PRIVATE warny::warny)
+target_link_libraries(libyarulook PRIVATE warny::warny)
 ```
 
 That form works with every source in the table, so the choice is a
 workspace decision and can change without touching a package *(tested with
-a submodule and with vcpkg)*. Built on its own, `libhello` finds an
+a submodule and with vcpkg)*. Built on its own, `libyarulook` finds an
 installed `warny` through `find_package` *(tested)*; the package stays
 self-contained. Enabling vcpkg changed no package file; adding a
 dependency changed only `find_package`, `target_link_libraries` and
@@ -54,7 +54,7 @@ dependency changed only `find_package`, `target_link_libraries` and
 
 An exported library that links a dependency publicly lists it in its
 package configuration, one `find_dependency()` per dependency
-([CMK-15](../spec/cmake.md#cmk-15)); without it, `find_package(libhello)`
+([CMK-15](../spec/cmake.md#cmk-15)); without it, `find_package(libyarulook)`
 fails at the consumer ([structure guide](structure.md#installation)).
 
 ## Source builds and the build policy {#source-builds}

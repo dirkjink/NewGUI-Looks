@@ -31,13 +31,3 @@ applies. Why a choice was made at the time is in the
 | Make or verify a release | [Releasing](releasing.md) |
 | Work with an IDE | [IDEs](ides.md) |
 | Know what is not solved or not tested | [Known limits](known-limits.md) |
-
-<!-- template:begin -->
-Only in the template:
-
-| Task | Read |
-| --- | --- |
-| Start a project from the template | [Using this template](template.md) |
-| Move an existing project onto it | [Migrating an existing project](migration.md) |
-
-<!-- template:end -->

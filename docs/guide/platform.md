@@ -19,7 +19,7 @@ target and flags that fail loudly.
 ([PLAT-1](../spec/platform.md#plat-1)). Every file then compiles
 completely for the platform it is written for; no branch rots unseen
 because no build compiles it, and clang-tidy and the IDE see the code that
-runs. In `libhello`, `posix/platform.cpp` and `generic/platform.cpp`
+runs. In `libyarulook`, `posix/platform.cpp` and `generic/platform.cpp`
 define the same function, and the package builds one of them.
 
 `if constexpr` is no substitute: outside a template the discarded branch
@@ -33,8 +33,8 @@ configuration header serve it ([flags](#flags)).
 ## The switch {#switch}
 
 **One cache variable chooses the directory**
-([PLAT-2](../spec/platform.md#plat-2)): `LIBHELLO_PLATFORM` in
-`libhello/CMakeLists.txt`, section "Platform-specific implementation".
+([PLAT-2](../spec/platform.md#plat-2)): `LIBYARULOOK_PLATFORM` in
+`libyarulook/CMakeLists.txt`, section "Platform-specific implementation".
 How a conditionally added directory is built, and why the package root
 keeps the target, is in the
 [structure guide](structure.md#subdirectories) ([CMK-11](../spec/cmake.md#cmk-11)).
@@ -43,19 +43,19 @@ keeps the target, is in the
   its target, `posix` where CMake reports `UNIX`, `generic` elsewhere.
 - **A cache variable, not a fixed choice:** a build can take another
   directory than `auto` would, such as the portable fallback on Linux;
-  with `-DLIBHELLO_PLATFORM=generic`, `libhello.generic.platform.test`
+  with `-DLIBYARULOOK_PLATFORM=generic`, `libyarulook.generic.platform.test`
   runs instead of the POSIX test *(tested)*.
 - **`STRINGS`** offers the values as a list in `ccmake` and `cmake-gui`.
 - **`FATAL_ERROR` on any other value:** a mistyped value would otherwise
   build a directory nobody chose, or none.
-  `-DLIBHELLO_PLATFORM=posx` stops with "LIBHELLO_PLATFORM must be auto,
+  `-DLIBYARULOOK_PLATFORM=posx` stops with "LIBYARULOOK_PLATFORM must be auto,
   posix or generic, not 'posx'" *(tested)*.
 
 **CI builds every value**, not only the one `auto` picks: the job
 "Platform switches" ([platform switches](../spec/enforcement.md#platforms))
 runs `.github/scripts/check-platforms.sh`. It configures the preset `ci`
 once and finds the switches in the cache, where CMake keeps a variable's
-`STRINGS` (`LIBHELLO_PLATFORM-STRINGS:INTERNAL=auto;posix;generic`), so
+`STRINGS` (`LIBYARULOOK_PLATFORM-STRINGS:INTERNAL=auto;posix;generic`), so
 the workflow keeps no list of packages or values. For each switch it
 checks that the values include `auto`, builds and tests every other value
 with the preset `ci`, and expects `not-a-platform` to stop the
@@ -68,8 +68,8 @@ that no supported platform tests.
 ## The interface {#interface}
 
 **One declaration, one definition per platform**
-([PLAT-3](../spec/platform.md#plat-3)): `libhello/private/platform.hpp`
-declares `hello::details::platform_name()`, each platform directory
+([PLAT-3](../spec/platform.md#plat-3)): `libyarulook/private/platform.hpp`
+declares `yarulook::details::platform_name()`, each platform directory
 defines it, and the library calls it like any other function. The linker
 sees exactly one definition, because the build compiles exactly one
 directory.
@@ -89,7 +89,7 @@ directory.
 ## The platform configuration header {#platform-config}
 
 **Where `#if` remains, one header knows the target**
-([PLAT-4](../spec/platform.md#plat-4)): `libhello/private/platform_config.hpp`.
+([PLAT-4](../spec/platform.md#plat-4)): `libyarulook/private/platform_config.hpp`.
 It recognizes Linux, macOS and Windows, and GCC, Clang and MSVC. The
 workspace at present supports only Linux with GCC and Clang
 ([TOOL-2](../spec/toolset.md#tool-2), [TOOL-5](../spec/toolset.md#tool-5));
@@ -117,7 +117,7 @@ and the test checks the header against it *(tested)*:
   the header does not rely on it, since Apple documents
   `<TargetConditionals.h>` as its source.
 - **The flags describe the target, not the switch:** with
-  `-DLIBHELLO_PLATFORM=generic` on Linux, `OS_LINUX` is still true
+  `-DLIBYARULOOK_PLATFORM=generic` on Linux, `OS_LINUX` is still true
   ([PLAT-2](../spec/platform.md#plat-2)).
 - **clang-cl is `COMPILER_CLANG`:** whether it speaks MSVC's dialect is no
   property of the compiler; what the Windows ABI needs is a question of
@@ -141,10 +141,10 @@ package prefix ([CODE-13](../spec/code.md#code-13)).
 ## Flags {#flags}
 
 **Flags are function-like macros** ([PLAT-5](../spec/platform.md#plat-5)):
-`#if LIBHELLO_IS(OS_LINUX)` expands to `#if (LIBHELLO_FLAG_OS_LINUX())`.
+`#if LIBYARULOOK_IS(OS_LINUX)` expands to `#if (LIBYARULOOK_FLAG_OS_LINUX())`.
 The two usual forms fail silently *(tested with GCC 13.3 and Clang 18.1)*:
 
-| Mistake | `#ifdef X`, or `#if X` with `X` defined as 0 or 1 | `#if LIBHELLO_IS(X)` |
+| Mistake | `#ifdef X`, or `#if X` with `X` defined as 0 or 1 | `#if LIBYARULOOK_IS(X)` |
 | --- | --- | --- |
 | Mistyped flag name | compiles, the branch is false | does not compile |
 | Header not included | compiles, every flag is false | does not compile |
@@ -152,7 +152,7 @@ The two usual forms fail silently *(tested with GCC 13.3 and Clang 18.1)*:
 
 An undefined name in `#if` becomes `0`; `0()` is no expression. GCC says
 "missing binary operator before token "("", Clang "function-like macro
-'LIBHELLO_FLAG_OS_LINUXX' is not defined". `-Wundef` would catch the first
+'LIBYARULOOK_FLAG_OS_LINUXX' is not defined". `-Wundef` would catch the first
 two mistakes for the 0-or-1 form as well, but only in a build that switches
 it on, and warnings are build policy, which whoever builds decides
 ([PRE-1](../spec/presets.md#pre-1)): a project that adds the package with
@@ -160,18 +160,18 @@ it on, and warnings are build policy, which whoever builds decides
 function-like macro makes the mistake an error in every build.
 
 - **`true` and `false`:** in a C++ `#if` they are `1` and `0`; the
-  constants in `hello::details` (`os_linux`, `os_macos`, `os_windows`,
+  constants in `yarulook::details` (`os_linux`, `os_macos`, `os_windows`,
   `compiler_clang`, `compiler_gcc`, `compiler_msvc`) take a flag without a
   conversion, for `if constexpr`.
-  With `1` and `0`, the constant `LIBHELLO_IS(OS_LINUX) == 1` expands to
+  With `1` and `0`, the constant `LIBYARULOOK_IS(OS_LINUX) == 1` expands to
   `(1) == 1`, which clang-tidy 20 reports as `misc-redundant-expression`,
   and `> 0` as well *(tested)*. In C before C23, `true` is a macro of
   `<stdbool.h>` and `0` in an `#if` without it, so a C package's flags are
   `1` and `0`.
 - **The flag name is expanded before it is pasted,** so the test can pass
-  a flag through a macro (`LIBHELLO_IS(LIBHELLO_TEST_EXPECTED_OS)`). A flag
+  a flag through a macro (`LIBYARULOOK_IS(LIBYARULOOK_TEST_EXPECTED_OS)`). A flag
   name that is a macro itself fails loudly: `linux` under `-std=gnu++23`
-  turns into `LIBHELLO_FLAG_1` *(tested)*.
+  turns into `LIBYARULOOK_FLAG_1` *(tested)*.
 - **One suppression:** `cppcoreguidelines-macro-usage` reports every
   function-like macro (5 findings with clang-tidy 20, 6 with 18,
   *tested*). The header suppresses it once, with its reason
@@ -180,7 +180,7 @@ function-like macro makes the mistake an error in every build.
 
 ## The compiler's version {#compiler-version}
 
-`hello::details::compiler_version` holds the compiler's version as one
+`yarulook::details::compiler_version` holds the compiler's version as one
 `int`, `version_number(major, minor, patch)`: major·10'000'000 +
 minor·100'000 + patch, the scheme of
 [Boost.Predef](https://www.boost.org/libs/predef)'s `BOOST_VERSION_NUMBER`,
@@ -212,24 +212,24 @@ the Clang build, and fails with Clang's minor and patch swapped)*.
 ## Tests {#tests}
 
 **What the tests show** ([PLAT-6](../spec/platform.md#plat-6)), in
-`libhello/CMakeLists.txt`, section "Platform configuration":
+`libyarulook/CMakeLists.txt`, section "Platform configuration":
 
-- `libhello.private.platform_config.test` reads, in `#if`, the flags that
+- `libyarulook.private.platform_config.test` reads, in `#if`, the flags that
   CMake's `CMAKE_SYSTEM_NAME` and `CMAKE_CXX_COMPILER_ID` name (Linux,
   Darwin, Windows; GNU, Clang, MSVC), checks that exactly one flag and one
   constant of each group is true, and compares `compiler_version` with
   `CMAKE_CXX_COMPILER_VERSION` ([the compiler's version](#compiler-version)).
 - Three tests compile a file that must not compile, through
-  `cmake/libhello-expect-compile-error.cmake`, which checks the exit code
+  `cmake/libyarulook-expect-compile-error.cmake`, which checks the exit code
   and the diagnostic, since `WILL_FAIL` would count a mistyped path as the
   expected error: a mistyped flag (`unknown-flag`), a file without the
   header (`not-included`), and a target the header does not know,
   simulated by removing `__linux__`, `__APPLE__` and `_WIN32` (`unsupported-os`).
-- `libhello.private.platform_config.targets`, in the Clang builds only,
+- `libyarulook.private.platform_config.targets`, in the Clang builds only,
   compiles the unit test's source for every target of the table above
-  with `--target`, syntax only, through `cmake/libhello-check-targets.cmake`:
+  with `--target`, syntax only, through `cmake/libyarulook-check-targets.cmake`:
   the source includes nothing but the header, so no SDK or system header
-  of the target is needed, and with `LIBHELLO_TEST_SYNTAX_ONLY` its checks
+  of the target is needed, and with `LIBYARULOOK_TEST_SYNTAX_ONLY` its checks
   become a `static_assert`. MSVC and GCC on macOS and MinGW are simulated
   by removing `__clang__`, which leaves `_MSC_VER` or `__GNUC__`. Android
   and iOS must stop with "unsupported operating system".
@@ -264,7 +264,7 @@ registered.
    most specific macro first, as `__clang__` before `__GNUC__`.
 4. **The tests:** map CMake's name of the target to its flag in the
    section "Platform configuration" (done for Darwin, Windows and MSVC),
-   give the target a line in `cmake/libhello-check-targets.cmake`, and let
+   give the target a line in `cmake/libyarulook-check-targets.cmake`, and let
    `unsupported-os` also remove its macro, so that it simulates an unknown
    target there too.
 

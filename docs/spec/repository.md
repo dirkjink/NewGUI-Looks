@@ -5,9 +5,6 @@ Rules for what surrounds the code: the workflows, how changes reach
 security practices and the specification itself. Keywords and the rule
 format: [specification](index.md). The reasons are in the
 [repository guide](../guide/repository.md).
-<!-- template:begin -->
-In the template, the template's adoption as well.
-<!-- template:end -->
 
 ## Workflows
 
@@ -92,19 +89,6 @@ MUST NOT use the keywords of the specification in capitals outside code.
 - *Enforced by:* [documentation check](enforcement.md#check-docs)
 - *Rationale:* [The specification](../guide/repository.md#specification)
 
-<!-- template:begin -->
-## Template
-
-### REPO-8: The adoption leaves a working project {#repo-8}
-
-`.github/scripts/adopt-template.py`, run with valid names, MUST leave no
-name of the template behind, MUST remove the example nested workspace,
-and the adopted project MUST pass the layout check and the preset `ci`.
-
-- *Enforced by:* [template adoption](enforcement.md#template-adoption)
-- *Rationale:* [Changing the template](../guide/template.md#changing)
-
-<!-- template:end -->
 ## Former IDs
 
 This area has no former IDs: its rules were written for this
