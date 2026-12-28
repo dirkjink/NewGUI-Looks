@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libathenalook API reference
+///
+/// libathenalook is the look of the Athena widgets, X11's own, for NewGUI:
+/// controls, colors and the window frame of twm. An application registers it
+/// with athenalook::register_athena_look() and chooses it by its ID,
+/// athenalook::athena_look_id, or loads the plugin ngui-look-athena.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libathenalook/athena_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libathenalook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE athenalook::athenalook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace athenalook
+/// \brief The look Athena for NewGUI.

@@ -220,3 +220,18 @@ updates:
           - version-update:semver-major
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
+
+  # The container the look Athena is measured in
+  # (libathenalook/tools/measure/Dockerfile): the digest of its base image.
+  # The versions of the widgets and of twm are those of the day in the
+  # Dockerfile, which is changed by hand (docs/athena-look.md).
+  - package-ecosystem: docker
+    directory: /libathenalook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor

@@ -79,6 +79,7 @@ nav:
       - The look Oxygen: oxygen-look.md
       - The look Motif: motif-look.md
       - The look NeXTSTEP: nextstep-look.md
+      - The look Athena: athena-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -115,3 +116,4 @@ nav:
       - "API reference: liboxygenlook": https://dirkjink.github.io/NewGUI-Looks/api/liboxygenlook/
       - "API reference: libmotiflook": https://dirkjink.github.io/NewGUI-Looks/api/libmotiflook/
       - "API reference: libnextsteplook": https://dirkjink.github.io/NewGUI-Looks/api/libnextsteplook/
+      - "API reference: libathenalook": https://dirkjink.github.io/NewGUI-Looks/api/libathenalook/
