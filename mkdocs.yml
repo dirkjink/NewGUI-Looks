@@ -80,6 +80,7 @@ nav:
       - The look Motif: motif-look.md
       - The look NeXTSTEP: nextstep-look.md
       - The look Athena: athena-look.md
+      - The look fvwm: fvwm-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -117,3 +118,4 @@ nav:
       - "API reference: libmotiflook": https://dirkjink.github.io/NewGUI-Looks/api/libmotiflook/
       - "API reference: libnextsteplook": https://dirkjink.github.io/NewGUI-Looks/api/libnextsteplook/
       - "API reference: libathenalook": https://dirkjink.github.io/NewGUI-Looks/api/libathenalook/
+      - "API reference: libfvwmlook": https://dirkjink.github.io/NewGUI-Looks/api/libfvwmlook/

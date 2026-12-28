@@ -39,6 +39,7 @@ set(LIBOXYGENLOOK_BUILD_TESTS ON)
 set(LIBMOTIFLOOK_BUILD_TESTS ON)
 set(LIBNEXTSTEPLOOK_BUILD_TESTS ON)
 set(LIBATHENALOOK_BUILD_TESTS ON)
+set(LIBFVWMLOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -101,4 +102,5 @@ add_subdirectory(liboxygenlook)
 add_subdirectory(libmotiflook)
 add_subdirectory(libnextsteplook)
 add_subdirectory(libathenalook)
+add_subdirectory(libfvwmlook)
 add_subdirectory(libmentalook)

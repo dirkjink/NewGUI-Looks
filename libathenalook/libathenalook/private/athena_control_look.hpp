@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <libathenalook/athena_look.hpp>
+
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -54,7 +56,10 @@ using ngui::look::WindowDecorator;
 /// const and without state after construction.
 class AthenaControlLook final : public ControlLook {
  public:
+  /// The look Athena itself.
   AthenaControlLook();
+  /// Its controls with the palette and the window frame of \a variant.
+  explicit AthenaControlLook(const AthenaVariant& variant);
 
   [[nodiscard]] LookInfo info() const override;
   [[nodiscard]] layout::Alignment default_label_alignment() const override;
@@ -301,6 +306,7 @@ class AthenaControlLook final : public ControlLook {
                                            ControlStateFlags flags,
                                            BorderFlags borders) const override;
 
+  AthenaVariant variant_;
   std::shared_ptr<const ControlLook> base_;
 };
 

@@ -180,15 +180,27 @@ void draw_slider_groove(DrawContext& context, gfx::Rect bar,
   }
 }
 
+std::unique_ptr<WindowDecorator> create_twm_frame(
+    const text::TextSystem& text) {
+  return std::make_unique<AthenaWindowDecorator>(text);
+}
+
 }  // namespace
 
 AthenaControlLook::AthenaControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : AthenaControlLook(
+          AthenaVariant{.id = athena_look_id,
+                        .display_name = "Athena",
+                        .palette = athena_palette,
+                        .create_window_decorator = create_twm_frame}) {}
+
+AthenaControlLook::AthenaControlLook(const AthenaVariant& variant)
+    : variant_(variant), base_(ngui::look::create_flat_look()) {}
 
 LookInfo AthenaControlLook::info() const {
   // Athena's own font is a bitmap of X11; programs of today use the desktop's.
-  return {.id = athena_look_id,
-          .display_name = "Athena",
+  return {.id = variant_.id,
+          .display_name = variant_.display_name,
           .version = 1,
           .required = ngui::look::ConformanceLevel::c1,
           .extended_caps = {},
@@ -198,12 +210,12 @@ LookInfo AthenaControlLook::info() const {
 
 std::unique_ptr<WindowDecorator> AthenaControlLook::create_window_decorator(
     const text::TextSystem& text) const {
-  return std::make_unique<AthenaWindowDecorator>(text);
+  return variant_.create_window_decorator(text);
 }
 
 std::optional<Palette> AthenaControlLook::colors(
     bool dark, const std::optional<gfx::Color>& accent) const {
-  return athena_palette(dark, accent);
+  return variant_.palette(dark, accent);
 }
 
 // --- Labels ---
@@ -730,6 +742,11 @@ namespace athenalook {
 
 std::shared_ptr<const ngui::look::ControlLook> create_athena_look() {
   return std::make_shared<const details::AthenaControlLook>();
+}
+
+std::unique_ptr<ngui::look::ControlLook> create_athena_variant(
+    const AthenaVariant& variant) {
+  return std::make_unique<details::AthenaControlLook>(variant);
 }
 
 std::expected<void, ngui::Error> register_athena_look(
