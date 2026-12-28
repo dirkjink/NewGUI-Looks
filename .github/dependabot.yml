@@ -381,3 +381,15 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look Keramik is measured in
+  # (libkeramiklook/tools/measure/Dockerfile): the digest of its base image, an
+  # old Debian whose packages no longer change (docs/keramik-look.md).
+  - package-ecosystem: docker
+    directory: /libkeramiklook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major

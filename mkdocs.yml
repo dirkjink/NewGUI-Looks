@@ -91,6 +91,7 @@ nav:
       - The look Metal: metal-look.md
       - The look Fusion: fusion-look.md
       - The look Plastik: plastik-look.md
+      - The look Keramik: keramik-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -139,3 +140,4 @@ nav:
       - "API reference: libmetallook": https://dirkjink.github.io/NewGUI-Looks/api/libmetallook/
       - "API reference: libfusionlook": https://dirkjink.github.io/NewGUI-Looks/api/libfusionlook/
       - "API reference: libplastiklook": https://dirkjink.github.io/NewGUI-Looks/api/libplastiklook/
+      - "API reference: libkeramiklook": https://dirkjink.github.io/NewGUI-Looks/api/libkeramiklook/
