@@ -41,6 +41,7 @@ plugins to load.
 | [fvwm](docs/fvwm-look.md) | `fvwm` | `libfvwmlook` | the look of OpenBSD's X11: the window frames of its fvwm 2.2.5 around the controls of Athena, light and dark, with an accent color for the active window | OpenBSD |
 | [ctwm](docs/ctwm-look.md) | `ctwm` | `libctwmlook` | the look of NetBSD's X11: the window frames of its ctwm 4.1.0 around the controls of Athena, light and dark, with an accent color for the active window | NetBSD |
 | [Windows Classic](docs/windows-classic-look.md) | `windows-classic` | `libwindowsclassiclook` | the look of Windows before Windows XP, in the colors of Windows 2000, measured in Wine 10.0, light and dark, with any accent color | Windows 95, 98, Me, NT 4.0 and 2000 |
+| [OS/2 Warp](docs/os2-warp-look.md) | `os2-warp` | `libos2warplook` | the look of OS/2 Warp 4, measured in the system itself, light and dark, with any accent color | OS/2 Warp 4; eComStation and ArcaOS come from it |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -104,6 +105,7 @@ NewGUI-Looks/
 ├── libfvwmlook/              # the look fvwm: library and plugin
 ├── libctwmlook/              # the look ctwm: library and plugin
 ├── libwindowsclassiclook/    # the look Windows Classic: library and plugin
+├── libos2warplook/           # the look OS/2 Warp: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored

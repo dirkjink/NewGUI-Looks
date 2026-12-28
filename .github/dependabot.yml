@@ -278,3 +278,18 @@ updates:
           - version-update:semver-major
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
+
+  # The container the look OS/2 Warp is measured in
+  # (libos2warplook/tools/measure/Dockerfile): the digest of its base
+  # image. The day of the packages and the compiler are changed by hand
+  # (docs/os2-warp-look.md).
+  - package-ecosystem: docker
+    directory: /libos2warplook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor

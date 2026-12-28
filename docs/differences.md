@@ -25,15 +25,15 @@ several looks at once.
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
 | A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences) |
-| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
 | The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2) |
 | The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant) |
-| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences); see [text fields](#text-fields) |
+| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences); see [text fields](#text-fields) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
 | A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences) |
-| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm) at a click; Windows Classic has none there | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences) |
+| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm) at a click; Windows Classic and OS/2 Warp have none there | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences) |
 | The look is told of pressed buttons only, not of a pressed title bar or edge | they stay raised | [fvwm](fvwm-look.md#differences) |
 
 The titles of tabs that are not selected have the usual text color in many looks
@@ -61,6 +61,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Athena](athena-look.md#differences) | no flat buttons | they show their border only under the mouse | no model |
 | [Athena](athena-look.md#differences) | what is disabled is drawn with every other pixel | the mean of the two colors | – |
 | [Windows Classic](windows-classic-look.md#differences) | buttons that are on have every other pixel in the light color | the mean of the two colors | – |
+| [OS/2 Warp](os2-warp-look.md#differences) | what is disabled is drawn with every other pixel | the mean of the two colors | – |
+| [OS/2 Warp](os2-warp-look.md#differences) | the label of a pressed button moves a pixel to the lower right | it stays | – |
 
 ## Text fields {#text-fields}
 
@@ -85,6 +87,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Athena](athena-look.md#differences) | selected text exchanges black and white | it lies on a light gray | NewGUI |
 | [Windows Classic](windows-classic-look.md#differences) | an invalid field is not marked | a red line around it, `#C00000` | no model |
 | [Windows Classic](windows-classic-look.md#differences) | selected text is white on navy | it keeps its color on a light tone of the navy | NewGUI |
+| [OS/2 Warp](os2-warp-look.md#differences) | an invalid field is not marked | a red line around it, `#C00000` | no model |
+| [OS/2 Warp](os2-warp-look.md#differences) | selected text is white on gray | it keeps its color on a light gray | NewGUI |
 
 ## Spinners {#spinners}
 
@@ -102,6 +106,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Arc](arc-look.md#differences), [Greybird](greybird-look.md#differences) | in Greybird, a pressed button looks like one at rest | tinted with the accent (Arc); darker, in the dark variant paler (Greybird) | choice |
 | [Athena](athena-look.md#differences) | no spinners | buttons inside the field with NewGUI's signs; light gray when pressed, not black | no model |
 | [Windows Classic](windows-classic-look.md#differences) | arrows above each other | buttons beside each other, with NewGUI's signs | NewGUI |
+| [OS/2 Warp](os2-warp-look.md#differences) | two halves of a square cut from corner to corner | buttons beside each other, with NewGUI's signs | NewGUI |
 
 ## Drop-downs {#drop-downs}
 
@@ -114,6 +119,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Deepin](deepin-look.md#differences) | the arrow stays black in the dark variant and can hardly be seen | it has the text's color | choice |
 | [Enlightenment](enlightenment-look.md#differences) | disabled text is nearly white on gray | it can be read | choice |
 | [Athena](athena-look.md#differences) | they look like buttons and turn black when pressed | a triangle tells them from buttons; they stay white when pressed | NewGUI |
+| [OS/2 Warp](os2-warp-look.md#differences) | the focus selects the text | dots surround it | – |
 
 ## Check boxes, radio buttons and switches {#toggles}
 
@@ -138,6 +144,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Athena](athena-look.md#differences) | no mixed check boxes and no switches | a gray filling; a box with the thumb of a scroll bar | no model |
 | [Windows Classic](windows-classic-look.md#differences) | the focus surrounds the label | it surrounds the box alone | NewGUI |
 | [Windows Classic](windows-classic-look.md#differences) | no switches | like a field with a button in it, navy when on | no model |
+| [OS/2 Warp](os2-warp-look.md#differences) | the focus surrounds the label | it surrounds the box alone | NewGUI |
+| [OS/2 Warp](os2-warp-look.md#differences) | a mixed check box is drawn with every other pixel | the mean of the two colors | – |
+| [OS/2 Warp](os2-warp-look.md#differences) | no switches | like a field with a button in it, blue when on | no model |
 
 ## Sliders and progress bars {#sliders}
 
@@ -155,6 +164,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Athena](athena-look.md#differences) | no sliders and no progress bars | made of the parts of a scroll bar | no model |
 | [Windows Classic](windows-classic-look.md#differences) | the thumb points to where the marks are | its tip is always below or at the right | – |
 | [Windows Classic](windows-classic-look.md#differences) | the channel has no color | it shows the one an application asks for | no model |
+| [OS/2 Warp](os2-warp-look.md#differences) | the shaft has no color | it shows the one an application asks for | no model |
 
 ## Focus in general {#focus}
 
@@ -163,6 +173,7 @@ The color and the place of the text are [shared limits](#shared).
 | [UKUI](ukui-look.md#differences) | only text fields show it | buttons, drop-downs, check boxes, radio buttons, switches, sliders and lists show it too | choice |
 | [COSMIC](cosmic-look.md#differences) | not every control shows it | check boxes, radio buttons, switches, thumbs and drop-downs have the line too, so that one can work without a mouse | choice |
 | [Athena](athena-look.md#differences) | only the cursor of a text field shows it | the wide border Athena has under the mouse | – |
+| [OS/2 Warp](os2-warp-look.md#differences) | dots around the label of a button or tab | dots inside its edge | NewGUI |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -194,6 +205,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Windows Classic](windows-classic-look.md#differences) | selected rows of trees and tables are gray without the focus | they stay navy | – |
 | [Windows Classic](windows-classic-look.md#differences) | dotted lines connect the rows of a tree | none | NewGUI |
 | [Windows Classic](windows-classic-look.md#differences) | scroll bars have every other pixel in the light color | the mean of the two colors | – |
+| [OS/2 Warp](os2-warp-look.md#differences) | dots surround the row the keys move | the focus of a list is not marked | – |
+| [OS/2 Warp](os2-warp-look.md#differences) | lines connect the rows of a tree | none | NewGUI |
+| [OS/2 Warp](os2-warp-look.md#differences) | the arrow of a scroll bar that is at its end is an outline | it stays black | – |
 
 ## Tabs {#tabs}
 
@@ -204,6 +218,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Enlightenment](enlightenment-look.md#differences) | tabs are the items of the theme's tool bar | 4 pixels higher, so that the line is clear of the title; the selected title keeps the usual text color | choice |
 | [NeXTSTEP](nextstep-look.md#differences) | 17 high, upper corners rounded | 24 high, since the text lies lower; corners not rounded | NewGUI |
 | [Athena](athena-look.md#differences) | no tabs | boxes with a border, the selected one open to its page | no model |
+| [OS/2 Warp](os2-warp-look.md#differences) | tabs lean 8 to 10 pixels and overlap; the selected title is bold | they lean 6 and lie beside each other; all titles have one weight | NewGUI |
+| [OS/2 Warp](os2-warp-look.md#differences) | a page has a status line and a corner to turn it | neither | – |
 
 ## Groups and separators {#groups}
 
@@ -218,6 +234,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Ambiance](ambiance-look.md#differences), [Clearlooks](clearlooks-look.md#differences) | slightly round corners; in Clearlooks of lists too | square corners | – |
 | [Oxygen](oxygen-look.md#differences) | separators have a line of light below them and vanish towards their ends | one line of the same strength | – |
 | [Windows Classic](windows-classic-look.md#differences) | the edge of a split view is bare | a line at each side | choice |
+| [OS/2 Warp](os2-warp-look.md#differences) | no split views | a line at each side of the edge | no model |
 
 ## Menus and menu bars {#menus}
 
@@ -268,6 +285,7 @@ The color and the place of the text are [shared limits](#shared).
 | [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences) | the menus of the window manager have a style of their own | those of the Athena widgets | – |
 | [Windows Classic](windows-classic-look.md#differences) | an icon at the left opens the window's menu | none | NewGUI |
 | [Windows Classic](windows-classic-look.md#differences) | a maximized window has a sign of its own for the button | it keeps the one for maximize | NewGUI |
+| [OS/2 Warp](os2-warp-look.md#differences) | a sign at the left opens the window's menu | none | NewGUI |
 
 ## Colors and fonts {#colors}
 
@@ -291,6 +309,9 @@ The color and the place of the text are [shared limits](#shared).
 | [fvwm](fvwm-look.md#differences) | all titles are gray | black on a bright accent, so that they can be read | choice |
 | [Windows Classic](windows-classic-look.md#differences) | no dark colors but those for high contrast | dark colors of the look's own | no model |
 | [Windows Classic](windows-classic-look.md#differences) | – | links are blue, purple once visited | not measured |
+| [OS/2 Warp](os2-warp-look.md#differences) | labels are blue | those that belong to a text field, spinner or drop-down are black | NewGUI |
+| [OS/2 Warp](os2-warp-look.md#differences) | one set of colors | dark colors of the look's own | no model |
+| [OS/2 Warp](os2-warp-look.md#differences) | – | links are blue, purple once visited; tool tips are pale yellow | not measured |
 
 The rows marked "as the theme" are no differences: the pages list them
 because one could take them for some.
