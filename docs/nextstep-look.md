@@ -8,6 +8,8 @@ and a black title bar. Its ID is `nextstep`, its display name "NeXTSTEP". It
 needs only the core drawing profile (conformance level C1), so it runs on every
 backend of NewGUI.
 
+**Typical operating system:** NeXTSTEP and its successor OPENSTEP.
+
 ![NewGUI's gallery in the look NeXTSTEP: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-nextstep-light.png)
 
 The values below were measured in Ubuntu 26.04 with GNUstep's GUI library 0.32.0

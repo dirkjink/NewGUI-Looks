@@ -6,6 +6,9 @@ desktop with gray, softly shaded surfaces and a pale green. Its ID is `menta`,
 its display name "Menta". It needs only the core drawing profile (conformance
 level C1), so it runs on every backend of NewGUI.
 
+**Typical operating system:** Linux distributions with an unchanged MATE, whose
+default theme it is.
+
 ![NewGUI's gallery in the look Menta: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-menta-light.png)
 
 The values below were measured in Ubuntu 24.04 with Menta 3.22.24 and Marco

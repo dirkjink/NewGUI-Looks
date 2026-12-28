@@ -7,6 +7,8 @@ and menus and an orange accent. Its ID is `ambiance`, its display name
 "Ambiance". It needs only the core drawing profile (conformance level C1), so it
 runs on every backend of NewGUI.
 
+**Typical operating system:** Ubuntu, from 10.04 to 18.04.
+
 ![NewGUI's gallery in the look Ambiance: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-ambiance-light.png)
 
 The values below were measured in Ubuntu 24.04 with light-themes 24.04 and Marco

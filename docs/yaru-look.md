@@ -5,6 +5,8 @@ draws those of GTK 4 applications, light and dark. Its ID is `yaru`, its
 display name "Yaru". It needs only the core drawing profile (conformance level
 C1), so it runs on every backend of NewGUI.
 
+**Typical operating system:** Ubuntu, since 18.10.
+
 ![NewGUI's gallery in the look Yaru: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-yaru-light.png)
 
 The values below were measured on Ubuntu 24.04 with the theme's own settings:

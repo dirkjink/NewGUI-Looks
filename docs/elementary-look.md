@@ -5,6 +5,8 @@ of elementary OS draws those of its programs, light and dark. Its ID is
 `elementary`, its display name "elementary". It needs only the core drawing
 profile (conformance level C1), so it runs on every backend of NewGUI.
 
+**Typical operating system:** elementary OS.
+
 ![NewGUI's gallery in the look elementary: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-elementary-light.png)
 
 The picture shows NewGUI's own font: pictures of the gallery are drawn without a

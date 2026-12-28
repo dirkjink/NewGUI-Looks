@@ -6,6 +6,8 @@ Deepin desktop, light and dark. Its ID is `deepin`, its display name "Deepin". I
 needs only the core drawing profile (conformance level C1), so it runs on every
 backend of NewGUI.
 
+**Typical operating system:** deepin.
+
 ![NewGUI's gallery in the look Deepin: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-deepin-light.png)
 
 The values below were measured with DTK 6.7.57 and deepin-kwin 6.1.72, as Arch

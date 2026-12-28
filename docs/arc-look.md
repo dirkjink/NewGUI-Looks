@@ -6,6 +6,9 @@ light or dark. Arc belongs to no desktop; many distributions offer it. Its ID is
 `arc`, its display name "Arc". It needs only the core drawing profile
 (conformance level C1), so it runs on every backend of NewGUI.
 
+**Typical operating system:** Ubuntu Budgie, in a variant of its own; otherwise
+a theme to install on any Linux.
+
 ![NewGUI's gallery in the look Arc: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-arc-light.png)
 
 The values below were measured in Ubuntu 24.04 with Arc 20221218 (its variants

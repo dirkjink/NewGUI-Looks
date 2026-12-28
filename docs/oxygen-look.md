@@ -8,6 +8,9 @@ mouse. It has a light and a dark variant. Its ID is `oxygen`, its display name
 "Oxygen". It needs only the core drawing profile (conformance level C1), so it
 runs on every backend of NewGUI.
 
+**Typical operating system:** Linux distributions with KDE Plasma 4, such as
+Kubuntu, openSUSE and Fedora KDE.
+
 ![NewGUI's gallery in the look Oxygen, light: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-oxygen-light.png)
 
 ![The same gallery in the dark variant](images/gallery-oxygen-dark.png)

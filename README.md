@@ -16,27 +16,27 @@ Looks for [NewGUI](https://github.com/dirkjink/NewGUI): the drawing of its
 controls, its colors and its window frames, as libraries to link and as
 plugins to load.
 
-| Look | ID | Package | What it is |
-| --- | --- | --- | --- |
-| [Yaru](docs/yaru-look.md) | `yaru` | `libyarulook` | the look of the Ubuntu desktop (GTK 4, Ubuntu 24.04), light and dark, with any accent color |
-| [Adwaita](docs/adwaita-look.md) | `adwaita` | `libadwaitalook` | the look of the GNOME desktop (GTK 4 with libadwaita 1.8), light and dark, with any accent color |
-| [Breeze](docs/breeze-look.md) | `breeze` | `libbreezelook` | the look of the KDE Plasma desktop (Breeze 6.7), light and dark, with any accent color |
-| [Mint-Y](docs/mint-look.md) | `mint` | `libmintlook` | the look of Linux Mint's Cinnamon desktop (Mint-Y 2.2), light and dark, with any accent color |
-| [elementary](docs/elementary-look.md) | `elementary` | `libelementarylook` | the look of elementary OS (stylesheet 8.2), light and dark, with any accent color |
-| [COSMIC](docs/cosmic-look.md) | `cosmic` | `libcosmiclook` | the look of System76's COSMIC desktop (COSMIC 1.11), light and dark, with any accent color |
-| [Greybird](docs/greybird-look.md) | `greybird` | `libgreybirdlook` | the look of the Xfce desktop in Xubuntu (Greybird 3.23), light and dark, with any accent color |
-| [Deepin](docs/deepin-look.md) | `deepin` | `libdeepinlook` | the look of the Deepin desktop (DTK 6.7), light and dark, with any accent color |
-| [UKUI](docs/ukui-look.md) | `ukui` | `libukuilook` | the look of the UKUI desktop of Ubuntu Kylin and openKylin (theme 4.20), light and dark, with any accent color |
-| [Menta](docs/menta-look.md) | `menta` | `libmentalook` | the gray and green look Menta (3.22) of the MATE desktop, light, with any accent color |
-| [Enlightenment](docs/enlightenment-look.md) | `enlightenment` | `libenlightenmentlook` | the flat look of the Enlightenment desktop (0.27), light and dark, with any accent color |
-| [Arc](docs/arc-look.md) | `arc` | `libarclook` | the look of the theme Arc (20221218), light and dark, with any accent color |
-| [Materia](docs/materia-look.md) | `materia` | `libmaterialook` | the look of the theme Materia (20210322), light and dark, with any accent color |
-| [Numix](docs/numix-look.md) | `numix` | `libnumixlook` | the look of the theme Numix (2.6.7), light and dark, with any accent color |
-| [Ambiance](docs/ambiance-look.md) | `ambiance` | `libambiancelook` | the look of Ubuntu's former theme Ambiance (24.04): light with dark bars and menus, with any accent color |
-| [Clearlooks](docs/clearlooks-look.md) | `clearlooks` | `libclearlookslook` | the look of the former default theme of GNOME 2 (Clearlooks-Phenix 7.0), light, with any accent color |
-| [Oxygen](docs/oxygen-look.md) | `oxygen` | `liboxygenlook` | KDE Plasma 4's Oxygen: raised and sunk soft gray surfaces with a glow, light and dark, any accent |
-| [Motif](docs/motif-look.md) | `motif` | `libmotiflook` | the look of the Common Desktop Environment (CDE) with Motif 2.3 and its window manager mwm, light, with any accent color |
-| [NeXTSTEP](docs/nextstep-look.md) | `nextstep` | `libnextsteplook` | the look of NeXTSTEP, as GNUstep 0.32 and Window Maker 0.96 carry it on: four grays, and an accent color for title and progress bars |
+| Look | ID | Package | What it is | Typical operating system |
+| --- | --- | --- | --- | --- |
+| [Yaru](docs/yaru-look.md) | `yaru` | `libyarulook` | the look of the Ubuntu desktop (GTK 4, Ubuntu 24.04), light and dark, with any accent color | Ubuntu, since 18.10 |
+| [Adwaita](docs/adwaita-look.md) | `adwaita` | `libadwaitalook` | the look of the GNOME desktop (GTK 4 with libadwaita 1.8), light and dark, with any accent color | Fedora Workstation and other Linux distributions with an unchanged GNOME |
+| [Breeze](docs/breeze-look.md) | `breeze` | `libbreezelook` | the look of the KDE Plasma desktop (Breeze 6.7), light and dark, with any accent color | KDE neon, Kubuntu and other Linux distributions with KDE Plasma |
+| [Mint-Y](docs/mint-look.md) | `mint` | `libmintlook` | the look of Linux Mint's Cinnamon desktop (Mint-Y 2.2), light and dark, with any accent color | Linux Mint |
+| [elementary](docs/elementary-look.md) | `elementary` | `libelementarylook` | the look of elementary OS (stylesheet 8.2), light and dark, with any accent color | elementary OS |
+| [COSMIC](docs/cosmic-look.md) | `cosmic` | `libcosmiclook` | the look of System76's COSMIC desktop (COSMIC 1.11), light and dark, with any accent color | Pop!_OS, since 24.04 |
+| [Greybird](docs/greybird-look.md) | `greybird` | `libgreybirdlook` | the look of the Xfce desktop in Xubuntu (Greybird 3.23), light and dark, with any accent color | Xubuntu |
+| [Deepin](docs/deepin-look.md) | `deepin` | `libdeepinlook` | the look of the Deepin desktop (DTK 6.7), light and dark, with any accent color | deepin |
+| [UKUI](docs/ukui-look.md) | `ukui` | `libukuilook` | the look of the UKUI desktop of Ubuntu Kylin and openKylin (theme 4.20), light and dark, with any accent color | Ubuntu Kylin and openKylin |
+| [Menta](docs/menta-look.md) | `menta` | `libmentalook` | the gray and green look Menta (3.22) of the MATE desktop, light, with any accent color | Linux distributions with an unchanged MATE, whose default theme it is |
+| [Enlightenment](docs/enlightenment-look.md) | `enlightenment` | `libenlightenmentlook` | the flat look of the Enlightenment desktop (0.27), light and dark, with any accent color | AV Linux, since 25; otherwise a desktop to install on any Linux |
+| [Arc](docs/arc-look.md) | `arc` | `libarclook` | the look of the theme Arc (20221218), light and dark, with any accent color | Ubuntu Budgie, in a variant of its own; otherwise a theme to install on any Linux |
+| [Materia](docs/materia-look.md) | `materia` | `libmaterialook` | the look of the theme Materia (20210322), light and dark, with any accent color | Solus with GNOME, since 4.3; otherwise a theme to install on any Linux |
+| [Numix](docs/numix-look.md) | `numix` | `libnumixlook` | the look of the theme Numix (2.6.7), light and dark, with any accent color | Antergos (discontinued), in the variant Numix Frost; otherwise a theme to install on any Linux |
+| [Ambiance](docs/ambiance-look.md) | `ambiance` | `libambiancelook` | the look of Ubuntu's former theme Ambiance (24.04): light with dark bars and menus, with any accent color | Ubuntu, from 10.04 to 18.04 |
+| [Clearlooks](docs/clearlooks-look.md) | `clearlooks` | `libclearlookslook` | the look of the former default theme of GNOME 2 (Clearlooks-Phenix 7.0), light, with any accent color | Linux distributions with GNOME 2, such as Fedora Core 5 |
+| [Oxygen](docs/oxygen-look.md) | `oxygen` | `liboxygenlook` | KDE Plasma 4's Oxygen: raised and sunk soft gray surfaces with a glow, light and dark, any accent | Linux distributions with KDE Plasma 4, such as Kubuntu, openSUSE and Fedora KDE |
+| [Motif](docs/motif-look.md) | `motif` | `libmotiflook` | the look of the Common Desktop Environment (CDE) with Motif 2.3 and its window manager mwm, light, with any accent color | commercial Unix with CDE: Solaris, HP-UX and AIX |
+| [NeXTSTEP](docs/nextstep-look.md) | `nextstep` | `libnextsteplook` | the look of NeXTSTEP, as GNUstep 0.32 and Window Maker 0.96 carry it on: four grays, and an accent color for title and progress bars | NeXTSTEP and its successor OPENSTEP |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
