@@ -52,6 +52,19 @@ shared library, or [icons on buttons are missing](docs/yaru-look.md#plugin-icons
 NGUI_LOOK_PATH=<directory of ngui-look-yaru.so> NGUI_CONTROL_LOOK=yaru NGUI_WINDOW_FRAMES=look <application>
 ```
 
+The window frames can come from another look than the controls, if both are
+there. This draws the controls as Yaru and the frames in the shape of Motif's;
+the colors of the frames remain Yaru's:
+
+```sh
+NGUI_LOOK_PATH=<directory of both plugins> NGUI_CONTROL_LOOK=yaru NGUI_WINDOW_FRAMES=look:motif <application>
+```
+
+In code that is `Application::set_window_frames(WindowFrames::look, "motif")`.
+If no look with that ID is registered, each window has the frame of its own look.
+
+![Six windows with a button and a check box: Yaru and Motif with their own frames, each with the frame of the other in its own colors, Yaru with its own frame since the look named is unknown, and Yaru with Motif's frame chosen in code](docs/images/frames-of-another-look.png)
+
 Linked into the application:
 
 ```cmake
