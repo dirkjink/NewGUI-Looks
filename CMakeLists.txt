@@ -22,6 +22,7 @@ include(CTest)
 # workspace we want them.
 set(LIBYARULOOK_BUILD_TESTS ON)
 set(LIBADWAITALOOK_BUILD_TESTS ON)
+set(LIBBREEZELOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
 # "+" in front means checked out at another commit than this checkout records,
@@ -66,3 +67,4 @@ endblock()
 # --- Packages -------------------------------------------------------------------
 add_subdirectory(libyarulook)
 add_subdirectory(libadwaitalook)
+add_subdirectory(libbreezelook)
