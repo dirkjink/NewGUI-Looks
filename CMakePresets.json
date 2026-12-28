@@ -37,6 +37,7 @@
         "LIBATHENALOOK_BUILD_API_DOCS": "ON",
         "LIBFVWMLOOK_BUILD_API_DOCS": "ON",
         "LIBCTWMLOOK_BUILD_API_DOCS": "ON",
+        "LIBWINDOWSCLASSICLOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
     },
@@ -68,6 +69,7 @@
         "LIBATHENALOOK_FUZZING": "ON",
         "LIBFVWMLOOK_FUZZING": "ON",
         "LIBCTWMLOOK_FUZZING": "ON",
+        "LIBWINDOWSCLASSICLOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
     }
@@ -99,6 +101,7 @@
         "libathenalook_api_docs",
         "libfvwmlook_api_docs",
         "libctwmlook_api_docs",
+        "libwindowsclassiclook_api_docs",
         "libmentalook_api_docs"
       ]
     },

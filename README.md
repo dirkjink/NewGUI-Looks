@@ -40,6 +40,7 @@ plugins to load.
 | [Athena](docs/athena-look.md) | `athena` | `libathenalook` | the look of the Athena widgets of X11 (libXaw 1.0.16) with the window manager twm: black on white and white on black, with an accent color for title bars | classic X11 on any Unix, such as the BSDs |
 | [fvwm](docs/fvwm-look.md) | `fvwm` | `libfvwmlook` | the look of OpenBSD's X11: the window frames of its fvwm 2.2.5 around the controls of Athena, light and dark, with an accent color for the active window | OpenBSD |
 | [ctwm](docs/ctwm-look.md) | `ctwm` | `libctwmlook` | the look of NetBSD's X11: the window frames of its ctwm 4.1.0 around the controls of Athena, light and dark, with an accent color for the active window | NetBSD |
+| [Windows Classic](docs/windows-classic-look.md) | `windows-classic` | `libwindowsclassiclook` | the look of Windows before Windows XP, in the colors of Windows 2000, measured in Wine 10.0, light and dark, with any accent color | Windows 95, 98, Me, NT 4.0 and 2000 |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -102,6 +103,7 @@ NewGUI-Looks/
 ├── libathenalook/            # the look Athena: library and plugin
 ├── libfvwmlook/              # the look fvwm: library and plugin
 ├── libctwmlook/              # the look ctwm: library and plugin
+├── libwindowsclassiclook/    # the look Windows Classic: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored

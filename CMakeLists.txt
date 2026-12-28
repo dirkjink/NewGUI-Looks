@@ -41,6 +41,7 @@ set(LIBNEXTSTEPLOOK_BUILD_TESTS ON)
 set(LIBATHENALOOK_BUILD_TESTS ON)
 set(LIBFVWMLOOK_BUILD_TESTS ON)
 set(LIBCTWMLOOK_BUILD_TESTS ON)
+set(LIBWINDOWSCLASSICLOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -105,4 +106,5 @@ add_subdirectory(libnextsteplook)
 add_subdirectory(libathenalook)
 add_subdirectory(libfvwmlook)
 add_subdirectory(libctwmlook)
+add_subdirectory(libwindowsclassiclook)
 add_subdirectory(libmentalook)
