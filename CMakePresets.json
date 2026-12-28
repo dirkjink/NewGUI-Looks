@@ -17,7 +17,8 @@
       ],
       "cacheVariables": {
         "LIBYARULOOK_BUILD_API_DOCS": "ON",
-        "LIBADWAITALOOK_BUILD_API_DOCS": "ON"
+        "LIBADWAITALOOK_BUILD_API_DOCS": "ON",
+        "LIBBREEZELOOK_BUILD_API_DOCS": "ON"
       }
     },
     {
@@ -28,7 +29,8 @@
       ],
       "cacheVariables": {
         "LIBYARULOOK_FUZZING": "ON",
-        "LIBADWAITALOOK_FUZZING": "ON"
+        "LIBADWAITALOOK_FUZZING": "ON",
+        "LIBBREEZELOOK_FUZZING": "ON"
       }
     }
   ],
@@ -39,7 +41,8 @@
       "targets": [
         "all",
         "libyarulook_api_docs",
-        "libadwaitalook_api_docs"
+        "libadwaitalook_api_docs",
+        "libbreezelook_api_docs"
       ]
     },
     {

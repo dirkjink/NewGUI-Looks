@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libbreezelook API reference
+///
+/// libbreezelook is Breeze, the look of the KDE Plasma desktop, for NewGUI:
+/// controls, colors and window frame, light and dark. An application registers
+/// it with breezelook::register_breeze_look() and chooses it by its ID,
+/// breezelook::breeze_look_id, or loads the plugin ngui-look-breeze.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libbreezelook/breeze_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libbreezelook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE breezelook::breezelook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace breezelook
+/// \brief The Breeze look for NewGUI.

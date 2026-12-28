@@ -20,10 +20,11 @@ plugins to load.
 | --- | --- | --- | --- |
 | [Yaru](docs/yaru-look.md) | `yaru` | `libyarulook` | the look of the Ubuntu desktop (GTK 4, Ubuntu 24.04), light and dark, with any accent color |
 | [Adwaita](docs/adwaita-look.md) | `adwaita` | `libadwaitalook` | the look of the GNOME desktop (GTK 4 with libadwaita 1.8), light and dark, with any accent color |
+| [Breeze](docs/breeze-look.md) | `breeze` | `libbreezelook` | the look of the KDE Plasma desktop (Breeze 6.7), light and dark, with any accent color |
 
 The looks are original code written from measurements of the themes. They contain
-no part of Yaru, which is under the GPL, or of libadwaita, which is under the
-LGPL.
+no part of Yaru or Breeze, which are under the GPL, or of
+libadwaita, which is under the LGPL.
 
 ## Using a look
 
@@ -63,6 +64,7 @@ NewGUI-Looks/
 ├── docs/                     # the documentation: the looks and the dependencies
 ├── external/NewGUI/          # NewGUI, a git submodule
 ├── libadwaitalook/           # the Adwaita look: library and plugin
+├── libbreezelook/            # the Breeze look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
 ```
