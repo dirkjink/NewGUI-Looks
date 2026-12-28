@@ -85,6 +85,7 @@ nav:
       - The look Windows Classic: windows-classic-look.md
       - The look OS/2 Warp: os2-warp-look.md
       - The look OPEN LOOK: open-look-look.md
+      - The look RISC OS: risc-os-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -127,3 +128,4 @@ nav:
       - "API reference: libwindowsclassiclook": https://dirkjink.github.io/NewGUI-Looks/api/libwindowsclassiclook/
       - "API reference: libos2warplook": https://dirkjink.github.io/NewGUI-Looks/api/libos2warplook/
       - "API reference: libopenlooklook": https://dirkjink.github.io/NewGUI-Looks/api/libopenlooklook/
+      - "API reference: libriscoslook": https://dirkjink.github.io/NewGUI-Looks/api/libriscoslook/
