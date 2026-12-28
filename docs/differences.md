@@ -4,8 +4,8 @@ Every look differs in places from the theme or system it was measured from. This
 page brings together the section "Differences" of all looks, ordered by control.
 The page of each look remains the source: a change is made there first, then here.
 
-The look [fvwm](fvwm-look.md) has the controls of Athena: the rows of Athena hold for
-it too, except those of title bars and windows.
+The looks [fvwm](fvwm-look.md) and [ctwm](ctwm-look.md) have the controls of Athena:
+the rows of Athena hold for them too, except those of title bars and windows.
 
 The column "Why" gives the reason the look's page states:
 
@@ -33,6 +33,8 @@ several looks at once.
 | The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences); see [text fields](#text-fields) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
 | A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences) |
+| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm) at a click | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences) |
+| The look is told of pressed buttons only, not of a pressed title bar or edge | they stay raised | [fvwm](fvwm-look.md#differences) |
 
 The titles of tabs that are not selected have the usual text color in many looks
 too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
@@ -178,6 +180,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Oxygen](oxygen-look.md#differences) | two buttons at the lower end of a scroll bar, one at the upper | one at each end | – |
 | [Athena](athena-look.md#differences) | – | a list with the focus has a line in the accent in place of its border | NewGUI |
 | [Athena](athena-look.md#differences) | the thumb of a scroll bar is drawn with every other pixel and fills the bar when there is nothing to scroll; the bar is 16 wide | one gray, no thumb then, 15 wide | – |
+| [Athena](athena-look.md#differences) | each of the three mouse buttons moves a scroll bar in its own way | as NewGUI's scroll bars | NewGUI |
 | [Athena](athena-look.md#differences) | no titles of columns | cells with a border, light gray when pressed | no model |
 | [Athena](athena-look.md#differences) | – | bars in a column have a paler gray, so that the text over them can be read | choice |
 
@@ -232,6 +235,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Numix](numix-look.md#differences) | – | minimize is a pixel farther from the others | – |
 | [Arc](arc-look.md#differences) | the title bar of the dark variant is a pixel higher, its buttons two pixels nearer to the edge | as high as the light one's | – |
 | [Motif](motif-look.md#differences) | the title is 17 high, with a smaller, fixed font | 22 high, a line of the font and four pixels | – |
+| [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences) | the button at the left opens the window's menu, a double click on it closes | a click closes | NewGUI |
+| [ctwm](ctwm-look.md#differences) | the button at the left opens the window's menu, the one with the squares resizes | they minimize and maximize | NewGUI |
 | [Deepin](deepin-look.md#differences) | the first 19 rows of the content below the title bar are shaded | left out: the content belongs to the application | choice |
 | [Oxygen](oxygen-look.md#differences) | the theme can lay a light gradient over the window's upper part | one color | NewGUI |
 | [Athena](athena-look.md#differences) | no buttons to close and to maximize unless the user adds them | both, beside the one that resizes | – |
@@ -239,9 +244,16 @@ The color and the place of the text are [shared limits](#shared).
 | [Athena](athena-look.md#differences) | the pattern of the active window's title and the inactive window's frame have every other pixel | the mean of the two colors | – |
 | [Athena](athena-look.md#differences) | a button and a menu resize the window, not its edges | the edges and corners do too | – |
 | [fvwm](fvwm-look.md#differences) | the title is 19 high | 22 high, a line of the font and four pixels | – |
+| [fvwm](fvwm-look.md#differences) | dialogs have only the button at the left | those the window's flags allow | NewGUI |
 | [fvwm](fvwm-look.md#differences) | a pressed title bar or edge is sunken | only pressed buttons are | NewGUI |
 | [fvwm](fvwm-look.md#differences) | a window that cannot be resized was not measured | its frame has no gaps at the corners | choice |
 | [fvwm](fvwm-look.md#differences) | terminals have a picture on their left button | the same bar as other windows | NewGUI |
+| [ctwm](ctwm-look.md#differences) | the title bar is 19 high | 22 high, a line of the font and four pixels | – |
+| [ctwm](ctwm-look.md#differences) | pressed buttons do not change | they are sunken | choice |
+| [ctwm](ctwm-look.md#differences) | pictures on the buttons | signs drawn anew | choice |
+| [ctwm](ctwm-look.md#differences) | a window that cannot be resized was not measured | its edge has no gaps at the corners | choice |
+| [ctwm](ctwm-look.md#differences) | the edge is 1 to 12 wide, by the size of the screen | 3, times NewGUI's scale | NewGUI |
+| [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences) | the menus of the window manager have a style of their own | those of the Athena widgets | – |
 
 ## Colors and fonts {#colors}
 
@@ -260,6 +272,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Clearlooks](clearlooks-look.md#differences), [Menta](menta-look.md#differences) | links have the text's color (Clearlooks) or are hard to read on the window's gray (Menta) | the same | as the theme |
 | [Adwaita](adwaita-look.md#differences) | the font size of GNOME's settings | NewGUI's | – |
 | [Yaru](yaru-look.md#differences) | Ubuntu Sans | NewGUI's font, which does not bring that one | NewGUI |
+| [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences) | bitmap fonts for titles, Times (fvwm) and Spleen (ctwm) | NewGUI's font | – |
+| [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences) | one set of colors | the dark variant changes the controls, not the frame | no model |
+| [fvwm](fvwm-look.md#differences) | all titles are gray | black on a bright accent, so that they can be read | choice |
 
 The rows marked "as the theme" are no differences: the pages list them
 because one could take them for some.

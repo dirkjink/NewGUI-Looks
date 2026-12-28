@@ -249,3 +249,17 @@ updates:
           - version-update:semver-major
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
+
+  # The container the look ctwm is measured in
+  # (libctwmlook/tools/measure/Dockerfile): the digest of its base image.
+  # The version of NetBSD is changed by hand (docs/ctwm-look.md).
+  - package-ecosystem: docker
+    directory: /libctwmlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
