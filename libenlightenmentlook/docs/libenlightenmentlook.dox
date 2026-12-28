@@ -1,0 +1,23 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libenlightenmentlook API reference
+///
+/// libenlightenmentlook is Enlightenment, the look of the Enlightenment desktop, for NewGUI: controls, colors and window frame, light and dark. An application
+/// registers it with enlightenmentlook::register_enlightenment_look() and chooses it by its ID,
+/// enlightenmentlook::enlightenment_look_id, or loads the plugin ngui-look-enlightenment.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libenlightenmentlook/enlightenment_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libenlightenmentlook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE enlightenmentlook::enlightenmentlook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace enlightenmentlook
+/// \brief The look Enlightenment for NewGUI.

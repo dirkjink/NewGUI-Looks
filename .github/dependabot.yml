@@ -171,3 +171,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look Enlightenment is measured in
+  # (libenlightenmentlook/tools/measure/Dockerfile): the digest of its base
+  # image. The version of Enlightenment is that of the day in the Dockerfile,
+  # which is changed by hand (docs/enlightenment-look.md).
+  - package-ecosystem: docker
+    directory: /libenlightenmentlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
