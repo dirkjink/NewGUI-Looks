@@ -158,3 +158,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the looks after themes of GTK 3 are measured in
+  # (libmentalook/tools/gtk3/Dockerfile): the digest of its base image. The versions of the
+  # themes are those of the day in the Dockerfile, which is changed by hand
+  # (docs/menta-look.md).
+  - package-ecosystem: docker
+    directory: /libmentalook/tools/gtk3
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
