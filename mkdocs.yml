@@ -83,6 +83,7 @@ nav:
       - The look fvwm: fvwm-look.md
       - The look ctwm: ctwm-look.md
       - The look Windows Classic: windows-classic-look.md
+      - The look OS/2 Warp: os2-warp-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -123,3 +124,4 @@ nav:
       - "API reference: libfvwmlook": https://dirkjink.github.io/NewGUI-Looks/api/libfvwmlook/
       - "API reference: libctwmlook": https://dirkjink.github.io/NewGUI-Looks/api/libctwmlook/
       - "API reference: libwindowsclassiclook": https://dirkjink.github.io/NewGUI-Looks/api/libwindowsclassiclook/
+      - "API reference: libos2warplook": https://dirkjink.github.io/NewGUI-Looks/api/libos2warplook/
