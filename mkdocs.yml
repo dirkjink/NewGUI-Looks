@@ -8,7 +8,7 @@
 # hooks and plugins it does not reimplement, without an error. Links that
 # leave docs/ are therefore written as GitHub URLs in the documents.
 site_name: newgui-looks
-site_description: "Looks for NewGUI as libraries and look plugins: Yaru, the look of the Ubuntu desktop, Adwaita, the look of the GNOME desktop, Breeze, the look of the KDE Plasma desktop, Mint-Y, the look of Linux Mint, elementary, the look of elementary OS, and COSMIC, the look of System76's desktop"
+site_description: "Looks for NewGUI as libraries and look plugins: Yaru, the look of the Ubuntu desktop, Adwaita, the look of the GNOME desktop, Breeze, the look of the KDE Plasma desktop, Mint-Y, the look of Linux Mint, elementary, the look of elementary OS, COSMIC, the look of System76's desktop, and Greybird, the look of the Xfce desktop in Xubuntu"
 site_url: https://dirkjink.github.io/NewGUI-Looks/
 repo_url: https://github.com/dirkjink/NewGUI-Looks
 repo_name: dirkjink/NewGUI-Looks
@@ -66,6 +66,7 @@ nav:
       - The Mint-Y look: mint-look.md
       - The elementary look: elementary-look.md
       - The COSMIC look: cosmic-look.md
+      - The look Greybird: greybird-look.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
       # repository root, where GitHub expects it, and CONVENTION.md beside it.
@@ -88,3 +89,4 @@ nav:
       - "API reference: libmintlook": https://dirkjink.github.io/NewGUI-Looks/api/libmintlook/
       - "API reference: libelementarylook": https://dirkjink.github.io/NewGUI-Looks/api/libelementarylook/
       - "API reference: libcosmiclook": https://dirkjink.github.io/NewGUI-Looks/api/libcosmiclook/
+      - "API reference: libgreybirdlook": https://dirkjink.github.io/NewGUI-Looks/api/libgreybirdlook/

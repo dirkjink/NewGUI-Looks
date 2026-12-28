@@ -26,6 +26,7 @@ set(LIBBREEZELOOK_BUILD_TESTS ON)
 set(LIBMINTLOOK_BUILD_TESTS ON)
 set(LIBELEMENTARYLOOK_BUILD_TESTS ON)
 set(LIBCOSMICLOOK_BUILD_TESTS ON)
+set(LIBGREYBIRDLOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
 # "+" in front means checked out at another commit than this checkout records,
@@ -74,3 +75,4 @@ add_subdirectory(libbreezelook)
 add_subdirectory(libmintlook)
 add_subdirectory(libelementarylook)
 add_subdirectory(libcosmiclook)
+add_subdirectory(libgreybirdlook)

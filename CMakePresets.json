@@ -21,7 +21,8 @@
         "LIBBREEZELOOK_BUILD_API_DOCS": "ON",
         "LIBMINTLOOK_BUILD_API_DOCS": "ON",
         "LIBELEMENTARYLOOK_BUILD_API_DOCS": "ON",
-        "LIBCOSMICLOOK_BUILD_API_DOCS": "ON"
+        "LIBCOSMICLOOK_BUILD_API_DOCS": "ON",
+        "LIBGREYBIRDLOOK_BUILD_API_DOCS": "ON"
       }
     },
     {
@@ -36,7 +37,8 @@
         "LIBBREEZELOOK_FUZZING": "ON",
         "LIBMINTLOOK_FUZZING": "ON",
         "LIBELEMENTARYLOOK_FUZZING": "ON",
-        "LIBCOSMICLOOK_FUZZING": "ON"
+        "LIBCOSMICLOOK_FUZZING": "ON",
+        "LIBGREYBIRDLOOK_FUZZING": "ON"
       }
     }
   ],
@@ -51,7 +53,8 @@
         "libbreezelook_api_docs",
         "libmintlook_api_docs",
         "libelementarylook_api_docs",
-        "libcosmiclook_api_docs"
+        "libcosmiclook_api_docs",
+        "libgreybirdlook_api_docs"
       ]
     },
     {
