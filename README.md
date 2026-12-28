@@ -70,7 +70,6 @@ NewGUI-Looks/
 ├── vcpkg.json                # vcpkg manifest: the ports of the tests (feature "tests")
 ├── vcpkg-configuration.json  # vcpkg registry, pinned to the commit NewGUI uses
 ├── docs/                     # the documentation: the looks and the dependencies
-├── tools/gtk3/               # measures themes of GTK 3 for the looks made after them
 ├── external/NewGUI/          # NewGUI, a git submodule
 ├── libadwaitalook/           # the Adwaita look: library and plugin
 ├── libbreezelook/            # the Breeze look: library and plugin

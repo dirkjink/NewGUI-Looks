@@ -133,14 +133,14 @@ program or the user switches this is described for
 
 ## Measuring again {#measuring}
 
-`tools/gtk3/` holds what the values were measured with, for this look and the
+`libmentalook/tools/gtk3/` holds what the values were measured with, for this look and the
 others made after a theme of GTK 3: a container with the packages of Ubuntu 24.04
 of a fixed day and two programs that show every control in every state and the
 frame of a window, without a screen. They write sizes, colors and pictures:
 
 ```sh
-docker build --build-arg UID="$(id -u)" -t gtk3-measure tools/gtk3
-tools/gtk3/run.sh build/measure Menta=mate     # *.txt, *.png
+docker build --build-arg UID="$(id -u)" -t gtk3-measure libmentalook/tools/gtk3
+libmentalook/tools/gtk3/run.sh build/measure Menta=mate     # *.txt, *.png
 ```
 
 For a newer Menta, change the day (`SNAPSHOT`) in the `Dockerfile` and compare
