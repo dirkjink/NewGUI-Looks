@@ -46,7 +46,7 @@ LIBUKUILOOK_EXPORT std::expected<void, ngui::Error> register_ukui_look(
 /// application's palette (ControlLook::colors()).
 /// \param dark true for UKUI's dark variant, false for the light one.
 /// \param accent The system's accent color. std::nullopt gives UKUI's
-/// blue, \#0081FF, in the dark variant \#024CCA.
+/// blue, \#3790FA.
 /// \return The palette.
 [[nodiscard]] LIBUKUILOOK_EXPORT ngui::look::Palette ukui_palette(
     bool dark, const std::optional<ngui::gfx::Color>& accent = std::nullopt);
