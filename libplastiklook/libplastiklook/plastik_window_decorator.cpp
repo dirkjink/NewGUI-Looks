@@ -46,7 +46,6 @@ namespace {
 // The frame: a dark line, a light or darker one, the color of the title bar,
 // and a line around the content.
 constexpr float frame_width = 4;
-constexpr float dark_line = 0.5F;
 constexpr float light_part = 0.2F;
 // How dark the line at the right and below is.
 float shade_line(bool focus) { return focus ? 0.8F : 0.84F; }
