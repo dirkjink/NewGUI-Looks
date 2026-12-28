@@ -14,6 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && DEBIAN_FRONTEND=noninteractive apt-get install -y \
       --no-install-recommends --snapshot "$SNAPSHOT" \
       mate-themes mate-icon-theme arc-theme materia-gtk-theme numix-gtk-theme \
+      light-themes \
       adwaita-icon-theme \
       marco mate-settings-daemon-common mate-desktop-common \
       gir1.2-gtk-3.0 python3-gi python3-gi-cairo python3-pil \
