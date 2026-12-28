@@ -357,3 +357,15 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look Fusion is measured in
+  # (libfusionlook/tools/measure/Dockerfile): the digest of its base image. The
+  # day of the packages is changed by hand (docs/fusion-look.md).
+  - package-ecosystem: docker
+    directory: /libfusionlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
