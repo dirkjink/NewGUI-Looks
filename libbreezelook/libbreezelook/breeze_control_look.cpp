@@ -735,13 +735,14 @@ void BreezeControlLook::draw_spinner_button(DrawContext& context,
   }
   // The field shows through; the button lies in the round of its corners, one
   // pixel inside them.
-  const bool clicked = flags.has(ControlState::clicked);
+  // NewGUI's spinner says activated for a button the mouse holds.
+  const bool pressed = flags.has(ControlState::clicked) || is_on(flags);
   if (!flags.has(ControlState::disabled) &&
-      (clicked || flags.has(ControlState::hover))) {
+      (pressed || flags.has(ControlState::hover))) {
     context.canvas.fill_rrect(
         {.rect = rect,
          .radii = inner_radii(radii_of(corner_radius, borders), line_width)},
-        {.color = (clicked ? pressed_tint : hover_tint)
+        {.color = (pressed ? pressed_tint : hover_tint)
                       .translucent(context.palette)});
   }
   rect = square_in(rect, std::min({scaled(spinner_sign, context.text),

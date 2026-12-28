@@ -72,7 +72,8 @@ void draw_shadow(gfx::Canvas& canvas, const gfx::RRect& shape,
   const float scale = shadow.blur / 2 * std::numbers::sqrt2_v<float>;
   // Where the drop moves the shadow away from its shape's top, the shape
   // covers it; inside, it begins as deep as the drop and the spread need.
-  const float deepest = -(std::fabs(shadow.drop) + 1);
+  const float deepest =
+      -(std::fabs(shadow.drop) + std::max(0.0F, shadow.spread) + 1);
   const auto rings =
       static_cast<int>(std::ceil((shadow.blur - deepest) / step));
   for (int ring = 0; ring < rings; ring++) {

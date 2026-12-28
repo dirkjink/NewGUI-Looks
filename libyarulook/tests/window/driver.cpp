@@ -159,4 +159,44 @@ TEST(YaruWindowTest, DrawsTheTitleBarOfTheTheme) {
   }
 }
 
+TEST(YaruWindowTest, ThrowsItsShadowWithoutAGap) {
+  // What is tested: the rows below a window, from its outline outward, with and
+  //   without the focus, over white, against the column beside it.
+  // Success criteria: the outline is at least as dark below as at the side,
+  //   since the shadow lies under it and lower than the window; beyond it the
+  //   shadow only fades.
+  // Why it matters: the outline is translucent; without the shadow under it a
+  //   pale row would lie between the window and its shadow.
+  for (const bool focus : {true, false}) {
+    SCOPED_TRACE(focus);
+    const auto frame = make_frame(WindowLook::titled);
+    frame->set_focus(focus);
+    const gfx::Rect bounds = frame->bounds();
+    gfx::Canvas canvas(bounds);
+    const gfx::extension::Caps caps;
+    const look::Palette palette = yarulook::yaru_palette(false);
+    look::DrawContext context{.canvas = canvas,
+                              .caps = caps,
+                              .palette = palette,
+                              .text = text::TextSystem::get_default(),
+                              .scale = 1};
+    frame->draw(context);
+    gfx::SkiaBackend backend;
+    const auto image = test::render_to_image(backend, *canvas.finish());
+    if (!image.has_value()) {
+      FAIL() << image.error().message;
+    }
+    const auto gray = [&](float x, float y) {
+      return int{image
+                     ->at(static_cast<std::int32_t>(x - bounds.x0),
+                          static_cast<std::int32_t>(y - bounds.y0))
+                     .g};
+    };
+    EXPECT_LE(gray(150, 200), gray(-1, 100));
+    for (float y = 201; y + 1 < bounds.y1; y++) {
+      EXPECT_LE(gray(150, y), gray(150, y + 1)) << y;
+    }
+  }
+}
+
 }  // namespace

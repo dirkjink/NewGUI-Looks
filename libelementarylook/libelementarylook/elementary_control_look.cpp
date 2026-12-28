@@ -835,8 +835,9 @@ void ElementaryControlLook::draw_spinner_button(DrawContext& context,
   gfx::Rect inside = rect;
   draw_lines(context.canvas, inside, spinner_line.for_palette(palette),
              Border::left);
-  if (flags.has(ControlState::clicked) && !flags.has(ControlState::disabled) &&
-      has_area(inside)) {
+  // NewGUI's spinner says activated for a button the mouse holds
+  const bool pressed = flags.has(ControlState::clicked) || is_on(flags);
+  if (pressed && !flags.has(ControlState::disabled) && has_area(inside)) {
     const gfx::Radii corners =
         inner_radii(radii_of(corner_radius, borders), line_width);
     context.canvas.fill_rrect(
