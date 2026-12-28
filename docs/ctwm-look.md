@@ -79,14 +79,16 @@ The controls differ from the Athena widgets as
 
 - **Title bar** is 22 high, a line of the font and four pixels; the measured one
   is 19.
-- **Buttons** minimize and maximize where those of ctwm open a menu and resize:
-  NewGUI has no such buttons.
+- **Buttons** minimize and maximize where those of ctwm open the window's menu and
+  resize: NewGUI has no such buttons.
+- **Signs on the buttons** are drawn anew, not copied from ctwm's pictures.
 - **Pressed buttons** are sunken; those of ctwm do not change.
 - **Dark variant** changes the controls only: the frame has one set of colors.
 - **Windows that cannot be resized** have an edge without gaps at the corners, so
   that one sees it. ctwm was not measured with one.
 - **Edge** is 3 wide on every screen; NetBSD's configuration has 1 on small
   screens and up to 12 on large ones. NewGUI's scale does that here.
+- **Fonts** are those of the desktop, not the bitmap font Spleen.
 - **Menus** are those of the Athena widgets. ctwm's own, with an orange title,
   belong to the window manager, not to programs; so do its list of windows and its
   map of workspaces.

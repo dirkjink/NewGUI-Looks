@@ -114,6 +114,8 @@ switches this is described for [the Adwaita look](adwaita-look.md#fonts).
   it. Motif's is 10 pixels larger.
 - **Groove of a slider** is as thin as NewGUI's slider makes it; in Motif the
   thumb lies inside.
+- **Button at the left** closes the window. mwm opens the window's menu with it,
+  and closes only at a double click: NewGUI has no button for that menu.
 - **Title** is 22 high, a line of the font and four pixels. In the measured
   window it is 17, because mwm there used a smaller, fixed font; the symbols
   keep their distance from the buttons' edges.

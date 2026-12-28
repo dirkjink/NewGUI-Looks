@@ -75,6 +75,10 @@ program or the user switches this is described for
 The controls differ from the Athena widgets as
 [the look Athena](athena-look.md#differences) does. The frame:
 
+- **Button at the left** closes the window. fvwm opens the window's menu with it,
+  and closes only at a double click: NewGUI has no button for that menu.
+- **Dialogs** have the buttons the window's flags allow. In fvwm they have only the
+  one at the left.
 - **Title** is 22 high, a line of the font and four pixels; the measured one is
   19, with signs of 11 and 5 pixels.
 - **Dark variant** changes the controls only: the frame has one set of colors.
@@ -82,6 +86,9 @@ The controls differ from the Athena widgets as
   that one sees it. fvwm was not measured with one.
 - **Pressed title bar and edges** stay raised: NewGUI tells the look only of
   pressed buttons.
+- **Title on a bright accent** is black, so that it can be read; fvwm has one gray
+  for all titles.
+- **Fonts** are those of the desktop, not the bitmap font Times.
 - **Menus** are those of the Athena widgets. fvwm's own, gray and raised, belong
   to the window manager, not to programs.
 - **Terminals** have a small picture in place of the bar on their left button in
