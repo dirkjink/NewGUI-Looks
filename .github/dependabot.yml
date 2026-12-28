@@ -132,3 +132,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look Deepin is measured in
+  # (libdeepinlook/tools/measure/Dockerfile): the digest of its base image.
+  # The version of Deepin's toolkit is that of the day in the Dockerfile, which
+  # is changed by hand (docs/deepin-look.md).
+  - package-ecosystem: docker
+    directory: /libdeepinlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
