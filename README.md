@@ -25,11 +25,12 @@ plugins to load.
 | [elementary](docs/elementary-look.md) | `elementary` | `libelementarylook` | the look of elementary OS (stylesheet 8.2), light and dark, with any accent color |
 | [COSMIC](docs/cosmic-look.md) | `cosmic` | `libcosmiclook` | the look of System76's COSMIC desktop (COSMIC 1.11), light and dark, with any accent color |
 | [Greybird](docs/greybird-look.md) | `greybird` | `libgreybirdlook` | the look of the Xfce desktop in Xubuntu (Greybird 3.23), light and dark, with any accent color |
+| [Deepin](docs/deepin-look.md) | `deepin` | `libdeepinlook` | the look of the Deepin desktop (DTK 6.7), light and dark, with any accent color |
 
 The looks are original code written from measurements of the themes. They contain
 no part of Yaru, Breeze, Mint-Y, elementary or Greybird, which are under the
-GPL, of libadwaita, which is under the LGPL, or of COSMIC, whose toolkit is under
-the MPL.
+GPL, of libadwaita and Deepin's toolkit, which are under the LGPL, or of COSMIC,
+whose toolkit is under the MPL.
 
 ## Using a look
 
@@ -73,6 +74,7 @@ NewGUI-Looks/
 ├── libmintlook/              # the Mint-Y look: library and plugin
 ├── libcosmiclook/            # the COSMIC look: library and plugin
 ├── libgreybirdlook/          # the look Greybird: library and plugin
+├── libdeepinlook/            # the look Deepin: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
