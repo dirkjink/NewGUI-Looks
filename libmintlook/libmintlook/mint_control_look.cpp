@@ -661,9 +661,14 @@ void MintControlLook::draw_spinner_button(DrawContext& context, gfx::Rect& rect,
   // a button's surface up to the field's border, with a line at its left; the
   // focus is the field's
   const Palette& palette = context.palette;
-  const Box box = button_box(
-      palette, flags & (ControlStateFlags(ControlState::disabled) |
-                        ControlState::hover | ControlState::clicked));
+  ControlStateFlags surface =
+      flags & (ControlStateFlags(ControlState::disabled) | ControlState::hover |
+               ControlState::clicked);
+  if (is_on(flags)) {
+    // NewGUI's spinner says activated for a button the mouse holds
+    surface |= ControlState::clicked;
+  }
+  const Box box = button_box(palette, surface);
   context.canvas.fill_rrect(
       {.rect = rect,
        .radii = inner_radii(radii_of(corner_radius, borders), line_width)},

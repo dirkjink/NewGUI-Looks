@@ -791,6 +791,34 @@ TEST(ElementaryLookTest, SpinnerButtonsLieInTheirField) {
   EXPECT_LT(sign.width(), 30);
 }
 
+TEST(ElementaryLookTest, ShowsThePressedSpinnerButton) {
+  // What is tested: The middle of a spinner's button of 30 x 30, at rest,
+  //   pressed as NewGUI's spinner says it (activated) and as other controls do
+  //   (clicked), and disabled.
+  // Success criteria: Both ways of pressing give the same color, another one
+  //   than at rest; a disabled button does not show them.
+  // Why it matters: The button repeats while the mouse holds it; without a sign
+  //   of it one sees only the number run.
+  const auto button = [](ControlStateFlags flags) {
+    return drawn(false, 30, 30,
+                 [flags](const look::ControlLook& look,
+                         look::DrawContext& context, gfx::Rect& rect) {
+                   look.draw_spinner_button(context, rect, {}, flags,
+                                            look::Border::top |
+                                                look::Border::bottom |
+                                                look::Border::right);
+                 })
+        .at(15, 15);
+  };
+  const Rgba8 pressed = button(ControlState::activated);
+  EXPECT_TRUE(is_near(pressed, rgb(0xF3F3F3)));
+  EXPECT_TRUE(is_near(pressed, button(ControlState::clicked), 0));
+  EXPECT_FALSE(is_near(pressed, button({})));
+  const ControlStateFlags disabled = ControlState::disabled;
+  EXPECT_TRUE(
+      is_near(button(disabled | ControlState::activated), button(disabled), 0));
+}
+
 TEST(ElementaryLookTest, FramesTextFields) {
   // What is tested: The frame of a text field of 100 x 32 and the background
   //   the look names for its text: at rest, under the mouse, with the focus,
