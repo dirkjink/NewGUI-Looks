@@ -158,6 +158,8 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
 
   # The container the looks after themes of GTK 3 are measured in
   # (libmentalook/tools/gtk3/Dockerfile): the digest of its base image. The versions of the
@@ -171,6 +173,8 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
 
   # The container the look Enlightenment is measured in
   # (libenlightenmentlook/tools/measure/Dockerfile): the digest of its base
@@ -184,6 +188,8 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
 
   # The container the look Motif is measured in
   # (libmotiflook/tools/measure/Dockerfile): the digest of its base
@@ -197,6 +203,8 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
 
   # The container the look NeXTSTEP is measured in
   # (libnextsteplook/tools/measure/Dockerfile): the digest of its base image.
@@ -210,3 +218,5 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
