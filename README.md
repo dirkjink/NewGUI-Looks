@@ -27,6 +27,7 @@ plugins to load.
 | [Greybird](docs/greybird-look.md) | `greybird` | `libgreybirdlook` | the look of the Xfce desktop in Xubuntu (Greybird 3.23), light and dark, with any accent color |
 | [Deepin](docs/deepin-look.md) | `deepin` | `libdeepinlook` | the look of the Deepin desktop (DTK 6.7), light and dark, with any accent color |
 | [UKUI](docs/ukui-look.md) | `ukui` | `libukuilook` | the look of the UKUI desktop of Ubuntu Kylin and openKylin (theme 4.20), light and dark, with any accent color |
+| [Menta](docs/menta-look.md) | `menta` | `libmentalook` | the gray and green look Menta (3.22) of the MATE desktop, light, with any accent color |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -68,6 +69,7 @@ NewGUI-Looks/
 ├── vcpkg.json                # vcpkg manifest: the ports of the tests (feature "tests")
 ├── vcpkg-configuration.json  # vcpkg registry, pinned to the commit NewGUI uses
 ├── docs/                     # the documentation: the looks and the dependencies
+├── tools/gtk3/               # measures themes of GTK 3 for the looks made after them
 ├── external/NewGUI/          # NewGUI, a git submodule
 ├── libadwaitalook/           # the Adwaita look: library and plugin
 ├── libbreezelook/            # the Breeze look: library and plugin
@@ -76,6 +78,7 @@ NewGUI-Looks/
 ├── libgreybirdlook/          # the look Greybird: library and plugin
 ├── libdeepinlook/            # the look Deepin: library and plugin
 ├── libukuilook/              # the look UKUI: library and plugin
+├── libmentalook/             # the look Menta: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
