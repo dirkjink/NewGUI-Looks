@@ -78,6 +78,7 @@ nav:
       - The look Clearlooks: clearlooks-look.md
       - The look Oxygen: oxygen-look.md
       - The look Motif: motif-look.md
+      - The look NeXTSTEP: nextstep-look.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
       # repository root, where GitHub expects it, and CONVENTION.md beside it.
@@ -112,3 +113,4 @@ nav:
       - "API reference: libclearlookslook": https://dirkjink.github.io/NewGUI-Looks/api/libclearlookslook/
       - "API reference: liboxygenlook": https://dirkjink.github.io/NewGUI-Looks/api/liboxygenlook/
       - "API reference: libmotiflook": https://dirkjink.github.io/NewGUI-Looks/api/libmotiflook/
+      - "API reference: libnextsteplook": https://dirkjink.github.io/NewGUI-Looks/api/libnextsteplook/
