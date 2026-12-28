@@ -30,6 +30,7 @@ with the P1204R0 layout. The template states and explains the rules
 | [The look Oxygen](oxygen-look.md) | what it measures, where it differs from the theme, how to measure again |
 | [The look Motif](motif-look.md) | what it measures, where it differs from the theme, how to measure again |
 | [The look NeXTSTEP](nextstep-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [Differences from the themes](differences.md) | where the looks differ from their themes, all in one place, ordered by control, with the reasons |
 | [Dependencies](dependencies.md) | the submodules, their versions and licenses |
 | [Conventions](project/CONVENTION.md) | where the rules of this repository are: in the template |
 | [Security policy](project/SECURITY.md) | how to report a vulnerability; security measures in place |
