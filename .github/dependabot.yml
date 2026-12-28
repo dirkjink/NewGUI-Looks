@@ -197,3 +197,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look NeXTSTEP is measured in
+  # (libnextsteplook/tools/measure/Dockerfile): the digest of its base image.
+  # The versions of GNUstep and Window Maker are those of the day in the
+  # Dockerfile, which is changed by hand (docs/nextstep-look.md).
+  - package-ecosystem: docker
+    directory: /libnextsteplook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
