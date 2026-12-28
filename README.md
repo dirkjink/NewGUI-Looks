@@ -23,10 +23,12 @@ plugins to load.
 | [Breeze](docs/breeze-look.md) | `breeze` | `libbreezelook` | the look of the KDE Plasma desktop (Breeze 6.7), light and dark, with any accent color |
 | [Mint-Y](docs/mint-look.md) | `mint` | `libmintlook` | the look of Linux Mint's Cinnamon desktop (Mint-Y 2.2), light and dark, with any accent color |
 | [elementary](docs/elementary-look.md) | `elementary` | `libelementarylook` | the look of elementary OS (stylesheet 8.2), light and dark, with any accent color |
+| [COSMIC](docs/cosmic-look.md) | `cosmic` | `libcosmiclook` | the look of System76's COSMIC desktop (COSMIC 1.11), light and dark, with any accent color |
 
 The looks are original code written from measurements of the themes. They contain
-no part of Yaru, Breeze, Mint-Y or elementary, which are under the GPL, or of
-libadwaita, which is under the LGPL.
+no part of Yaru, Breeze, Mint-Y or elementary, which are under the GPL, of
+libadwaita, which is under the LGPL, or of COSMIC, whose toolkit is under the
+MPL.
 
 ## Using a look
 
@@ -68,6 +70,7 @@ NewGUI-Looks/
 ├── libadwaitalook/           # the Adwaita look: library and plugin
 ├── libbreezelook/            # the Breeze look: library and plugin
 ├── libmintlook/              # the Mint-Y look: library and plugin
+├── libcosmiclook/            # the COSMIC look: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored

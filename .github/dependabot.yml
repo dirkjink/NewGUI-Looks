@@ -107,3 +107,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+  # The container the COSMIC look is measured in
+  # (libcosmiclook/tools/measure/Dockerfile): the digest of its base image. A
+  # newer Fedora brings another COSMIC, whose values the look does not have yet:
+  # that step is taken by hand (docs/cosmic-look.md), and with it the versions in
+  # the Cargo.toml and Cargo.lock beside it.
+  - package-ecosystem: docker
+    directory: /libcosmiclook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
