@@ -195,6 +195,13 @@ def containers():
              if part.get_css_name() == "item"]
     items[1].set_state_flags(HOVER | Flags.SELECTED, False)
     yield "menu-bar", bar
+    # the stems of the letters show the title's color with its opacity
+    table = Gtk.ColumnView(
+        model=Gtk.NoSelection(model=Gio.ListStore(item_type=Gtk.Label)))
+    table.append_column(Gtk.ColumnViewColumn(
+        title="HI", factory=Gtk.SignalListItemFactory()))
+    table.set_size_request(200, 60)
+    yield "columns", table
 
 
 def shadows():

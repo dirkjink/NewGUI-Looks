@@ -7,11 +7,13 @@
 version = 1
 
 # Documentation (its code examples may show license lines of their own),
-# JSON (no comments), and data whose bytes matter: the fuzz corpora.
+# its pictures, JSON (no comments), and data whose bytes matter: the fuzz
+# corpora.
 [[annotations]]
 path = [
     "**.md",
     "**.json",
+    "docs/images/**",
     "**/fuzz/corpus/**",
 ]
 precedence = "override"
