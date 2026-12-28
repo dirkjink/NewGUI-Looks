@@ -1,0 +1,8 @@
+#!/bin/rc
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
+#
+# SPDX-License-Identifier: MIT
+
+# lines.rc: a window with more text than it shows
+seq 1 40
+exec rc -i

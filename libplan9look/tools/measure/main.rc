@@ -1,0 +1,78 @@
+#!/bin/rc
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
+#
+# SPDX-License-Identifier: MIT
+
+# main.rc light|dark: builds the programs, shows every state in a rio within
+# the first one, and says on the serial line when to take a picture
+cd /tmp/m
+fn mouse { echo -n A $1 $2 $3 >[1=9]; sleep 0.1 }
+fn shot { sleep 0.4; echo SHOT $1 >'#t/eia0'; sleep 1 }
+@{
+	mkdir -p panel
+	cp /sys/src/cmd/mothra/libpanel/* panel
+	@{ cd panel; mk } >/dev/null
+	6c -FTVw -Ipanel panels.c && 6l -o panels panels.6 panel/libpanel.a6
+	6c -FTVw controls.c && 6l -o controls controls.6
+} >[2=1] >'#t/eia0'
+chmod +x *.rc
+flag=()
+if(~ $1 dark) flag=-b
+window -r 0 0 1024 768 rio $flag -i /tmp/m/start.rc
+sleep 6
+# the buttons are remembered with the open file: one for all
+{
+mouse 1000 720 0
+shot plain
+mouse 300 349 1
+mouse 300 349 0
+mouse 78 49 0
+shot hover-button
+mouse 78 49 1
+shot press-button
+mouse 1000 720 1
+mouse 1000 720 0
+mouse 83 89 1
+shot press-check
+mouse 1000 720 1
+mouse 1000 720 0
+mouse 140 129 1
+shot press-entry
+mouse 140 129 0
+shot focus-entry
+mouse 300 700 1
+mouse 300 700 0
+mouse 78 409 0
+shot hover-textbutton
+mouse 1000 720 0
+mouse 600 660 4
+shot menu-window
+mouse 600 692 4
+shot menu-window-item
+mouse 1000 740 4
+mouse 1000 740 0
+mouse 600 500 1
+mouse 600 500 0
+shot focus-lines
+mouse 466 420 1
+mouse 500 452 1
+mouse 500 452 0
+shot chosen-text
+mouse 600 500 2
+shot menu-text
+mouse 1000 740 2
+mouse 1000 740 0
+mouse 700 260 1
+mouse 700 260 0
+mouse 480 113 1
+mouse 560 145 1
+mouse 560 145 0
+mouse 700 300 0
+shot acme-chosen
+mouse 560 27 1
+mouse 600 27 1
+mouse 600 27 0
+mouse 700 300 0
+shot acme-chosen-tag
+} >[9]'#m/mousein'
+echo ALLDONE >'#t/eia0'

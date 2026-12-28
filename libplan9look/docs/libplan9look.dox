@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libplan9look API reference
+///
+/// libplan9look is the look of Plan 9, the operating system from Bell Labs,
+/// for NewGUI: controls, colors and window frame. An application registers it with
+/// plan9look::register_plan9_look() and chooses it by its ID,
+/// plan9look::plan9_look_id, or loads the plugin ngui-look-plan9.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libplan9look/plan9_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libplan9look 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE plan9look::plan9look)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace plan9look
+/// \brief The look Plan 9 for NewGUI.

@@ -1,0 +1,11 @@
+#!/bin/rc
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
+#
+# SPDX-License-Identifier: MIT
+
+# start.rc: the windows on the screen of a rio, which starts this
+window -r 10 10 420 360 /tmp/m/panels
+window -r 10 370 420 720 /tmp/m/controls
+window -r 440 10 1010 360 acme /tmp/m/panels.c
+window -scroll -r 440 370 720 560 rc /tmp/m/lines.rc
+window -scroll -r 740 370 1010 560 rc -i
