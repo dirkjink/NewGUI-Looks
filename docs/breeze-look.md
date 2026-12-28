@@ -123,9 +123,9 @@ control in every state and the frame of a window, without a screen. They write
 sizes, colors and pictures:
 
 ```sh
-docker build --build-arg UID="$(id -u)" -t breeze-measure libbreezelook/tools/measure
+docker build --build-arg UID="$(id -u)" -t kde-measure libbreezelook/tools/measure
 libbreezelook/tools/measure/run.sh build/measure     # light.txt, dark.txt, *.png
 ```
 
-For a newer Breeze, change the version of Fedora in the `Dockerfile` and compare
-the text files.
+It measures [the look Oxygen](oxygen-look.md#measuring) too. For a newer Breeze,
+change the version of Fedora in the `Dockerfile` and compare the text files.

@@ -2,9 +2,9 @@
 # SPDX-FileCopyrightText: 2026 The NewGUI Authors
 #
 # SPDX-License-Identifier: MIT
-"""Shows Qt 6's controls in KDE's style Breeze and measures them.
+"""Shows Qt 6's controls in a style of KDE and measures them.
 
-Usage: measure.py light|dark <directory for the pictures>
+Usage: measure.py breeze|oxygen light|dark <directory for the pictures>
 
 For every control and state it prints the name, x, y, width, height and text
 color, and the colors along two lines: H from left to right through the middle,
@@ -36,7 +36,7 @@ STATES = ("rest", "hover", "pressed", "focus", "disabled")
 
 
 class StateStyle(QProxyStyle):
-    """Breeze, told the state a control is measured in: without a screen there
+    """The style, told the state a control is measured in: without a screen there
     is no mouse and no active window."""
 
     def change(self, option, widget):
@@ -320,30 +320,44 @@ def palette_report(app):
             print(metric.name, style.pixelMetric(metric))
 
 
-def use_settings(mode):
+# The name of a style in Qt and its files of colors
+THEMES = {"breeze": ("Breeze", "BreezeLight", "BreezeDark"),
+          "oxygen": ("Oxygen", "Oxygen", "OxygenDark")}
+
+
+def use_settings(theme, mode):
     """The settings of a new user of Plasma, without animations and without a
     screen; returns the file of the colors."""
     home = f"{os.environ['XDG_RUNTIME_DIR']}/{mode}"
     os.makedirs(home, exist_ok=True)
     os.environ["XDG_CONFIG_HOME"] = home
-    name = "BreezeDark" if mode == "dark" else "BreezeLight"
+    widget_style, light, dark = THEMES[theme]
+    name = dark if mode == "dark" else light
     scheme = f"/usr/share/color-schemes/{name}.colors"
     shutil.copyfile(scheme, f"{home}/kdeglobals")
     with open(f"{home}/kdeglobals", "a", encoding="utf-8") as settings:
         settings.write("\n[KDE]\nAnimationDurationFactor=0\n"
-                       "widgetStyle=Breeze\n")
+                       f"widgetStyle={widget_style}\n")
+    # Oxygen has settings of its own: no fading, and the window in one color,
+    # which would show through its controls otherwise
+    with open(f"{home}/oxygenrc", "w", encoding="utf-8") as settings:
+        settings.write("[Common]\nUseBackgroundGradient=false\n"
+                       "[Style]\nAnimationsEnabled=false\n"
+                       "UseBackgroundGradient=false\n"
+                       "[Windeco]\nAnimationsEnabled=false\n"
+                       "UseBackgroundGradient=false\n")
     os.environ["QT_QPA_PLATFORM"] = "offscreen"
     os.environ["QT_SCALE_FACTOR"] = str(SCALE)
     return scheme
 
 
 def main():
-    mode, out = sys.argv[1:]
-    scheme = use_settings(mode)
+    theme, mode, out = sys.argv[1:]
+    scheme = use_settings(theme, mode)
     app = QApplication(sys.argv[:1])
     app.setProperty("KDE_COLOR_SCHEME_PATH", scheme)
     app.setFont(QFont("Noto Sans", 10))
-    style = StateStyle("breeze")
+    style = StateStyle(theme)
     app.setStyle(style)
     print("style", style.baseStyle().metaObject().className(), "font",
           app.font().family(), QFontMetrics(app.font()).height())

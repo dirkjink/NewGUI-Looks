@@ -76,6 +76,7 @@ nav:
       - The look Numix: numix-look.md
       - The look Ambiance: ambiance-look.md
       - The look Clearlooks: clearlooks-look.md
+      - The look Oxygen: oxygen-look.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
       # repository root, where GitHub expects it, and CONVENTION.md beside it.
@@ -108,3 +109,4 @@ nav:
       - "API reference: libnumixlook": https://dirkjink.github.io/NewGUI-Looks/api/libnumixlook/
       - "API reference: libambiancelook": https://dirkjink.github.io/NewGUI-Looks/api/libambiancelook/
       - "API reference: libclearlookslook": https://dirkjink.github.io/NewGUI-Looks/api/libclearlookslook/
+      - "API reference: liboxygenlook": https://dirkjink.github.io/NewGUI-Looks/api/liboxygenlook/
