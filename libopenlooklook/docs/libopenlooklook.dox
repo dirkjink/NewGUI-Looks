@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libopenlooklook API reference
+///
+/// libopenlooklook is the look of Sun's OpenWindows for NewGUI: controls, colors
+/// and window frame. An application registers it with
+/// openlooklook::register_open_look_look() and chooses it by its ID,
+/// openlooklook::open_look_look_id, or loads the plugin ngui-look-open-look.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libopenlooklook/open_look_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libopenlooklook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE openlooklook::openlooklook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace openlooklook
+/// \brief The look OPEN LOOK for NewGUI.
