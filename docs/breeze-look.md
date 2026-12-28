@@ -5,6 +5,9 @@ those of its applications, light and dark. Its ID is `breeze`, its display name
 "Breeze". It needs only the core drawing profile (conformance level C1), so it
 runs on every backend of NewGUI.
 
+**Typical operating system:** KDE neon, Kubuntu and other Linux distributions
+with KDE Plasma.
+
 ![NewGUI's gallery in the look Breeze: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-breeze-light.png)
 
 The picture shows NewGUI's own font: pictures of the gallery are drawn without a

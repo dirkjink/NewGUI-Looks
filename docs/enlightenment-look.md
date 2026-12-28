@@ -7,6 +7,9 @@ their shadows. Its ID is `enlightenment`, its display name "Enlightenment". It
 needs only the core drawing profile (conformance level C1), so it runs on every
 backend of NewGUI.
 
+**Typical operating system:** AV Linux, since 25; otherwise a desktop to install
+on any Linux.
+
 ![NewGUI's gallery in the look Enlightenment: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-enlightenment-light.png)
 
 The values below were measured in Ubuntu 26.04 with Enlightenment 0.27.1 and the

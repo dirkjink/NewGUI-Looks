@@ -5,6 +5,8 @@ Mint-Y draws those of the Cinnamon desktop, light and dark. Its ID is `mint`,
 its display name "Mint-Y". It needs only the core drawing profile (conformance
 level C1), so it runs on every backend of NewGUI.
 
+**Typical operating system:** Linux Mint.
+
 ![NewGUI's gallery in the look Mint-Y: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-mint-light.png)
 
 The picture shows NewGUI's own font: pictures of the gallery are drawn without a

@@ -7,6 +7,9 @@ desktop; many distributions offer it. Its ID is `materia`, its display name
 "Materia". It needs only the core drawing profile (conformance level C1), so it
 runs on every backend of NewGUI.
 
+**Typical operating system:** Solus with GNOME, since 4.3; otherwise a theme to
+install on any Linux.
+
 ![NewGUI's gallery in the look Materia: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-materia-light.png)
 
 The values below were measured in Ubuntu 24.04 with Materia 20210322 (its

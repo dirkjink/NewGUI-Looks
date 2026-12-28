@@ -7,6 +7,9 @@ in both variants. Numix belongs to no desktop; many distributions offer it. Its
 ID is `numix`, its display name "Numix". It needs only the core drawing profile
 (conformance level C1), so it runs on every backend of NewGUI.
 
+**Typical operating system:** Antergos (discontinued), in the variant Numix
+Frost; otherwise a theme to install on any Linux.
+
 ![NewGUI's gallery in the look Numix: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-numix-light.png)
 
 The values below were measured in Ubuntu 24.04 with Numix 2.6.7 (the theme

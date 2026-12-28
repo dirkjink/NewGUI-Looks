@@ -6,6 +6,8 @@ desktop of Ubuntu Kylin and openKylin, light and dark. Its ID is `ukui`, its
 display name "UKUI". It needs only the core drawing profile (conformance level
 C1), so it runs on every backend of NewGUI.
 
+**Typical operating system:** Ubuntu Kylin and openKylin.
+
 ![NewGUI's gallery in the look UKUI: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-ukui-light.png)
 
 The values below were measured with qt6-ukui-platformtheme 4.20.1.1, ukui-themes

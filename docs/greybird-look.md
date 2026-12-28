@@ -6,6 +6,8 @@ Xfce desktop in Xubuntu, light and dark. Its ID is `greybird`, its display name
 "Greybird". It needs only the core drawing profile (conformance level C1), so it
 runs on every backend of NewGUI.
 
+**Typical operating system:** Xubuntu.
+
 ![NewGUI's gallery in the look Greybird: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-greybird-light.png)
 
 The values below were measured in Fedora 43 with Greybird 3.23.4 and Xfwm

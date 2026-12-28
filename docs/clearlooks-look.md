@@ -8,6 +8,9 @@ a pale blue accent. Its ID is `clearlooks`, its display name "Clearlooks". It
 needs only the core drawing profile (conformance level C1), so it runs on every
 backend of NewGUI.
 
+**Typical operating system:** Linux distributions with GNOME 2, such as Fedora
+Core 5.
+
 ![NewGUI's gallery in the look Clearlooks: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-clearlooks-light.png)
 
 The values below were measured in Ubuntu 24.04 with Clearlooks-Phenix 7.0.1 and

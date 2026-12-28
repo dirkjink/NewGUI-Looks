@@ -8,6 +8,8 @@ light and a dark line. Its ID is `motif`, its display name "Motif". It needs
 only the core drawing profile (conformance level C1), so it runs on every
 backend of NewGUI.
 
+**Typical operating system:** commercial Unix with CDE: Solaris, HP-UX and AIX.
+
 ![NewGUI's gallery in the look Motif: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-motif-light.png)
 
 The values below were measured in Ubuntu 26.04 with Motif 2.3.8, from the
