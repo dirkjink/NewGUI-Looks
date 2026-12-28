@@ -34,6 +34,7 @@ set(LIBARCLOOK_BUILD_TESTS ON)
 set(LIBMATERIALOOK_BUILD_TESTS ON)
 set(LIBNUMIXLOOK_BUILD_TESTS ON)
 set(LIBAMBIANCELOOK_BUILD_TESTS ON)
+set(LIBCLEARLOOKSLOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -91,4 +92,5 @@ add_subdirectory(libarclook)
 add_subdirectory(libmaterialook)
 add_subdirectory(libnumixlook)
 add_subdirectory(libambiancelook)
+add_subdirectory(libclearlookslook)
 add_subdirectory(libmentalook)
