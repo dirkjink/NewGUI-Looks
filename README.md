@@ -30,6 +30,7 @@ plugins to load.
 | [Menta](docs/menta-look.md) | `menta` | `libmentalook` | the gray and green look Menta (3.22) of the MATE desktop, light, with any accent color |
 | [Enlightenment](docs/enlightenment-look.md) | `enlightenment` | `libenlightenmentlook` | the flat look of the Enlightenment desktop (0.27), light and dark, with any accent color |
 | [Arc](docs/arc-look.md) | `arc` | `libarclook` | the look of the theme Arc (20221218), light and dark, with any accent color |
+| [Materia](docs/materia-look.md) | `materia` | `libmaterialook` | the look of the theme Materia (20210322), light and dark, with any accent color |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -82,6 +83,7 @@ NewGUI-Looks/
 ├── libmentalook/             # the look Menta: library and plugin
 ├── libenlightenmentlook/     # the look Enlightenment: library and plugin
 ├── libarclook/               # the look Arc: library and plugin
+├── libmaterialook/           # the look Materia: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
