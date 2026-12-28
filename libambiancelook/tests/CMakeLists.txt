@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
+#
+# SPDX-License-Identifier: MIT
+
+# Functional tests: build in-tree (via add_subdirectory) or standalone against
+# an installed libambiancelook and NewGUI with its test kit and Skia:
+#   cmake -S libambiancelook/tests -B build/tests -DCMAKE_PREFIX_PATH=<install-prefix>
+cmake_minimum_required(VERSION 3.28...4.4)
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_CURRENT_BINARY_DIR)
+  message(FATAL_ERROR "In-source builds are not supported. Remove CMakeCache.txt "
+                      "and CMakeFiles/, then configure with -B <dir> or a preset.")
+endif()
+project(libambiancelook-tests LANGUAGES CXX)
+
+if(PROJECT_IS_TOP_LEVEL)
+  include(CTest)
+endif()
+# In-tree the alias already exists; standalone it comes from the package.
+if(NOT TARGET ambiancelook::ambiancelook)
+  find_package(libambiancelook 0.1 CONFIG REQUIRED)
+endif()
+
+find_package(GTest CONFIG REQUIRED)
+include(GoogleTest)
+
+# libambiancelook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
+# the look, as in an application.
+foreach(group IN ITEMS look window plugin)
+  add_executable(libambiancelook-tests.${group} ${group}/driver.cpp)
+  target_link_libraries(libambiancelook-tests.${group} PRIVATE
+    ambiancelook::ambiancelook ngui::skia ngui::testkit_main)
+  gtest_discover_tests(libambiancelook-tests.${group}
+    TEST_PREFIX libambiancelook-tests.${group}. PROPERTIES TIMEOUT 120)
+endforeach()
+target_compile_definitions(libambiancelook-tests.plugin PRIVATE
+  LIBAMBIANCELOOK_TEST_PLUGIN="$<TARGET_FILE:ambiancelook::plugin>")
+if(TARGET libambiancelook_plugin)
+  add_dependencies(libambiancelook-tests.plugin libambiancelook_plugin)
+endif()

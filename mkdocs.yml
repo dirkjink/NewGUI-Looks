@@ -74,6 +74,7 @@ nav:
       - The look Arc: arc-look.md
       - The look Materia: materia-look.md
       - The look Numix: numix-look.md
+      - The look Ambiance: ambiance-look.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
       # repository root, where GitHub expects it, and CONVENTION.md beside it.
@@ -104,3 +105,4 @@ nav:
       - "API reference: libarclook": https://dirkjink.github.io/NewGUI-Looks/api/libarclook/
       - "API reference: libmaterialook": https://dirkjink.github.io/NewGUI-Looks/api/libmaterialook/
       - "API reference: libnumixlook": https://dirkjink.github.io/NewGUI-Looks/api/libnumixlook/
+      - "API reference: libambiancelook": https://dirkjink.github.io/NewGUI-Looks/api/libambiancelook/

@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libambiancelook API reference
+///
+/// libambiancelook is Ambiance, the former theme of Ubuntu, for
+/// NewGUI: controls, colors and window frame. An application
+/// registers it with ambiancelook::register_ambiance_look() and chooses it by its ID,
+/// ambiancelook::ambiance_look_id, or loads the plugin ngui-look-ambiance.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libambiancelook/ambiance_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libambiancelook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE ambiancelook::ambiancelook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace ambiancelook
+/// \brief The look Ambiance for NewGUI.
