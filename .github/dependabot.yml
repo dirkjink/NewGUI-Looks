@@ -145,3 +145,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look UKUI is measured in
+  # (libukuilook/tools/measure/Dockerfile): the digest of its base image.
+  # The versions of UKUI's packages are those of the day in the Dockerfile,
+  # which is changed by hand (docs/ukui-look.md).
+  - package-ecosystem: docker
+    directory: /libukuilook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
