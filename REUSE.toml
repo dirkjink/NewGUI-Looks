@@ -8,7 +8,7 @@ version = 1
 
 # Documentation (its code examples may show license lines of their own),
 # its pictures, JSON (no comments), and data whose bytes matter: the fuzz
-# corpora.
+# corpora, and the checksums and the installer's answers of the measurements.
 [[annotations]]
 path = [
     "**.md",
@@ -16,6 +16,8 @@ path = [
     "docs/images/**",
     "**/fuzz/corpus/**",
     "**/Cargo.lock",
+    "**/tools/measure/SHA256",
+    "**/tools/measure/install.conf",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 The NewGUI Authors"

@@ -235,3 +235,17 @@ updates:
           - version-update:semver-major
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
+
+  # The container the look fvwm is measured in
+  # (libfvwmlook/tools/measure/Dockerfile): the digest of its base image.
+  # The version of OpenBSD is changed by hand (docs/fvwm-look.md).
+  - package-ecosystem: docker
+    directory: /libfvwmlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor

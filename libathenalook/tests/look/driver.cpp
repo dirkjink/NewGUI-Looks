@@ -17,6 +17,7 @@
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
+#include <libngui/look/window_decorator.hpp>
 #include <libngui/test/image.hpp>
 #include <libngui/test/look_calls.hpp>
 #include <libngui/test/render.hpp>
@@ -28,6 +29,7 @@
 #include <cstdlib>
 #include <functional>
 #include <limits>
+#include <memory>
 #include <optional>
 #include <ostream>
 #include <string>
@@ -213,6 +215,44 @@ TEST(AthenaLookTest, RegistersOnceUnderItsId) {
   EXPECT_EQ(info.id, "athena");
   EXPECT_EQ(info.display_name, "Athena");
   EXPECT_EQ(info.required, look::ConformanceLevel::c1);
+}
+
+TEST(AthenaLookTest, LendsItsControlsToAnotherLook) {
+  // What is tested: create_athena_variant() with an id, a name, a palette and a
+  //   window frame of another look.
+  // Success criteria: the look has all four, and its buttons are as high
+  //   as Athena's.
+  // Why it matters: the looks of systems whose programs use the Athena widgets
+  //   are made with it; one of the four taken from Athena would show the wrong
+  //   frame or register under the wrong id.
+  const athenalook::AthenaVariant variant{
+      .id = "other",
+      .display_name = "Another",
+      .palette =
+          [](bool dark, const std::optional<gfx::Color>& accent) {
+            look::Palette palette = athenalook::athena_palette(dark, accent);
+            palette.set(ColorRole::window_tab, color(0x123456));
+            return palette;
+          },
+      .create_window_decorator =
+          [](const text::TextSystem& /*text*/) {
+            return std::unique_ptr<look::WindowDecorator>{};
+          }};
+  const auto look = athenalook::create_athena_variant(variant);
+  EXPECT_EQ(look->info().id, "other");
+  EXPECT_EQ(look->info().display_name, "Another");
+  const auto palette = look->colors(true, std::nullopt);
+  if (!palette.has_value()) {
+    FAIL() << "the look supplies no palette";
+  }
+  EXPECT_EQ(palette->get(ColorRole::window_tab), color(0x123456));
+  EXPECT_EQ(palette->get(ColorRole::panel_background), color(0x000000));
+  EXPECT_EQ(look->create_window_decorator(text::TextSystem::get_default()),
+            nullptr);
+  const text::TextSystem& system = text::TextSystem::get_default();
+  EXPECT_EQ(look->control_height(look::ControlKind::button, system),
+            athenalook::create_athena_look()->control_height(
+                look::ControlKind::button, system));
 }
 
 TEST(AthenaLookTest, ExchangesItsColorsInTheDark) {

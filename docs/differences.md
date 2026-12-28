@@ -4,6 +4,9 @@ Every look differs in places from the theme or system it was measured from. This
 page brings together the section "Differences" of all looks, ordered by control.
 The page of each look remains the source: a change is made there first, then here.
 
+The look [fvwm](fvwm-look.md) has the controls of Athena: the rows of Athena hold for
+it too, except those of title bars and windows.
+
 The column "Why" gives the reason the look's page states:
 
 | Why | Meaning |
@@ -235,6 +238,10 @@ The color and the place of the text are [shared limits](#shared).
 | [Athena](athena-look.md#differences) | the title is 19 high, its buttons 13; pressed ones were not measured | 22 and 16, for a line of the font; pressed ones are filled | – |
 | [Athena](athena-look.md#differences) | the pattern of the active window's title and the inactive window's frame have every other pixel | the mean of the two colors | – |
 | [Athena](athena-look.md#differences) | a button and a menu resize the window, not its edges | the edges and corners do too | – |
+| [fvwm](fvwm-look.md#differences) | the title is 19 high | 22 high, a line of the font and four pixels | – |
+| [fvwm](fvwm-look.md#differences) | a pressed title bar or edge is sunken | only pressed buttons are | NewGUI |
+| [fvwm](fvwm-look.md#differences) | a window that cannot be resized was not measured | its frame has no gaps at the corners | choice |
+| [fvwm](fvwm-look.md#differences) | terminals have a picture on their left button | the same bar as other windows | NewGUI |
 
 ## Colors and fonts {#colors}
 

@@ -69,7 +69,9 @@ set_target_properties(libathenalook PROPERTIES
   VERSION                   ${PROJECT_VERSION}
   SOVERSION                 ${libathenalook_soversion}
   CXX_VISIBILITY_PRESET     hidden
-  VISIBILITY_INLINES_HIDDEN ON)
+  VISIBILITY_INLINES_HIDDEN ON
+  # Plugins of other looks link the static library too (create_athena_variant()).
+  POSITION_INDEPENDENT_CODE ON)
 
 # Generated headers live in the binary tree but keep the <libathenalook/...> prefix.
 generate_export_header(libathenalook
