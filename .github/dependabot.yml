@@ -120,3 +120,15 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+  # The container the look Greybird is measured in
+  # (libgreybirdlook/tools/measure/Dockerfile): the digest of its base image. A newer
+  # Fedora brings another GTK, whose values the look does not have yet:
+  # that step is taken by hand (docs/greybird-look.md).
+  - package-ecosystem: docker
+    directory: /libgreybirdlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major

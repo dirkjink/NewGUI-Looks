@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libgreybirdlook API reference
+///
+/// libgreybirdlook is Greybird, the look of the Xfce desktop in Xubuntu, for
+/// NewGUI: controls, colors and window frame, light and dark. An application
+/// registers it with greybirdlook::register_greybird_look() and chooses it by its ID,
+/// greybirdlook::greybird_look_id, or loads the plugin ngui-look-greybird.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libgreybirdlook/greybird_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libgreybirdlook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE greybirdlook::greybirdlook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace greybirdlook
+/// \brief The look Greybird for NewGUI.
