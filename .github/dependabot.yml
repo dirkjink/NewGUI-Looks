@@ -408,3 +408,17 @@ updates:
           - version-update:semver-major
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
+
+  # The container the look Bluecurve is measured in
+  # (libbluecurvelook/tools/measure/Dockerfile): the digest of the image that
+  # unpacks the packages. Those of Fedora Core 3 do not change any more.
+  - package-ecosystem: docker
+    directory: /libbluecurvelook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
