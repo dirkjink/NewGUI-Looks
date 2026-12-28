@@ -25,15 +25,15 @@ several looks at once.
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
 | A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences) |
-| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
-| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences) |
+| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK and RISC OS below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences) |
 | The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant) |
-| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields) |
+| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
-| A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences) |
-| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences) |
+| A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences) |
+| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS lacks the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences) |
 | The look is told of pressed buttons only, not of a pressed title bar or edge | they stay raised | [fvwm](fvwm-look.md#differences) |
 
 The titles of tabs that are not selected have the usual text color in many looks
@@ -65,6 +65,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [OS/2 Warp](os2-warp-look.md#differences) | the label of a pressed button moves a pixel to the lower right | it stays | – |
 | [OPEN LOOK](open-look-look.md#differences) | what is disabled is drawn with every other pixel | the mean of the two colors | – |
 | [OPEN LOOK](open-look-look.md#differences) | no flat buttons | an edge only under the mouse | no model |
+| [RISC OS](risc-os-look.md#differences) | a cream ring of 6 pixels around the default button | one of 3, within the control | – |
+| [RISC OS](risc-os-look.md#differences) | no flat buttons | an edge only under the mouse | no model |
 
 ## Text fields {#text-fields}
 
@@ -96,6 +98,10 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [OPEN LOOK](open-look-look.md#differences) | fields of many lines have a black frame | they look like a list | – |
 | [OPEN LOOK](open-look-look.md#differences) | selected text exchanges its color with the window's | it keeps its color on a light gray | NewGUI |
 | [OPEN LOOK](open-look-look.md#differences) | an invalid field is not marked | red lines below it, `#C00000` | no model |
+| [RISC OS](risc-os-look.md#differences) | a black line, and in some programs a sunken edge around it | the black line alone | – |
+| [RISC OS](risc-os-look.md#differences) | the text cursor is red and alone shows the focus | a second line in the field; the cursor is NewGUI's | NewGUI |
+| [RISC OS](risc-os-look.md#differences) | selected text is white on black | it keeps its color on a light gray | NewGUI |
+| [RISC OS](risc-os-look.md#differences) | an invalid field is not marked | a red line, `#C00000` | no model |
 
 ## Spinners {#spinners}
 
@@ -115,6 +121,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Windows Classic](windows-classic-look.md#differences) | arrows above each other | buttons beside each other, with NewGUI's signs | NewGUI |
 | [OS/2 Warp](os2-warp-look.md#differences) | two halves of a square cut from corner to corner | buttons beside each other, with NewGUI's signs | NewGUI |
 | [OPEN LOOK](open-look-look.md#differences) | two triangles | NewGUI's signs | NewGUI |
+| [RISC OS](risc-os-look.md#differences) | two triangles beside the field | NewGUI's signs | NewGUI |
 
 ## Drop-downs {#drop-downs}
 
@@ -158,6 +165,7 @@ The color and the place of the text are [shared limits](#shared).
 | [OS/2 Warp](os2-warp-look.md#differences) | no switches | like a field with a button in it, blue when on | no model |
 | [OPEN LOOK](open-look-look.md#differences) | one chooses among boxes that stand edge to edge | round buttons that stay pressed, with a dot | – |
 | [OPEN LOOK](open-look-look.md#differences) | no mixed check boxes and no switches | a bar in the box; a gauge with a round button in it | no model |
+| [RISC OS](risc-os-look.md#differences) | no mixed check boxes and no switches | a bar in the box; a slider with a small button in it | no model |
 
 ## Sliders and progress bars {#sliders}
 
@@ -187,6 +195,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Athena](athena-look.md#differences) | only the cursor of a text field shows it | the wide border Athena has under the mouse | – |
 | [OS/2 Warp](os2-warp-look.md#differences) | dots around the label of a button or tab | dots inside its edge | NewGUI |
 | [OPEN LOOK](open-look-look.md#differences) | a triangle that stands half below the control | half as high, inside its lower edge | NewGUI |
+| [RISC OS](risc-os-look.md#differences) | only the text cursor shows it | a black line inside the control | no model |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -225,6 +234,8 @@ The color and the place of the text are [shared limits](#shared).
 | [OPEN LOOK](open-look-look.md#differences) | the arrows of a scroll bar are parts of the box that moves along a cable; the cable is black as far as the page shows and has a small box at each end | a button at each end and a plain box between them; the cable has one gray | – |
 | [OPEN LOOK](open-look-look.md#differences) | no trees | the small button with a triangle that points to the rows | no model |
 | [OPEN LOOK](open-look-look.md#differences) | titles of columns cannot be pressed | they are sunken when pressed | no model |
+| [RISC OS](risc-os-look.md#differences) | the buttons of a scroll bar turn cream with the title bar | they stay gray | NewGUI |
+| [RISC OS](risc-os-look.md#differences) | no trees and no titles of columns | the triangle of a menu that points to the rows; parts of a window's frame | no model |
 
 ## Tabs {#tabs}
 
@@ -238,6 +249,7 @@ The color and the place of the text are [shared limits](#shared).
 | [OS/2 Warp](os2-warp-look.md#differences) | tabs lean 8 to 10 pixels and overlap; the selected title is bold | they lean 6 and lie beside each other; all titles have one weight | NewGUI |
 | [OS/2 Warp](os2-warp-look.md#differences) | a page has a status line and a corner to turn it | neither | – |
 | [OPEN LOOK](open-look-look.md#differences) | no tabs | the boxes of a choice, edge to edge, the selected one pressed | no model |
+| [RISC OS](risc-os-look.md#differences) | no tabs | raised buttons, the selected one pressed | no model |
 
 ## Groups and separators {#groups}
 
@@ -254,6 +266,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Windows Classic](windows-classic-look.md#differences) | the edge of a split view is bare | a line at each side | choice |
 | [OS/2 Warp](os2-warp-look.md#differences) | no split views | a line at each side of the edge | no model |
 | [OPEN LOOK](open-look-look.md#differences) | no groups and no split views | an etched frame; a carved line | no model |
+| [RISC OS](risc-os-look.md#differences) | no split views | an etched line | no model |
 
 ## Menus and menu bars {#menus}
 
@@ -270,6 +283,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences), [Breeze](breeze-look.md#differences), [Oxygen](oxygen-look.md#differences) | the shadow, in Deepin and UKUI the outline too, could not be or was not measured | the shadow of a window without the focus; in Breeze a usual one of NewGUI | not measured |
 | [OPEN LOOK](open-look-look.md#differences) | a pushpin keeps a menu open, and a ring marks its default item | neither | NewGUI |
 | [OPEN LOOK](open-look-look.md#differences) | no menu bars, but buttons in a row | titles look like buttons only while their menu is open | – |
+| [RISC OS](risc-os-look.md#differences) | a menu has a title bar | none | NewGUI |
+| [RISC OS](risc-os-look.md#differences) | no menu bars | the open title is black like a selected item | no model |
 
 ## Title bars and windows {#windows}
 
@@ -310,6 +325,10 @@ The color and the place of the text are [shared limits](#shared).
 | [OPEN LOOK](open-look-look.md#differences) | a click on the button at the left minimizes, the right mouse button opens the window's menu there, which quits | it only minimizes | NewGUI |
 | [OPEN LOOK](open-look-look.md#differences) | only pop-up windows have a pushpin, which closes them when pulled out | it closes every window | choice |
 | [OPEN LOOK](open-look-look.md#differences) | no button to maximize | a box with a carved square at the right | no model |
+| [RISC OS](risc-os-look.md#differences) | a button at the left puts the window behind the others | none | NewGUI |
+| [RISC OS](risc-os-look.md#differences) | the button that minimizes is there only if the user chose so | always there | – |
+| [RISC OS](risc-os-look.md#differences) | the triangle of the button that maximizes stands in the opposite corner once the window is large | it stays | – |
+| [RISC OS](risc-os-look.md#differences) | only the button in the lower right corner resizes | also a strip outside every edge; the button is there in windows for documents | – |
 
 ## Colors and fonts {#colors}
 
@@ -338,6 +357,9 @@ The color and the place of the text are [shared limits](#shared).
 | [OS/2 Warp](os2-warp-look.md#differences) | – | links are blue, purple once visited; tool tips are pale yellow | not measured |
 | [OPEN LOOK](open-look-look.md#differences) | – | dark colors of the look's own, with light triangles and arrows, which could not be seen otherwise | no model |
 | [OPEN LOOK](open-look-look.md#differences) | – | links are blue, purple once visited; tool tips have the window's color | no model |
+| [RISC OS](risc-os-look.md#differences) | a texture on windows and a grain on their frames | their mean colors | – |
+| [RISC OS](risc-os-look.md#differences) | – | dark colors of the look's own | no model |
+| [RISC OS](risc-os-look.md#differences) | – | links are blue, purple once visited; tool tips have the window's color | no model |
 
 The rows marked "as the theme" are no differences: the pages list them
 because one could take them for some.

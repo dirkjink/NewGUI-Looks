@@ -306,3 +306,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look RISC OS is measured in
+  # (libriscoslook/tools/measure/Dockerfile): the digest of its base image.
+  # The day of the packages, the emulator and RISC OS are changed by hand
+  # (docs/risc-os-look.md).
+  - package-ecosystem: docker
+    directory: /libriscoslook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major

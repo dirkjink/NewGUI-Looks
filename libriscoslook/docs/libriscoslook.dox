@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libriscoslook API reference
+///
+/// libriscoslook is the look of RISC OS for NewGUI: controls, colors and window
+/// frame. An application registers it with
+/// riscoslook::register_risc_os_look() and chooses it by its ID,
+/// riscoslook::risc_os_look_id, or loads the plugin ngui-look-risc-os.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libriscoslook/risc_os_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libriscoslook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE riscoslook::riscoslook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace riscoslook
+/// \brief The look RISC OS for NewGUI.
