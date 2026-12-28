@@ -34,6 +34,7 @@ plugins to load.
 | [Numix](docs/numix-look.md) | `numix` | `libnumixlook` | the look of the theme Numix (2.6.7), light and dark, with any accent color |
 | [Ambiance](docs/ambiance-look.md) | `ambiance` | `libambiancelook` | the look of Ubuntu's former theme Ambiance (24.04): light with dark bars and menus, with any accent color |
 | [Clearlooks](docs/clearlooks-look.md) | `clearlooks` | `libclearlookslook` | the look of the former default theme of GNOME 2 (Clearlooks-Phenix 7.0), light, with any accent color |
+| [Oxygen](docs/oxygen-look.md) | `oxygen` | `liboxygenlook` | KDE Plasma 4's Oxygen: raised and sunk soft gray surfaces with a glow, light and dark, any accent |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -90,6 +91,7 @@ NewGUI-Looks/
 ├── libnumixlook/             # the look Numix: library and plugin
 ├── libambiancelook/          # the look Ambiance: library and plugin
 ├── libclearlookslook/        # the look Clearlooks: library and plugin
+├── liboxygenlook/            # the look Oxygen: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored

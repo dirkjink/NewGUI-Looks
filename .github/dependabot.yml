@@ -71,10 +71,10 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
-  # The container the Breeze look is measured in
+  # The container the Breeze and Oxygen looks are measured in
   # (libbreezelook/tools/measure/Dockerfile): the digest of its base image. A newer
-  # Fedora brings another Breeze, whose values the look does not have yet:
-  # that step is taken by hand (docs/breeze-look.md).
+  # Fedora brings other versions, whose values the looks do not have yet:
+  # that step is taken by hand (docs/breeze-look.md, docs/oxygen-look.md).
   - package-ecosystem: docker
     directory: /libbreezelook/tools/measure
     schedule:

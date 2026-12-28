@@ -31,6 +31,7 @@
         "LIBNUMIXLOOK_BUILD_API_DOCS": "ON",
         "LIBAMBIANCELOOK_BUILD_API_DOCS": "ON",
         "LIBCLEARLOOKSLOOK_BUILD_API_DOCS": "ON",
+        "LIBOXYGENLOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
     },
@@ -56,6 +57,7 @@
         "LIBNUMIXLOOK_FUZZING": "ON",
         "LIBAMBIANCELOOK_FUZZING": "ON",
         "LIBCLEARLOOKSLOOK_FUZZING": "ON",
+        "LIBOXYGENLOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
     }
@@ -81,6 +83,7 @@
         "libnumixlook_api_docs",
         "libambiancelook_api_docs",
         "libclearlookslook_api_docs",
+        "liboxygenlook_api_docs",
         "libmentalook_api_docs"
       ]
     },
