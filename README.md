@@ -63,6 +63,8 @@ NGUI_LOOK_PATH=<directory of both plugins> NGUI_CONTROL_LOOK=yaru NGUI_WINDOW_FR
 In code that is `Application::set_window_frames(WindowFrames::look, "motif")`.
 If no look with that ID is registered, each window has the frame of its own look.
 
+![Six windows with a button and a check box: Yaru and Motif with their own frames, each with the frame of the other in its own colors, Yaru with its own frame since the look named is unknown, and Yaru with Motif's frame chosen in code](docs/images/frames-of-another-look.png)
+
 Linked into the application:
 
 ```cmake
