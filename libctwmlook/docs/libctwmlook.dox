@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libctwmlook API reference
+///
+/// libctwmlook is the look of NetBSD's X11 for NewGUI: the window frames of the
+/// window manager ctwm around the controls of the look Athena (libathenalook).
+/// An application registers it with ctwmlook::register_ctwm_look() and chooses it
+/// by its ID, ctwmlook::ctwm_look_id, or loads the plugin ngui-look-ctwm.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libctwmlook/ctwm_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libctwmlook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE ctwmlook::ctwmlook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace ctwmlook
+/// \brief The look ctwm for NewGUI.

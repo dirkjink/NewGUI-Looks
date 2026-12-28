@@ -4,8 +4,8 @@ Every look differs in places from the theme or system it was measured from. This
 page brings together the section "Differences" of all looks, ordered by control.
 The page of each look remains the source: a change is made there first, then here.
 
-The look [fvwm](fvwm-look.md) has the controls of Athena: the rows of Athena hold for
-it too, except those of title bars and windows.
+The looks [fvwm](fvwm-look.md) and [ctwm](ctwm-look.md) have the controls of Athena:
+the rows of Athena hold for them too, except those of title bars and windows.
 
 The column "Why" gives the reason the look's page states:
 
@@ -242,6 +242,11 @@ The color and the place of the text are [shared limits](#shared).
 | [fvwm](fvwm-look.md#differences) | a pressed title bar or edge is sunken | only pressed buttons are | NewGUI |
 | [fvwm](fvwm-look.md#differences) | a window that cannot be resized was not measured | its frame has no gaps at the corners | choice |
 | [fvwm](fvwm-look.md#differences) | terminals have a picture on their left button | the same bar as other windows | NewGUI |
+| [ctwm](ctwm-look.md#differences) | the title bar is 19 high | 22 high, a line of the font and four pixels | – |
+| [ctwm](ctwm-look.md#differences) | a button opens the window's menu, one resizes | they minimize and maximize | NewGUI |
+| [ctwm](ctwm-look.md#differences) | pressed buttons do not change | they are sunken | choice |
+| [ctwm](ctwm-look.md#differences) | a window that cannot be resized was not measured | its edge has no gaps at the corners | choice |
+| [ctwm](ctwm-look.md#differences) | the edge is 1 to 12 wide, by the size of the screen | 3, times NewGUI's scale | NewGUI |
 
 ## Colors and fonts {#colors}
 

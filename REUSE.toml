@@ -17,6 +17,7 @@ path = [
     "**/fuzz/corpus/**",
     "**/Cargo.lock",
     "**/tools/measure/SHA256",
+    "**/tools/measure/SHA512",
     "**/tools/measure/install.conf",
 ]
 precedence = "override"

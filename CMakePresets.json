@@ -36,6 +36,7 @@
         "LIBNEXTSTEPLOOK_BUILD_API_DOCS": "ON",
         "LIBATHENALOOK_BUILD_API_DOCS": "ON",
         "LIBFVWMLOOK_BUILD_API_DOCS": "ON",
+        "LIBCTWMLOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
     },
@@ -66,6 +67,7 @@
         "LIBNEXTSTEPLOOK_FUZZING": "ON",
         "LIBATHENALOOK_FUZZING": "ON",
         "LIBFVWMLOOK_FUZZING": "ON",
+        "LIBCTWMLOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
     }
@@ -96,6 +98,7 @@
         "libnextsteplook_api_docs",
         "libathenalook_api_docs",
         "libfvwmlook_api_docs",
+        "libctwmlook_api_docs",
         "libmentalook_api_docs"
       ]
     },
