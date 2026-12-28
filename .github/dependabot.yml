@@ -319,3 +319,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look Workbench is measured in
+  # (libworkbenchlook/tools/measure/Dockerfile): the digest of its base image.
+  # The day of the packages and the build of AROS are changed by hand
+  # (docs/workbench-look.md).
+  - package-ecosystem: docker
+    directory: /libworkbenchlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
