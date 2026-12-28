@@ -1,0 +1,238 @@
+# Differences from the themes
+
+Every look differs in places from the theme or system it was measured from. This
+page brings together the section "Differences" of all looks, ordered by control.
+The page of each look remains the source: a change is made there first, then here.
+
+The column "Why" gives the reason the look's page states:
+
+| Why | Meaning |
+| --- | --- |
+| NewGUI | NewGUI decides it, has no room or color for it, or does not tell the look what it would need |
+| choice | the look departs on purpose, mostly so that something can be read, found or seen |
+| no model | the theme has no such control, state or color, so the look has its own |
+| not measured | the original could not be measured or was not |
+| – | the page states the difference without a reason |
+
+## What many looks share {#shared}
+
+These come from NewGUI, not from the single look: a change there would concern
+several looks at once.
+
+| Limit of NewGUI | What it leads to | Looks whose page names it |
+| --- | --- | --- |
+| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences) |
+| No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences) |
+| The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
+| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2) |
+| The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant) |
+| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences); see [text fields](#text-fields) |
+| The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
+| A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences) |
+
+The titles of tabs that are not selected have the usual text color in many looks
+too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
+
+## Buttons {#buttons}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [Arc](arc-look.md#differences), [Numix](numix-look.md#differences) | the default button is not marked; a color for the suggested action, cyan or green, does not follow the accent | the default button has the accent, lighter under the mouse, darker while pressed | – |
+| [Mint-Y](mint-look.md#differences) | the default button looks like any other | it has the green of the suggested action | choice |
+| [Ambiance](ambiance-look.md#differences) | the default button is not marked | it has the border of the focus | – |
+| [Enlightenment](enlightenment-look.md#differences) | no default button and none that stays on | both in the accent | no model |
+| [Motif](motif-look.md#differences) | the default button is 10 pixels larger | it has the size of the others, with the second edge inside | – |
+| [Adwaita](adwaita-look.md#differences) | – | the default button keeps 3 pixels free for its ring also without the focus, so that nothing moves | choice |
+| [Menta](menta-look.md#differences) | a pressed button looks like one under the mouse | it looks like one that is on, so that a click shows | choice |
+| [Enlightenment](enlightenment-look.md#differences), [Motif](motif-look.md#differences), [NeXTSTEP](nextstep-look.md#differences) | flat buttons show nothing under the mouse | they show their surface or edge | choice |
+| [Materia](materia-look.md#differences) | the shadow under the mouse and while pressed reaches 14 pixels | it ends after 3 and gets stronger | NewGUI |
+| [Enlightenment](enlightenment-look.md#differences) | – | the shadow ends 4 pixels from the button, at the edge of its view | – |
+| [COSMIC](cosmic-look.md#differences) | the text of disabled buttons stays as it is | it is gray | – |
+| [Motif](motif-look.md#differences) | what is disabled is drawn with every other pixel | the mean of the two colors; text in the dark shade without the light one beside it | – |
+| [elementary](elementary-look.md#differences) | text of a button with the focus has a tone of the accent | it keeps its color | – |
+| [elementary](elementary-look.md#differences) | a faint line of light or dark below controls and symbols of the title bar | missing | NewGUI |
+
+## Text fields {#text-fields}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [Ambiance](ambiance-look.md#differences) | an invalid field is red all over with pale text | a red border | NewGUI |
+| [Arc](arc-look.md#differences) | an invalid field is strongly red with white text | a red border and a fifth of that red as surface | NewGUI |
+| [Numix](numix-look.md#differences) | text of an invalid field turns white | it keeps its color | – |
+| [elementary](elementary-look.md#differences) | an invalid field only colors its text | a red border | – |
+| [Mint-Y](mint-look.md#differences) | – | the red border of an invalid field also in the dark variant | – |
+| [Clearlooks](clearlooks-look.md#differences), [Menta](menta-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Motif](motif-look.md#differences), [NeXTSTEP](nextstep-look.md#differences) | an invalid field is not marked | a red border (Clearlooks, Menta), a red glow and a reddish surface (Oxygen), a ring in the red of the close button (UKUI), a sign of the look's own (Enlightenment), a dark red line `#A00000` (Motif, NeXTSTEP) | no model |
+| [Ambiance](ambiance-look.md#differences), [Menta](menta-look.md#differences) | the surface gets lighter downwards | one color | NewGUI |
+| [Clearlooks](clearlooks-look.md#differences) | two rows of shade at the top | the second, paler one is missing | NewGUI |
+| [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences) | the ring of the focus lies outside the field | the border is colored (COSMIC); the ring lies inside the border, also of drop-downs (elementary) | NewGUI |
+| [Mint-Y](mint-look.md#differences) | the dark variant draws the accent inside the dark border | the accent takes the border's place | – |
+| [NeXTSTEP](nextstep-look.md#differences) | only the cursor shows the focus | fields and lists have a black line in place of the outer dark gray one | – |
+| [Breeze](breeze-look.md#differences) | selected text turns white | it keeps its color in the light variant | – |
+| [Materia](materia-look.md#differences) | selected text is white on the full accent | 24 % of the accent below it | NewGUI |
+| [Motif](motif-look.md#differences) | selected text exchanges the colors of field and text | it lies on the dark shade of the field | NewGUI |
+| [COSMIC](cosmic-look.md#differences) | – | selected text has a pale tone of the accent behind it | – |
+
+## Spinners {#spinners}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [Breeze](breeze-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences) | two arrows, one above the other | minus and plus side by side; in Oxygen the glow lies around the sign, in UKUI the field is as gray as other fields, not as a button | NewGUI (Breeze); – (Oxygen, UKUI) |
+| [Deepin](deepin-look.md#differences) | two buttons of their own beside the field | flat buttons inside it, side by side | – |
+| [Enlightenment](enlightenment-look.md#differences) | one sign at each end | both at the end | – |
+| [Mint-Y](mint-look.md#differences) | – | minus and plus are NewGUI's, with thinner lines | NewGUI |
+| [Menta](menta-look.md#differences) | a plain border, another green for the focus, blue signs from the desktop's icons | the border of a text field, signs in the text's color | – |
+| [COSMIC](cosmic-look.md#differences) | – | the number and its buttons lie in a text field | – |
+| [Motif](motif-look.md#differences) | – | arrows inside the edge of the field, NewGUI's signs in them | – |
+| [NeXTSTEP](nextstep-look.md#differences) | – | buttons beside each other, with NewGUI's signs | – |
+| [elementary](elementary-look.md#differences) | 26 high | as high as a text field | – |
+| [Arc](arc-look.md#differences), [Greybird](greybird-look.md#differences) | in Greybird, a pressed button looks like one at rest | tinted with the accent (Arc); darker, in the dark variant paler (Greybird) | choice |
+
+## Drop-downs {#drop-downs}
+
+The color and the place of the text are [shared limits](#shared).
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [NeXTSTEP](nextstep-look.md#differences) | 24 high | 28 high, since the text lies lower | NewGUI |
+| [COSMIC](cosmic-look.md#differences) | an icon of COSMIC | a triangle | – |
+| [Deepin](deepin-look.md#differences) | the arrow stays black in the dark variant and can hardly be seen | it has the text's color | choice |
+| [Enlightenment](enlightenment-look.md#differences) | disabled text is nearly white on gray | it can be read | choice |
+
+## Check boxes, radio buttons and switches {#toggles}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [Ambiance](ambiance-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Motif](motif-look.md#differences) | the focus surrounds box and label | it surrounds the box alone | NewGUI |
+| [Mint-Y](mint-look.md#differences) | the dashed line surrounds box and label | it surrounds the label alone; switches and thumbs of sliders show the focus, which they do not in the theme | – |
+| [Ambiance](ambiance-look.md#differences), [Clearlooks](clearlooks-look.md#differences) | a switch, in Clearlooks a slider too, does not show the focus | a light in the accent (Ambiance); a blue border (Clearlooks) | no model |
+| [Greybird](greybird-look.md#differences) | a dashed ring marks a switch with the focus | a plain ring on its thumb | – |
+| [Materia](materia-look.md#differences) | the veil around check boxes and switches is 40 wide | 32, or rows would be 40 high | NewGUI |
+| [UKUI](ukui-look.md#differences) | a check box is 15 wide | 16, so that its edges lie on whole pixels | choice |
+| [Deepin](deepin-look.md#differences) | a faint glow below a check box that is on | missing | – |
+| [COSMIC](cosmic-look.md#differences) | – | mixed check boxes show a bar | – |
+| [NeXTSTEP](nextstep-look.md#differences) | a mixed check box has the mark for on | it shows a bar | – |
+| [Motif](motif-look.md#differences) | a mixed check box is drawn with every other pixel | the mean of the two colors | – |
+| [Enlightenment](enlightenment-look.md#differences) | no mixed check box | the look's own | no model |
+| [Enlightenment](enlightenment-look.md#differences) | a radio button that is on and disabled looks like one that is off | it is still filled | choice |
+| [Breeze](breeze-look.md#differences), [Oxygen](oxygen-look.md#differences), [Motif](motif-look.md#differences), [NeXTSTEP](nextstep-look.md#differences) | no switches | made of the slider's parts (Breeze, Oxygen) or like a short slider, in the accent (Motif) or dark (NeXTSTEP) when on | no model |
+| [Enlightenment](enlightenment-look.md#differences) | "ON" and "OFF" are translated | they are English | – |
+| [Numix](numix-look.md#differences) | the disabled switch of the dark variant is the light one, brighter than one that can be used | it is dark | choice |
+
+## Sliders and progress bars {#sliders}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [Motif](motif-look.md#differences), [NeXTSTEP](nextstep-look.md#differences) | the thumb lies inside the groove | the groove is as thin as NewGUI's slider makes it | NewGUI |
+| [Deepin](deepin-look.md#differences) | – | the thumb of a horizontal slider is at most 19 high | NewGUI |
+| [Ambiance](ambiance-look.md#differences) | only the horizontal slider was measured | the thumb of the vertical one has its tip at the right | not measured |
+| [Menta](menta-look.md#differences) | thumbs of sliders and switches look like turned metal and do not show the focus | they have a gradient; the focus colors a slider's thumb and lights a switch | – |
+| [Arc](arc-look.md#differences) | – | the focus is the accent as the thumb's border | – |
+| [Greybird](greybird-look.md#differences) | a dashed line around the whole slider shows the focus | the thumb's border has a tone of the accent | NewGUI |
+| [Enlightenment](enlightenment-look.md#differences) | brackets around the whole slider show the focus | the knob has the accent | – |
+| [Menta](menta-look.md#differences) | the progress bar has stripes | it has none | – |
+| [Oxygen](oxygen-look.md#differences) | the progress bar glows around its middle | a gradient from top to bottom | – |
+
+## Focus in general {#focus}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [UKUI](ukui-look.md#differences) | only text fields show it | buttons, drop-downs, check boxes, radio buttons, switches, sliders and lists show it too | choice |
+| [COSMIC](cosmic-look.md#differences) | not every control shows it | check boxes, radio buttons, switches, thumbs and drop-downs have the line too, so that one can work without a mouse | choice |
+
+## Lists, trees and scroll bars {#lists}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [Deepin](deepin-look.md#differences) | a list does not show the focus | a line in the accent | no model |
+| [Arc](arc-look.md#differences), [Numix](numix-look.md#differences) | – | a list with the focus has a border in the accent | – |
+| [Motif](motif-look.md#differences) | – | a list with the focus has the orange line in place of its edge | – |
+| [Oxygen](oxygen-look.md#differences) | the glow of the focus has four lines | the first of them, with square corners: the rest would lie on the rows | choice |
+| [Breeze](breeze-look.md#differences) | – | lists and scroll views have square corners | NewGUI |
+| [Breeze](breeze-look.md#differences), [UKUI](ukui-look.md#differences) | lines between the rows of a tree | missing | – |
+| [UKUI](ukui-look.md#differences) | rows are 36 high | as high as NewGUI makes them | NewGUI |
+| [COSMIC](cosmic-look.md#differences) | rows are 48 high | at least 32 | – |
+| [COSMIC](cosmic-look.md#differences) | – | bars in a column have a pale tone of the accent, so that the text over them can be read | choice |
+| [Enlightenment](enlightenment-look.md#differences) | every other row is darker | all have the window's color | NewGUI |
+| [Enlightenment](enlightenment-look.md#differences), [Motif](motif-look.md#differences) | no titles of columns | they look like buttons | no model |
+| [NeXTSTEP](nextstep-look.md#differences) | lines between the rows are `#808080` | NewGUI's color, a little lighter; none between the columns | NewGUI |
+| [Greybird](greybird-look.md#differences) | the selected row of a sidebar has a gradient in its first pixels | one color | – |
+| [Adwaita](adwaita-look.md#differences), [Breeze](breeze-look.md#differences) | the scroll bar is 24 (Adwaita) or 21 (Breeze) wide | 16; in a sidebar of Breeze it has the color of lists, not of the window | NewGUI |
+| [COSMIC](cosmic-look.md#differences) | – | the scroll bar lies in a lane of 12 | – |
+| [Ambiance](ambiance-look.md#differences) | scroll bars lie on the content and hide when the mouse rests | they lie beside it, on the window's color | – |
+| [NeXTSTEP](nextstep-look.md#differences) | scroll bars at the left, both buttons at one end | at the right, a button at each end | NewGUI |
+| [Oxygen](oxygen-look.md#differences) | two buttons at the lower end of a scroll bar, one at the upper | one at each end | – |
+
+## Tabs {#tabs}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [Arc](arc-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences) | titles that are not selected are paler or gray; in Menta the titles are `#6F6F6F` | the usual text color | – |
+| [Materia](materia-look.md#differences) | the selected title has the accent, the others are paler | all have the usual text color | NewGUI |
+| [Enlightenment](enlightenment-look.md#differences) | tabs are the items of the theme's tool bar | 4 pixels higher, so that the line is clear of the title; the selected title keeps the usual text color | choice |
+| [NeXTSTEP](nextstep-look.md#differences) | 17 high, upper corners rounded | 24 high, since the text lies lower; corners not rounded | NewGUI |
+
+## Groups and separators {#groups}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [Yaru](yaru-look.md#differences) | the label has the regular weight | it is bold, as in every look of NewGUI | NewGUI |
+| [Breeze](breeze-look.md#differences) | the title is in the middle | at the left | – |
+| [Deepin](deepin-look.md#differences), [Enlightenment](enlightenment-look.md#differences) | the title is over the upper edge (Deepin) or in a bar at the top (Enlightenment) | above the surface | – |
+| [elementary](elementary-look.md#differences) | – | the label lies inside the frame, 4 pixels from it | – |
+| [Oxygen](oxygen-look.md#differences) | a slightly lighter surface, the title below the outline | no surface of its own, the title in the outline | NewGUI |
+| [Materia](materia-look.md#differences) | a surface of its own | the line only | NewGUI |
+| [Ambiance](ambiance-look.md#differences), [Clearlooks](clearlooks-look.md#differences) | slightly round corners; in Clearlooks of lists too | square corners | – |
+| [Oxygen](oxygen-look.md#differences) | separators have a line of light below them and vanish towards their ends | one line of the same strength | – |
+
+## Menus and menu bars {#menus}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [NeXTSTEP](nextstep-look.md#differences) | one menu for a program, a column at the edge of the screen | at the top of the window, opening downwards | NewGUI |
+| [NeXTSTEP](nextstep-look.md#differences) | items are raised at rest too | only the selected one has its edge | NewGUI |
+| [COSMIC](cosmic-look.md#differences) | the item under the mouse of the light variant, `#F6F6F6` on `#F5F5F5`, cannot be seen | the gray of the selected item of a drop-down | choice |
+| [elementary](elementary-look.md#differences) | the open title of a menu bar is not marked | the gray of a selected item | – |
+| [Arc](arc-look.md#differences), [Materia](materia-look.md#differences) | text of a menu bar is bluer and paler (Arc), or paler while its menu is closed (Materia) | the color of other text | – |
+| [Ambiance](ambiance-look.md#differences) | a shadow of one row below text and signs in bars and menus | missing | – |
+| [Greybird](greybird-look.md#differences) | the border is black at 20 %, dark at 73 %, over what lies behind the menu | it lies over the menu's own color | – |
+| [Enlightenment](enlightenment-look.md#differences) | the shadow gets wider downwards | it is whole from the top on | – |
+| [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences), [Breeze](breeze-look.md#differences), [Oxygen](oxygen-look.md#differences) | the shadow, in Deepin and UKUI the outline too, could not be or was not measured | the shadow of a window without the focus; in Breeze a usual one of NewGUI | not measured |
+
+## Title bars and windows {#windows}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [Breeze](breeze-look.md#differences), [Deepin](deepin-look.md#differences) | a button for the application's menu, in Breeze also one for all desktops | missing | NewGUI |
+| [UKUI](ukui-look.md#differences), [Enlightenment](enlightenment-look.md#differences) | the application's icon in the title bar | missing; the title begins at the left (UKUI) or stays 15 pixels left of the middle, as with the icon (Enlightenment) | NewGUI |
+| [elementary](elementary-look.md#differences) | no button to minimize | one beside maximize, for windows that can be minimized | choice |
+| [elementary](elementary-look.md#differences) | pressed title buttons do not change | they become paler | – |
+| [Greybird](greybird-look.md#differences) | pressed title buttons of the dark variant are teal | the accent in both variants | choice |
+| [UKUI](ukui-look.md#differences) | pressed title buttons could not be measured | the veil of a pressed button | not measured |
+| [Greybird](greybird-look.md#differences) | the upper row of the symbols is a little darker | one color each | – |
+| [Numix](numix-look.md#differences) | – | minimize is a pixel farther from the others | – |
+| [Arc](arc-look.md#differences) | the title bar of the dark variant is a pixel higher, its buttons two pixels nearer to the edge | as high as the light one's | – |
+| [Motif](motif-look.md#differences) | the title is 17 high, with a smaller, fixed font | 22 high, a line of the font and four pixels | – |
+| [Deepin](deepin-look.md#differences) | the first 19 rows of the content below the title bar are shaded | left out: the content belongs to the application | choice |
+| [Oxygen](oxygen-look.md#differences) | the theme can lay a light gradient over the window's upper part | one color | NewGUI |
+
+## Colors and fonts {#colors}
+
+| Look | Original | The look | Why |
+| --- | --- | --- | --- |
+| [Arc](arc-look.md#differences), [Numix](numix-look.md#differences) | the light variant's green for success, `#73D216` or `#4CAF50`, can hardly be read | a darker green | choice |
+| [Greybird](greybird-look.md#differences) | the dark variant's green for success, `#356904`, can hardly be read | the light variant's | choice |
+| [Oxygen](oxygen-look.md#differences) | links, success and failure can hardly be read in the dark variant | they are lighter | choice |
+| [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) | no color for success | NewGUI's green | no model |
+| [Enlightenment](enlightenment-look.md#differences) | no red for failure | the look's own | no model |
+| [Ambiance](ambiance-look.md#differences) | the close button is always orange | it follows the accent | choice |
+| [Deepin](deepin-look.md#differences) | links keep their blue | they follow the accent | – |
+| [Numix](numix-look.md#differences) | links are `#FC6F5D` | a tone of the accent, a little less orange | – |
+| [Motif](motif-look.md#differences), [NeXTSTEP](nextstep-look.md#differences) | – | links have the text's color | – |
+| [Oxygen](oxygen-look.md#differences) | the glow around the active window keeps its blue | the same: it does not follow another accent | as the theme |
+| [Clearlooks](clearlooks-look.md#differences), [Menta](menta-look.md#differences) | links have the text's color (Clearlooks) or are hard to read on the window's gray (Menta) | the same | as the theme |
+| [Adwaita](adwaita-look.md#differences) | the font size of GNOME's settings | NewGUI's | – |
+| [Yaru](yaru-look.md#differences) | Ubuntu Sans | NewGUI's font, which does not bring that one | NewGUI |
+
+The rows marked "as the theme" are no differences: the pages list them
+because one could take them for some.

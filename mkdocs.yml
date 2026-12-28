@@ -79,6 +79,7 @@ nav:
       - The look Oxygen: oxygen-look.md
       - The look Motif: motif-look.md
       - The look NeXTSTEP: nextstep-look.md
+      - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
       # repository root, where GitHub expects it, and CONVENTION.md beside it.
