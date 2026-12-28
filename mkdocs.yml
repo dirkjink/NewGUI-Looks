@@ -8,7 +8,7 @@
 # hooks and plugins it does not reimplement, without an error. Links that
 # leave docs/ are therefore written as GitHub URLs in the documents.
 site_name: newgui-looks
-site_description: "Looks for NewGUI as libraries and look plugins: Yaru, the look of the Ubuntu desktop, Adwaita, the look of the GNOME desktop, and Breeze, the look of the KDE Plasma desktop"
+site_description: "Looks for NewGUI as libraries and look plugins: Yaru, the look of the Ubuntu desktop, Adwaita, the look of the GNOME desktop, Breeze, the look of the KDE Plasma desktop, and Mint-Y, the look of Linux Mint"
 site_url: https://dirkjink.github.io/NewGUI-Looks/
 repo_url: https://github.com/dirkjink/NewGUI-Looks
 repo_name: dirkjink/NewGUI-Looks
@@ -63,6 +63,7 @@ nav:
       - The Yaru look: yaru-look.md
       - The Adwaita look: adwaita-look.md
       - The Breeze look: breeze-look.md
+      - The Mint-Y look: mint-look.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
       # repository root, where GitHub expects it, and CONVENTION.md beside it.
@@ -82,3 +83,4 @@ nav:
       - "API reference: libyarulook": https://dirkjink.github.io/NewGUI-Looks/api/libyarulook/
       - "API reference: libadwaitalook": https://dirkjink.github.io/NewGUI-Looks/api/libadwaitalook/
       - "API reference: libbreezelook": https://dirkjink.github.io/NewGUI-Looks/api/libbreezelook/
+      - "API reference: libmintlook": https://dirkjink.github.io/NewGUI-Looks/api/libmintlook/
