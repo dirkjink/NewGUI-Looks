@@ -70,6 +70,7 @@ nav:
       - The look Deepin: deepin-look.md
       - The look UKUI: ukui-look.md
       - The look Menta: menta-look.md
+      - The look Enlightenment: enlightenment-look.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
       # repository root, where GitHub expects it, and CONVENTION.md beside it.
@@ -96,3 +97,4 @@ nav:
       - "API reference: libdeepinlook": https://dirkjink.github.io/NewGUI-Looks/api/libdeepinlook/
       - "API reference: libukuilook": https://dirkjink.github.io/NewGUI-Looks/api/libukuilook/
       - "API reference: libmentalook": https://dirkjink.github.io/NewGUI-Looks/api/libmentalook/
+      - "API reference: libenlightenmentlook": https://dirkjink.github.io/NewGUI-Looks/api/libenlightenmentlook/
