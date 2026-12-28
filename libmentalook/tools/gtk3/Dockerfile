@@ -5,7 +5,7 @@
 # GTK 3 with themes of its time and the window manager Marco, as Ubuntu 24.04 has
 # them, to measure the looks made after these themes with run.sh. Which look
 # belongs to which theme: the page of the look, "Measuring again".
-FROM docker.io/library/ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM docker.io/library/ubuntu:24.10@sha256:cdf755952ed117f6126ff4e65810bf93767d4c38f5c7185b50ec1f1078b464cc
 
 # The packages of a fixed day
 ARG SNAPSHOT=20261228T000000Z
