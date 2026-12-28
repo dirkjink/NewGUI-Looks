@@ -232,8 +232,8 @@ TEST(AdwaitaLookTest, DrawsButtonsInTheThemesColors) {
   //   side and in its middle; a button and a default button with the focus.
   // Success criteria: the colors measured in the theme, the same up to the
   //   edge; the corner pixel is the window's; the focus ring is two pixels
-  //   wide, and a gap of one lies between it and the accent of the default
-  //   button.
+  //   wide, inside a button's edge. Around the default button it lies in the
+  //   room the look asks for, with a gap of one to the accent.
   // Why it matters: these are the most frequent control and the states users
   //   tell apart by color alone.
   struct Case {
@@ -293,12 +293,32 @@ TEST(AdwaitaLookTest, DrawsButtonsInTheThemesColors) {
   EXPECT_TRUE(is_near(focused.at(1, 17), rgb(0x75A3D2)));
   EXPECT_TRUE(is_near(focused.at(2, 17), rgb(0xE6E6E7)));
 
+  const auto look = adwaitalook::create_adwaita_look();
+  const text::TextSystem& text = text::TextSystem::get_default();
+  EXPECT_EQ(look->button_focus_insets(text, {}), look::Insets{});
+  const look::Insets room =
+      look->button_focus_insets(text, ControlState::default_button);
+  EXPECT_EQ(room, (look::Insets{.left = 3, .top = 3, .right = 3, .bottom = 3}));
   const test::Image standard =
-      button(false, ControlState::focused | ControlState::default_button);
-  EXPECT_TRUE(is_near(standard.at(0, 17), rgb(0x7FADDC)));
-  EXPECT_TRUE(is_near(standard.at(1, 17), rgb(0x7FADDC)));
-  EXPECT_TRUE(is_near(standard.at(2, 17), rgb(0xFAFAFB)));
-  EXPECT_TRUE(is_near(standard.at(3, 17), rgb(0x3584E4)));
+      drawn(false, 86, 40,
+            [&room](const look::ControlLook& given, look::DrawContext& context,
+                    gfx::Rect& rect) {
+              const gfx::Rect all = rect;
+              const gfx::Color base{};
+              gfx::Rect inside{room.left, room.top, rect.x1 - room.right,
+                               rect.y1 - room.bottom};
+              given.draw_button_frame(context, inside, base, base,
+                                      ControlState::default_button);
+              given.draw_button_background(context, inside, base,
+                                           ControlState::default_button);
+              given.draw_button_focus_ring(
+                  context, all, base,
+                  ControlState::focused | ControlState::default_button);
+            });
+  EXPECT_TRUE(is_near(standard.at(0, 20), rgb(0x7FADDC)));
+  EXPECT_TRUE(is_near(standard.at(1, 20), rgb(0x7FADDC)));
+  EXPECT_TRUE(is_near(standard.at(2, 20), rgb(0xFAFAFB)));
+  EXPECT_TRUE(is_near(standard.at(3, 20), rgb(0x3584E4)));
 }
 
 TEST(AdwaitaLookTest, FlatButtonsShowOnlyUnderTheMouse) {
@@ -530,25 +550,26 @@ TEST(AdwaitaLookTest, MarksTheOpenTitleOfAMenuBar) {
 TEST(AdwaitaLookTest, SpinnerButtonsLieInTheirField) {
   // What is tested: A field of 110 x 34 with the button for counting up in its
   //   end, 32 x 32, at rest, under the mouse and with the focus.
-  // Success criteria: At rest the button shows the field; under the mouse it
-  //   is #F1F1F1 up to the border; with the focus as well, the ring is 2 wide
-  //   on the button as beside it. The sign's area is 16 x 16 in the middle.
+  // Success criteria: At rest the button shows the field, #E6E6E7, behind a
+  //   line of #D4D4D5; under the mouse it is #D9D9DA; with the focus as well,
+  //   the ring is 2 wide on the button as beside it. The sign's area is 16 x
+  //   16 in the middle.
   // Why it matters: The theme has one frame and one focus ring around text
   //   and buttons; the button is drawn over a part of the ring.
   const auto field = [](ControlStateFlags flags, gfx::Rect* sign) {
-    return drawn(false, 110, 34,
-                 [flags, sign](const look::ControlLook& look,
-                               look::DrawContext& context, gfx::Rect& rect) {
-                   look.draw_text_control_border(
-                       context, rect, {},
-                       flags & ~ControlStateFlags(ControlState::hover));
-                   gfx::Rect button{77, 1, 109, 33};
-                   look.draw_spinner_button(context, button, {}, flags,
-                                            look::Border::top |
-                                                look::Border::bottom |
-                                                look::Border::right);
-                   *sign = button;
-                 });
+    return drawn(
+        false, 110, 34,
+        [flags, sign](const look::ControlLook& look, look::DrawContext& context,
+                      gfx::Rect& rect) {
+          look.draw_text_control_border(
+              context, rect, context.palette.get(ColorRole::panel_background),
+              flags & ~ControlStateFlags(ControlState::hover));
+          gfx::Rect button{77, 1, 109, 33};
+          look.draw_spinner_button(
+              context, button, {}, flags,
+              look::Border::top | look::Border::bottom | look::Border::right);
+          *sign = button;
+        });
   };
   gfx::Rect sign{};
 
@@ -559,14 +580,91 @@ TEST(AdwaitaLookTest, SpinnerButtonsLieInTheirField) {
       field(ControlState::focused | ControlState::hover, &sign);
 
   // Then
-  EXPECT_TRUE(is_near(rest.at(90, 5), rgb(0xFFFFFF)));
-  EXPECT_TRUE(is_near(hover.at(90, 1), rgb(0xF1F1F1)));
-  EXPECT_TRUE(is_near(hover.at(90, 0), rgb(0xDDDDDD)));
+  EXPECT_TRUE(is_near(rest.at(90, 5), rgb(0xE6E6E7)));
+  EXPECT_TRUE(is_near(rest.at(77, 17), rgb(0xD4D4D5)));
+  EXPECT_TRUE(is_near(hover.at(90, 5), rgb(0xD9D9DA)));
+  EXPECT_TRUE(is_near(hover.at(40, 5), rgb(0xE6E6E7)));
+  EXPECT_TRUE(is_near(focus.at(40, 1), rgb(0x75A3D2)));
   EXPECT_TRUE(is_near(focus.at(90, 1), focus.at(40, 1)));
-  EXPECT_TRUE(is_near(focus.at(90, 2), rgb(0xF1F1F1)));
-  EXPECT_FALSE(is_near(focus.at(90, 1), rgb(0xFFFFFF)));
+  EXPECT_TRUE(is_near(focus.at(90, 2), rgb(0xD9D9DA)));
   EXPECT_EQ(sign.width(), sign.height());
   EXPECT_LT(sign.width(), 32);
+}
+
+TEST(AdwaitaLookTest, TextFieldsAreATintWithoutABorder) {
+  // What is tested: The frame of a text field of 100 x 34 and the background
+  //   the look names for its text: at rest, with the focus, disabled and
+  //   invalid, light and dark.
+  // Success criteria: The colors measured in the theme, the same at the edge
+  //   as in the background of the text; the focus ring is two pixels wide.
+  // Why it matters: The text view paints its own background over the frame's;
+  //   in another color it would be a box within the field.
+  struct Case {
+    const char* name;
+    ControlStateFlags flags;
+    std::uint32_t light;
+    std::uint32_t dark;
+  };
+  const std::vector<Case> cases{
+      {.name = "rest", .flags = {}, .light = 0xE6E6E7, .dark = 0x38383B},
+      {.name = "disabled",
+       .flags = ControlState::disabled,
+       .light = 0xF0F0F1,
+       .dark = 0x2D2D31},
+      {.name = "invalid",
+       .flags = ControlState::invalid,
+       .light = 0xF4E1E2,
+       .dark = 0x382D30},
+  };
+  const auto look = adwaitalook::create_adwaita_look();
+  const auto field = [](bool dark, ControlStateFlags flags) {
+    return drawn(dark, 100, 34,
+                 [flags](const look::ControlLook& given,
+                         look::DrawContext& context, gfx::Rect& rect) {
+                   given.draw_text_control_border(
+                       context, rect,
+                       context.palette.get(ColorRole::panel_background), flags);
+                 });
+  };
+  for (const bool dark : {false, true}) {
+    const look::Palette palette = adwaitalook::adwaita_palette(dark);
+    for (const Case& check : cases) {
+      SCOPED_TRACE(testing::Message() << check.name << ", dark " << dark);
+      const Rgba8 expected = rgb(dark ? check.dark : check.light);
+      EXPECT_TRUE(is_near(field(dark, check.flags).at(0, 17), expected));
+      const auto background = look->text_control_background(
+          palette, palette.get(ColorRole::panel_background), check.flags);
+      if (!background.has_value()) {
+        FAIL() << "the look names no background";
+      }
+      EXPECT_TRUE(is_near(pixel(*background), expected));
+    }
+  }
+  const test::Image focused = field(false, ControlState::focused);
+  EXPECT_TRUE(is_near(focused.at(1, 17), rgb(0x75A3D2)));
+  EXPECT_TRUE(is_near(focused.at(2, 17), rgb(0xE6E6E7)));
+}
+
+TEST(AdwaitaLookTest, LabelsHaveTheThemesWeightAndFont) {
+  // What is tested: The font roles of the labels of buttons, columns and
+  //   groups, the color of column titles, and whether the look asks for the
+  //   desktop's font.
+  // Success criteria: Buttons and columns are bold, groups are not; the titles
+  //   are gray, #AEAEAF and #777779 as in the theme; the look wants the
+  //   desktop's font.
+  // Why it matters: Weight and gray are how the theme tells labels from
+  //   content; without the font of its settings a program stands out in GNOME.
+  const auto look = adwaitalook::create_adwaita_look();
+  EXPECT_EQ(look->button_font_role(), text::FontRole::bold);
+  EXPECT_EQ(look->column_title_font_role(), text::FontRole::bold);
+  EXPECT_EQ(look->group_label_font_role(), text::FontRole::plain);
+  EXPECT_TRUE(is_near(
+      pixel(look->column_title_text_color(adwaitalook::adwaita_palette(false))),
+      rgb(0xAEAEAF)));
+  EXPECT_TRUE(is_near(
+      pixel(look->column_title_text_color(adwaitalook::adwaita_palette(true))),
+      rgb(0x777779)));
+  EXPECT_TRUE(look->info().system_fonts);
 }
 
 TEST(AdwaitaLookTest, SelectsRowsByTheKindOfList) {

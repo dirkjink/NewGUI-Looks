@@ -69,13 +69,18 @@ struct Ink {
   }
 
   /// \param palette The palette drawn with.
+  /// \return The translucent color, for what lies over an unknown one.
+  [[nodiscard]] ngui::gfx::Color translucent(
+      const ngui::look::Palette& palette) const {
+    return palette.get(ngui::look::ColorRole::panel_text).with_alpha(amount);
+  }
+
+  /// \param palette The palette drawn with.
   /// \param below The role of the color below.
   /// \return The opaque color on that background.
   [[nodiscard]] ngui::gfx::Color on(const ngui::look::Palette& palette,
                                     ngui::look::ColorRole below) const {
-    return over(
-        palette.get(ngui::look::ColorRole::panel_text).with_alpha(amount),
-        palette.get(below));
+    return over(translucent(palette), palette.get(below));
   }
 };
 

@@ -5,6 +5,11 @@ of its applications, light and dark. Its ID is `adwaita`, its display name
 "Adwaita". It needs only the core drawing profile (conformance level C1), so it
 runs on every backend of NewGUI.
 
+![NewGUI's gallery in the look Adwaita: a file browser with a menu bar, a sidebar, a table and a page of controls](images/gallery-adwaita-light.png)
+
+The picture shows NewGUI's own font: pictures of the gallery are drawn without a
+desktop, so there is no [font of its settings](#fonts) to take.
+
 The values below were measured in Fedora 43 with GTK 4.20.4 and libadwaita
 1.8.8, from the computed style of GTK 4 widgets and from their rendered pixels.
 The code is written from these numbers. It contains no style sheet, image or
@@ -25,6 +30,9 @@ below. The look computes them from the palette in the same way:
 | Button: at rest, under the mouse, pressed or on, on and under the mouse | 10 %, 15 %, 30 %, 35 % |
 | Flat button: under the mouse, pressed, on, on and under the mouse | 7 %, 16 %, 10 %, 13 % |
 | Check box, radio button and switch that are off: at rest, under the mouse, pressed | 15 %, 20 %, 25 % |
+| Text field and spinner: at rest and under the mouse, disabled | 10 %, 5 % |
+| Button of a spinner, over the field: line beside it, under the mouse, pressed | 10 %, 7 %, 16 % |
+| Title of a column | 40 % |
 | Border, separator, trough of sliders and progress bars | 15 % |
 | Selected row of a sidebar, open title of a menu bar | 10 % |
 | Row under the mouse: list, sidebar | 4 %, 7 % |
@@ -37,10 +45,11 @@ What is disabled has half its opacity.
 | Part | Light | Dark |
 | --- | --- | --- |
 | Window, text | `#FAFAFB`, `#323236` | `#222226`, `#FFFFFF` |
-| Lists and text fields, text | `#FFFFFF`, `#333337` | `#1D1D20`, `#FFFFFF` |
+| Lists and documents, text | `#FFFFFF`, `#333337` | `#1D1D20`, `#FFFFFF` |
 | Menu, selected item | `#FFFFFF`, `#EBEBEB` | `#36363A`, `#4A4A4D` |
 | Title bar active, inactive | `#FFFFFF`, `#FAFAFB` | `#2E2E32`, `#222226` |
 | Tool tip | `#323236` | `#07070C` |
+| Text field with an error | `#F4E1E2` | `#382D30` |
 | Error, success | `#C30000`, `#007C3D` | `#FF938C`, `#78E9AB` |
 
 The accent is GNOME's blue `#3584E4`, or any color the application or the
@@ -61,7 +70,7 @@ the font in use, rounded to whole pixels; lines, radii and bars do not.
 | Part | Size |
 | --- | --- |
 | Button, drop-down, text field | 34 high, radius 9, no border |
-| Focus ring | 2 wide, inside the control's edge; around marks, switches and default buttons with a gap of 1 |
+| Focus ring | 2 wide, inside the control's edge; around marks and switches with a gap of 1, around the default button outside it with a gap of 1 |
 | Check box, radio button | 20, ring 2; the check box has radius 6 |
 | Switch | 46 x 26, knob 3 from the edge |
 | Slider | bar 4, thumb 20 |
@@ -72,22 +81,33 @@ the font in use, rounded to whole pixels; lines, radii and bars do not.
 | Scroll bar | thumb 8; over the content 3 until the mouse is on it |
 | Window, title bar | radius 15 at every corner; 47 high, buttons 24 wide, 37 apart: minimize, maximize, close |
 
+## Fonts {#fonts}
+
+The look shows the interface font and the fixed-width font of GNOME's settings,
+as the theme does: Adwaita Sans in a GNOME left as it is, Ubuntu Sans in
+Ubuntu. NewGUI asks the desktop for them and takes the family, not the size.
+Where the desktop names no font, or one that is not installed, NewGUI's Noto
+Sans stays.
+
+A program switches this with `Application::set_system_fonts()`, the user with an
+environment variable:
+
+| `NGUI_SYSTEM_FONTS` | Fonts |
+| --- | --- |
+| `look` (default) | as the look wants it: the desktop's with Adwaita |
+| `off` | NewGUI's in every look |
+| `on` | the desktop's in every look, also in Yaru |
+
+Labels of buttons and titles of columns are bold, those of groups are not.
+
 ## Differences from the theme {#differences}
 
-- **Text fields** are white (dark: `#1D1D20`) with a border. The theme's are gray
-  without one, but NewGUI's text views paint their own background in the color
-  of documents: a gray field would have a white box in it.
-- **Focused default button.** The theme draws its ring outside the button, where
-  a look cannot draw. Here the ring has the button's outline and the blue
-  surface lies 3 pixels inside it.
 - **Scroll bar** 16 wide instead of 24: NewGUI takes the width from the content of
   lists with columns.
-- **Label weight.** The theme's button labels and column titles are bold; NewGUI
-  draws them in the regular weight. The group label is bold, as in every look
-  of NewGUI; the theme has it in the regular weight.
-- **Column titles** have the usual text color; the theme's are gray.
-- **Font and animations.** The look keeps NewGUI's font, not Adwaita Sans, and
-  changes of state are immediate, as in every look.
+- **Room for the ring of the default button.** The button leaves the 3 pixels free
+  on every side also without the focus, so that nothing moves when it gets it.
+- **Font size** is NewGUI's, not that of GNOME's settings.
+- **Animations.** Changes of state are immediate, as in every look.
 
 ## Measuring again {#measuring}
 

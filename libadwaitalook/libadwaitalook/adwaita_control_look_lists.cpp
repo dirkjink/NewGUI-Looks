@@ -297,6 +297,16 @@ void AdwaitaControlLook::draw_sort_indicator(DrawContext& context,
 
 bool AdwaitaControlLook::bold_sorted_column_title() const { return true; }
 
+text::FontRole AdwaitaControlLook::column_title_font_role() const {
+  return text::FontRole::bold;
+}
+
+gfx::Color AdwaitaControlLook::column_title_text_color(
+    const Palette& palette) const {
+  constexpr Ink title_text{0.4F};
+  return title_text.on(palette, ColorRole::list_background);
+}
+
 bool AdwaitaControlLook::column_row_dividers() const { return false; }
 
 }  // namespace adwaitalook::details

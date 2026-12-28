@@ -271,6 +271,20 @@ class AdwaitaControlLook final : public ControlLook {
                            const gfx::Color& base, ControlStateFlags flags,
                            BorderFlags borders) const override;
 
+  [[nodiscard]] std::optional<gfx::Color> text_control_background(
+      const Palette& palette, const gfx::Color& panel,
+      ControlStateFlags flags) const override;
+  [[nodiscard]] text::FontRole button_font_role() const override;
+  [[nodiscard]] text::FontRole group_label_font_role() const override;
+  [[nodiscard]] text::FontRole column_title_font_role() const override;
+  [[nodiscard]] gfx::Color column_title_text_color(
+      const Palette& palette) const override;
+  [[nodiscard]] Insets button_focus_insets(
+      const text::TextSystem& text, ControlStateFlags flags) const override;
+  void draw_button_focus_ring(DrawContext& context, const gfx::Rect& rect,
+                              const gfx::Color& base,
+                              ControlStateFlags flags) const override;
+
  private:
   void do_draw_button_frame(DrawContext& context, gfx::Rect& rect,
                             const std::optional<gfx::Radii>& radii,

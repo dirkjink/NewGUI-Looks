@@ -105,6 +105,7 @@ constexpr Shadow knob_shadow{
     .drop = 2, .blur = 4, .spread = 0, .opacity = 0.2F};
 
 // --- Text fields ---
+constexpr Ink field_fill{0.10F};
 constexpr float text_side_inset = 9;
 // what widgets::TextView keeps above and below its line
 constexpr float text_view_inset = 1;
@@ -114,6 +115,20 @@ float text_view_height(const text::TextSystem& system) {
   const text::FontHeight height = system.height(text::FontRole::plain);
   return std::ceil(height.ascent + height.descent + height.leading + 1) +
          (2 * text_view_inset);
+}
+
+// The surface of a text field on \a panel in a state. The theme's fields have
+// no border, only this tint.
+gfx::Color field_color(const Palette& palette, const gfx::Color& panel,
+                       ControlStateFlags flags) {
+  if (flags.has(ControlState::disabled)) {
+    return over(disabled_fill.translucent(palette), panel);
+  }
+  if (flags.has(ControlState::invalid)) {
+    return over(palette.get(ColorRole::failure).with_alpha(field_fill.amount),
+                panel);
+  }
+  return over(field_fill.translucent(palette), panel);
 }
 
 bool is_pressed(ControlStateFlags flags) {
@@ -190,14 +205,6 @@ bool shows_focus(ControlStateFlags flags) {
 // Takes the focus from a state.
 constexpr ControlStateFlags unfocused{ControlState::focused};
 
-// Whether a button is filled with the accent, on which the focus ring needs a
-// gap to be seen. The theme draws that ring outside the button, where a look
-// cannot draw: here the surface makes room for it.
-bool has_focus_gap(ControlStateFlags flags) {
-  return shows_focus(flags) && flags.has(ControlState::default_button) &&
-         !flags.has(ControlState::flat);
-}
-
 // The radii of a button: the theme's, or the ones the caller asks for; square
 // where a side not in \a borders joins another button.
 gfx::Radii button_radii(const std::optional<gfx::Radii>& radii,
@@ -240,7 +247,7 @@ void draw_frame(DrawContext& context, gfx::Rect& rect, const gfx::Radii& radii,
                 ControlStateFlags flags, BorderFlags borders) {
   const gfx::RRect outer{.rect = rect, .radii = radii};
   const auto color = button_color(context.palette, flags);
-  if (color.has_value() && has_area(rect) && !has_focus_gap(flags)) {
+  if (color.has_value() && has_area(rect)) {
     // all of it: a ring would leave a seam where it meets the surface
     context.canvas.fill_rrect(outer, {.color = *color});
   }
@@ -259,18 +266,15 @@ void draw_surface(DrawContext& context, const gfx::Rect& rect,
   if (!has_area(rect)) {
     return;
   }
-  const float inset =
-      has_focus_gap(flags) ? focus_width - line_width + focus_gap : 0;
-  const gfx::RRect surface{.rect = inset_sides(rect, inset, borders),
-                           .radii = inner_radii(radii, line_width + inset)};
+  const gfx::RRect surface{.rect = rect,
+                           .radii = inner_radii(radii, line_width)};
   const auto color = button_color(context.palette, flags);
-  if (color.has_value() && has_area(surface.rect)) {
+  if (color.has_value()) {
     context.canvas.fill_rrect(surface, {.color = *color});
   }
   if (shows_focus(flags)) {
-    fill_border(
-        context.canvas, {.rect = rect, .radii = inner_radii(radii, line_width)},
-        focus_width - line_width, borders, focus_color(context.palette));
+    fill_border(context.canvas, surface, focus_width - line_width, borders,
+                focus_color(context.palette));
   }
 }
 
@@ -353,13 +357,16 @@ AdwaitaControlLook::AdwaitaControlLook()
     : base_(ngui::look::create_flat_look()) {}
 
 LookInfo AdwaitaControlLook::info() const {
-  // The fonts stay NewGUI's: the desktop's Adwaita Sans is not among those
-  // NewGUI brings.
+  // The theme shows the font of GNOME's settings, Adwaita Sans unless the user
+  // chose another one. Where the desktop names none, the fonts are NewGUI's:
+  // it brings no Adwaita Sans.
   return {.id = adwaita_look_id,
           .display_name = "Adwaita",
           .version = 1,
           .required = ngui::look::ConformanceLevel::c1,
-          .extended_caps = {}};
+          .extended_caps = {},
+          .fonts = {},
+          .system_fonts = true};
 }
 
 std::unique_ptr<WindowDecorator> AdwaitaControlLook::create_window_decorator(
@@ -542,6 +549,23 @@ Insets AdwaitaControlLook::mark_focus_insets(
           .bottom = room};
 }
 
+Insets AdwaitaControlLook::button_focus_insets(const text::TextSystem& /*text*/,
+                                               ControlStateFlags flags) const {
+  // The ring lies inside a button's edge, except where it would not be seen on
+  // the accent.
+  const float room =
+      flags.has(ControlState::default_button) ? focus_gap + focus_width : 0;
+  return {.left = room, .top = room, .right = room, .bottom = room};
+}
+
+text::FontRole AdwaitaControlLook::button_font_role() const {
+  return text::FontRole::bold;
+}
+
+text::FontRole AdwaitaControlLook::group_label_font_role() const {
+  return text::FontRole::plain;
+}
+
 std::optional<gfx::Color> AdwaitaControlLook::group_background(
     const Palette& palette) const {
   // The window's color, so that nothing is filled to see. With it
@@ -585,6 +609,20 @@ void AdwaitaControlLook::do_draw_button_frame(
     const gfx::Color& /*background*/, ControlStateFlags flags,
     BorderFlags borders) const {
   draw_frame(context, rect, button_radii(radii, borders), flags, borders);
+}
+
+void AdwaitaControlLook::draw_button_focus_ring(DrawContext& context,
+                                                const gfx::Rect& rect,
+                                                const gfx::Color& /*base*/,
+                                                ControlStateFlags flags) const {
+  if (!shows_focus(flags)) {
+    return;
+  }
+  fill_border(
+      context.canvas,
+      {.rect = rect,
+       .radii = gfx::Radii::uniform(control_radius + focus_gap + focus_width)},
+      focus_width, ngui::look::all_borders, focus_color(context.palette));
 }
 
 void AdwaitaControlLook::do_draw_button_background(
@@ -690,9 +728,15 @@ void AdwaitaControlLook::draw_radio_button(DrawContext& context,
 
 // --- Text fields ---
 
+std::optional<gfx::Color> AdwaitaControlLook::text_control_background(
+    const Palette& palette, const gfx::Color& panel,
+    ControlStateFlags flags) const {
+  return field_color(palette, panel, flags);
+}
+
 void AdwaitaControlLook::draw_text_control_border(DrawContext& context,
                                                   gfx::Rect& rect,
-                                                  const gfx::Color& /*base*/,
+                                                  const gfx::Color& base,
                                                   ControlStateFlags flags,
                                                   BorderFlags borders) const {
   const gfx::Rect inner = inset_sides(rect, line_width, borders);
@@ -701,20 +745,13 @@ void AdwaitaControlLook::draw_text_control_border(DrawContext& context,
     return;
   }
   const Palette& palette = context.palette;
-  const gfx::Radii radii = button_radii(std::nullopt, borders);
-  const bool disabled = flags.has(ControlState::disabled);
-  context.canvas.fill_rrect(
-      {.rect = inner, .radii = inner_radii(radii, line_width)},
-      {.color = disabled ? disabled_fill.for_palette(palette)
-                         : palette.get(ColorRole::document_background)});
-  const gfx::RRect outer{.rect = rect, .radii = radii};
-  const bool invalid = flags.has(ControlState::invalid) && !disabled;
-  fill_border(context.canvas, outer, line_width, borders,
-              invalid ? palette.get(ColorRole::failure)
-                      : border_shade.for_palette(palette));
+  const gfx::RRect outer{.rect = rect,
+                         .radii = button_radii(std::nullopt, borders)};
+  context.canvas.fill_rrect(outer,
+                            {.color = field_color(palette, base, flags)});
   if (shows_focus(flags)) {
     fill_border(context.canvas, outer, focus_width, borders,
-                invalid
+                flags.has(ControlState::invalid)
                     ? palette.get(ColorRole::failure).with_alpha(focus_opacity)
                     : focus_color(palette));
   }
@@ -731,7 +768,7 @@ void AdwaitaControlLook::draw_spinner_button(DrawContext& context,
   }
   const Palette& palette = context.palette;
   gfx::Canvas& canvas = context.canvas;
-  // The button lies inside the field's border, in the round of its corners,
+  // The button lies in the round of the field's corners, one pixel inside it,
   // and leaves out the field's focus ring, which shows through its view.
   const float ring = shows_focus(flags) ? focus_width - line_width : 0;
   const gfx::Rect area = inset_sides(rect, ring, borders);
@@ -745,31 +782,26 @@ void AdwaitaControlLook::draw_spinner_button(DrawContext& context,
   if (!flags.has(ControlState::disabled)) {
     if (is_pressed(flags)) {
       canvas.fill_rrect(surface,
-                        {.color = spinner_pressed.on(
-                             palette, ColorRole::document_background)});
+                        {.color = spinner_pressed.translucent(palette)});
     } else if (flags.has(ControlState::hover)) {
-      canvas.fill_rrect(
-          surface,
-          {.color = spinner_hover.on(palette, ColorRole::document_background)});
+      canvas.fill_rrect(surface, {.color = spinner_hover.translucent(palette)});
     }
   }
   canvas.fill_rect(
       {area.x0, area.y0, std::min(area.x0 + line_width, area.x1), area.y1},
-      {.color = spinner_line.on(palette, ColorRole::document_background)});
+      {.color = spinner_line.translucent(palette)});
   rect = square_in(rect, std::min({scaled(spinner_sign, context.text),
                                    rect.width(), rect.height()}));
 }
 
 std::optional<gfx::Color> AdwaitaControlLook::text_selection_background(
     const Palette& palette, ControlStateFlags flags) const {
-  // over the field's background, on which NewGUI draws the text
+  // translucent, as text fields and documents have different backgrounds
   constexpr float focused_opacity = 0.28F;
   constexpr Ink unfocused{0.10F};
-  if (!flags.has(ControlState::focused)) {
-    return unfocused.on(palette, ColorRole::document_background);
-  }
-  return over(accent_of(palette).with_alpha(focused_opacity),
-              palette.get(ColorRole::document_background));
+  return flags.has(ControlState::focused)
+             ? accent_of(palette).with_alpha(focused_opacity)
+             : unfocused.translucent(palette);
 }
 
 // --- Sliders ---
