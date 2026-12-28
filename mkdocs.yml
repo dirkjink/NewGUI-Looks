@@ -87,6 +87,7 @@ nav:
       - The look OPEN LOOK: open-look-look.md
       - The look RISC OS: risc-os-look.md
       - The look Workbench: workbench-look.md
+      - The look GEM: gem-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -131,3 +132,4 @@ nav:
       - "API reference: libopenlooklook": https://dirkjink.github.io/NewGUI-Looks/api/libopenlooklook/
       - "API reference: libriscoslook": https://dirkjink.github.io/NewGUI-Looks/api/libriscoslook/
       - "API reference: libworkbenchlook": https://dirkjink.github.io/NewGUI-Looks/api/libworkbenchlook/
+      - "API reference: libgemlook": https://dirkjink.github.io/NewGUI-Looks/api/libgemlook/

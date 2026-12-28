@@ -332,3 +332,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look GEM is measured in
+  # (libgemlook/tools/measure/Dockerfile): the digest of its base image. The day
+  # of the packages and the version of EmuTOS are changed by hand
+  # (docs/gem-look.md).
+  - package-ecosystem: docker
+    directory: /libgemlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
