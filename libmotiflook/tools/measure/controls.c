@@ -20,14 +20,15 @@
 #include <Xm/List.h>
 #include <Xm/PushB.h>
 #include <Xm/RowColumn.h>
+#include <Xm/SSpinB.h>
 #include <Xm/Scale.h>
 #include <Xm/ScrollBar.h>
 #include <Xm/Separator.h>
-#include <Xm/SSpinB.h>
 #include <Xm/TabStack.h>
 #include <Xm/TextF.h>
 #include <Xm/ToggleB.h>
 #include <Xm/Xm.h>
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -60,7 +61,9 @@ static void report(XtPointer data, XtIntervalId* timer) {
     Position y = 0;
     Dimension width = 0;
     Dimension height = 0;
-    if (!XtIsManaged(shown[i].widget)) continue;
+    if (!XtIsManaged(shown[i].widget)) {
+      continue;
+    }
     XtVaGetValues(shown[i].widget, XmNwidth, &width, XmNheight, &height, NULL);
     XtTranslateCoords(shown[i].widget, 0, 0, &x, &y);
     printf("%s %d %d %d %d\n", shown[i].name, x, y, width, height);
@@ -111,10 +114,10 @@ static void column(Widget box, int left, Boolean on) {
                         XmNvalue, "HI", XmNcolumns, 10, NULL),
        on);
   XmString items[3] = {text("HI"), text("HI"), text("HI")};
-  Widget list = XtVaCreateWidget(
-      "list", xmListWidgetClass, box, AT(10, 200), XmNitems, items,
-      XmNitemCount, 3, XmNvisibleItemCount, 4, XmNwidth, 100, XmNlistSizePolicy,
-      XmCONSTANT, NULL);
+  Widget list =
+      XtVaCreateWidget("list", xmListWidgetClass, box, AT(10, 200), XmNitems,
+                       items, XmNitemCount, 3, XmNvisibleItemCount, 4, XmNwidth,
+                       100, XmNlistSizePolicy, XmCONSTANT, NULL);
   keep("list", list, on);
   XmListSelectPos(list, 2, False);
   keep("combo",
@@ -148,8 +151,9 @@ static void column(Widget box, int left, Boolean on) {
                         XmNscaleWidth, 160, XmNslidingMode, XmTHERMOMETER,
                         XmNeditable, False, NULL),
        on);
-  Widget frame = XtVaCreateWidget("frame", xmFrameWidgetClass, box, AT(190, 310),
-                                  XmNwidth, 100, XmNheight, 60, NULL);
+  Widget frame =
+      XtVaCreateWidget("frame", xmFrameWidgetClass, box, AT(190, 310), XmNwidth,
+                       100, XmNheight, 60, NULL);
   XtVaCreateManagedWidget("title", xmLabelWidgetClass, frame, XmNlabelString,
                           text("HI"), XmNframeChildType, XmFRAME_TITLE_CHILD,
                           NULL);
@@ -161,9 +165,9 @@ static void column(Widget box, int left, Boolean on) {
   for (int i = 0; i < 4; i++) {
     char name[16];
     snprintf(name, sizeof name, "frame-%d", i);
-    frame = XtVaCreateWidget(name, xmFrameWidgetClass, box, AT(190 + 28 * i, 385),
-                             XmNwidth, 24, XmNheight, 24, XmNshadowType,
-                             shadows[i], NULL);
+    frame = XtVaCreateWidget(name, xmFrameWidgetClass, box,
+                             AT(190 + 28 * i, 385), XmNwidth, 24, XmNheight, 24,
+                             XmNshadowType, shadows[i], NULL);
     XtVaCreateManagedWidget("inside", xmLabelWidgetClass, frame, XmNlabelString,
                             text(" "), NULL);
     keep(name, frame, on);
@@ -172,9 +176,9 @@ static void column(Widget box, int left, Boolean on) {
        XtVaCreateWidget("line", xmSeparatorWidgetClass, box, AT(190, 420),
                         XmNwidth, 100, NULL),
        on);
-  Widget tabs = XtVaCreateWidget("tabs", xmTabStackWidgetClass, box,
-                                 AT(10, 440), XmNwidth, 260, XmNheight, 100,
-                                 NULL);
+  Widget tabs =
+      XtVaCreateWidget("tabs", xmTabStackWidgetClass, box, AT(10, 440),
+                       XmNwidth, 260, XmNheight, 100, NULL);
   for (int i = 0; i < 3; i++) {
     XtVaCreateManagedWidget("page", xmBulletinBoardWidgetClass, tabs,
                             XmNtabLabelString, text("HI HI"), NULL);
@@ -203,12 +207,12 @@ static void menu(Widget box) {
   }
   keep("item-line",
        XtVaCreateWidget("line", xmSeparatorWidgetClass, pane, NULL), True);
-  keep("item-check",
-       XtVaCreateWidget("check", xmToggleButtonWidgetClass, pane,
-                        XmNlabelString, text("HI HI HI"), XmNset, True,
-                        XmNindicatorOn, XmINDICATOR_CHECK_BOX,
-                        XmNvisibleWhenOff, True, NULL),
-       True);
+  keep(
+      "item-check",
+      XtVaCreateWidget("check", xmToggleButtonWidgetClass, pane, XmNlabelString,
+                       text("HI HI HI"), XmNset, True, XmNindicatorOn,
+                       XmINDICATOR_CHECK_BOX, XmNvisibleWhenOff, True, NULL),
+      True);
   Widget sub = XmCreatePulldownMenu(pane, "sub", NULL, 0);
   XtVaCreateManagedWidget("sub", xmPushButtonWidgetClass, sub, NULL);
   keep("item-sub",
@@ -240,8 +244,8 @@ static void menu(Widget box) {
 int main(int argc, char** argv) {
   XtAppContext app;
   const char* what = argc > 1 ? argv[1] : "controls";
-  Widget top = XtVaAppInitialize(&app, "Measure", NULL, 0, &argc, argv, NULL,
-                                 NULL);
+  Widget top =
+      XtVaAppInitialize(&app, "Measure", NULL, 0, &argc, argv, NULL, NULL);
   const int small = strcmp(what, "small") == 0;
   XtVaSetValues(top, XmNoverrideRedirect, !small, XmNx, 0, XmNy, 0, XmNtitle,
                 "HI", XmNallowShellResize, False, NULL);
