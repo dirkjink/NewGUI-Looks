@@ -184,3 +184,16 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look Motif is measured in
+  # (libmotiflook/tools/measure/Dockerfile): the digest of its base
+  # image. The version of Motif is that of the day in the Dockerfile,
+  # which is changed by hand (docs/motif-look.md).
+  - package-ecosystem: docker
+    directory: /libmotiflook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major

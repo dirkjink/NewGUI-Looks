@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libmotiflook API reference
+///
+/// libmotiflook is Motif in the colors of CDE, the Common Desktop Environment,
+/// for NewGUI: controls, colors and window frame. An application
+/// registers it with motiflook::register_motif_look() and chooses it by its ID,
+/// motiflook::motif_look_id, or loads the plugin ngui-look-motif.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libmotiflook/motif_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libmotiflook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE motiflook::motiflook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace motiflook
+/// \brief The look Motif for NewGUI.

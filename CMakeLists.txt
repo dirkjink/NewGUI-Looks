@@ -36,6 +36,7 @@ set(LIBNUMIXLOOK_BUILD_TESTS ON)
 set(LIBAMBIANCELOOK_BUILD_TESTS ON)
 set(LIBCLEARLOOKSLOOK_BUILD_TESTS ON)
 set(LIBOXYGENLOOK_BUILD_TESTS ON)
+set(LIBMOTIFLOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -95,4 +96,5 @@ add_subdirectory(libnumixlook)
 add_subdirectory(libambiancelook)
 add_subdirectory(libclearlookslook)
 add_subdirectory(liboxygenlook)
+add_subdirectory(libmotiflook)
 add_subdirectory(libmentalook)
