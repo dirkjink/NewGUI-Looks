@@ -22,12 +22,12 @@ several looks at once.
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
 | A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences) |
-| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
 | The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2) |
-| The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant) |
-| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences); see [text fields](#text-fields) |
+| The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant) |
+| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences); see [text fields](#text-fields) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
 | A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences) |
 
@@ -52,6 +52,9 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Motif](motif-look.md#differences) | what is disabled is drawn with every other pixel | the mean of the two colors; text in the dark shade without the light one beside it | – |
 | [elementary](elementary-look.md#differences) | text of a button with the focus has a tone of the accent | it keeps its color | – |
 | [elementary](elementary-look.md#differences) | a faint line of light or dark below controls and symbols of the title bar | missing | NewGUI |
+| [Athena](athena-look.md#differences) | no default button | a second line inside its border | no model |
+| [Athena](athena-look.md#differences) | no flat buttons | they show their border only under the mouse | no model |
+| [Athena](athena-look.md#differences) | what is disabled is drawn with every other pixel | the mean of the two colors | – |
 
 ## Text fields {#text-fields}
 
@@ -72,6 +75,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Materia](materia-look.md#differences) | selected text is white on the full accent | 24 % of the accent below it | NewGUI |
 | [Motif](motif-look.md#differences) | selected text exchanges the colors of field and text | it lies on the dark shade of the field | NewGUI |
 | [COSMIC](cosmic-look.md#differences) | – | selected text has a pale tone of the accent behind it | – |
+| [Athena](athena-look.md#differences) | an invalid field is not marked | a red border | no model |
+| [Athena](athena-look.md#differences) | selected text exchanges black and white | it lies on a light gray | NewGUI |
 
 ## Spinners {#spinners}
 
@@ -87,6 +92,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [NeXTSTEP](nextstep-look.md#differences) | – | buttons beside each other, with NewGUI's signs | – |
 | [elementary](elementary-look.md#differences) | 26 high | as high as a text field | – |
 | [Arc](arc-look.md#differences), [Greybird](greybird-look.md#differences) | in Greybird, a pressed button looks like one at rest | tinted with the accent (Arc); darker, in the dark variant paler (Greybird) | choice |
+| [Athena](athena-look.md#differences) | no spinners | buttons inside the field with NewGUI's signs; light gray when pressed, not black | no model |
 
 ## Drop-downs {#drop-downs}
 
@@ -98,6 +104,7 @@ The color and the place of the text are [shared limits](#shared).
 | [COSMIC](cosmic-look.md#differences) | an icon of COSMIC | a triangle | – |
 | [Deepin](deepin-look.md#differences) | the arrow stays black in the dark variant and can hardly be seen | it has the text's color | choice |
 | [Enlightenment](enlightenment-look.md#differences) | disabled text is nearly white on gray | it can be read | choice |
+| [Athena](athena-look.md#differences) | they look like buttons and turn black when pressed | a triangle tells them from buttons; they stay white when pressed | NewGUI |
 
 ## Check boxes, radio buttons and switches {#toggles}
 
@@ -118,6 +125,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Breeze](breeze-look.md#differences), [Oxygen](oxygen-look.md#differences), [Motif](motif-look.md#differences), [NeXTSTEP](nextstep-look.md#differences) | no switches | made of the slider's parts (Breeze, Oxygen) or like a short slider, in the accent (Motif) or dark (NeXTSTEP) when on | no model |
 | [Enlightenment](enlightenment-look.md#differences) | "ON" and "OFF" are translated | they are English | – |
 | [Numix](numix-look.md#differences) | the disabled switch of the dark variant is the light one, brighter than one that can be used | it is dark | choice |
+| [Athena](athena-look.md#differences) | the label itself is the toggle and turns black | a small box or disc beside it does | – |
+| [Athena](athena-look.md#differences) | no mixed check boxes and no switches | a gray filling; a box with the thumb of a scroll bar | no model |
 
 ## Sliders and progress bars {#sliders}
 
@@ -132,6 +141,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Enlightenment](enlightenment-look.md#differences) | brackets around the whole slider show the focus | the knob has the accent | – |
 | [Menta](menta-look.md#differences) | the progress bar has stripes | it has none | – |
 | [Oxygen](oxygen-look.md#differences) | the progress bar glows around its middle | a gradient from top to bottom | – |
+| [Athena](athena-look.md#differences) | no sliders and no progress bars | made of the parts of a scroll bar | no model |
 
 ## Focus in general {#focus}
 
@@ -139,6 +149,7 @@ The color and the place of the text are [shared limits](#shared).
 | --- | --- | --- | --- |
 | [UKUI](ukui-look.md#differences) | only text fields show it | buttons, drop-downs, check boxes, radio buttons, switches, sliders and lists show it too | choice |
 | [COSMIC](cosmic-look.md#differences) | not every control shows it | check boxes, radio buttons, switches, thumbs and drop-downs have the line too, so that one can work without a mouse | choice |
+| [Athena](athena-look.md#differences) | only the cursor of a text field shows it | the wide border Athena has under the mouse | – |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -162,6 +173,10 @@ The color and the place of the text are [shared limits](#shared).
 | [Ambiance](ambiance-look.md#differences) | scroll bars lie on the content and hide when the mouse rests | they lie beside it, on the window's color | – |
 | [NeXTSTEP](nextstep-look.md#differences) | scroll bars at the left, both buttons at one end | at the right, a button at each end | NewGUI |
 | [Oxygen](oxygen-look.md#differences) | two buttons at the lower end of a scroll bar, one at the upper | one at each end | – |
+| [Athena](athena-look.md#differences) | – | a list with the focus has a line in the accent in place of its border | NewGUI |
+| [Athena](athena-look.md#differences) | the thumb of a scroll bar is drawn with every other pixel and fills the bar when there is nothing to scroll; the bar is 16 wide | one gray, no thumb then, 15 wide | – |
+| [Athena](athena-look.md#differences) | no titles of columns | cells with a border, light gray when pressed | no model |
+| [Athena](athena-look.md#differences) | – | bars in a column have a paler gray, so that the text over them can be read | choice |
 
 ## Tabs {#tabs}
 
@@ -171,6 +186,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Materia](materia-look.md#differences) | the selected title has the accent, the others are paler | all have the usual text color | NewGUI |
 | [Enlightenment](enlightenment-look.md#differences) | tabs are the items of the theme's tool bar | 4 pixels higher, so that the line is clear of the title; the selected title keeps the usual text color | choice |
 | [NeXTSTEP](nextstep-look.md#differences) | 17 high, upper corners rounded | 24 high, since the text lies lower; corners not rounded | NewGUI |
+| [Athena](athena-look.md#differences) | no tabs | boxes with a border, the selected one open to its page | no model |
 
 ## Groups and separators {#groups}
 
@@ -215,6 +231,10 @@ The color and the place of the text are [shared limits](#shared).
 | [Motif](motif-look.md#differences) | the title is 17 high, with a smaller, fixed font | 22 high, a line of the font and four pixels | – |
 | [Deepin](deepin-look.md#differences) | the first 19 rows of the content below the title bar are shaded | left out: the content belongs to the application | choice |
 | [Oxygen](oxygen-look.md#differences) | the theme can lay a light gradient over the window's upper part | one color | NewGUI |
+| [Athena](athena-look.md#differences) | no buttons to close and to maximize unless the user adds them | both, beside the one that resizes | – |
+| [Athena](athena-look.md#differences) | the title is 19 high, its buttons 13; pressed ones were not measured | 22 and 16, for a line of the font; pressed ones are filled | – |
+| [Athena](athena-look.md#differences) | the pattern of the active window's title and the inactive window's frame have every other pixel | the mean of the two colors | – |
+| [Athena](athena-look.md#differences) | a button and a menu resize the window, not its edges | the edges and corners do too | – |
 
 ## Colors and fonts {#colors}
 
@@ -228,7 +248,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Ambiance](ambiance-look.md#differences) | the close button is always orange | it follows the accent | choice |
 | [Deepin](deepin-look.md#differences) | links keep their blue | they follow the accent | – |
 | [Numix](numix-look.md#differences) | links are `#FC6F5D` | a tone of the accent, a little less orange | – |
-| [Motif](motif-look.md#differences), [NeXTSTEP](nextstep-look.md#differences) | – | links have the text's color | – |
+| [Motif](motif-look.md#differences), [NeXTSTEP](nextstep-look.md#differences), [Athena](athena-look.md#differences) | – | links have the text's color | – |
 | [Oxygen](oxygen-look.md#differences) | the glow around the active window keeps its blue | the same: it does not follow another accent | as the theme |
 | [Clearlooks](clearlooks-look.md#differences), [Menta](menta-look.md#differences) | links have the text's color (Clearlooks) or are hard to read on the window's gray (Menta) | the same | as the theme |
 | [Adwaita](adwaita-look.md#differences) | the font size of GNOME's settings | NewGUI's | – |

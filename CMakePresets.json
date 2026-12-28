@@ -34,6 +34,7 @@
         "LIBOXYGENLOOK_BUILD_API_DOCS": "ON",
         "LIBMOTIFLOOK_BUILD_API_DOCS": "ON",
         "LIBNEXTSTEPLOOK_BUILD_API_DOCS": "ON",
+        "LIBATHENALOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
     },
@@ -62,6 +63,7 @@
         "LIBOXYGENLOOK_FUZZING": "ON",
         "LIBMOTIFLOOK_FUZZING": "ON",
         "LIBNEXTSTEPLOOK_FUZZING": "ON",
+        "LIBATHENALOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
     }
@@ -90,6 +92,7 @@
         "liboxygenlook_api_docs",
         "libmotiflook_api_docs",
         "libnextsteplook_api_docs",
+        "libathenalook_api_docs",
         "libmentalook_api_docs"
       ]
     },

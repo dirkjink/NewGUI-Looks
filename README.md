@@ -37,6 +37,7 @@ plugins to load.
 | [Oxygen](docs/oxygen-look.md) | `oxygen` | `liboxygenlook` | KDE Plasma 4's Oxygen: raised and sunk soft gray surfaces with a glow, light and dark, any accent | Linux distributions with KDE Plasma 4, such as Kubuntu, openSUSE and Fedora KDE |
 | [Motif](docs/motif-look.md) | `motif` | `libmotiflook` | the look of the Common Desktop Environment (CDE) with Motif 2.3 and its window manager mwm, light, with any accent color | commercial Unix with CDE: Solaris, HP-UX and AIX |
 | [NeXTSTEP](docs/nextstep-look.md) | `nextstep` | `libnextsteplook` | the look of NeXTSTEP, as GNUstep 0.32 and Window Maker 0.96 carry it on: four grays, and an accent color for title and progress bars | NeXTSTEP and its successor OPENSTEP |
+| [Athena](docs/athena-look.md) | `athena` | `libathenalook` | the look of the Athena widgets of X11 (libXaw 1.0.16) with the window manager twm: black on white and white on black, with an accent color for title bars | classic X11 on any Unix, such as the BSDs |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -109,6 +110,7 @@ NewGUI-Looks/
 ├── liboxygenlook/            # the look Oxygen: library and plugin
 ├── libmotiflook/             # the look Motif: library and plugin
 ├── libnextsteplook/          # the look NeXTSTEP: library and plugin
+├── libathenalook/            # the look Athena: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
