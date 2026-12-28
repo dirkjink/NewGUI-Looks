@@ -83,3 +83,15 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+  # The container the Mint-Y look is measured in
+  # (libmintlook/tools/measure/Dockerfile): the digest of its base image. A newer
+  # Fedora brings another Mint-Y, whose values the look does not have yet:
+  # that step is taken by hand (docs/mint-look.md).
+  - package-ecosystem: docker
+    directory: /libmintlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major

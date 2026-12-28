@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libmintlook API reference
+///
+/// libmintlook is Mint-Y, the look of Linux Mint, for NewGUI:
+/// controls, colors and window frame, light and dark. An application registers
+/// it with mintlook::register_mint_look() and chooses it by its ID,
+/// mintlook::mint_look_id, or loads the plugin ngui-look-mint.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libmintlook/mint_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libmintlook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE mintlook::mintlook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace mintlook
+/// \brief The Mint-Y look for NewGUI.
