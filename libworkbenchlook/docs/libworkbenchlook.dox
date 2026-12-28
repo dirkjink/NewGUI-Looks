@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libworkbenchlook API reference
+///
+/// libworkbenchlook is the look of Workbench, the Amiga's desktop, for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// workbenchlook::register_workbench_look() and chooses it by its ID,
+/// workbenchlook::workbench_look_id, or loads the plugin ngui-look-workbench.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libworkbenchlook/workbench_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libworkbenchlook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE workbenchlook::workbenchlook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace workbenchlook
+/// \brief The look Workbench for NewGUI.

@@ -44,6 +44,7 @@ plugins to load.
 | [OS/2 Warp](docs/os2-warp-look.md) | `os2-warp` | `libos2warplook` | the look of OS/2 Warp 4, measured in the system itself, light and dark, with any accent color | OS/2 Warp 4; eComStation and ArcaOS come from it |
 | [OPEN LOOK](docs/open-look-look.md) | `open-look` | `libopenlooklook` | the look of Sun's OpenWindows, measured with XView and olwm, light and dark, with any accent color | SunOS and early Solaris with OpenWindows |
 | [RISC OS](docs/risc-os-look.md) | `risc-os` | `libriscoslook` | the look of RISC OS 5, measured in RISC OS 5.30, light and dark, with any accent color | RISC OS, on Acorn's computers and today on the Raspberry Pi |
+| [Workbench](docs/workbench-look.md) | `workbench` | `libworkbenchlook` | the look of the Amiga's desktop since AmigaOS 2, measured in AROS, its free rebuild, light and dark, with any accent color | AmigaOS 2 and 3, on Commodore's Amiga computers |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -110,6 +111,7 @@ NewGUI-Looks/
 ├── libos2warplook/           # the look OS/2 Warp: library and plugin
 ├── libopenlooklook/          # the look OPEN LOOK: library and plugin
 ├── libriscoslook/            # the look RISC OS: library and plugin
+├── libworkbenchlook/         # the look Workbench: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored

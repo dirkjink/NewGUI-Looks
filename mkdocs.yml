@@ -86,6 +86,7 @@ nav:
       - The look OS/2 Warp: os2-warp-look.md
       - The look OPEN LOOK: open-look-look.md
       - The look RISC OS: risc-os-look.md
+      - The look Workbench: workbench-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -129,3 +130,4 @@ nav:
       - "API reference: libos2warplook": https://dirkjink.github.io/NewGUI-Looks/api/libos2warplook/
       - "API reference: libopenlooklook": https://dirkjink.github.io/NewGUI-Looks/api/libopenlooklook/
       - "API reference: libriscoslook": https://dirkjink.github.io/NewGUI-Looks/api/libriscoslook/
+      - "API reference: libworkbenchlook": https://dirkjink.github.io/NewGUI-Looks/api/libworkbenchlook/

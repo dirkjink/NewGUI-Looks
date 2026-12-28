@@ -45,6 +45,7 @@ set(LIBWINDOWSCLASSICLOOK_BUILD_TESTS ON)
 set(LIBOS2WARPLOOK_BUILD_TESTS ON)
 set(LIBOPENLOOKLOOK_BUILD_TESTS ON)
 set(LIBRISCOSLOOK_BUILD_TESTS ON)
+set(LIBWORKBENCHLOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -113,4 +114,5 @@ add_subdirectory(libwindowsclassiclook)
 add_subdirectory(libos2warplook)
 add_subdirectory(libopenlooklook)
 add_subdirectory(libriscoslook)
+add_subdirectory(libworkbenchlook)
 add_subdirectory(libmentalook)
