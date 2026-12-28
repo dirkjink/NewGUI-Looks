@@ -25,15 +25,15 @@ several looks at once.
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
 | A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences) |
-| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences) |
-| No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences) |
+| No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Metal](metal-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
 | The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench and GEM below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences) |
 | The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant) |
 | The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
 | A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences) |
-| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences) |
+| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences) |
 | The look is told of pressed buttons only, not of a pressed title bar or edge | they stay raised | [fvwm](fvwm-look.md#differences) |
 
 The titles of tabs that are not selected have the usual text color in many looks
@@ -72,6 +72,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [GEM](gem-look.md#differences) | a line of 2 for buttons that end a dialog, of 1 for others | a line of 2 for all | NewGUI |
 | [GEM](gem-look.md#differences) | every other pixel of a disabled label is left out | gray | – |
 | [GEM](gem-look.md#differences) | no flat buttons | a line only under the mouse | no model |
+| [Metal](metal-look.md#differences) | the focus is around the label | around the room of the label | NewGUI |
+| [Metal](metal-look.md#differences) | no flat buttons outside tool bars | a button only under the mouse | no model |
 
 ## Text fields {#text-fields}
 
@@ -112,6 +114,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [GEM](gem-look.md#differences) | underscores for the letters, mostly without a box | a line around the field | – |
 | [GEM](gem-look.md#differences) | selected text is black | light gray | NewGUI |
 | [GEM](gem-look.md#differences) | no invalid fields | a red line, `#900000` | no model |
+| [Metal](metal-look.md#differences) | only the text cursor shows the focus | a blue line too | choice |
+| [Metal](metal-look.md#differences) | no invalid fields | a red line, `#B00020` | no model |
 
 ## Spinners {#spinners}
 
@@ -134,6 +138,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [RISC OS](risc-os-look.md#differences) | two triangles beside the field | NewGUI's signs | NewGUI |
 | [Workbench](workbench-look.md#differences) | no spinners, but arrows at the end of a scroll bar | buttons beside the field, with NewGUI's signs | NewGUI |
 | [GEM](gem-look.md#differences) | no spinners | boxes beside the field, with NewGUI's signs | no model |
+| [Metal](metal-look.md#differences) | buttons above each other, with triangles | side by side, with NewGUI's signs | NewGUI |
 
 ## Drop-downs {#drop-downs}
 
@@ -184,6 +189,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Workbench](workbench-look.md#differences) | no mixed check boxes and no switches | a bar in the box; a short slider | no model |
 | [GEM](gem-look.md#differences) | radio buttons are buttons with their label inside, the chosen one black | round, black when on, with the label beside them | NewGUI |
 | [GEM](gem-look.md#differences) | no mixed check boxes and no switches | a bar in the box; a short slider | no model |
+| [Metal](metal-look.md#differences) | the focus is a line around the label | a blue line inside the box | NewGUI |
+| [Metal](metal-look.md#differences) | no mixed check boxes and no switches | a bar in the box; a trough with a button in it | no model |
 
 ## Sliders and progress bars {#sliders}
 
@@ -206,6 +213,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Workbench](workbench-look.md#differences) | the trough has every other pixel black | the mean of the two colors | – |
 | [Workbench](workbench-look.md#differences) | no progress bars | a sunken box that fills | no model |
 | [GEM](gem-look.md#differences) | no sliders and no progress bars | a scroll bar without arrows; a box that fills | no model |
+| [Metal](metal-look.md#differences) | the part before the value is filled | only if the program gives a color | NewGUI |
+| [Metal](metal-look.md#differences) | marks 4 and 6 long, 4 pixels from the thumb | 4 long, right at the thumb | NewGUI |
+| [Metal](metal-look.md#differences) | five colors on the thumb | four | NewGUI |
 
 ## Focus in general {#focus}
 
@@ -219,6 +229,7 @@ The color and the place of the text are [shared limits](#shared).
 | [RISC OS](risc-os-look.md#differences) | only the text cursor shows it | a black line inside the control | no model |
 | [Workbench](workbench-look.md#differences) | only the text cursor shows it | a black line inside the control | no model |
 | [GEM](gem-look.md#differences) | only the text cursor shows it | a line inside a button, a thicker line around other controls | no model |
+| [Metal](metal-look.md#differences) | sliders show none | a blue line around the thumb | choice |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -264,6 +275,9 @@ The color and the place of the text are [shared limits](#shared).
 | [GEM](gem-look.md#differences) | rows of dots behind the thumb of a scroll bar | rows of light gray | – |
 | [GEM](gem-look.md#differences) | pressed arrows of a scroll bar do not change | they turn black | – |
 | [GEM](gem-look.md#differences) | no trees and no titles of columns | a triangle that points to the rows; boxes | no model |
+| [Metal](metal-look.md#differences) | a white line outside the frame of lists | none | NewGUI |
+| [Metal](metal-look.md#differences) | pressed titles of columns do not change | they turn light blue | choice |
+| [Metal](metal-look.md#differences) | lines between the rows of a tree | none | – |
 
 ## Tabs {#tabs}
 
@@ -280,6 +294,7 @@ The color and the place of the text are [shared limits](#shared).
 | [RISC OS](risc-os-look.md#differences) | no tabs | raised buttons, the selected one pressed | no model |
 | [Workbench](workbench-look.md#differences) | no tabs | raised buttons, the selected one pressed | no model |
 | [GEM](gem-look.md#differences) | no tabs | buttons of which the chosen one is black | no model |
+| [Metal](metal-look.md#differences) | tabs that do not fit go to further rows | one row | NewGUI |
 
 ## Groups and separators {#groups}
 
@@ -321,6 +336,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Workbench](workbench-look.md#differences) | two angles for a submenu, a wave between items, a sign for the Amiga key | a triangle, NewGUI's line, NewGUI's names of keys | – |
 | [GEM](gem-look.md#differences) | one menu bar for the screen, whose menus open under the mouse | it belongs to the window and opens at a click | NewGUI |
 | [GEM](gem-look.md#differences) | a row of gray dashes between items | NewGUI's line | NewGUI |
+| [Metal](metal-look.md#differences) | a line of Metal's between items | NewGUI's line | NewGUI |
 
 ## Title bars and windows {#windows}
 
@@ -373,6 +389,8 @@ The color and the place of the text are [shared limits](#shared).
 | [GEM](gem-look.md#differences) | only the box in the corner resizes | also 4 pixels around the window; the box is there in windows for documents | – |
 | [GEM](gem-look.md#differences) | a line of information below the title | none | NewGUI |
 | [GEM](gem-look.md#differences) | rows of dots in the title bar | rows of gray | – |
+| [Metal](metal-look.md#differences) | a button for the window's menu at the left | none | NewGUI |
+| [Metal](metal-look.md#differences) | dialogs for errors, questions and warnings have other colors | one color | NewGUI |
 
 ## Colors and fonts {#colors}
 
@@ -409,6 +427,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Workbench](workbench-look.md#differences) | – | links are blue, purple once visited; tool tips have the window's color | no model |
 | [GEM](gem-look.md#differences) | – | dark colors of the look's own | no model |
 | [GEM](gem-look.md#differences) | two colors | links are blue, purple once visited; tool tips are white | no model |
+| [Metal](metal-look.md#differences) | all labels are bold | those of buttons, groups and windows | NewGUI |
+| [Metal](metal-look.md#differences) | – | dark colors of the look's own | no model |
+| [Metal](metal-look.md#differences) | no colors for links | blue, purple once visited | no model |
 
 The rows marked "as the theme" are no differences: the pages list them
 because one could take them for some.

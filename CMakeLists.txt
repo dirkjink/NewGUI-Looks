@@ -47,6 +47,7 @@ set(LIBOPENLOOKLOOK_BUILD_TESTS ON)
 set(LIBRISCOSLOOK_BUILD_TESTS ON)
 set(LIBWORKBENCHLOOK_BUILD_TESTS ON)
 set(LIBGEMLOOK_BUILD_TESTS ON)
+set(LIBMETALLOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -117,4 +118,5 @@ add_subdirectory(libopenlooklook)
 add_subdirectory(libriscoslook)
 add_subdirectory(libworkbenchlook)
 add_subdirectory(libgemlook)
+add_subdirectory(libmetallook)
 add_subdirectory(libmentalook)
