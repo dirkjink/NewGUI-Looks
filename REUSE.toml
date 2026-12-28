@@ -15,6 +15,7 @@ path = [
     "**.json",
     "docs/images/**",
     "**/fuzz/corpus/**",
+    "**/Cargo.lock",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 The NewGUI Authors"
