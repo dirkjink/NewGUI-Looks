@@ -24,16 +24,16 @@ several looks at once.
 
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
-| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences) |
-| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences) |
+| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Nimbus](nimbus-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
-| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench, GEM, Fusion, Plastik, Keramik, Plan 9, SerenityOS and Nimbus below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences) |
+| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench, GEM, Fusion, Plastik, Keramik, Plan 9, SerenityOS and Nimbus below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences) |
 | The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant), [Plan 9](plan9-look.md#differences) |
-| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences) |
+| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
-| A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences) |
-| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences) |
+| A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences) |
+| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences) |
 | The look is told of pressed buttons only, not of a pressed title bar or edge | they stay raised | [fvwm](fvwm-look.md#differences) |
 
 The titles of tabs that are not selected have the usual text color in many looks
@@ -79,6 +79,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Industrial](industrial-look.md#differences) | a soft shadow around the black line of a default button | the line alone | NewGUI |
 | [Xfce](xfce-look.md#differences) | drop-downs take the blue under the mouse | they stay gray | NewGUI |
 | [Xfce](xfce-look.md#differences) | drop-downs are a line of the font and 16 high | and 12 | choice |
+| [Raleigh](raleigh-look.md#differences) | the black line of a default button lies outside it | it takes a pixel of the button | NewGUI |
 
 ## Text fields {#text-fields}
 
@@ -136,6 +137,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Industrial](industrial-look.md#differences) | chosen text is white on the blue | it keeps its color on a pale tone of the accent | NewGUI |
 | [Xfce](xfce-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
 | [Xfce](xfce-look.md#differences) | chosen text is white on the blue | it keeps its color on a pale tone of the accent | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
+| [Raleigh](raleigh-look.md#differences) | chosen text is white on the blue | it keeps its color on a pale tone of the accent | NewGUI |
 
 ## Spinners {#spinners}
 
@@ -167,6 +170,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [SerenityOS](serenityos-look.md#differences) | the buttons are inside the edge of the field | beside the field | NewGUI |
 | [Nimbus](nimbus-look.md#differences) | the buttons touch the field | beside it, with a gap and round corners at both sides | NewGUI |
 | [Industrial](industrial-look.md#differences) | buttons above each other, with arrows | side by side, with NewGUI's signs | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | the buttons stand in the frame of the field | they have a black line all around | NewGUI |
 
 ## Drop-downs {#drop-downs}
 
@@ -239,6 +243,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Xfce](xfce-look.md#differences) | the focus is dots around the label | a sign inside the box | NewGUI |
 | [Xfce](xfce-look.md#differences) | a mixed check box looks as if it were off | it has a gray square | choice |
 | [Xfce](xfce-look.md#differences) | no switches | a slider with two places | no model |
+| [Raleigh](raleigh-look.md#differences) | the focus is dots around the label | a sign inside the box | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | no switches | a slider with two places | no model |
 
 ## Sliders and progress bars {#sliders}
 
@@ -279,6 +285,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Industrial](industrial-look.md#differences) | progress bars are white | those in the cells of a list have a pale tone of the accent | NewGUI |
 | [Xfce](xfce-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
 | [Xfce](xfce-look.md#differences) | progress bars have the blue | those in the cells of a list have a pale tone of the accent | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | progress bars have the blue | those in the cells of a list have a pale tone of the accent | NewGUI |
 
 ## Focus in general {#focus}
 
@@ -303,6 +311,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Xfce](xfce-look.md#differences) | dots around the whole slider | dots in its thumb | NewGUI |
 | [Xfce](xfce-look.md#differences) | dots 4 pixels inside a drop-down | dots beside its edge | NewGUI |
 | [Xfce](xfce-look.md#differences) | a list with the focus has dots around a row | a line in the accent around the list | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | dots around the whole slider | dots in its thumb | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | dots further inside a drop-down | dots beside its edge | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | a list with the focus has dots around a row | a line in the accent around the list | NewGUI |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -373,6 +384,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Industrial](industrial-look.md#differences) | each title of a column has a shade below and at the right | only below | NewGUI |
 | [Xfce](xfce-look.md#differences) | chosen rows are gray while the list has no focus | they always have the accent | choice |
 | [Xfce](xfce-look.md#differences) | the title of a column takes the blue under the mouse | it stays gray | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | chosen rows are gray while the list has no focus | they always have the accent | choice |
+| [Raleigh](raleigh-look.md#differences) | the title of a column gets lighter under the mouse | it stays as it is | NewGUI |
 
 ## Tabs {#tabs}
 
@@ -423,6 +436,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Industrial](industrial-look.md#differences) | the title of a group is a grayish violet | it has the color of other text | NewGUI |
 | [Industrial](industrial-look.md#differences) | status bars have a line around them | none | NewGUI |
 | [Xfce](xfce-look.md#differences) | status bars have a line around them | none | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | status bars have a line around them | none | NewGUI |
 
 ## Menus and menu bars {#menus}
 
@@ -459,6 +473,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Industrial](industrial-look.md#differences) | a line of the theme's own between items | NewGUI's line | NewGUI |
 | [Xfce](xfce-look.md#differences) | a line of the theme's own between items | NewGUI's line | NewGUI |
 | [Xfce](xfce-look.md#differences) | items are a line of the font and 4 high | and 6, for the text of drop-downs | choice |
+| [Raleigh](raleigh-look.md#differences) | a line of its own between items | NewGUI's line | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | items are a line of the font and 4 high | and 6, for the text of drop-downs | choice |
 
 ## Title bars and windows {#windows}
 
@@ -534,6 +550,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Industrial](industrial-look.md#differences) | slanting lines in the lower right corner resize the window | the frame alone does | – |
 | [Xfce](xfce-look.md#differences) | three buttons at the left: menu, on all desktops, roll up | none | NewGUI |
 | [Xfce](xfce-look.md#differences) | slanting lines in the lower right corner resize the window | the frame alone does | – |
+| [Raleigh](raleigh-look.md#differences) | a button with the window's icon at the left opens its menu | none | NewGUI |
+| [Raleigh](raleigh-look.md#differences) | the shadow of the signs is blurred | two faint copies of the sign | choice |
+| [Raleigh](raleigh-look.md#differences) | slanting lines in the lower right corner resize the window | the frame alone does | – |
 
 ## Colors and fonts {#colors}
 
@@ -603,6 +622,10 @@ The color and the place of the text are [shared limits](#shared).
 | [Xfce](xfce-look.md#differences) | one blue | the accent takes its place | choice |
 | [Xfce](xfce-look.md#differences) | no colors for links | blue, violet once visited | no model |
 | [Xfce](xfce-look.md#differences) | many other themes and releases | only the theme of Debian 3.1 is drawn | not measured |
+| [Raleigh](raleigh-look.md#differences) | no dark colors | chosen ones; their shades follow GTK | no model |
+| [Raleigh](raleigh-look.md#differences) | one blue | the accent takes its place | choice |
+| [Raleigh](raleigh-look.md#differences) | colors of links | blue, violet once visited | not measured |
+| [Raleigh](raleigh-look.md#differences) | other releases of GTK 2 and Metacity | only those of Debian 3.1 are drawn | not measured |
 
 The rows marked "as the theme" are no differences: the pages list them
 because one could take them for some.
