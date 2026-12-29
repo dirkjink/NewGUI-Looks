@@ -24,16 +24,16 @@ several looks at once.
 
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
-| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences) |
-| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences) |
+| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Nimbus](nimbus-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
-| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench, GEM, Fusion, Plastik, Keramik, Plan 9, SerenityOS, Nimbus and QtCurve below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences) |
+| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench, GEM, Fusion, Plastik, Keramik, Plan 9, SerenityOS, Nimbus, QtCurve and KDE 2 below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences) |
 | The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant), [Plan 9](plan9-look.md#differences) |
-| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences) |
+| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
 | A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences) |
-| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences) |
+| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences) |
 | The look is told of pressed buttons only, not of a pressed title bar or edge | they stay raised | [fvwm](fvwm-look.md#differences) |
 
 The titles of tabs that are not selected have the usual text color in many looks
@@ -81,6 +81,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Xfce](xfce-look.md#differences) | drop-downs are a line of the font and 16 high | and 12 | choice |
 | [Raleigh](raleigh-look.md#differences) | the black line of a default button lies outside it | it takes a pixel of the button | NewGUI |
 | [QtCurve](qtcurve-look.md#differences) | the glow of the default button is fainter than that of the focus | both are the same | – |
+| [KDE 2](kde2-look.md#differences) | the label of a pressed button is white with a dark copy and moves by a pixel | it keeps its color and place | choice |
 
 ## Text fields {#text-fields}
 
@@ -142,6 +143,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Raleigh](raleigh-look.md#differences) | chosen text is white on the blue | it keeps its color on a pale tone of the accent | NewGUI |
 | [QtCurve](qtcurve-look.md#differences) | no invalid fields | a red line, `#BF0303`, in dark colors `#FF8A8A` | no model |
 | [QtCurve](qtcurve-look.md#differences) | chosen text is white on the blue | it keeps its color on a pale tone of the accent | NewGUI |
+| [KDE 2](kde2-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
+| [KDE 2](kde2-look.md#differences) | chosen text is white on the blue | it keeps its color on a pale tone of the accent | NewGUI |
 
 ## Spinners {#spinners}
 
@@ -175,6 +178,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Industrial](industrial-look.md#differences) | buttons above each other, with arrows | side by side, with NewGUI's signs | NewGUI |
 | [Raleigh](raleigh-look.md#differences) | the buttons stand in the frame of the field | they have a black line all around | NewGUI |
 | [QtCurve](qtcurve-look.md#differences) | the arrows stand in the field of the number | they have a field of their own beside it | NewGUI |
+| [KDE 2](kde2-look.md#differences) | the buttons stand in the frame of the field | they stand beside it | NewGUI |
 
 ## Drop-downs {#drop-downs}
 
@@ -250,6 +254,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Raleigh](raleigh-look.md#differences) | the focus is dots around the label | a sign inside the box | NewGUI |
 | [Raleigh](raleigh-look.md#differences) | no switches | a slider with two places | no model |
 | [QtCurve](qtcurve-look.md#differences) | no switches | a groove with the thumb of a slider | no model |
+| [KDE 2](kde2-look.md#differences) | the focus is dots around the label | a sign inside the box | NewGUI |
+| [KDE 2](kde2-look.md#differences) | no switches | a field with the thumb of a slider | no model |
 
 ## Sliders and progress bars {#sliders}
 
@@ -293,6 +299,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Raleigh](raleigh-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
 | [Raleigh](raleigh-look.md#differences) | progress bars have the blue | those in the cells of a list have a pale tone of the accent | NewGUI |
 | [QtCurve](qtcurve-look.md#differences) | progress bars have the blue | those in the cells of a list have a pale tone of the accent | NewGUI |
+| [KDE 2](kde2-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
+| [KDE 2](kde2-look.md#differences) | progress bars have the blue | those in the cells of a list have a pale tone of the accent | NewGUI |
+| [KDE 2](kde2-look.md#differences) | the number stands beside the bar | the program shows it in a label | NewGUI |
 
 ## Focus in general {#focus}
 
@@ -321,6 +330,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Raleigh](raleigh-look.md#differences) | dots further inside a drop-down | dots beside its edge | NewGUI |
 | [Raleigh](raleigh-look.md#differences) | a list with the focus has dots around a row | a line in the accent around the list | NewGUI |
 | [QtCurve](qtcurve-look.md#differences) | – | a list with the focus has a line in the accent around it | NewGUI |
+| [KDE 2](kde2-look.md#differences) | the field of a drop-down is filled with the blue | dots beside its edge | NewGUI |
+| [KDE 2](kde2-look.md#differences) | – | a list with the focus has a line in the accent around it | NewGUI |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -396,6 +407,9 @@ The color and the place of the text are [shared limits](#shared).
 | [QtCurve](qtcurve-look.md#differences) | chosen rows are paler while the list has no focus | they always have the strong color | choice |
 | [QtCurve](qtcurve-look.md#differences) | the line below the title of a column gets the accent under the mouse | it stays as it is | NewGUI |
 | [QtCurve](qtcurve-look.md#differences) | one arrow before a scroll bar and two behind it | one at each end | NewGUI |
+| [KDE 2](kde2-look.md#differences) | both buttons of a scroll bar at one end, and one of them at the other too | one at each end | NewGUI |
+| [KDE 2](kde2-look.md#differences) | dotted lines connect the rows of a tree | none | NewGUI |
+| [KDE 2](kde2-look.md#differences) | titles of columns are nearly black in dark windows | light | choice |
 
 ## Tabs {#tabs}
 
@@ -417,6 +431,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Fusion](fusion-look.md#differences) | arrows when the tabs do not fit | none | NewGUI |
 | [Nimbus](nimbus-look.md#differences) | tabs that do not fit go to further rows | one row | NewGUI |
 | [QtCurve](qtcurve-look.md#differences) | tabs at the right of a page | the gradient of those below it | not measured |
+| [KDE 2](kde2-look.md#differences) | the corners of tabs below their page are cut off in several shades | plain corners | choice |
 
 ## Groups and separators {#groups}
 
@@ -449,6 +464,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Xfce](xfce-look.md#differences) | status bars have a line around them | none | NewGUI |
 | [Raleigh](raleigh-look.md#differences) | status bars have a line around them | none | NewGUI |
 | [QtCurve](qtcurve-look.md#differences) | a gradient fades into the window | its mean, one color | NewGUI |
+| [KDE 2](kde2-look.md#differences) | tool bars have a line around them and a handle of lines at the left | neither | NewGUI |
 
 ## Menus and menu bars {#menus}
 
@@ -488,6 +504,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Raleigh](raleigh-look.md#differences) | a line of its own between items | NewGUI's line | NewGUI |
 | [Raleigh](raleigh-look.md#differences) | items are a line of the font and 4 high | and 6, for the text of drop-downs | choice |
 | [QtCurve](qtcurve-look.md#differences) | the line between items fades towards its ends | NewGUI's line | NewGUI |
+| [KDE 2](kde2-look.md#differences) | a line of its own between items | NewGUI's line | NewGUI |
+| [KDE 2](kde2-look.md#differences) | the arrow of a chosen item with a submenu is white | it stays black | choice |
 
 ## Title bars and windows {#windows}
 
@@ -570,6 +588,7 @@ The color and the place of the text are [shared limits](#shared).
 | [QtCurve](qtcurve-look.md#differences) | a faint light around a button under the mouse | the disk alone gets lighter | – |
 | [QtCurve](qtcurve-look.md#differences) | a faint shadow at the title without the focus | none | – |
 | [QtCurve](qtcurve-look.md#differences) | a triangle in the lower right corner resizes the window | the frame alone does | – |
+| [KDE 2](kde2-look.md#differences) | two buttons at the left, for the window's menu and to show it on all desktops; dialogs have one with a "?" | none | NewGUI |
 
 ## Colors and fonts {#colors}
 
@@ -648,6 +667,11 @@ The color and the place of the text are [shared limits](#shared).
 | [QtCurve](qtcurve-look.md#differences) | nearly everything can be set | what it comes with is drawn | choice |
 | [QtCurve](qtcurve-look.md#differences) | links of dark windows | chosen colors | not measured |
 | [QtCurve](qtcurve-look.md#differences) | other releases of QtCurve and KDE | only those of Debian 7 are drawn | not measured |
+| [KDE 2](kde2-look.md#differences) | no dark colors of its own | chosen ones; their shades follow KDE | no model |
+| [KDE 2](kde2-look.md#differences) | marks and arrows are black in dark windows, disabled text is darker than the window | light ones, and a lighter gray | choice |
+| [KDE 2](kde2-look.md#differences) | settings of their own for what is chosen and for the title | the accent takes the place of both | choice |
+| [KDE 2](kde2-look.md#differences) | colors of links | blue, violet once visited | not measured |
+| [KDE 2](kde2-look.md#differences) | other releases, styles and window frames of KDE 2 | only what KDE 2.2 of Debian 3.0 starts with is drawn | not measured |
 
 The rows marked "as the theme" are no differences: the pages list them
 because one could take them for some.

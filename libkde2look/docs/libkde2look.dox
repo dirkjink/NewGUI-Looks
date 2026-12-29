@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libkde2look API reference
+///
+/// libkde2look is the look KDE 2 for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// kde2look::register_kde2_look() and chooses it by its ID,
+/// kde2look::kde2_look_id, or loads the plugin ngui-look-kde2.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libkde2look/kde2_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libkde2look 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE kde2look::kde2look)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace kde2look
+/// \brief The look KDE 2 for NewGUI.
