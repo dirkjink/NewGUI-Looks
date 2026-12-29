@@ -535,6 +535,20 @@ updates:
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
 
+  # The container the look Crux is measured in
+  # (libcruxlook/tools/measure/Dockerfile): the digest of the image that
+  # unpacks Debian's packages.
+  - package-ecosystem: docker
+    directory: /libcruxlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
+
   # The container the look Mist is measured in
   # (libmistlook/tools/measure/Dockerfile): the digest of the image that
   # unpacks Debian's packages.
