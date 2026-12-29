@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libraleighlook API reference
+///
+/// libraleighlook is the look Raleigh for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// raleighlook::register_raleigh_look() and chooses it by its ID,
+/// raleighlook::raleigh_look_id, or loads the plugin ngui-look-raleigh.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libraleighlook/raleigh_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libraleighlook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE raleighlook::raleighlook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace raleighlook
+/// \brief The look Raleigh for NewGUI.
