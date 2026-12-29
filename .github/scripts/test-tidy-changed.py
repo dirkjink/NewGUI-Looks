@@ -194,6 +194,31 @@ class SelectionTests(unittest.TestCase):
         sources, _ = tidy.affected_sources({"pkg/pkg/b.x.hpp"}, specs)
         self.assertEqual(sources, {"pkg/pkg/main.cpp"})
 
+    def test_every_source_leaves_out_foreign_code(self):
+        root = Path("/work")
+        build = root / "build/tidy"
+        own = {root / "libfoo/libfoo/a.cpp", build / "libfoo/generated/libfoo/b.cpp"}
+        foreign = {root / "external/bar/a.cpp", root / "third_party/baz/a.cpp",
+                   build / "external/bar/generated/b.cpp", Path("/usr/src/c.cpp")}
+        self.assertEqual(tidy.every_source(own | foreign, build, root), own)
+
+    def test_shards_cover_every_file_once(self):
+        for length in (0, 1, 3, 4, 10):
+            selected = [Path(f"{i:02}.cpp") for i in range(length)]
+            for count in (1, 2, 4):
+                with self.subTest(length=length, count=count):
+                    parts = [tidy.part_of(selected, (number, count))
+                             for number in range(1, count + 1)]
+                    self.assertEqual(sorted(sum(parts, [])), selected)
+                    sizes = [len(part) for part in parts]
+                    self.assertLessEqual(max(sizes) - min(sizes), 1)
+
+    def test_shard_is_read_strictly(self):
+        self.assertEqual(tidy.shard_of("2/4"), (2, 4))
+        for text in ("0/4", "5/4", "1/0", "1", "a/b", "-1/4", "1/4/2"):
+            with self.subTest(text), self.assertRaises(tidy.argparse.ArgumentTypeError):
+                tidy.shard_of(text)
+
 
 if __name__ == "__main__":
     unittest.main()
