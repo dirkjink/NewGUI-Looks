@@ -62,6 +62,7 @@ plugins to load.
 | [Human](docs/human-look.md) | `human` | `libhumanlook` | the default look of Ubuntu, measured in Ubuntu 8.04: warm gray controls that shine like glass, orange where the mouse is and in marks and progress bars, a brown title bar with round corners, light and dark, with any accent color | Ubuntu, 2006 to 2010 |
 | [Crux](docs/crux-look.md) | `crux` | `libcruxlook` | the look of Eazel, the makers of Nautilus, for GNOME: brushed metal in black lines, scroll bar thumbs, sliders and progress bars in a blue-green, and a title bar whose color breaks into little squares, light and dark, with any accent color | Linux with GNOME 1.4 and Nautilus, about 2001 |
 | [KDE 1](docs/kde1-look.md) | `kde1` | `libkde1look` | the first KDE as it started: gray controls with edges of light and shade, what is chosen in navy, and a title in a sunken box that goes over from navy to black, light and dark, with any accent color | Linux with KDE 1, such as Red Hat Linux 6 |
+| [AfterStep](docs/afterstep-look.md) | `afterstep` | `libaftersteplook` | the look of the window manager AfterStep 2.0, measured in Debian 3.1: blue menus and buttons that get lighter from left to right, brown for what is active, chosen or pressed, and title bars that get lighter towards the lower right corner, with the title beside the buttons and a narrow bar below the window, light and dark, with any accent color | Linux and BSD with the window manager AfterStep instead of a desktop |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -159,6 +160,7 @@ NewGUI-Looks/
 ├── libhumanlook/             # the look Human: library and plugin
 ├── libcruxlook/              # the look Crux: library and plugin
 ├── libkde1look/              # the look KDE 1: library and plugin
+├── libaftersteplook/         # the look AfterStep: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
