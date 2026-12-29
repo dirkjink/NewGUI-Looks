@@ -393,3 +393,18 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look Plan 9 is measured in
+  # (libplan9look/tools/measure/Dockerfile): the digest of its base image. The
+  # day of the packages and the image of 9front are changed by hand
+  # (docs/plan9-look.md).
+  - package-ecosystem: docker
+    directory: /libplan9look/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor

@@ -25,11 +25,11 @@ several looks at once.
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
 | A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences) |
-| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
-| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench, GEM, Fusion, Plastik and Keramik below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences) |
-| The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant) |
+| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench, GEM, Fusion, Plastik, Keramik and Plan 9 below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences) |
+| The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant), [Plan 9](plan9-look.md#differences) |
 | The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
 | A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences) |
@@ -74,6 +74,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [GEM](gem-look.md#differences) | no flat buttons | a line only under the mouse | no model |
 | [Metal](metal-look.md#differences) | the focus is around the label | around the room of the label | NewGUI |
 | [Metal](metal-look.md#differences) | no flat buttons outside tool bars | a button only under the mouse | no model |
+| [Plan 9](plan9-look.md#differences) | no default button and no disabled controls | a border of 2; gray lines and text | no model |
 
 ## Text fields {#text-fields}
 
@@ -119,6 +120,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Fusion](fusion-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
 | [Plastik](plastik-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
 | [Keramik](keramik-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
+| [Plan 9](plan9-look.md#differences) | no invalid fields | a red line, `#C00000`, in dark colors `#FF6060` | no model |
+| [Plan 9](plan9-look.md#differences) | pressed fields turn gray | they stay white | choice |
 
 ## Spinners {#spinners}
 
@@ -145,6 +148,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Fusion](fusion-look.md#differences) | buttons above each other, with triangles | side by side, with NewGUI's signs | NewGUI |
 | [Plastik](plastik-look.md#differences) | buttons above each other, with triangles | side by side, with NewGUI's signs | NewGUI |
 | [Keramik](keramik-look.md#differences) | buttons above each other, with triangles | side by side, with NewGUI's signs | NewGUI |
+| [Plan 9](plan9-look.md#differences) | no spinners | buttons beside the field, with NewGUI's signs | no model |
 
 ## Drop-downs {#drop-downs}
 
@@ -162,6 +166,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Workbench](workbench-look.md#differences) | a click shows the next value | it opens a menu | NewGUI |
 | [Workbench](workbench-look.md#differences) | AmigaOS has a round arrow at the left, AROS two triangles at the right | the triangles | choice |
 | [GEM](gem-look.md#differences) | no drop-downs in the version measured | a box with GEM's shadow and the arrow of a scroll bar | no model |
+| [Plan 9](plan9-look.md#differences) | the menus `libpanel` pulls down did not open | a button with a triangle | not measured |
 
 ## Check boxes, radio buttons and switches {#toggles}
 
@@ -203,6 +208,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Plastik](plastik-look.md#differences) | no switches | a track with a button in it | no model |
 | [Keramik](keramik-look.md#differences) | the focus is dots around the label | dots on the edge of the box | NewGUI |
 | [Keramik](keramik-look.md#differences) | no switches | a slider with two places | no model |
+| [Plan 9](plan9-look.md#differences) | box, mark and label are one button | the label stands beside the box | NewGUI |
+| [Plan 9](plan9-look.md#differences) | no mixed check boxes and no switches | a gray square in the box; a box with the thumb of a slider | no model |
 
 ## Sliders and progress bars {#sliders}
 
@@ -232,6 +239,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Plastik](plastik-look.md#differences) | the focus is dots around the whole slider | a blue line around the thumb | NewGUI |
 | [Plastik](plastik-look.md#differences) | the part before the value is never filled | it is if the program gives a color | NewGUI |
 | [Keramik](keramik-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
+| [Plan 9](plan9-look.md#differences) | `libpanel` fills the part before the value | only if the program gives a color | NewGUI |
+| [Plan 9](plan9-look.md#differences) | no progress bars | a box that fills | no model |
 
 ## Focus in general {#focus}
 
@@ -246,6 +255,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Workbench](workbench-look.md#differences) | only the text cursor shows it | a black line inside the control | no model |
 | [GEM](gem-look.md#differences) | only the text cursor shows it | a line inside a button, a thicker line around other controls | no model |
 | [Metal](metal-look.md#differences) | sliders show none | a blue line around the thumb | choice |
+| [Plan 9](plan9-look.md#differences) | only the cursor of a text field shows it | a line in the accent inside a control | no model |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -302,6 +312,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Keramik](keramik-look.md#differences) | a second button that scrolls up at the lower end of a scroll bar | one button at each end | NewGUI |
 | [Keramik](keramik-look.md#differences) | dotted lines connect the rows of a tree | none | NewGUI |
 | [Keramik](keramik-look.md#differences) | every second row has a color of its own | all have the same | – |
+| [Plan 9](plan9-look.md#differences) | scroll bars are at the left, and each button of the mouse scrolls in its own way | they are at the right and move by the left button | NewGUI |
+| [Plan 9](plan9-look.md#differences) | no trees and no titles of columns | a triangle; boxes in the color of a title bar | no model |
 
 ## Tabs {#tabs}
 
@@ -343,6 +355,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Fusion](fusion-look.md#differences) | the title stands above the box | in its upper line | NewGUI |
 | [Plastik](plastik-look.md#differences) | tool bars have a handle of dots at the left | none | NewGUI |
 | [Keramik](keramik-look.md#differences) | tool bars have a surface of their own and a handle of lines at the left | neither | NewGUI |
+| [Plan 9](plan9-look.md#differences) | the title stands inside the box | in its upper line | NewGUI |
+| [Plan 9](plan9-look.md#differences) | the box of a column in Acme moves the column | a box at the end of the line moves the line | NewGUI |
 
 ## Menus and menu bars {#menus}
 
@@ -369,6 +383,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Fusion](fusion-look.md#differences) | a line of Fusion's between items | NewGUI's line | NewGUI |
 | [Plastik](plastik-look.md#differences) | a line of KDE's between items | NewGUI's line | NewGUI |
 | [Keramik](keramik-look.md#differences) | a line of KDE's between items | NewGUI's line | NewGUI |
+| [Plan 9](plan9-look.md#differences) | menus open while a button of the mouse is held, at the item chosen last, with their text in the middle | from a menu bar or at a click, with their text at the left | NewGUI |
+| [Plan 9](plan9-look.md#differences) | no line between items | NewGUI's line | NewGUI |
+| [Plan 9](plan9-look.md#differences) | menus are pale green in dark colors too | dark green | NewGUI |
 
 ## Title bars and windows {#windows}
 
@@ -430,6 +447,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Keramik](keramik-look.md#differences) | a round button at the left opens the window's menu, dialogs have a button with a "?" | neither | NewGUI |
 | [Keramik](keramik-look.md#differences) | slanting lines in the lower right corner resize the window | the frame alone does | – |
 | [Keramik](keramik-look.md#differences) | the pressed button | a darker surface | not measured |
+| [Plan 9](plan9-look.md#differences) | no title bar and no buttons; a menu moves, hides and closes windows | a title bar and buttons made from Acme's parts | no model |
 
 ## Colors and fonts {#colors}
 
@@ -476,6 +494,10 @@ The color and the place of the text are [shared limits](#shared).
 | [Keramik](keramik-look.md#differences) | surfaces are pictures that are colored | gradients of up to four tones and two lines at each end | choice |
 | [Keramik](keramik-look.md#differences) | no dark colors of its own | those of KDE's scheme "Dark Blue" | no model |
 | [Keramik](keramik-look.md#differences) | what is chosen, the title bar and the frame have colors of their own | the accent takes the place of all | choice |
+| [Plan 9](plan9-look.md#differences) | Acme, Mothra and rio have colors of their own | they are together in every window | choice |
+| [Plan 9](plan9-look.md#differences) | only rio's own windows can be dark | the other dark colors are derived from them | no model |
+| [Plan 9](plan9-look.md#differences) | no accent | the accent colors the frame, the focus and progress bars | choice |
+| [Plan 9](plan9-look.md#differences) | the colors of links were not measured | blue, lighter in dark colors | not measured |
 
 The rows marked "as the theme" are no differences: the pages list them
 because one could take them for some.

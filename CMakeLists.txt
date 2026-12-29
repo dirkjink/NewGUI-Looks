@@ -51,6 +51,7 @@ set(LIBMETALLOOK_BUILD_TESTS ON)
 set(LIBFUSIONLOOK_BUILD_TESTS ON)
 set(LIBPLASTIKLOOK_BUILD_TESTS ON)
 set(LIBKERAMIKLOOK_BUILD_TESTS ON)
+set(LIBPLAN9LOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -125,4 +126,5 @@ add_subdirectory(libmetallook)
 add_subdirectory(libfusionlook)
 add_subdirectory(libplastiklook)
 add_subdirectory(libkeramiklook)
+add_subdirectory(libplan9look)
 add_subdirectory(libmentalook)
