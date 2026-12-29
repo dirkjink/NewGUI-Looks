@@ -97,6 +97,7 @@ nav:
       - The look SerenityOS: serenityos-look.md
       - The look Nimbus: nimbus-look.md
       - The look Industrial: industrial-look.md
+      - The look Xfce: xfce-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -151,3 +152,4 @@ nav:
       - "API reference: libserenityoslook": https://dirkjink.github.io/NewGUI-Looks/api/libserenityoslook/
       - "API reference: libnimbuslook": https://dirkjink.github.io/NewGUI-Looks/api/libnimbuslook/
       - "API reference: libindustriallook": https://dirkjink.github.io/NewGUI-Looks/api/libindustriallook/
+      - "API reference: libxfcelook": https://dirkjink.github.io/NewGUI-Looks/api/libxfcelook/

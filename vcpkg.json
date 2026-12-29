@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
   "name": "newgui-looks",
   "version-semver": "0.1.0",
-  "description": "Looks for NewGUI as libraries and look plugins: those of Linux desktops and their themes, of Red Hat Linux and Ximian, of the BSD systems' X11, of classic Unix toolkits and OpenWindows, of Windows before XP, of OS/2, of RISC OS, of the Amiga, of the Atari ST, of Plan 9, of SerenityOS, of Java and OpenSolaris, of Qt and of KDE 3",
+  "description": "Looks for NewGUI as libraries and look plugins: those of Linux desktops and their themes, of Red Hat Linux, Ximian and Xfce, of the BSD systems' X11, of classic Unix toolkits and OpenWindows, of Windows before XP, of OS/2, of RISC OS, of the Amiga, of the Atari ST, of Plan 9, of SerenityOS, of Java and OpenSolaris, of Qt and of KDE 3",
   "homepage": "https://github.com/dirkjink/NewGUI-Looks",
   "license": "MIT",
   "features": {
