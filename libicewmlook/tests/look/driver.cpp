@@ -1482,7 +1482,7 @@ TEST(IceWMLookTest, DropDownsHaveAnArrow) {
   //   the mouse, with the focus and disabled.
   // Success criteria: a button's edges, and at its right the arrow of a scroll
   //   bar behind a rule; gray with a light copy when disabled; the mouse
-  //   changes nothing; the dots of the focus 2 from the edge, where NewGUI
+  //   changes nothing; the dots of the focus beside its line, where NewGUI
   //   leaves them visible.
   // Why it matters: the sign tells it from a button.
   const auto field = [](ControlStateFlags flags) {
@@ -1491,7 +1491,9 @@ TEST(IceWMLookTest, DropDownsHaveAnArrow) {
                          look::DrawContext& context, gfx::Rect& rect) {
                    const gfx::Color base{};
                    look.draw_menu_field_frame(context, rect, base, base, flags);
+                   // NewGUI puts its bar 2 inside, whatever the frame leaves;
                    // the bar knows nothing of the focus
+                   rect = {2, 2, 78, 23};
                    ControlStateFlags bar = flags;
                    bar.set(ControlState::focused, false);
                    look.draw_menu_field_background(context, rect, base, true,
@@ -1532,10 +1534,10 @@ TEST(IceWMLookTest, DropDownsHaveAnArrow) {
   EXPECT_EQ(count(pattern(disabled, {62, 3, 78, 22}, gray)), 16);
   EXPECT_EQ(picture(field(ControlState::focused), {0, 2, 4, 7}),
             "Wppp\n"
+            "W#pp\n"
             "Wppp\n"
-            "Wp#p\n"
-            "Wppp\n"
-            "Wp#p\n");
+            "W#pp\n"
+            "Wppp\n");
 }
 
 TEST(IceWMLookTest, SpinnersHaveAButtonAboveTheOther) {

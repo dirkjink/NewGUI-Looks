@@ -380,6 +380,7 @@ The color and the place of the text are [shared limits](#shared).
 | [KDE 1](kde1-look.md#differences) | yellow dots around the chosen row of a list | none | NewGUI |
 | [IceWM](icewm-look.md#differences) | the dots invert what lies below | they have the color of the text | choice |
 | [IceWM](icewm-look.md#differences) | a list with the focus has dots around a row | dots inside its edge | NewGUI |
+| [IceWM](icewm-look.md#differences) | – | the dots in a drop-down are nearer to its edge than in a button | NewGUI |
 
 ## Lists, trees and scroll bars {#lists}
 

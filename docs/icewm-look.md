@@ -158,6 +158,8 @@ fonts is described for [the Adwaita look](adwaita-look.md#fonts).
   groups and titles of columns** have no model in IceWM. They are of its own parts, but designed
   here.
 - **Default button:** IceWM does not mark it. Here it has a black line around it.
+- **The dots of the focus in a drop-down** lie a pixel from its edge, nearer than in a button:
+  NewGUI puts a bar into it that covers what is further inside.
 - **Text fields:** the one in IceWM's task bar has no edge. Here they are sunk, so that one finds
   them in a window.
 - **Buttons that are on** follow those of the task bar, whose label is bold too. Here it is plain.

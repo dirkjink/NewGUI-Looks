@@ -32,9 +32,8 @@ inline constexpr float focus_inset = 2;
 inline constexpr float field_inset = 1;
 /// From the edge to what is inside the line of lists and the one beside it.
 inline constexpr float list_inset = 2;
-/// From the edge of a drop-down to the bar widgets::MenuField puts into it:
-/// beside the dots of the focus, which that bar would cover.
-inline constexpr float menu_field_inset = 4;
+/// From the edge of a drop-down to the bar widgets::MenuField puts into it.
+inline constexpr float menu_field_inset = 2;
 
 /// The outer line of buttons, handles and windows, also in dark colors.
 inline constexpr gfx::Color line_color = hex(0x000000);
