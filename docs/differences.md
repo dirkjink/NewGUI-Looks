@@ -380,6 +380,7 @@ The color and the place of the text are [shared limits](#shared).
 | [ThinIce](thinice-look.md#differences) | dots around the whole slider | dots in its handle, in the place of the slashes | NewGUI |
 | [ThinIce](thinice-look.md#differences) | the dots of a drop-down end before its triangle | they surround the triangle too | NewGUI |
 | [ThinIce](thinice-look.md#differences) | a list with the focus has dots around a row | a line in the accent inside its edge | NewGUI |
+| [ThinIce](thinice-look.md#differences) | – | the dots in a drop-down are nearer to its edge than in a button | NewGUI |
 
 ## Lists, trees and scroll bars {#lists}
 

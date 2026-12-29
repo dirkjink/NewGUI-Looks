@@ -491,7 +491,7 @@ void ThinIceControlLook::do_draw_menu_field_frame(
     draw_surface(context, rect, flags, borders);
     if (shows_focus(flags)) {
       // the bar covers what is further inside
-      draw_dotted(context.canvas, inset_sides(rect, focus_inset, borders),
+      draw_dotted(context.canvas, inset_sides(rect, line_width, borders),
                   theme_of(context.palette).ink);
     }
   }
