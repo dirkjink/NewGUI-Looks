@@ -378,6 +378,7 @@ The color and the place of the text are [shared limits](#shared).
 | [KDE 1](kde1-look.md#differences) | dots around the whole slider | on its thumb | NewGUI |
 | [KDE 1](kde1-look.md#differences) | yellow dots around the chosen row of a list | none | NewGUI |
 | [Window Maker](windowmaker-look.md#differences) | only the cursor in a text field shows the focus | dots in controls, and in the black line of a list | choice |
+| [Window Maker](windowmaker-look.md#differences) | – | the dots in a drop-down are nearer to its edge than in a button | NewGUI |
 
 ## Lists, trees and scroll bars {#lists}
 

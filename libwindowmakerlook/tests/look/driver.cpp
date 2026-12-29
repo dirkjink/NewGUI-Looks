@@ -1417,7 +1417,9 @@ TEST(WindowMakerLookTest, DropDownsHaveASign) {
                          look::DrawContext& context, gfx::Rect& rect) {
                    const gfx::Color base{};
                    look.draw_menu_field_frame(context, rect, base, base, flags);
+                   // NewGUI puts its bar 2 inside, whatever the frame leaves;
                    // the bar knows nothing of the focus
+                   rect = {2, 2, 108, 18};
                    ControlStateFlags bar = flags;
                    bar.set(ControlState::focused, false);
                    look.draw_menu_field_background(context, rect, base, true,

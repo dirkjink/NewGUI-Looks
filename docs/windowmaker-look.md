@@ -190,6 +190,9 @@ look](adwaita-look.md#fonts).
 - **Focus:** WINGs shows it only by the cursor in a text field. Here buttons,
   check boxes, sliders and tabs have dots, and lists have them in their black
   line.
+- **The dots of the focus in a drop-down** lie a pixel from its edge, nearer
+  than in a button: NewGUI puts a bar into it that covers what is further
+  inside.
 - **Default button:** WINGs marks it with the sign of the return key. Here it
   has a black line around it.
 - **Flat buttons** show nothing under the mouse in WINGs. Here they show their
