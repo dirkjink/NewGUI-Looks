@@ -54,6 +54,7 @@
         "LIBINDUSTRIALLOOK_BUILD_API_DOCS": "ON",
         "LIBXFCELOOK_BUILD_API_DOCS": "ON",
         "LIBRALEIGHLOOK_BUILD_API_DOCS": "ON",
+        "LIBQTCURVELOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
     },
@@ -102,6 +103,7 @@
         "LIBINDUSTRIALLOOK_FUZZING": "ON",
         "LIBXFCELOOK_FUZZING": "ON",
         "LIBRALEIGHLOOK_FUZZING": "ON",
+        "LIBQTCURVELOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
     }
@@ -150,6 +152,7 @@
         "libindustriallook_api_docs",
         "libxfcelook_api_docs",
         "libraleighlook_api_docs",
+        "libqtcurvelook_api_docs",
         "libmentalook_api_docs"
       ]
     },

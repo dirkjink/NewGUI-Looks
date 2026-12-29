@@ -492,3 +492,17 @@ updates:
           - version-update:semver-major
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
+
+  # The container the look QtCurve is measured in
+  # (libqtcurvelook/tools/measure/Dockerfile): the digest of the image of
+  # Debian 7.
+  - package-ecosystem: docker
+    directory: /libqtcurvelook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
