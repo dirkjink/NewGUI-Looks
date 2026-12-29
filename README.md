@@ -62,6 +62,7 @@ plugins to load.
 | [Human](docs/human-look.md) | `human` | `libhumanlook` | the default look of Ubuntu, measured in Ubuntu 8.04: warm gray controls that shine like glass, orange where the mouse is and in marks and progress bars, a brown title bar with round corners, light and dark, with any accent color | Ubuntu, 2006 to 2010 |
 | [Crux](docs/crux-look.md) | `crux` | `libcruxlook` | the look of Eazel, the makers of Nautilus, for GNOME: brushed metal in black lines, scroll bar thumbs, sliders and progress bars in a blue-green, and a title bar whose color breaks into little squares, light and dark, with any accent color | Linux with GNOME 1.4 and Nautilus, about 2001 |
 | [KDE 1](docs/kde1-look.md) | `kde1` | `libkde1look` | the first KDE as it started: gray controls with edges of light and shade, what is chosen in navy, and a title in a sunken box that goes over from navy to black, light and dark, with any accent color | Linux with KDE 1, such as Red Hat Linux 6 |
+| [Mist](docs/mist-look.md) | `mist` | `libmistlook` | the look of the GTK theme Mist by Ximian, measured in Debian 3.1: flat light gray controls with one thin line around them, a small square as the mark of check boxes, and a plain title bar in a slate blue with edges of light and shade, light and dark, with any accent color | Linux with GNOME 2, which came with it as one of its themes |
 | [Window Maker](docs/windowmaker-look.md) | `windowmaker` | `libwindowmakerlook` | the look of the window manager Window Maker in Debian's colors, measured in Debian 3.1: controls of its library WINGs in a cool gray with white, dark and black edges, white for what is pressed or chosen, dimples on handles, menus from sand to white, and a dark red title bar with a bar below the window that resizes it, light and dark, with any accent color | Linux and BSD with the window manager Window Maker instead of a desktop |
 
 The looks are original code written from measurements of the themes. They contain
@@ -160,6 +161,7 @@ NewGUI-Looks/
 ├── libhumanlook/             # the look Human: library and plugin
 ├── libcruxlook/              # the look Crux: library and plugin
 ├── libkde1look/              # the look KDE 1: library and plugin
+├── libmistlook/              # the look Mist: library and plugin
 ├── libwindowmakerlook/       # the look Window Maker: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
