@@ -24,7 +24,7 @@ several looks at once.
 
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
-| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences) |
+| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [Window Maker](windowmaker-look.md#differences) |
 | The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Nimbus](nimbus-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
@@ -33,7 +33,7 @@ several looks at once.
 | The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
 | A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences) |
-| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences) |
+| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Window Maker](windowmaker-look.md#differences) |
 | The look is told of pressed buttons only, not of a pressed title bar or edge | they stay raised | [fvwm](fvwm-look.md#differences) |
 
 The titles of tabs that are not selected have the usual text color in many looks
@@ -85,6 +85,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Crux](crux-look.md#differences) | the second black line of a default button lies outside it | it takes a pixel of the button | NewGUI |
 | [KDE 1](kde1-look.md#differences) | the label of a pressed button moves by a pixel | it keeps its place | NewGUI |
 | [KDE 1](kde1-look.md#differences) | buttons that are on have every other pixel in the light color, in dark windows in white | the mean of the two colors, in dark windows with the light shade | choice |
+| [Window Maker](windowmaker-look.md#differences) | flat buttons show nothing under the mouse | they show their edges | choice |
+| [Window Maker](windowmaker-look.md#differences) | the default button has the sign of the return key | a black line around it | choice |
 
 ## Text fields {#text-fields}
 
@@ -152,6 +154,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Crux](crux-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
 | [KDE 1](kde1-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
 | [KDE 1](kde1-look.md#differences) | chosen text is white on the navy | it keeps its color on a pale tone of the accent | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
 
 ## Spinners {#spinners}
 
@@ -189,6 +192,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Human](human-look.md#differences) | buttons above each other, with arrows | side by side, with NewGUI's signs | NewGUI |
 | [Crux](crux-look.md#differences) | buttons above each other, with arrows | side by side, with NewGUI's signs | NewGUI |
 | [KDE 1](kde1-look.md#differences) | plus and minus above each other, or triangles | plus and minus side by side | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
 
 ## Drop-downs {#drop-downs}
 
@@ -274,6 +278,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Crux](crux-look.md#differences) | no switches | a button in one half of a groove | no model |
 | [KDE 1](kde1-look.md#differences) | the focus is dots around the label | dots inside the box | NewGUI |
 | [KDE 1](kde1-look.md#differences) | no switches | a field with a button in it, in the accent when on | no model |
+| [Window Maker](windowmaker-look.md#differences) | no check boxes that are neither on nor off | a bar drawn like the check mark | no model |
+| [Window Maker](windowmaker-look.md#differences) | no switches | a slider with two places | no model |
 
 ## Sliders and progress bars {#sliders}
 
@@ -328,6 +334,10 @@ The color and the place of the text are [shared limits](#shared).
 | [KDE 1](kde1-look.md#differences) | progress bars have the navy | those in the cells of a list have a pale tone of the accent | NewGUI |
 | [KDE 1](kde1-look.md#differences) | the number stands in the bar | the program shows it in a label | NewGUI |
 | [KDE 1](kde1-look.md#differences) | Qt's own progress bar has blocks with gaps | KDE's is drawn, without gaps | choice |
+| [Window Maker](windowmaker-look.md#differences) | the groove and the done part have every other pixel in the dark color | the mean of the two colors | choice |
+| [Window Maker](windowmaker-look.md#differences) | the lines of the handle leave out a few pixels | they go through | choice |
+| [Window Maker](windowmaker-look.md#differences) | the marks in the done part of a progress bar | up to a pixel beside it | choice |
+| [Window Maker](windowmaker-look.md#differences) | – | bars in the cells of a list have a pale tone of the color of progress bars | NewGUI |
 
 ## Focus in general {#focus}
 
@@ -367,6 +377,7 @@ The color and the place of the text are [shared limits](#shared).
 | [KDE 1](kde1-look.md#differences) | the field of a drop-down is filled with the navy, with dots | the dots alone | NewGUI |
 | [KDE 1](kde1-look.md#differences) | dots around the whole slider | on its thumb | NewGUI |
 | [KDE 1](kde1-look.md#differences) | yellow dots around the chosen row of a list | none | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | only the cursor in a text field shows the focus | dots in controls, and in the black line of a list | choice |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -452,6 +463,10 @@ The color and the place of the text are [shared limits](#shared).
 | [Crux](crux-look.md#differences) | pressed buttons of a scroll bar stay as they are | they get darker | choice |
 | [KDE 1](kde1-look.md#differences) | scroll bars have every other pixel in the light color | the mean of the two colors | – |
 | [KDE 1](kde1-look.md#differences) | dotted lines connect the rows of a tree | none | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | the buttons of a scroll bar lie side by side at one end | one at each end | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | scroll bars are at the left of a list | at the right | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | the lane of a scroll bar has every other pixel in the dark color | the mean of the two colors | choice |
+| [Window Maker](windowmaker-look.md#differences) | each column is a list of its own, with a gap | titles touch, rows go through | NewGUI |
 
 ## Tabs {#tabs}
 
@@ -474,6 +489,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Nimbus](nimbus-look.md#differences) | tabs that do not fit go to further rows | one row | NewGUI |
 | [QtCurve](qtcurve-look.md#differences) | tabs at the right of a page | the gradient of those below it | not measured |
 | [KDE 2](kde2-look.md#differences) | the corners of tabs below their page are cut off in several shades | plain corners | choice |
+| [Window Maker](windowmaker-look.md#differences) | tabs overlap a little | they stand side by side | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | no tabs beside or below their page | boxes | no model |
 
 ## Groups and separators {#groups}
 
@@ -555,6 +572,11 @@ The color and the place of the text are [shared limits](#shared).
 | [Human](human-look.md#differences) | a line of its own between items | NewGUI's line | NewGUI |
 | [Crux](crux-look.md#differences) | a line of its own between items | NewGUI's line | NewGUI |
 | [KDE 1](kde1-look.md#differences) | a line of its own between items | NewGUI's line | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | each item is a box, with a black line between two | the menu is one box | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | the menu of programs has a title bar | none | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | the mark of an item | that of a check box | not measured |
+| [Window Maker](windowmaker-look.md#differences) | the text of disabled items is `#666666` | `#515551`, as in controls | choice |
+| [Window Maker](windowmaker-look.md#differences) | no menu bars | a raised box | no model |
 
 ## Title bars and windows {#windows}
 
@@ -645,6 +667,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Crux](crux-look.md#differences) | the signs of the buttons are blurred | only some of their edges are | choice |
 | [Crux](crux-look.md#differences) | the lower right corner of the status bar resizes the window | the frame alone does | – |
 | [KDE 1](kde1-look.md#differences) | two buttons at the left, for the window's menu and to show it on all desktops | none | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | a click with another button opens the menu of the window | none | NewGUI |
 
 ## Colors and fonts {#colors}
 
@@ -741,6 +764,11 @@ The color and the place of the text are [shared limits](#shared).
 | [KDE 1](kde1-look.md#differences) | settings of their own for what is chosen and for the title | the accent takes the place of both | choice |
 | [KDE 1](kde1-look.md#differences) | colors of links | blue, violet once visited | not measured |
 | [KDE 1](kde1-look.md#differences) | a style like Motif, and window frames with pictures | only what KDE 1.1 of Red Hat Linux 6.2 starts with is drawn | not measured |
+| [Window Maker](windowmaker-look.md#differences) | no dark colors | chosen ones; the title bar keeps its red | no model |
+| [Window Maker](windowmaker-look.md#differences) | a color of its own for every part | the accent takes the place of the red, and colors progress bars and switches | choice |
+| [Window Maker](windowmaker-look.md#differences) | tool tips are balloons with a rounded line | white boxes with a black line | choice |
+| [Window Maker](windowmaker-look.md#differences) | no colors of links | blue, violet once visited | no model |
+| [Window Maker](windowmaker-look.md#differences) | other themes, and Window Maker's own settings | only Debian 3.1's are drawn | not measured |
 
 The rows marked "as the theme" are no differences: the pages list them
 because one could take them for some.
