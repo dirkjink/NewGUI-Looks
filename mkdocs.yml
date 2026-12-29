@@ -102,6 +102,7 @@ nav:
       - The look QtCurve: qtcurve-look.md
       - The look KDE 2: kde2-look.md
       - The look Human: human-look.md
+      - The look KDE 1: kde1-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -161,3 +162,4 @@ nav:
       - "API reference: libqtcurvelook": https://dirkjink.github.io/NewGUI-Looks/api/libqtcurvelook/
       - "API reference: libkde2look": https://dirkjink.github.io/NewGUI-Looks/api/libkde2look/
       - "API reference: libhumanlook": https://dirkjink.github.io/NewGUI-Looks/api/libhumanlook/
+      - "API reference: libkde1look": https://dirkjink.github.io/NewGUI-Looks/api/libkde1look/
