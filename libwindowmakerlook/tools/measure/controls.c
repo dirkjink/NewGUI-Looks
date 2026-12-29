@@ -12,14 +12,15 @@
 #include <WINGs/WINGsP.h>
 #include <X11/Xutil.h>
 #include <X11/extensions/XTest.h>
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/time.h>
 #include <unistd.h>
 
-static Display *display;
-static WMScreen *screen;
-static const char *directory;
+static Display* display;
+static WMScreen* screen;
+static const char* directory;
 
 static double now(void) {
   struct timeval time;
@@ -42,10 +43,10 @@ static void spin(double seconds) {
   }
 }
 
-static void picture(const char *name) {
+static void picture(const char* name) {
   char path[500];
-  XImage *image;
-  FILE *file;
+  XImage* image;
+  FILE* file;
   int x, y;
   const int width = DisplayWidth(display, 0);
   const int height = DisplayHeight(display, 0);
@@ -90,7 +91,7 @@ static void click(int button) {
 }
 
 /* A picture of the mouse over (x, y), and one with its button held there. */
-static void both(const char *name, int x, int y) {
+static void both(const char* name, int x, int y) {
   char path[100];
   move(x, y);
   snprintf(path, sizeof path, "hover-%s", name);
@@ -106,27 +107,27 @@ static void away(void) {
   press(1, 0);
 }
 
-static WMWindow *window(const char *title, int x, int y, int width,
+static WMWindow* window(const char* title, int x, int y, int width,
                         int height) {
-  WMWindow *made = WMCreateWindow(screen, "measure");
-  WMSetWindowTitle(made, (char *)title);
+  WMWindow* made = WMCreateWindow(screen, "measure");
+  WMSetWindowTitle(made, (char*)title);
   WMSetWindowUserPosition(made, x, y);
   WMResizeWidget(made, width, height);
   return made;
 }
 
-static void place(WMWidget *widget, int x, int y, int width, int height) {
+static void place(WMWidget* widget, int x, int y, int width, int height) {
   WMMoveWidget(widget, x, y);
   WMResizeWidget(widget, width, height);
 }
 
-static const char *const words[] = {"One", "Two", "Three", "Four", "Five",
+static const char* const words[] = {"One", "Two",   "Three", "Four", "Five",
                                     "Six", "Seven", "Eight", "Nine", "Ten"};
 
-static void buttons(WMWindow *parent) {
+static void buttons(WMWindow* parent) {
   int i;
   for (i = 0; i < 4; i++) { /* rest, on, disabled, on and disabled */
-    WMButton *button = i & 1 ? WMCreateButton(parent, WBTPushOnPushOff)
+    WMButton* button = i & 1 ? WMCreateButton(parent, WBTPushOnPushOff)
                              : WMCreateCommandButton(parent);
     place(button, 10 + (i * 90), 10, 80, 24);
     WMSetButtonText(button, "Button");
@@ -145,13 +146,13 @@ static void buttons(WMWindow *parent) {
   }
 }
 
-static void choices(WMWindow *parent) {
+static void choices(WMWindow* parent) {
   int i, k;
   for (i = 0; i < 3; i++) { /* a pop-up, a pull-down, a disabled one */
-    WMPopUpButton *choice = WMCreatePopUpButton(parent);
+    WMPopUpButton* choice = WMCreatePopUpButton(parent);
     place(choice, 10 + (i * 120), 100, 110, 20);
     for (k = 0; k < 4; k++) {
-      WMAddPopUpButtonItem(choice, (char *)words[k]);
+      WMAddPopUpButtonItem(choice, (char*)words[k]);
     }
     WMSetPopUpButtonItemEnabled(choice, 2, False);
     WMSetPopUpButtonPullsDown(choice, i == 1);
@@ -164,20 +165,20 @@ static void choices(WMWindow *parent) {
   }
 }
 
-static void fields(WMWindow *parent) {
+static void fields(WMWindow* parent) {
   int i;
   for (i = 0; i < 3; i++) { /* rest, for the focus, disabled */
-    WMTextField *field = WMCreateTextField(parent);
+    WMTextField* field = WMCreateTextField(parent);
     place(field, 10 + (i * 120), 130, 110, 20);
     WMSetTextFieldText(field, "Text field");
     WMSetTextFieldEditable(field, i != 2);
   }
 }
 
-static void bars(WMWindow *parent) {
+static void bars(WMWindow* parent) {
   int i;
-  WMSlider *slider = WMCreateSlider(parent);
-  WMProgressIndicator *progress = WMCreateProgressIndicator(parent);
+  WMSlider* slider = WMCreateSlider(parent);
+  WMProgressIndicator* progress = WMCreateProgressIndicator(parent);
   place(slider, 10, 162, 170, 16);
   WMSetSliderMinValue(slider, 0);
   WMSetSliderMaxValue(slider, 100);
@@ -192,57 +193,57 @@ static void bars(WMWindow *parent) {
   WMSetProgressIndicatorMaxValue(progress, 100);
   WMSetProgressIndicatorValue(progress, 40);
   for (i = 0; i < 2; i++) { /* a groove and a ridge */
-    WMFrame *frame = WMCreateFrame(parent);
+    WMFrame* frame = WMCreateFrame(parent);
     place(frame, 10 + (i * 165), 190, 155, 50);
     WMSetFrameTitle(frame, i ? "Ridge" : "Groove");
     WMSetFrameRelief(frame, i ? WRRidge : WRGroove);
   }
   for (i = 0; i < 2; i++) { /* across; with nothing to scroll */
-    WMScroller *scroller = WMCreateScroller(parent);
+    WMScroller* scroller = WMCreateScroller(parent);
     place(scroller, 10 + (i * 165), 252, 155, 20);
     WMSetScrollerArrowsPosition(scroller, WSAMaxEnd);
     WMSetScrollerParameters(scroller, 0.3F, i ? 1.0F : 0.4F);
   }
 }
 
-static void lists(WMWindow *parent) {
+static void lists(WMWindow* parent) {
   int i, k;
-  WMTabView *tabs = WMCreateTabView(parent);
-  WMSplitView *split = WMCreateSplitView(parent);
+  WMTabView* tabs = WMCreateTabView(parent);
+  WMSplitView* split = WMCreateSplitView(parent);
   for (i = 0; i < 2; i++) { /* a list with much in it and one with little */
-    WMList *list = WMCreateList(parent);
+    WMList* list = WMCreateList(parent);
     place(list, 380 + (i * 130), 10, 120, 110);
     for (k = 0; k < (i ? 3 : 10); k++) {
-      WMAddListItem(list, (char *)words[k]);
+      WMAddListItem(list, (char*)words[k]);
     }
     WMSelectListItem(list, 1);
   }
   place(tabs, 380, 130, 250, 100);
   for (i = 0; i < 3; i++) {
-    WMFrame *page = WMCreateFrame(parent);
-    WMTabViewItem *tab = WMCreateTabViewItemWithIdentifier(i);
+    WMFrame* page = WMCreateFrame(parent);
+    WMTabViewItem* tab = WMCreateTabViewItemWithIdentifier(i);
     WMSetFrameRelief(page, WRFlat);
     WMSetTabViewItemView(tab, WMWidgetView(page));
-    WMSetTabViewItemLabel(tab, (char *)words[i]);
+    WMSetTabViewItemLabel(tab, (char*)words[i]);
     WMAddItemInTabView(tabs, tab);
     WMSetTabViewItemEnabled(tab, i != 2);
   }
   place(split, 380, 240, 250, 60);
   WMSetSplitViewVertical(split, True);
   for (i = 0; i < 2; i++) {
-    WMFrame *part = WMCreateFrame(parent);
+    WMFrame* part = WMCreateFrame(parent);
     WMSetFrameRelief(part, WRFlat);
     WMAddSplitViewSubview(split, WMWidgetView(part));
   }
 }
 
-static WMBrowser *browser;
-static WMColorWell *well;
+static WMBrowser* browser;
+static WMColorWell* well;
 
-static void more(WMWindow *parent) {
-  WMButton *flat = WMCreateCommandButton(parent);
-  WMButton *hinted = WMCreateCommandButton(parent);
-  WMButton *normal = WMCreateCommandButton(parent);
+static void more(WMWindow* parent) {
+  WMButton* flat = WMCreateCommandButton(parent);
+  WMButton* hinted = WMCreateCommandButton(parent);
+  WMButton* normal = WMCreateCommandButton(parent);
   browser = WMCreateBrowser(parent);
   well = WMCreateColorWell(parent);
   place(browser, 10, 10, 280, 120);
@@ -268,13 +269,13 @@ static void fill(void) {
   WMSetBrowserColumnTitle(browser, 0, "Name");
   WMSetBrowserColumnTitle(browser, 1, "Size");
   for (i = 0; i < 4; i++) {
-    WMInsertBrowserItem(browser, 0, i, (char *)words[i], i & 1);
+    WMInsertBrowserItem(browser, 0, i, (char*)words[i], i & 1);
   }
-  WMSetColorWellColor(well, WMCreateRGBColor(screen, 0x2000, 0x9F00, 0x9F00,
-                                             True));
+  WMSetColorWellColor(well,
+                      WMCreateRGBColor(screen, 0x2000, 0x9F00, 0x9F00, True));
 }
 
-static void show(WMWindow *made) {
+static void show(WMWindow* made) {
   WMRealizeWidget(made);
   WMMapSubwidgets(made);
   WMMapWidget(made);
@@ -359,7 +360,7 @@ static void menus(void) {
   click(1);
 }
 
-int main(int count, char **arguments) {
+int main(int count, char** arguments) {
   WMWindow *first, *second;
   if (count != 2) {
     fprintf(stderr, "usage: controls <directory for the pictures>\n");
