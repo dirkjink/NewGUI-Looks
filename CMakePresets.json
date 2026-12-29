@@ -56,6 +56,7 @@
         "LIBRALEIGHLOOK_BUILD_API_DOCS": "ON",
         "LIBQTCURVELOOK_BUILD_API_DOCS": "ON",
         "LIBKDE2LOOK_BUILD_API_DOCS": "ON",
+        "LIBHUMANLOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
     },
@@ -106,6 +107,7 @@
         "LIBRALEIGHLOOK_FUZZING": "ON",
         "LIBQTCURVELOOK_FUZZING": "ON",
         "LIBKDE2LOOK_FUZZING": "ON",
+        "LIBHUMANLOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
     }
@@ -156,6 +158,7 @@
         "libraleighlook_api_docs",
         "libqtcurvelook_api_docs",
         "libkde2look_api_docs",
+        "libhumanlook_api_docs",
         "libmentalook_api_docs"
       ]
     },
