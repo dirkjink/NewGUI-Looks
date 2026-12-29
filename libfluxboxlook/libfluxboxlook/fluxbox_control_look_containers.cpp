@@ -51,25 +51,19 @@ Border page_side(Border side) {
   return Border::bottom;
 }
 
-// A tab at \a side of its page: a button without room between it and the next
-// one, of which only the \a first has a line at its near end.
-void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,
-              bool first, bool chosen, ControlStateFlags flags) {
+// A tab: a button that lies over the last pixel of the one before it, so that
+// the two share a line.
+void draw_tab(DrawContext& context, const gfx::Rect& rect, bool chosen,
+              ControlStateFlags flags) {
   if (!has_area(rect)) {
     return;
   }
   const Palette& palette = context.palette;
   const Theme theme = theme_of(palette);
   const Accent accent = accent_of(palette);
-  BorderFlags borders = ngui::look::all_borders;
-  if (!first) {
-    const bool upright = side == Border::top || side == Border::bottom;
-    borders &= ~BorderFlags(upright ? Border::left : Border::top);
-  }
-  draw_box(context.canvas, rect, theme, chosen ? accent.face : face_of(theme),
-           borders);
+  draw_box(context.canvas, rect, theme, chosen ? accent.face : face_of(theme));
   if (shows_focus(flags)) {
-    gfx::Rect inside = inset_sides(rect, line_width, borders);
+    gfx::Rect inside = rect.inset_by_copy(line_width, line_width);
     draw_lines(context.canvas, inside,
                chosen ? accent.text : focus_color_of(palette));
   }
@@ -123,18 +117,18 @@ void FluxboxControlLook::draw_tab_frame(DrawContext& context, gfx::Rect& rect,
 
 void FluxboxControlLook::draw_active_tab(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags flags, BorderFlags /*borders*/, Border side,
-    std::int32_t index, std::int32_t /*selected*/, std::int32_t first,
+    ControlStateFlags flags, BorderFlags /*borders*/, Border /*side*/,
+    std::int32_t /*index*/, std::int32_t /*selected*/, std::int32_t /*first*/,
     std::int32_t /*last*/) const {
-  draw_tab(context, rect, side, index == first, true, flags);
+  draw_tab(context, rect, true, flags);
 }
 
 void FluxboxControlLook::draw_inactive_tab(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags flags, BorderFlags /*borders*/, Border side,
-    std::int32_t index, std::int32_t /*selected*/, std::int32_t first,
+    ControlStateFlags flags, BorderFlags /*borders*/, Border /*side*/,
+    std::int32_t /*index*/, std::int32_t /*selected*/, std::int32_t /*first*/,
     std::int32_t /*last*/) const {
-  draw_tab(context, rect, side, index == first, false, flags);
+  draw_tab(context, rect, false, flags);
 }
 
 void FluxboxControlLook::draw_tab_content_frame(DrawContext& context,

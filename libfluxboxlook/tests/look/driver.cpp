@@ -866,10 +866,11 @@ TEST(FluxboxLookTest, TabsStandInARow) {
   //   and of 40 x 40 at the other sides, chosen, with the focus and not chosen,
   //   in the bar the look draws.
   // Success criteria: surfaces in black lines, blue when chosen and gray
-  //   otherwise; the second has no line where the first one ends; the line of
-  //   the page goes on below them; the focus is a line inside.
-  // Why it matters: two lines beside each other would look like a gap, and the
-  //   color is all that tells the chosen tab.
+  //   otherwise, also at the end where the second lies over the last pixel of
+  //   the first; the line of the page goes on below them; the focus is a line
+  //   inside.
+  // Why it matters: NewGUI's tabs overlap by a pixel; without its line at the
+  //   near end a tab would cover the one between the two.
   const auto tab = [](look::Border side, bool selected, std::int32_t index,
                       ControlStateFlags flags = {}) {
     const bool level =
@@ -896,13 +897,13 @@ TEST(FluxboxLookTest, TabsStandInARow) {
   EXPECT_EQ(picture(tab(above, true, 0), upper), "###\n#bb\n#bb\n");
   EXPECT_EQ(picture(tab(above, true, 0), lower), "bb#\nbb#\n###\n");
   EXPECT_EQ(picture(tab(above, false, 0), upper), "###\n#oo\n#oo\n");
-  EXPECT_EQ(picture(tab(above, false, 1), upper), "###\nooo\nooo\n");
+  EXPECT_EQ(picture(tab(above, false, 1), upper), "###\n#oo\n#oo\n");
   EXPECT_EQ(picture(tab(above, false, 1), lower), "oo#\noo#\n###\n");
   EXPECT_EQ(picture(tab(above, true, 0, ControlState::focused), upper),
             "###\n#WW\n#Wb\n");
   for (const look::Border side : {look::Border::left, look::Border::right}) {
     EXPECT_EQ(picture(tab(side, false, 0), {18, 0, 21, 2}), "###\nooo\n");
-    EXPECT_EQ(picture(tab(side, false, 1), {18, 0, 21, 2}), "ooo\nooo\n");
+    EXPECT_EQ(picture(tab(side, false, 1), {18, 0, 21, 2}), "###\nooo\n");
     EXPECT_EQ(picture(tab(side, true, 1), {0, 18, 2, 19}), "#b\n");
     EXPECT_EQ(picture(tab(side, true, 1), {38, 18, 40, 19}), "b#\n");
   }
