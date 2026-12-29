@@ -62,6 +62,7 @@ set(LIBQTCURVELOOK_BUILD_TESTS ON)
 set(LIBKDE2LOOK_BUILD_TESTS ON)
 set(LIBHUMANLOOK_BUILD_TESTS ON)
 set(LIBCRUXLOOK_BUILD_TESTS ON)
+set(LIBTHINICELOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -147,4 +148,5 @@ add_subdirectory(libqtcurvelook)
 add_subdirectory(libkde2look)
 add_subdirectory(libhumanlook)
 add_subdirectory(libcruxlook)
+add_subdirectory(libthinicelook)
 add_subdirectory(libmentalook)

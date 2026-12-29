@@ -61,6 +61,7 @@ plugins to load.
 | [KDE 2](docs/kde2-look.md) | `kde2` | `libkde2look` | the default look of KDE 2, measured in Debian 3.0: gray controls with a gradient and dark edges, grooves in everything that moves, square buttons in the frame and a pattern of dots after the title, light and dark, with any accent color | Linux with KDE 2 |
 | [Human](docs/human-look.md) | `human` | `libhumanlook` | the default look of Ubuntu, measured in Ubuntu 8.04: warm gray controls that shine like glass, orange where the mouse is and in marks and progress bars, a brown title bar with round corners, light and dark, with any accent color | Ubuntu, 2006 to 2010 |
 | [Crux](docs/crux-look.md) | `crux` | `libcruxlook` | the look of Eazel, the makers of Nautilus, for GNOME: brushed metal in black lines, scroll bar thumbs, sliders and progress bars in a blue-green, and a title bar whose color breaks into little squares, light and dark, with any accent color | Linux with GNOME 1.4 and Nautilus, about 2001 |
+| [ThinIce](docs/thinice-look.md) | `thinice` | `libthinicelook` | the look of the GTK theme ThinIce, measured in Debian 3.1: flat controls in a cool gray with thin edges of light and shade, slanted handles with two slashes on sliders and scroll bars, a blue corner on the default button, and a striped title in the accent, light and dark, with any accent color | Linux with GNOME, where one could choose it as a theme |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -157,6 +158,7 @@ NewGUI-Looks/
 ├── libkde2look/              # the look KDE 2: library and plugin
 ├── libhumanlook/             # the look Human: library and plugin
 ├── libcruxlook/              # the look Crux: library and plugin
+├── libthinicelook/           # the look ThinIce: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
