@@ -1,0 +1,25 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libserenityoslook API reference
+///
+/// libserenityoslook is the look of the operating system
+/// SerenityOS, for NewGUI: controls, colors and window frame. An application
+/// registers it with serenityoslook::register_serenityos_look() and
+/// chooses it by its ID, serenityoslook::serenityos_look_id, or loads
+/// the plugin ngui-look-serenityos.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libserenityoslook/serenityos_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libserenityoslook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE serenityoslook::serenityoslook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace serenityoslook
+/// \brief The look SerenityOS for NewGUI.

@@ -25,15 +25,15 @@ several looks at once.
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
 | A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences) |
-| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
-| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench, GEM, Fusion, Plastik, Keramik and Plan 9 below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences) |
+| The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench, GEM, Fusion, Plastik, Keramik, Plan 9 and SerenityOS below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences) |
 | The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant), [Plan 9](plan9-look.md#differences) |
 | The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
 | A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences) |
-| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences) |
+| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences) |
 | The look is told of pressed buttons only, not of a pressed title bar or edge | they stay raised | [fvwm](fvwm-look.md#differences) |
 
 The titles of tabs that are not selected have the usual text color in many looks
@@ -75,6 +75,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Metal](metal-look.md#differences) | the focus is around the label | around the room of the label | NewGUI |
 | [Metal](metal-look.md#differences) | no flat buttons outside tool bars | a button only under the mouse | no model |
 | [Plan 9](plan9-look.md#differences) | no default button and no disabled controls | a border of 2; gray lines and text | no model |
+| [SerenityOS](serenityos-look.md#differences) | buttons that are on have bold text and a surface with every other pixel white | plain text on the mean of both colors | choice |
 
 ## Text fields {#text-fields}
 
@@ -124,6 +125,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Plan 9](plan9-look.md#differences) | pressed fields turn gray | they stay white | choice |
 | [Bluecurve](bluecurve-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
 | [Bluecurve](bluecurve-look.md#differences) | chosen text is white on the blue | it keeps its color on a pale tone of the accent | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | no invalid fields | a red line, `#C00000`, in dark colors `#FF8A8A` | no model |
+| [SerenityOS](serenityos-look.md#differences) | chosen text turns white | it keeps its color on a pale tone of the accent | NewGUI |
 
 ## Spinners {#spinners}
 
@@ -152,6 +155,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Keramik](keramik-look.md#differences) | buttons above each other, with triangles | side by side, with NewGUI's signs | NewGUI |
 | [Plan 9](plan9-look.md#differences) | no spinners | buttons beside the field, with NewGUI's signs | no model |
 | [Bluecurve](bluecurve-look.md#differences) | buttons above each other, with arrows | side by side, with NewGUI's signs | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | the buttons are inside the edge of the field | beside the field | NewGUI |
 
 ## Drop-downs {#drop-downs}
 
@@ -215,6 +219,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Plan 9](plan9-look.md#differences) | no mixed check boxes and no switches | a gray square in the box; a box with the thumb of a slider | no model |
 | [Bluecurve](bluecurve-look.md#differences) | the focus is dots around the label | a line in the accent inside the box | NewGUI |
 | [Bluecurve](bluecurve-look.md#differences) | no switches | a slider with two places | no model |
+| [SerenityOS](serenityos-look.md#differences) | the focus is dots around the label | dots around the box | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | disabled radio buttons are white with a black dot | the color of the window with a gray dot | choice |
+| [SerenityOS](serenityos-look.md#differences) | no switches | a slider with two places | no model |
 
 ## Sliders and progress bars {#sliders}
 
@@ -247,6 +254,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Plan 9](plan9-look.md#differences) | `libpanel` fills the part before the value | only if the program gives a color | NewGUI |
 | [Plan 9](plan9-look.md#differences) | no progress bars | a box that fills | no model |
 | [Bluecurve](bluecurve-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
 
 ## Focus in general {#focus}
 
@@ -264,6 +272,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Plan 9](plan9-look.md#differences) | only the cursor of a text field shows it | a line in the accent inside a control | no model |
 | [Bluecurve](bluecurve-look.md#differences) | dots around the whole slider | dots in its thumb | NewGUI |
 | [Bluecurve](bluecurve-look.md#differences) | a list with the focus has dots around a row | a line in the accent around the list | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | sliders show none | dots in the thumb | choice |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -323,6 +332,10 @@ The color and the place of the text are [shared limits](#shared).
 | [Plan 9](plan9-look.md#differences) | scroll bars are at the left, and each button of the mouse scrolls in its own way | they are at the right and move by the left button | NewGUI |
 | [Plan 9](plan9-look.md#differences) | no trees and no titles of columns | a triangle; boxes in the color of a title bar | no model |
 | [Bluecurve](bluecurve-look.md#differences) | chosen rows are paler while the list has no focus | they always have the accent | choice |
+| [SerenityOS](serenityos-look.md#differences) | every second row has a gray surface | all have the same | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | lines lead to each row of a tree | boxes without lines | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | in a tree only the text of a chosen row has the color | the whole row | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | every other pixel of a scroll bar is white | the mean of both colors | choice |
 
 ## Tabs {#tabs}
 
@@ -367,6 +380,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Plan 9](plan9-look.md#differences) | the title stands inside the box | in its upper line | NewGUI |
 | [Plan 9](plan9-look.md#differences) | the box of a column in Acme moves the column | a box at the end of the line moves the line | NewGUI |
 | [Bluecurve](bluecurve-look.md#differences) | status bars have a line above them | none | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | status bars have sunken fields | none | NewGUI |
 
 ## Menus and menu bars {#menus}
 
@@ -397,6 +411,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Plan 9](plan9-look.md#differences) | no line between items | NewGUI's line | NewGUI |
 | [Plan 9](plan9-look.md#differences) | menus are pale green in dark colors too | dark green | NewGUI |
 | [Bluecurve](bluecurve-look.md#differences) | a line of GTK's between items | NewGUI's line | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | items without a mark have an empty box | nothing | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | a line of its own between items | NewGUI's line | NewGUI |
 
 ## Title bars and windows {#windows}
 
@@ -462,6 +478,10 @@ The color and the place of the text are [shared limits](#shared).
 | [Bluecurve](bluecurve-look.md#differences) | a button at the left opens the window's menu | none; the stripes reach to the left edge | NewGUI |
 | [Bluecurve](bluecurve-look.md#differences) | the buttons get lighter under the mouse | they do not | NewGUI |
 | [Bluecurve](bluecurve-look.md#differences) | slanting lines in the lower right corner resize the window | the frame alone does | – |
+| [SerenityOS](serenityos-look.md#differences) | the window's icon at the left opens its menu | none; the title begins at the left edge | NewGUI |
+| [SerenityOS](serenityos-look.md#differences) | small squares in the lower right corner resize the window | the frame alone does | – |
+| [SerenityOS](serenityos-look.md#differences) | floating windows | a lower title bar, by the sizes SerenityOS computes | not measured |
+| [SerenityOS](serenityos-look.md#differences) | no shadow and no room for one in dark colors | room without a shadow | NewGUI |
 
 ## Colors and fonts {#colors}
 
@@ -516,6 +536,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Bluecurve](bluecurve-look.md#differences) | Red Hat's other schemes change the gray of windows too | the accent changes only what is blue | choice |
 | [Bluecurve](bluecurve-look.md#differences) | GTK 2.4 has no color for links | those of the scheme "Bluecurve" of KDE | no model |
 | [Bluecurve](bluecurve-look.md#differences) | KDE's version of Bluecurve | only that of GTK is drawn | not measured |
+| [SerenityOS](serenityos-look.md#differences) | a color for each part and no accent | the accent colors title bars, chosen rows, tabs and items of menus | choice |
+| [SerenityOS](serenityos-look.md#differences) | its font "Katica", drawn as pixels | the desktop's font | choice |
+| [SerenityOS](serenityos-look.md#differences) | many color schemes | "Default" and "Dark" | not measured |
 
 The rows marked "as the theme" are no differences: the pages list them
 because one could take them for some.
