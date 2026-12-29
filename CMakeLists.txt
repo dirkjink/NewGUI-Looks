@@ -59,6 +59,7 @@ set(LIBINDUSTRIALLOOK_BUILD_TESTS ON)
 set(LIBXFCELOOK_BUILD_TESTS ON)
 set(LIBRALEIGHLOOK_BUILD_TESTS ON)
 set(LIBQTCURVELOOK_BUILD_TESTS ON)
+set(LIBKDE2LOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -141,4 +142,5 @@ add_subdirectory(libindustriallook)
 add_subdirectory(libxfcelook)
 add_subdirectory(libraleighlook)
 add_subdirectory(libqtcurvelook)
+add_subdirectory(libkde2look)
 add_subdirectory(libmentalook)

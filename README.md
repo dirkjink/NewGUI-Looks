@@ -58,6 +58,7 @@ plugins to load.
 | [Xfce](docs/xfce-look.md) | `xfce` | `libxfcelook` | the look of Xfce 4.0, measured in Debian 3.1: warm gray controls with a gradient that gets lighter downwards, a violet blue under the mouse, a tab for the title and colored corners at the window, light and dark, with any accent color | Linux with Xfce 4.0 |
 | [Raleigh](docs/raleigh-look.md) | `raleigh` | `libraleighlook` | the look of GTK 2 without any theme, measured in Debian 3.1: flat warm gray boxes with white and black edges, a sunk groove around everything that moves, and window frames after Metacity's default theme, light and dark, with any accent color | Linux with GTK 2 and no theme chosen |
 | [QtCurve](docs/qtcurve-look.md) | `qtcurve` | `libqtcurvelook` | the look of the KDE style QtCurve with the settings it comes with, measured in Debian 7: round boxes with soft gradients, a glow in the accent around what is under the mouse, arrows without boxes, and its own window frames, light and dark, with any accent color | Linux with KDE 4 and the style QtCurve chosen |
+| [KDE 2](docs/kde2-look.md) | `kde2` | `libkde2look` | the default look of KDE 2, measured in Debian 3.0: gray controls with a gradient and dark edges, grooves in everything that moves, square buttons in the frame and a pattern of dots after the title, light and dark, with any accent color | Linux with KDE 2 |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -151,6 +152,7 @@ NewGUI-Looks/
 ├── libxfcelook/              # the look Xfce: library and plugin
 ├── libraleighlook/           # the look Raleigh: library and plugin
 ├── libqtcurvelook/           # the look QtCurve: library and plugin
+├── libkde2look/              # the look KDE 2: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
