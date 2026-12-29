@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libmistlook API reference
+///
+/// libmistlook is the look Mist for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// mistlook::register_mist_look() and chooses it by its ID,
+/// mistlook::mist_look_id, or loads the plugin ngui-look-mist.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libmistlook/mist_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libmistlook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE mistlook::mistlook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace mistlook
+/// \brief The look Mist for NewGUI.
