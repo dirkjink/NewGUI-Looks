@@ -58,6 +58,7 @@
         "LIBKDE2LOOK_BUILD_API_DOCS": "ON",
         "LIBHUMANLOOK_BUILD_API_DOCS": "ON",
         "LIBCRUXLOOK_BUILD_API_DOCS": "ON",
+        "LIBKDE1LOOK_BUILD_API_DOCS": "ON",
         "LIBICEWMLOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
@@ -111,6 +112,7 @@
         "LIBKDE2LOOK_FUZZING": "ON",
         "LIBHUMANLOOK_FUZZING": "ON",
         "LIBCRUXLOOK_FUZZING": "ON",
+        "LIBKDE1LOOK_FUZZING": "ON",
         "LIBICEWMLOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
@@ -164,6 +166,7 @@
         "libkde2look_api_docs",
         "libhumanlook_api_docs",
         "libcruxlook_api_docs",
+        "libkde1look_api_docs",
         "libicewmlook_api_docs",
         "libmentalook_api_docs"
       ]
