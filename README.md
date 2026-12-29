@@ -55,6 +55,7 @@ plugins to load.
 | [SerenityOS](docs/serenityos-look.md) | `serenityos` | `libserenityoslook` | the look of SerenityOS, measured in it: gray controls with edges of light and shade, a striped brown title bar, white menus, soft shadows, light and dark, with any accent color | SerenityOS |
 | [Nimbus](docs/nimbus-look.md) | `nimbus` | `libnimbuslook` | the look Nimbus of Java, measured in OpenJDK 25: glossy light gray controls with round corners, blue for what is chosen, orange progress bars, orange, green and red window buttons, light and dark, with any accent color | OpenSolaris and Solaris 11, whose desktop had the theme of this name; Java programs on every system |
 | [Industrial](docs/industrial-look.md) | `industrial` | `libindustriallook` | the look of Ximian's theme Industrial, measured in Debian 3.1: flat, nearly white controls with a fine gray line, dotted grips, white progress bars, a steel blue title bar, light and dark, with any accent color | Linux with Ximian Desktop 2 |
+| [Xfce](docs/xfce-look.md) | `xfce` | `libxfcelook` | the look of Xfce 4.0, measured in Debian 3.1: warm gray controls with a gradient that gets lighter downwards, a violet blue under the mouse, a tab for the title and colored corners at the window, light and dark, with any accent color | Linux with Xfce 4.0 |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -132,6 +133,7 @@ NewGUI-Looks/
 ├── libserenityoslook/        # the look SerenityOS: library and plugin
 ├── libnimbuslook/            # the look Nimbus: library and plugin
 ├── libindustriallook/        # the look Industrial: library and plugin
+├── libxfcelook/              # the look Xfce: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored

@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libxfcelook API reference
+///
+/// libxfcelook is the look Xfce for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// xfcelook::register_xfce_look() and chooses it by its ID,
+/// xfcelook::xfce_look_id, or loads the plugin ngui-look-xfce.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libxfcelook/xfce_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libxfcelook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE xfcelook::xfcelook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace xfcelook
+/// \brief The look Xfce for NewGUI.
