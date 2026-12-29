@@ -99,6 +99,7 @@ nav:
       - The look Industrial: industrial-look.md
       - The look Xfce: xfce-look.md
       - The look Raleigh: raleigh-look.md
+      - The look QtCurve: qtcurve-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -155,3 +156,4 @@ nav:
       - "API reference: libindustriallook": https://dirkjink.github.io/NewGUI-Looks/api/libindustriallook/
       - "API reference: libxfcelook": https://dirkjink.github.io/NewGUI-Looks/api/libxfcelook/
       - "API reference: libraleighlook": https://dirkjink.github.io/NewGUI-Looks/api/libraleighlook/
+      - "API reference: libqtcurvelook": https://dirkjink.github.io/NewGUI-Looks/api/libqtcurvelook/

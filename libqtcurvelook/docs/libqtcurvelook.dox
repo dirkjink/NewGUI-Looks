@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libqtcurvelook API reference
+///
+/// libqtcurvelook is the look of KDE's style QtCurve for NewGUI: controls,
+/// colors and window frame. An application registers it with
+/// qtcurvelook::register_qtcurve_look() and chooses it by its ID,
+/// qtcurvelook::qtcurve_look_id, or loads the plugin ngui-look-qtcurve.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libqtcurvelook/qtcurve_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libqtcurvelook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE qtcurvelook::qtcurvelook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace qtcurvelook
+/// \brief The look QtCurve for NewGUI.
