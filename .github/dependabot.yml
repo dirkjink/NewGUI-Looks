@@ -562,3 +562,17 @@ updates:
           - version-update:semver-major
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
+
+  # The container the look Enlightenment 0.16 is measured in
+  # (libenlightenment16look/tools/measure/Dockerfile): the digest of the image
+  # that unpacks Debian's packages.
+  - package-ecosystem: docker
+    directory: /libenlightenment16look/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
