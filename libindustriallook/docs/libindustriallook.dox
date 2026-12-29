@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libindustriallook API reference
+///
+/// libindustriallook is the look Industrial of Ximian for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// industriallook::register_industrial_look() and chooses it by its ID,
+/// industriallook::industrial_look_id, or loads the plugin ngui-look-industrial.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libindustriallook/industrial_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libindustriallook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE industriallook::industriallook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace industriallook
+/// \brief The look Industrial for NewGUI.

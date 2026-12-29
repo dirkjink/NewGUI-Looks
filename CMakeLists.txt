@@ -55,6 +55,7 @@ set(LIBPLAN9LOOK_BUILD_TESTS ON)
 set(LIBBLUECURVELOOK_BUILD_TESTS ON)
 set(LIBSERENITYOSLOOK_BUILD_TESTS ON)
 set(LIBNIMBUSLOOK_BUILD_TESTS ON)
+set(LIBINDUSTRIALLOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -133,4 +134,5 @@ add_subdirectory(libplan9look)
 add_subdirectory(libbluecurvelook)
 add_subdirectory(libserenityoslook)
 add_subdirectory(libnimbuslook)
+add_subdirectory(libindustriallook)
 add_subdirectory(libmentalook)
