@@ -369,3 +369,15 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+
+  # The container the look Plastik is measured in
+  # (libplastiklook/tools/measure/Dockerfile): the digest of its base image, an
+  # old Debian whose packages no longer change (docs/plastik-look.md).
+  - package-ecosystem: docker
+    directory: /libplastiklook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
