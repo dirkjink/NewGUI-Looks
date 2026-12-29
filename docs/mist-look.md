@@ -155,6 +155,8 @@ fonts is described for [the Adwaita look](adwaita-look.md#fonts).
 - **Default button:** the black line takes a pixel of the button, because NewGUI has no room around
   it. In GTK it lies outside, and the button is 2 pixels higher.
 - **Drop-downs** follow GTK's option menus. Its newer combo boxes have a larger triangle, 9 × 5.
+- **The dots of the focus in a drop-down** lie a pixel from its edge, nearer than in a button:
+  NewGUI puts a bar into it that covers what is further inside.
 - **Focus of a drop-down** surrounds its triangle too. In GTK it ends before the line.
 - **Focus of check boxes and radio buttons** is dots around the sign. GTK draws them around the
   label.

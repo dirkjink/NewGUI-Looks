@@ -379,6 +379,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Mist](mist-look.md#differences) | dots around the whole slider | dots in its thumb | NewGUI |
 | [Mist](mist-look.md#differences) | the dots of a drop-down end before its line | they surround the triangle too | NewGUI |
 | [Mist](mist-look.md#differences) | a list with the focus has dots around a row | a line in the accent around the list | NewGUI |
+| [Mist](mist-look.md#differences) | – | the dots in a drop-down are nearer to its edge than in a button | NewGUI |
 
 ## Lists, trees and scroll bars {#lists}
 

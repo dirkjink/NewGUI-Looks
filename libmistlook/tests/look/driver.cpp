@@ -1591,7 +1591,7 @@ TEST(MistLookTest, DropDownsHaveALineAndAnArrow) {
   //   the mouse, with the focus and disabled.
   // Success criteria: the pixels of the original: a button's box and at its
   //   right a line and an arrow, gray with a white copy when disabled; the dots
-  //   of the focus 2 from the edge, where NewGUI leaves them visible.
+  //   of the focus beside its line, where NewGUI leaves them visible.
   // Why it matters: the sign tells it from a button.
   const auto field = [](ControlStateFlags flags) {
     return drawn(80, 25,
@@ -1599,7 +1599,9 @@ TEST(MistLookTest, DropDownsHaveALineAndAnArrow) {
                          look::DrawContext& context, gfx::Rect& rect) {
                    const gfx::Color base{};
                    look.draw_menu_field_frame(context, rect, base, base, flags);
+                   // NewGUI puts its bar 2 inside, whatever the frame leaves;
                    // the bar knows nothing of the focus
+                   rect = {2, 2, 78, 23};
                    ControlStateFlags bar = flags;
                    bar.set(ControlState::focused, false);
                    look.draw_menu_field_background(context, rect, base, true,
@@ -1718,29 +1720,29 @@ TEST(MistLookTest, DropDownsHaveALineAndAnArrow) {
             "nnnnnnnnnnnnnnnnnnnnnn\n");
   EXPECT_EQ(picture(field(ControlState::focused), {0, 0, 6, 25}),
             "WWWWWW\n"
+            "W#p#p#\n"
             "Wppppp\n"
-            "Wp#p#p\n"
+            "W#pppp\n"
             "Wppppp\n"
-            "Wp#ppp\n"
+            "W#pppp\n"
             "Wppppp\n"
-            "Wp#ppp\n"
+            "W#pppp\n"
             "Wppppp\n"
-            "Wp#ppp\n"
+            "W#pppp\n"
             "Wppppp\n"
-            "Wp#ppp\n"
+            "W#pppp\n"
             "Wppppp\n"
-            "Wp#ppp\n"
+            "W#pppp\n"
             "Wppppp\n"
-            "Wp#ppp\n"
+            "W#pppp\n"
             "Wppppp\n"
-            "Wp#ppp\n"
+            "W#pppp\n"
             "Wppppp\n"
-            "Wp#ppp\n"
+            "W#pppp\n"
             "Wppppp\n"
-            "Wp#ppp\n"
+            "W#pppp\n"
             "Wppppp\n"
-            "Wp#p#p\n"
-            "Wppppp\n"
+            "W#p#p#\n"
             "dddddd\n");
 }
 

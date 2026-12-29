@@ -30,9 +30,8 @@ inline constexpr float control_inset = 4;
 inline constexpr float focus_inset = 2;
 /// From the edge to what is inside the line of text fields and lists.
 inline constexpr float field_inset = 1;
-/// From the edge of a drop-down to the bar widgets::MenuField puts into it:
-/// beside the dots of the focus, which that bar would cover.
-inline constexpr float menu_field_inset = 3;
+/// From the edge of a drop-down to the bar widgets::MenuField puts into it.
+inline constexpr float menu_field_inset = 2;
 
 /// \param palette The palette drawn with.
 /// \return The colors to draw with.
