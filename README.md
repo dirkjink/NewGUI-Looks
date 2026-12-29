@@ -49,6 +49,7 @@ plugins to load.
 | [Metal](docs/metal-look.md) | `metal` | `libmetallook` | the look of Java's Swing in its theme Ocean, measured in OpenJDK, light and dark, with any accent color | none of its own: programs in Java on every system |
 | [Fusion](docs/fusion-look.md) | `fusion` | `libfusionlook` | Qt's platform-independent style, measured in Qt 6, light and dark, with any accent color | none of its own: programs made with Qt on every system |
 | [Plastik](docs/plastik-look.md) | `plastik` | `libplastiklook` | a style of KDE 3 and the default of KDE 3.5, measured in it: soft gradients, crosses as check marks, light and dark | Linux and the BSDs with KDE 3 |
+| [Keramik](docs/keramik-look.md) | `keramik` | `libkeramiklook` | a style of KDE 3, measured in KDE 3.5: glossy, raised controls like glazed clay, a title in a bubble that rises above the window, light and dark | Linux and the BSDs with KDE 3 |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -133,6 +134,7 @@ NewGUI-Looks/
 ├── libmetallook/             # the look Metal: library and plugin
 ├── libfusionlook/            # the look Fusion: library and plugin
 ├── libplastiklook/           # the look Plastik: library and plugin
+├── libkeramiklook/           # the look Keramik: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored

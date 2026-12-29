@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
+#
+# SPDX-License-Identifier: MIT
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(libngui 0.1 CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/libkeramiklook-targets.cmake")
+check_required_components(libkeramiklook)
