@@ -61,6 +61,7 @@ set(LIBRALEIGHLOOK_BUILD_TESTS ON)
 set(LIBQTCURVELOOK_BUILD_TESTS ON)
 set(LIBKDE2LOOK_BUILD_TESTS ON)
 set(LIBHUMANLOOK_BUILD_TESTS ON)
+set(LIBMISTLOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -145,4 +146,5 @@ add_subdirectory(libraleighlook)
 add_subdirectory(libqtcurvelook)
 add_subdirectory(libkde2look)
 add_subdirectory(libhumanlook)
+add_subdirectory(libmistlook)
 add_subdirectory(libmentalook)
