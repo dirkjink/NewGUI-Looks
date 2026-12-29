@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libkde1look API reference
+///
+/// libkde1look is the look KDE 1 for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// kde1look::register_kde1_look() and chooses it by its ID,
+/// kde1look::kde1_look_id, or loads the plugin ngui-look-kde1.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libkde1look/kde1_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libkde1look 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE kde1look::kde1look)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace kde1look
+/// \brief The look KDE 1 for NewGUI.
