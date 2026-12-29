@@ -520,3 +520,17 @@ updates:
           - version-update:semver-major
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
+
+  # The container the look Human is measured in
+  # (libhumanlook/tools/measure/Dockerfile): the digest of Ubuntu,
+  # from which Ubuntu 8.04 is put together.
+  - package-ecosystem: docker
+    directory: /libhumanlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor

@@ -101,6 +101,7 @@ nav:
       - The look Raleigh: raleigh-look.md
       - The look QtCurve: qtcurve-look.md
       - The look KDE 2: kde2-look.md
+      - The look Human: human-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -159,3 +160,4 @@ nav:
       - "API reference: libraleighlook": https://dirkjink.github.io/NewGUI-Looks/api/libraleighlook/
       - "API reference: libqtcurvelook": https://dirkjink.github.io/NewGUI-Looks/api/libqtcurvelook/
       - "API reference: libkde2look": https://dirkjink.github.io/NewGUI-Looks/api/libkde2look/
+      - "API reference: libhumanlook": https://dirkjink.github.io/NewGUI-Looks/api/libhumanlook/
