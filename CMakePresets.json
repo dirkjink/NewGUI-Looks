@@ -48,6 +48,7 @@
         "LIBPLASTIKLOOK_BUILD_API_DOCS": "ON",
         "LIBKERAMIKLOOK_BUILD_API_DOCS": "ON",
         "LIBPLAN9LOOK_BUILD_API_DOCS": "ON",
+        "LIBBLUECURVELOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
     },
@@ -90,6 +91,7 @@
         "LIBPLASTIKLOOK_FUZZING": "ON",
         "LIBKERAMIKLOOK_FUZZING": "ON",
         "LIBPLAN9LOOK_FUZZING": "ON",
+        "LIBBLUECURVELOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
     }
@@ -132,6 +134,7 @@
         "libplastiklook_api_docs",
         "libkeramiklook_api_docs",
         "libplan9look_api_docs",
+        "libbluecurvelook_api_docs",
         "libmentalook_api_docs"
       ]
     },

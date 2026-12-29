@@ -93,6 +93,7 @@ nav:
       - The look Plastik: plastik-look.md
       - The look Keramik: keramik-look.md
       - The look Plan 9: plan9-look.md
+      - The look Bluecurve: bluecurve-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -143,3 +144,4 @@ nav:
       - "API reference: libplastiklook": https://dirkjink.github.io/NewGUI-Looks/api/libplastiklook/
       - "API reference: libkeramiklook": https://dirkjink.github.io/NewGUI-Looks/api/libkeramiklook/
       - "API reference: libplan9look": https://dirkjink.github.io/NewGUI-Looks/api/libplan9look/
+      - "API reference: libbluecurvelook": https://dirkjink.github.io/NewGUI-Looks/api/libbluecurvelook/

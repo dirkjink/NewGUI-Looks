@@ -51,6 +51,7 @@ plugins to load.
 | [Plastik](docs/plastik-look.md) | `plastik` | `libplastiklook` | a style of KDE 3 and the default of KDE 3.5, measured in it: soft gradients, crosses as check marks, light and dark | Linux and the BSDs with KDE 3 |
 | [Keramik](docs/keramik-look.md) | `keramik` | `libkeramiklook` | a style of KDE 3, measured in KDE 3.5: glossy, raised controls like glazed clay, a title in a bubble that rises above the window, light and dark | Linux and the BSDs with KDE 3 |
 | [Plan 9](docs/plan9-look.md) | `plan9` | `libplan9look` | the look of Plan 9's window system rio and its editor Acme, measured in 9front: flat boxes, pale blue bars, pale yellow lists, green menus, light and dark, with any accent color | Plan 9 from Bell Labs and its successor 9front |
+| [Bluecurve](docs/bluecurve-look.md) | `bluecurve` | `libbluecurvelook` | the look of Red Hat's theme Bluecurve, measured in Fedora Core 3: gray controls with white edges, slanting strokes on thumbs, a striped title bar, light and dark, with any accent color | Red Hat Linux 8 and 9 and the first releases of Fedora Core |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -137,6 +138,7 @@ NewGUI-Looks/
 ├── libplastiklook/           # the look Plastik: library and plugin
 ├── libkeramiklook/           # the look Keramik: library and plugin
 ├── libplan9look/             # the look Plan 9: library and plugin
+├── libbluecurvelook/         # the look Bluecurve: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored
