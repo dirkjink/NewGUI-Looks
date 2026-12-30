@@ -73,6 +73,7 @@ set(LIBAFTERSTEPLOOK_BUILD_TESTS ON)
 set(LIBSAWFISHLOOK_BUILD_TESTS ON)
 set(LIBOPENBOXLOOK_BUILD_TESTS ON)
 set(LIBOROBORUSLOOK_BUILD_TESTS ON)
+set(LIBWAIMEALOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -169,4 +170,5 @@ add_subdirectory(libaftersteplook)
 add_subdirectory(libsawfishlook)
 add_subdirectory(libopenboxlook)
 add_subdirectory(liboroboruslook)
+add_subdirectory(libwaimealook)
 add_subdirectory(libmentalook)
