@@ -5,7 +5,13 @@
 @PACKAGE_INIT@
 
 include(CMakeFindDependencyMacro)
+set(_liblookcommon_targets "@liblookcommon_installed_targets@")
 find_dependency(libngui 0.1 CONFIG)
+# of lookcommon::test_helpers
+if("liblookcommon_test_helpers" IN_LIST _liblookcommon_targets)
+  find_dependency(GTest CONFIG)
+endif()
+unset(_liblookcommon_targets)
 
 include("${CMAKE_CURRENT_LIST_DIR}/liblookcommon-targets.cmake")
 check_required_components(liblookcommon)

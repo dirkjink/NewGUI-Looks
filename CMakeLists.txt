@@ -125,7 +125,7 @@ block()
 endblock()
 
 # --- Packages -------------------------------------------------------------------
-# First what the looks share
+# First what the tests of the looks share
 add_subdirectory(liblookcommon)
 add_subdirectory(libyarulook)
 add_subdirectory(libadwaitalook)

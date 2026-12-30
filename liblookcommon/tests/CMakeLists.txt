@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 # Functional tests: build in-tree (via add_subdirectory) or standalone against
-# an installed liblookcommon and NewGUI with its test kit:
+# an installed liblookcommon and NewGUI with its test kit and Skia:
 #   cmake -S liblookcommon/tests -B build/tests -DCMAKE_PREFIX_PATH=<install-prefix>
 cmake_minimum_required(VERSION 3.28...4.4)
 if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_CURRENT_BINARY_DIR)
@@ -28,6 +28,13 @@ add_executable(liblookcommon-tests.fuzz fuzz/driver.cpp)
 target_link_libraries(liblookcommon-tests.fuzz PRIVATE lookcommon::testing ngui::testkit_main)
 gtest_discover_tests(liblookcommon-tests.fuzz
   TEST_PREFIX liblookcommon-tests.fuzz. PROPERTIES TIMEOUT 120)
+
+# liblookcommon-tests.helpers: the helpers of the looks' tests.
+add_executable(liblookcommon-tests.helpers helpers/driver.cpp)
+target_link_libraries(liblookcommon-tests.helpers PRIVATE
+  lookcommon::test_helpers ngui::testkit_main)
+gtest_discover_tests(liblookcommon-tests.helpers
+  TEST_PREFIX liblookcommon-tests.helpers. PROPERTIES TIMEOUT 120)
 
 # liblookcommon-tests.replay: lookcommon::fuzz_main in a program like a look's
 # fuzz target, run with corpora written here.

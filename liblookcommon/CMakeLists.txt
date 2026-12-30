@@ -29,7 +29,8 @@ include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
 # NewGUI's core, and of its test kit the header <libngui/test/look_calls.hpp>:
-# an installed NewGUI has it only when built with LIBNGUI_BUILD_TESTKIT.
+# an installed NewGUI has it only when built with LIBNGUI_BUILD_TESTKIT. The
+# test helpers need the test kit itself and Skia.
 if(NOT TARGET ngui::ngui)
   find_package(libngui 0.1 CONFIG REQUIRED)
 endif()
@@ -46,8 +47,11 @@ else()
 endif()
 
 # --- Library targets ----------------------------------------------------------
-# Two libraries for the looks' tests, never linked into a look:
+# Libraries for the looks' tests, never linked into a look:
 # - liblookcommon_testing (lookcommon::testing), the fuzz drivers;
+# - liblookcommon_test_helpers (lookcommon::test_helpers), what the functional
+#   tests share. Apart, because the fuzz targets need neither GoogleTest nor
+#   Skia; only there with a NewGUI that has its test kit and Skia;
 # - liblookcommon_fuzz_main (lookcommon::fuzz_main), the main() that replays a
 #   fuzz target's corpus in place of libFuzzer. Apart, because libFuzzer brings
 #   a main() of its own.
@@ -103,6 +107,41 @@ set_target_properties(liblookcommon_fuzz_main PROPERTIES
   VISIBILITY_INLINES_HIDDEN ON)
 target_compile_features(liblookcommon_fuzz_main PRIVATE cxx_std_23)
 
+set(liblookcommon_installed_targets liblookcommon_testing liblookcommon_fuzz_main)
+if(TARGET ngui::testkit_main AND TARGET ngui::skia)
+  # ngui::testkit_main needs it, but does not make it visible here
+  find_package(GTest CONFIG REQUIRED)
+  add_library(liblookcommon_test_helpers STATIC)
+  add_library(lookcommon::test_helpers ALIAS liblookcommon_test_helpers)
+  set_target_properties(liblookcommon_test_helpers PROPERTIES
+    OUTPUT_NAME               lookcommon_test_helpers
+    EXPORT_NAME               test_helpers
+    DEBUG_POSTFIX             d
+    CXX_VISIBILITY_PRESET     hidden
+    VISIBILITY_INLINES_HIDDEN ON)
+  target_sources(liblookcommon_test_helpers
+    PRIVATE
+      liblookcommon/testing/controls.cpp
+      liblookcommon/testing/frames.cpp
+      liblookcommon/testing/pixels.cpp
+    PUBLIC FILE_SET HEADERS
+      BASE_DIRS ${PROJECT_SOURCE_DIR}
+      FILES
+        liblookcommon/testing/controls.hpp
+        liblookcommon/testing/frames.hpp
+        liblookcommon/testing/pixels.hpp
+        liblookcommon/testing/text_systems.hpp
+    PRIVATE FILE_SET private TYPE HEADERS
+      BASE_DIRS ${PROJECT_SOURCE_DIR}
+      FILES
+        liblookcommon/testing/private/render.hpp)
+  target_compile_features(liblookcommon_test_helpers PUBLIC cxx_std_23)
+  target_link_libraries(liblookcommon_test_helpers
+    PUBLIC ngui::testkit GTest::gtest
+    PRIVATE ngui::skia)
+  list(APPEND liblookcommon_installed_targets liblookcommon_test_helpers)
+endif()
+
 # --- Unit tests -------------------------------------------------------------------
 # Unit tests (*.test.cpp next to the code) exercise internals. The libraries
 # are always static, so they run in shared configurations too.
@@ -129,7 +168,7 @@ if(LIBLOOKCOMMON_BUILD_API_DOCS)
 endif()
 
 # --- Installation and package export -------------------------------------------
-install(TARGETS liblookcommon_testing liblookcommon_fuzz_main EXPORT liblookcommon-targets
+install(TARGETS ${liblookcommon_installed_targets} EXPORT liblookcommon-targets
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
   FILE_SET HEADERS
   FILE_SET generated)

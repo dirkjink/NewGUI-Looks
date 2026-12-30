@@ -5,17 +5,14 @@
 #include <libbluecurvelook/bluecurve_look.hpp>
 
 #include <gtest/gtest.h>
-#include <libngui/gfx/canvas.hpp>
-#include <libngui/gfx/extension/backend.hpp>
+#include <liblookcommon/testing/frames.hpp>
+#include <liblookcommon/testing/pixels.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
-#include <libngui/gfx/skia_backend.hpp>
+#include <libngui/gfx/size.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
 #include <libngui/look/window_decorator.hpp>
 #include <libngui/test/image.hpp>
-#include <libngui/test/render.hpp>
-#include <libngui/text/text_system.hpp>
 #include <libngui/window_defs.hpp>
 
 #include <cmath>
@@ -23,24 +20,19 @@
 #include <cstdlib>
 #include <memory>
 #include <string>
-#include <utility>
 #include <vector>
 
 namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::draw_frame;
+using lookcommon::testing::is_near;
 
 std::unique_ptr<look::WindowDecorator> make_frame(WindowLook window_look,
                                                   WindowFlags flags = {}) {
-  auto frame = bluecurvelook::create_bluecurve_look()->create_window_decorator(
-      text::TextSystem::get_default());
-  frame->set_window_look(window_look);
-  frame->set_flags(flags);
-  frame->set_content_size({300, 200});
-  frame->set_focus(true);
-  frame->set_title("Bluecurve");
-  return frame;
+  return lookcommon::testing::make_frame(
+      *bluecurvelook::create_bluecurve_look(), "Bluecurve", window_look, flags);
 }
 
 TEST(BluecurveWindowTest, PutsItsButtonsAtTheRight) {
@@ -150,28 +142,7 @@ TEST(BluecurveWindowTest, ResizesByItsFrame) {
 }
 
 test::Image drawn(look::WindowDecorator& frame) {
-  gfx::Canvas canvas(frame.bounds());
-  const gfx::extension::Caps caps;
-  const look::Palette palette = bluecurvelook::bluecurve_palette(false);
-  look::DrawContext context{.canvas = canvas,
-                            .caps = caps,
-                            .palette = palette,
-                            .text = text::TextSystem::get_default(),
-                            .scale = 1};
-  frame.draw(context);
-  gfx::SkiaBackend backend;
-  auto image = test::render_to_image(backend, *canvas.finish());
-  EXPECT_TRUE(image.has_value());
-  return image.has_value() ? *std::move(image) : test::Image{};
-}
-
-bool is_near(const test::Rgba8& pixel, std::uint32_t color, int tolerance = 2) {
-  const auto channel = [color](unsigned shift) {
-    return static_cast<int>((color >> shift) & 0xFFU);
-  };
-  return std::abs(pixel.r - channel(16)) <= tolerance &&
-         std::abs(pixel.g - channel(8)) <= tolerance &&
-         std::abs(pixel.b - channel(0)) <= tolerance;
+  return draw_frame(frame, bluecurvelook::bluecurve_palette(false));
 }
 
 TEST(BluecurveWindowTest, StripesTheActiveTitleBar) {

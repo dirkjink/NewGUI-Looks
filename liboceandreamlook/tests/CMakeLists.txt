@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 # Functional tests: build in-tree (via add_subdirectory) or standalone against
-# an installed liboceandreamlook and NewGUI with its test kit and Skia:
+# an installed liboceandreamlook, liblookcommon and NewGUI with its test kit and Skia:
 #   cmake -S liboceandreamlook/tests -B build/tests -DCMAKE_PREFIX_PATH=<install-prefix>
 cmake_minimum_required(VERSION 3.28...4.4)
 if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_CURRENT_BINARY_DIR)
@@ -19,6 +19,10 @@ endif()
 if(NOT TARGET oceandreamlook::oceandreamlook)
   find_package(liboceandreamlook 0.1 CONFIG REQUIRED)
 endif()
+# What the tests of all looks share (liblookcommon)
+if(NOT TARGET lookcommon::test_helpers)
+  find_package(liblookcommon 0.1 CONFIG REQUIRED)
+endif()
 
 find_package(GTest CONFIG REQUIRED)
 include(GoogleTest)
@@ -28,7 +32,7 @@ include(GoogleTest)
 foreach(group IN ITEMS look window plugin)
   add_executable(liboceandreamlook-tests.${group} ${group}/driver.cpp)
   target_link_libraries(liboceandreamlook-tests.${group} PRIVATE
-    oceandreamlook::oceandreamlook ngui::skia ngui::testkit_main)
+    oceandreamlook::oceandreamlook lookcommon::test_helpers ngui::testkit_main)
   gtest_discover_tests(liboceandreamlook-tests.${group}
     TEST_PREFIX liboceandreamlook-tests.${group}. PROPERTIES TIMEOUT 120)
 endforeach()

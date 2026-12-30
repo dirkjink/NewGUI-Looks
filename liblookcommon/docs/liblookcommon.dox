@@ -7,7 +7,9 @@
 /// liblookcommon is what the look packages of NewGUI-Looks share. It is internal
 /// to them: its API may change with every version. So far it holds the drivers
 /// of their fuzz targets, lookcommon::testing::ControlLookFuzzer and
-/// lookcommon::testing::fuzz_window_decorator().
+/// lookcommon::testing::fuzz_window_decorator(), and the helpers of their
+/// functional tests, such as lookcommon::testing::draw_control() and
+/// lookcommon::testing::is_near().
 ///
 /// Include the headers with the package prefix, as listed on each file's
 /// page: `#include <liblookcommon/testing/control_look_fuzzer.hpp>`. In CMake:
@@ -15,6 +17,7 @@
 /// \code{.cmake}
 /// find_package(liblookcommon 0.1 CONFIG REQUIRED)
 /// target_link_libraries(fuzz_target PRIVATE lookcommon::testing)
+/// target_link_libraries(functional_test PRIVATE lookcommon::test_helpers)
 /// \endcode
 ///
 /// The layout, the conventions and the test evidence are on the
