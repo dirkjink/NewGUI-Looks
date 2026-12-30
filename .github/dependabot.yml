@@ -744,3 +744,73 @@ updates:
           - version-update:semver-major
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
+
+  # The container the look AgingGorilla is measured in
+  # (libaginggorillalook/tools/measure/Dockerfile): the digest of the image that
+  # unpacks Debian's packages.
+  - package-ecosystem: docker
+    directory: /libaginggorillalook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
+
+  # The container the look Smokey is measured in
+  # (libsmokeylook/tools/measure/Dockerfile): the digest of the image that
+  # unpacks Debian's packages.
+  - package-ecosystem: docker
+    directory: /libsmokeylook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
+
+  # The container the look Grand Canyon is measured in
+  # (libgrandcanyonlook/tools/measure/Dockerfile): the digest of the image that
+  # unpacks Debian's packages.
+  - package-ecosystem: docker
+    directory: /libgrandcanyonlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
+
+  # The container the look Glider is measured in
+  # (libgliderlook/tools/measure/Dockerfile): the digest of the image that
+  # unpacks Debian's packages.
+  - package-ecosystem: docker
+    directory: /libgliderlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
+
+  # The container the look Syllable is measured in
+  # (libsyllablelook/tools/measure/Dockerfile): the digest of its base
+  # image.
+  - package-ecosystem: docker
+    directory: /libsyllablelook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor

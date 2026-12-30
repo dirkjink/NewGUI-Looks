@@ -72,6 +72,11 @@
         "LIBWAIMEALOOK_BUILD_API_DOCS": "ON",
         "LIBESCOLOOK_BUILD_API_DOCS": "ON",
         "LIBOCEANDREAMLOOK_BUILD_API_DOCS": "ON",
+        "LIBAGINGGORILLALOOK_BUILD_API_DOCS": "ON",
+        "LIBSMOKEYLOOK_BUILD_API_DOCS": "ON",
+        "LIBGRANDCANYONLOOK_BUILD_API_DOCS": "ON",
+        "LIBGLIDERLOOK_BUILD_API_DOCS": "ON",
+        "LIBSYLLABLELOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
     },
@@ -138,6 +143,11 @@
         "LIBWAIMEALOOK_FUZZING": "ON",
         "LIBESCOLOOK_FUZZING": "ON",
         "LIBOCEANDREAMLOOK_FUZZING": "ON",
+        "LIBAGINGGORILLALOOK_FUZZING": "ON",
+        "LIBSMOKEYLOOK_FUZZING": "ON",
+        "LIBGRANDCANYONLOOK_FUZZING": "ON",
+        "LIBGLIDERLOOK_FUZZING": "ON",
+        "LIBSYLLABLELOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
     }
@@ -204,6 +214,11 @@
         "libwaimealook_api_docs",
         "libescolook_api_docs",
         "liboceandreamlook_api_docs",
+        "libaginggorillalook_api_docs",
+        "libsmokeylook_api_docs",
+        "libgrandcanyonlook_api_docs",
+        "libgliderlook_api_docs",
+        "libsyllablelook_api_docs",
         "libmentalook_api_docs"
       ]
     },
