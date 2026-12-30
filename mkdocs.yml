@@ -115,6 +115,7 @@ nav:
       - The look Openbox: openbox-look.md
       - The look Oroborus: oroborus-look.md
       - The look Waimea: waimea-look.md
+      - The look AgingGorilla: aginggorilla-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
@@ -187,3 +188,4 @@ nav:
       - "API reference: libopenboxlook": https://dirkjink.github.io/NewGUI-Looks/api/libopenboxlook/
       - "API reference: liboroboruslook": https://dirkjink.github.io/NewGUI-Looks/api/liboroboruslook/
       - "API reference: libwaimealook": https://dirkjink.github.io/NewGUI-Looks/api/libwaimealook/
+      - "API reference: libaginggorillalook": https://dirkjink.github.io/NewGUI-Looks/api/libaginggorillalook/

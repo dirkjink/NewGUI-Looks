@@ -70,6 +70,7 @@
         "LIBOPENBOXLOOK_BUILD_API_DOCS": "ON",
         "LIBOROBORUSLOOK_BUILD_API_DOCS": "ON",
         "LIBWAIMEALOOK_BUILD_API_DOCS": "ON",
+        "LIBAGINGGORILLALOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
     },
@@ -134,6 +135,7 @@
         "LIBOPENBOXLOOK_FUZZING": "ON",
         "LIBOROBORUSLOOK_FUZZING": "ON",
         "LIBWAIMEALOOK_FUZZING": "ON",
+        "LIBAGINGGORILLALOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
     }
@@ -198,6 +200,7 @@
         "libopenboxlook_api_docs",
         "liboroboruslook_api_docs",
         "libwaimealook_api_docs",
+        "libaginggorillalook_api_docs",
         "libmentalook_api_docs"
       ]
     },

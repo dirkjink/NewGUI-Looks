@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libaginggorillalook API reference
+///
+/// libaginggorillalook is the look AgingGorilla for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// aginggorillalook::register_aginggorilla_look() and chooses it by its ID,
+/// aginggorillalook::aginggorilla_look_id, or loads the plugin ngui-look-aginggorilla.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libaginggorillalook/aginggorilla_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libaginggorillalook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE aginggorillalook::aginggorillalook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace aginggorillalook
+/// \brief The look AgingGorilla for NewGUI.
