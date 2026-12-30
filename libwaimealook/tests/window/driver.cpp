@@ -5,19 +5,18 @@
 #include <libwaimealook/waimea_look.hpp>
 
 #include <gtest/gtest.h>
-#include <libngui/gfx/canvas.hpp>
+#include <liblookcommon/testing/frames.hpp>
+#include <liblookcommon/testing/pixels.hpp>
+#include <liblookcommon/testing/text_systems.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/display_list.hpp>
-#include <libngui/gfx/extension/backend.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
-#include <libngui/gfx/skia_backend.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/look/window_decorator.hpp>
 #include <libngui/test/image.hpp>
-#include <libngui/test/render.hpp>
 #include <libngui/text/text_system.hpp>
 #include <libngui/window_defs.hpp>
 
@@ -34,18 +33,17 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::color;
+using lookcommon::testing::draw_frame;
+using lookcommon::testing::pixel_at;
+using lookcommon::testing::runs_of;
+using lookcommon::testing::SevenWideText;
 
 std::unique_ptr<look::WindowDecorator> make_frame(WindowLook window_look,
                                                   WindowFlags flags = {},
                                                   gfx::Size size = {300, 200}) {
-  auto frame = waimealook::create_waimea_look()->create_window_decorator(
-      text::TextSystem::get_default());
-  frame->set_window_look(window_look);
-  frame->set_flags(flags);
-  frame->set_content_size(size);
-  frame->set_focus(true);
-  frame->set_title("Waimea");
-  return frame;
+  return lookcommon::testing::make_frame(*waimealook::create_waimea_look(),
+                                         "Waimea", window_look, flags, size);
 }
 
 TEST(WaimeaWindowTest, HasItsButtonsAtBothEnds) {
@@ -249,40 +247,12 @@ test::Image drawn(
     look::WindowDecorator& frame,
     const look::Palette& palette = waimealook::waimea_palette(false),
     const text::TextSystem& text = text::TextSystem::get_default()) {
-  gfx::Canvas canvas(frame.bounds());
-  const gfx::extension::Caps caps;
-  look::DrawContext context{.canvas = canvas,
-                            .caps = caps,
-                            .palette = palette,
-                            .text = text,
-                            .scale = 1};
-  constexpr float gray = 64.0F / 255;
-  canvas.fill_rect(frame.bounds(), {.color = gfx::Color{gray, gray, gray, 1}});
-  frame.draw(context);
-  gfx::SkiaBackend backend;
-  auto image = test::render_to_image(backend, *canvas.finish());
-  EXPECT_TRUE(image.has_value());
-  return image.has_value() ? *std::move(image) : test::Image{};
+  return draw_frame(frame, palette, color(0x404040), text);
 }
 
 bool is_near(const test::Rgba8& pixel, std::uint32_t color) {
   // the original's gradients have steps
-  constexpr int tolerance = 4;
-  const auto channel = [color](unsigned shift) {
-    return static_cast<int>((color >> shift) & 0xFFU);
-  };
-  return std::abs(pixel.r - channel(16)) <= tolerance &&
-         std::abs(pixel.g - channel(8)) <= tolerance &&
-         std::abs(pixel.b - channel(0)) <= tolerance;
-}
-
-// The pixel of \a image at (x, y), counted from the content of \a frame.
-test::Rgba8 pixel_at(const test::Image& image,
-                     const look::WindowDecorator& frame, std::int32_t x,
-                     std::int32_t y) {
-  const gfx::Rect bounds = frame.bounds();
-  return image.at(x - static_cast<std::int32_t>(bounds.x0),
-                  y - static_cast<std::int32_t>(bounds.y0));
+  return lookcommon::testing::is_near(pixel, color, 4);
 }
 
 // The sign of a button: its pixels that have \a color, as '#', in the middle of
@@ -332,61 +302,6 @@ TEST(WaimeaWindowTest, DrawsTheFrameAsMeasured) {
       EXPECT_TRUE(is_near(pixel_at(image, *frame, x, y), outside));
     }
   }
-}
-
-// A font whose letters are all 7 wide.
-class SevenWideText : public text::TextSystem {
- public:
-  [[nodiscard]] float font_size(text::FontRole /*role*/) const override {
-    return 12;
-  }
-  [[nodiscard]] text::FontHeight height(
-      text::FontRole /*role*/) const override {
-    return {.ascent = 11, .descent = 3, .leading = 0};
-  }
-  [[nodiscard]] float string_width(std::string_view text,
-                                   text::FontRole /*role*/) const override {
-    return 7 * static_cast<float>(text.size());
-  }
-  [[nodiscard]] std::string truncate(std::string_view text, float width,
-                                     text::TruncationMode /*mode*/,
-                                     text::FontRole /*role*/) const override {
-    return std::string(text.substr(0, static_cast<std::size_t>(width / 7)));
-  }
-  [[nodiscard]] text::ShapedText shape(std::string_view text,
-                                       text::FontRole role) const override {
-    text::ShapedText shaped;
-    shaped.font = 1;
-    shaped.size_px = font_size(role);
-    for (std::size_t i = 0; i < text.size(); i++) {
-      shaped.glyphs.push_back(1);
-      shaped.positions.emplace_back(7 * static_cast<float>(i), 0.0F);
-    }
-    shaped.advance = string_width(text, role);
-    return shaped;
-  }
-};
-
-// The texts that \a frame draws.
-std::vector<gfx::GlyphRunRecord> runs_of(look::WindowDecorator& frame,
-                                         const look::Palette& palette,
-                                         const text::TextSystem& text) {
-  gfx::Canvas canvas(frame.bounds());
-  const gfx::extension::Caps caps;
-  look::DrawContext context{.canvas = canvas,
-                            .caps = caps,
-                            .palette = palette,
-                            .text = text,
-                            .scale = 1};
-  frame.draw(context);
-  std::vector<gfx::GlyphRunRecord> runs;
-  const gfx::DisplayListRef list = canvas.finish();
-  for (const gfx::Op operation : list->ops()) {
-    if (operation.code() == gfx::OpCode::draw_glyph_run) {
-      runs.push_back(operation.as<gfx::GlyphRunRecord>());
-    }
-  }
-  return runs;
 }
 
 // Expects \a shadow to be black, one pixel to the right of \a shown and below.

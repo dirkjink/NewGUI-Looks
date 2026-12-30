@@ -5,6 +5,9 @@
 #include <libkde2look/kde2_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frames.hpp>
+#include <liblookcommon/testing/pixels.hpp>
+#include <liblookcommon/testing/text_systems.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/display_list.hpp>
@@ -12,18 +15,15 @@
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
-#include <libngui/gfx/skia_backend.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/look/window_decorator.hpp>
 #include <libngui/test/image.hpp>
-#include <libngui/test/render.hpp>
 #include <libngui/text/text_system.hpp>
 #include <libngui/window_defs.hpp>
 
 #include <algorithm>
 #include <array>
-#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <memory>
@@ -36,17 +36,14 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::color;
+using lookcommon::testing::draw_frame;
+using lookcommon::testing::SevenWideText;
 
 std::unique_ptr<look::WindowDecorator> make_frame(WindowLook window_look,
                                                   WindowFlags flags = {}) {
-  auto frame = kde2look::create_kde2_look()->create_window_decorator(
-      text::TextSystem::get_default());
-  frame->set_window_look(window_look);
-  frame->set_flags(flags);
-  frame->set_content_size({300, 200});
-  frame->set_focus(true);
-  frame->set_title("KDE 2");
-  return frame;
+  return lookcommon::testing::make_frame(*kde2look::create_kde2_look(), "KDE 2",
+                                         window_look, flags);
 }
 
 TEST(Kde2WindowTest, PutsItsButtonsAtTheRight) {
@@ -171,31 +168,11 @@ constexpr std::array<std::pair<char, std::uint32_t>, 9> names{
      {'s', 0x2A384C}}};
 
 test::Image drawn(look::WindowDecorator& frame) {
-  gfx::Canvas canvas(frame.bounds());
-  const gfx::extension::Caps caps;
-  const look::Palette palette = kde2look::kde2_palette(false);
-  look::DrawContext context{.canvas = canvas,
-                            .caps = caps,
-                            .palette = palette,
-                            .text = text::TextSystem::get_default(),
-                            .scale = 1};
-  constexpr float gray = 128.0F / 255;
-  canvas.fill_rect(frame.bounds(), {.color = gfx::Color{gray, gray, gray, 1}});
-  frame.draw(context);
-  gfx::SkiaBackend backend;
-  auto image = test::render_to_image(backend, *canvas.finish());
-  EXPECT_TRUE(image.has_value());
-  return image.has_value() ? *std::move(image) : test::Image{};
+  return draw_frame(frame, kde2look::kde2_palette(false), color(0x808080));
 }
 
 bool is_near(const test::Rgba8& pixel, std::uint32_t color) {
-  constexpr int tolerance = 1;
-  const auto channel = [color](unsigned shift) {
-    return static_cast<int>((color >> shift) & 0xFFU);
-  };
-  return std::abs(pixel.r - channel(16)) <= tolerance &&
-         std::abs(pixel.g - channel(8)) <= tolerance &&
-         std::abs(pixel.b - channel(0)) <= tolerance;
+  return lookcommon::testing::is_near(pixel, color, 1);
 }
 
 // The pixels of \a area, counted from the content of \a frame, by the names of
@@ -391,39 +368,6 @@ TEST(Kde2WindowTest, IsPalerWithoutTheFocus) {
   const gfx::Rect buttons{251, -20, 304, 0};
   EXPECT_EQ(pattern(image, *frame, buttons), pattern(active, *frame, buttons));
 }
-
-// A font whose letters are all 7 wide.
-class SevenWideText : public text::TextSystem {
- public:
-  [[nodiscard]] float font_size(text::FontRole /*role*/) const override {
-    return 12;
-  }
-  [[nodiscard]] text::FontHeight height(
-      text::FontRole /*role*/) const override {
-    return {.ascent = 11, .descent = 3, .leading = 0};
-  }
-  [[nodiscard]] float string_width(std::string_view text,
-                                   text::FontRole /*role*/) const override {
-    return 7 * static_cast<float>(text.size());
-  }
-  [[nodiscard]] std::string truncate(std::string_view text, float width,
-                                     text::TruncationMode /*mode*/,
-                                     text::FontRole /*role*/) const override {
-    return std::string(text.substr(0, static_cast<std::size_t>(width / 7)));
-  }
-  [[nodiscard]] text::ShapedText shape(std::string_view text,
-                                       text::FontRole role) const override {
-    text::ShapedText shaped;
-    shaped.font = 1;
-    shaped.size_px = font_size(role);
-    for (std::size_t i = 0; i < text.size(); i++) {
-      shaped.glyphs.push_back(1);
-      shaped.positions.emplace_back(7 * static_cast<float>(i), 0.0F);
-    }
-    shaped.advance = string_width(text, role);
-    return shaped;
-  }
-};
 
 TEST(Kde2WindowTest, WritesTheTitleBeforeTheDots) {
   // What is tested: the place and the color of the title, short and too long

@@ -5,20 +5,20 @@
 #include <libyarulook/yaru_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/controls.hpp>
+#include <liblookcommon/testing/pixels.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/extension/backend.hpp>
 #include <libngui/gfx/image_registry.hpp>
 #include <libngui/gfx/rect.hpp>
-#include <libngui/gfx/skia_backend.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/test/image.hpp>
 #include <libngui/test/look_calls.hpp>
-#include <libngui/test/render.hpp>
 #include <libngui/text/text_system.hpp>
 
 #include <cmath>
@@ -27,19 +27,8 @@
 #include <functional>
 #include <limits>
 #include <optional>
-#include <ostream>
 #include <string>
-#include <utility>
 #include <vector>
-
-// The names GoogleTest looks up beside the type.
-namespace ngui::test {
-// NOLINTNEXTLINE(readability-identifier-naming,misc-use-internal-linkage)
-void PrintTo(const Rgba8& color, std::ostream* out) {
-  *out << '(' << int{color.r} << ", " << int{color.g} << ", " << int{color.b}
-       << ", " << int{color.a} << ')';
-}
-}  // namespace ngui::test
 
 namespace {
 
@@ -47,76 +36,23 @@ using namespace ngui;
 using look::ColorRole;
 using look::ControlState;
 using look::ControlStateFlags;
-using test::Rgba8;
-
-constexpr Rgba8 rgb(std::uint32_t value) {
-  return {.r = static_cast<std::uint8_t>(value >> 16U),
-          .g = static_cast<std::uint8_t>(value >> 8U),
-          .b = static_cast<std::uint8_t>(value),
-          .a = 255};
-}
-
-constexpr gfx::Color color(std::uint32_t value) {
-  const Rgba8 pixel = rgb(value);
-  return gfx::Color::from_rgba8(pixel.r, pixel.g, pixel.b, 255);
-}
-
-using Drawing = std::function<void(const look::ControlLook&, look::DrawContext&,
-                                   gfx::Rect&)>;
+using lookcommon::testing::button_drawing;
+using lookcommon::testing::color;
+using lookcommon::testing::draw_control;
+using lookcommon::testing::Drawing;
+using lookcommon::testing::every_call;
+using lookcommon::testing::is_near;
+using lookcommon::testing::rgb;
 
 // What \a draw leaves on the window's background, width x height pixels at
 // scale 1; \a draw gets the whole area as its rectangle.
 test::Image drawn(bool dark, float width, float height, const Drawing& draw) {
-  const look::Palette palette = yarulook::yaru_palette(dark);
-  const gfx::Rect area{0, 0, width, height};
-  gfx::Canvas canvas(area);
-  canvas.fill_rect(area, {.color = palette.get(ColorRole::panel_background)});
-  const gfx::extension::Caps caps;
-  look::DrawContext context{.canvas = canvas,
-                            .caps = caps,
-                            .palette = palette,
-                            .text = text::TextSystem::get_default(),
-                            .scale = 1};
-  gfx::Rect rect = area;
-  draw(*yarulook::create_yaru_look(), context, rect);
-  gfx::SkiaBackend backend;
-  auto image = test::render_to_image(backend, *canvas.finish());
-  if (!image.has_value()) {
-    ADD_FAILURE() << image.error().message;
-    return {};
-  }
-  return *image;
-}
-
-// Whether two pixels are the same but for rounding.
-testing::AssertionResult is_near(const Rgba8& actual, const Rgba8& expected,
-                                 int tolerance = 2) {
-  if (std::abs(actual.r - expected.r) <= tolerance &&
-      std::abs(actual.g - expected.g) <= tolerance &&
-      std::abs(actual.b - expected.b) <= tolerance) {
-    return testing::AssertionSuccess();
-  }
-  return testing::AssertionFailure()
-         << testing::PrintToString(actual) << " instead of "
-         << testing::PrintToString(expected);
+  return draw_control(*yarulook::create_yaru_look(),
+                      yarulook::yaru_palette(dark), width, height, draw);
 }
 
 test::Image button(bool dark, ControlStateFlags flags) {
-  return drawn(dark, 80, 34,
-               [flags](const look::ControlLook& look,
-                       look::DrawContext& context, gfx::Rect& rect) {
-                 const gfx::Color base{};
-                 look.draw_button_frame(context, rect, base, base, flags);
-                 look.draw_button_background(context, rect, base, flags);
-               });
-}
-
-std::vector<test::LookCall> every_call(const look::ControlLook& look) {
-  std::vector<test::LookCall> calls = test::every_look_call(look);
-  for (test::LookCall& call : test::every_added_look_call(look)) {
-    calls.push_back(std::move(call));
-  }
-  return calls;
+  return drawn(dark, 80, 34, button_drawing(flags));
 }
 
 TEST(YaruLookTest, RegistersOnceUnderItsId) {

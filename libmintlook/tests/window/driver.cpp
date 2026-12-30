@@ -5,6 +5,7 @@
 #include <libmintlook/mint_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frames.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/extension/backend.hpp>
 #include <libngui/gfx/point.hpp>
@@ -29,14 +30,8 @@ using Region = look::WindowDecorator::Region;
 
 std::unique_ptr<look::WindowDecorator> make_frame(WindowLook window_look,
                                                   WindowFlags flags = {}) {
-  auto frame = mintlook::create_mint_look()->create_window_decorator(
-      text::TextSystem::get_default());
-  frame->set_window_look(window_look);
-  frame->set_flags(flags);
-  frame->set_content_size({300, 200});
-  frame->set_focus(true);
-  frame->set_title("Mint");
-  return frame;
+  return lookcommon::testing::make_frame(*mintlook::create_mint_look(), "Mint",
+                                         window_look, flags);
 }
 
 gfx::Point middle(const gfx::Rect& rect) {

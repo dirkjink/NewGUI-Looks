@@ -5,41 +5,36 @@
 #include <libkeramiklook/keramik_look.hpp>
 
 #include <gtest/gtest.h>
-#include <libngui/gfx/canvas.hpp>
-#include <libngui/gfx/extension/backend.hpp>
+#include <liblookcommon/testing/frames.hpp>
+#include <liblookcommon/testing/pixels.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
-#include <libngui/gfx/skia_backend.hpp>
+#include <libngui/gfx/size.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
 #include <libngui/look/window_decorator.hpp>
 #include <libngui/test/image.hpp>
-#include <libngui/test/render.hpp>
-#include <libngui/text/text_system.hpp>
 #include <libngui/window_defs.hpp>
 
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
 #include <memory>
-#include <utility>
 #include <vector>
 
 namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::color;
+using lookcommon::testing::count_in;
+using lookcommon::testing::draw_frame;
+using lookcommon::testing::is_near;
+using lookcommon::testing::pixel_at;
 
 std::unique_ptr<look::WindowDecorator> make_frame(WindowLook window_look,
                                                   WindowFlags flags = {}) {
-  auto frame = keramiklook::create_keramik_look()->create_window_decorator(
-      text::TextSystem::get_default());
-  frame->set_window_look(window_look);
-  frame->set_flags(flags);
-  frame->set_content_size({300, 200});
-  frame->set_focus(true);
-  frame->set_title("Open");
-  return frame;
+  return lookcommon::testing::make_frame(*keramiklook::create_keramik_look(),
+                                         "Open", window_look, flags);
 }
 
 TEST(KeramikWindowTest, PutsTheButtonsAtTheRightEnd) {
@@ -149,55 +144,9 @@ TEST(KeramikWindowTest, ResizesByItsFrame) {
 }
 
 test::Image drawn(look::WindowDecorator& frame) {
-  gfx::Canvas canvas(frame.bounds());
   // in the place of the application, whose content stays
-  canvas.fill_rect(frame.bounds(), {.color = gfx::Color{1, 0, 1, 1}});
-  const gfx::extension::Caps caps;
-  const look::Palette palette = keramiklook::keramik_palette(false);
-  look::DrawContext context{.canvas = canvas,
-                            .caps = caps,
-                            .palette = palette,
-                            .text = text::TextSystem::get_default(),
-                            .scale = 1};
-  frame.draw(context);
-  gfx::SkiaBackend backend;
-  auto image = test::render_to_image(backend, *canvas.finish());
-  EXPECT_TRUE(image.has_value());
-  return image.has_value() ? *std::move(image) : test::Image{};
-}
-
-bool is_near(const test::Rgba8& pixel, std::uint32_t color, int tolerance = 2) {
-  const auto channel = [color](unsigned shift) {
-    return static_cast<int>((color >> shift) & 0xFFU);
-  };
-  return std::abs(pixel.r - channel(16)) <= tolerance &&
-         std::abs(pixel.g - channel(8)) <= tolerance &&
-         std::abs(pixel.b - channel(0)) <= tolerance;
-}
-
-// How many pixels of \a area of the window have \a color in \a image.
-int count_in(const test::Image& image, const look::WindowDecorator& frame,
-             const gfx::Rect& area, std::uint32_t color) {
-  const gfx::Rect bounds = frame.bounds();
-  const auto x0 = static_cast<std::int32_t>(area.x0 - bounds.x0);
-  const auto y0 = static_cast<std::int32_t>(area.y0 - bounds.y0);
-  const auto width = static_cast<std::int32_t>(area.width());
-  const auto height = static_cast<std::int32_t>(area.height());
-  int count = 0;
-  for (std::int32_t y = 0; y < height; y++) {
-    for (std::int32_t x = 0; x < width; x++) {
-      count += is_near(image.at(x0 + x, y0 + y), color) ? 1 : 0;
-    }
-  }
-  return count;
-}
-
-// The pixel of \a image, which shows \a frame, at \a x and \a y of the window.
-test::Rgba8 pixel_at(const test::Image& image,
-                     const look::WindowDecorator& frame, float x, float y) {
-  const gfx::Rect bounds = frame.bounds();
-  return image.at(static_cast<std::int32_t>(x - bounds.x0),
-                  static_cast<std::int32_t>(y - bounds.y0));
+  return draw_frame(frame, keramiklook::keramik_palette(false),
+                    color(0xFF00FF));
 }
 
 TEST(KeramikWindowTest, DrawsTheFrameOfKeramik) {

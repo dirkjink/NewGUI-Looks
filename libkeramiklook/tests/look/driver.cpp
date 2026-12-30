@@ -5,6 +5,9 @@
 #include <libkeramiklook/keramik_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/controls.hpp>
+#include <liblookcommon/testing/pixels.hpp>
+#include <liblookcommon/testing/text_systems.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -34,21 +37,10 @@
 #include <functional>
 #include <limits>
 #include <optional>
-#include <ostream>
 #include <string>
 #include <string_view>
 #include <tuple>
-#include <utility>
 #include <vector>
-
-// The names GoogleTest looks up beside the type.
-namespace ngui::test {
-// NOLINTNEXTLINE(readability-identifier-naming,misc-use-internal-linkage)
-void PrintTo(const Rgba8& color, std::ostream* out) {
-  *out << '(' << int{color.r} << ", " << int{color.g} << ", " << int{color.b}
-       << ", " << int{color.a} << ')';
-}
-}  // namespace ngui::test
 
 namespace {
 
@@ -56,121 +48,28 @@ using namespace ngui;
 using look::ColorRole;
 using look::ControlState;
 using look::ControlStateFlags;
+using lookcommon::testing::Balance;
+using lookcommon::testing::button_drawing;
+using lookcommon::testing::color;
+using lookcommon::testing::draw_control;
+using lookcommon::testing::Drawing;
+using lookcommon::testing::every_call;
+using lookcommon::testing::is_near;
+using lookcommon::testing::OneGlyphText;
+using lookcommon::testing::pixel;
+using lookcommon::testing::rgb;
 using test::Rgba8;
-
-constexpr Rgba8 rgb(std::uint32_t value) {
-  return {.r = static_cast<std::uint8_t>(value >> 16U),
-          .g = static_cast<std::uint8_t>(value >> 8U),
-          .b = static_cast<std::uint8_t>(value),
-          .a = 255};
-}
-
-constexpr gfx::Color color(std::uint32_t value) {
-  const Rgba8 pixel = rgb(value);
-  return gfx::Color::from_rgba8(pixel.r, pixel.g, pixel.b, 255);
-}
-
-using Drawing = std::function<void(const look::ControlLook&, look::DrawContext&,
-                                   gfx::Rect&)>;
 
 // What \a draw leaves on the window's background, width x height pixels at
 // scale 1; \a draw gets the whole area as its rectangle.
 test::Image drawn(float width, float height, const Drawing& draw,
                   bool dark = false) {
-  const look::Palette palette = keramiklook::keramik_palette(dark);
-  const gfx::Rect area{0, 0, width, height};
-  gfx::Canvas canvas(area);
-  canvas.fill_rect(area, {.color = palette.get(ColorRole::panel_background)});
-  const gfx::extension::Caps caps;
-  look::DrawContext context{.canvas = canvas,
-                            .caps = caps,
-                            .palette = palette,
-                            .text = text::TextSystem::get_default(),
-                            .scale = 1};
-  gfx::Rect rect = area;
-  draw(*keramiklook::create_keramik_look(), context, rect);
-  gfx::SkiaBackend backend;
-  auto image = test::render_to_image(backend, *canvas.finish());
-  if (!image.has_value()) {
-    ADD_FAILURE() << image.error().message;
-    return {};
-  }
-  return *image;
-}
-
-// Whether two pixels are the same but for rounding.
-testing::AssertionResult is_near(const Rgba8& actual, const Rgba8& expected,
-                                 int tolerance = 2) {
-  if (std::abs(actual.r - expected.r) <= tolerance &&
-      std::abs(actual.g - expected.g) <= tolerance &&
-      std::abs(actual.b - expected.b) <= tolerance) {
-    return testing::AssertionSuccess();
-  }
-  return testing::AssertionFailure()
-         << testing::PrintToString(actual) << " instead of "
-         << testing::PrintToString(expected);
-}
-
-Rgba8 pixel(const gfx::Color& given) {
-  const auto channel = [](float value) {
-    return static_cast<std::uint8_t>(std::lround(value * 255));
-  };
-  return {.r = channel(given.r),
-          .g = channel(given.g),
-          .b = channel(given.b),
-          .a = 255};
+  return draw_control(*keramiklook::create_keramik_look(),
+                      keramiklook::keramik_palette(dark), width, height, draw);
 }
 
 test::Image button(ControlStateFlags flags, bool dark = false) {
-  return drawn(
-      80, 28,
-      [flags](const look::ControlLook& look, look::DrawContext& context,
-              gfx::Rect& rect) {
-        const gfx::Color base{};
-        look.draw_button_frame(context, rect, base, base, flags);
-        look.draw_button_background(context, rect, base, flags);
-      },
-      dark);
-}
-
-// Shapes each text as one glyph, so that its color is recorded; the default
-// text system of a test has no font.
-class OneGlyphText : public text::TextSystem {
- public:
-  [[nodiscard]] float font_size(text::FontRole /*role*/) const override {
-    return 14;
-  }
-  [[nodiscard]] text::FontHeight height(
-      text::FontRole /*role*/) const override {
-    return {.ascent = 11, .descent = 3, .leading = 0};
-  }
-  [[nodiscard]] float string_width(std::string_view /*text*/,
-                                   text::FontRole /*role*/) const override {
-    return 10;
-  }
-  [[nodiscard]] std::string truncate(std::string_view text, float /*width*/,
-                                     text::TruncationMode /*mode*/,
-                                     text::FontRole /*role*/) const override {
-    return std::string(text);
-  }
-  [[nodiscard]] text::ShapedText shape(std::string_view /*text*/,
-                                       text::FontRole /*role*/) const override {
-    text::ShapedText shaped;
-    shaped.font = 1;
-    shaped.size_px = 14;
-    shaped.glyphs.push_back(1);
-    shaped.positions.emplace_back(0.0F, 0.0F);
-    shaped.advance = 10;
-    return shaped;
-  }
-};
-
-std::vector<test::LookCall> every_call(const look::ControlLook& look) {
-  std::vector<test::LookCall> calls = test::every_look_call(look);
-  for (test::LookCall& call : test::every_added_look_call(look)) {
-    calls.push_back(std::move(call));
-  }
-  return calls;
+  return drawn(80, 28, button_drawing(flags), dark);
 }
 
 TEST(KeramikLookTest, RegistersOnceUnderItsId) {
@@ -1203,30 +1102,9 @@ TEST(KeramikLookTest, PointsTheButtonsOfAScrollBar) {
   EXPECT_EQ(dark_in(end(Direction::down, ControlState::disabled, true)).all, 0);
 }
 
-// Where the pixels of an image are that differ from the window.
-struct Balance {
-  int count = 0;
-  int right = 0;  // how many more right of the middle than left of it
-  int below = 0;  // how many more below the middle than above it
-};
-
 Balance balance_of(const test::Image& image, std::int32_t width,
                    std::int32_t height) {
-  const auto side = [](std::int32_t at, std::int32_t size) {
-    const std::int32_t middle = size / 2;
-    return static_cast<int>(at > middle) - static_cast<int>(at < middle);
-  };
-  Balance balance;
-  for (std::int32_t y = 0; y < height; y++) {
-    for (std::int32_t x = 0; x < width; x++) {
-      if (!is_near(image.at(x, y), rgb(0xEAE9E8))) {
-        balance.count++;
-        balance.right += side(x, width);
-        balance.below += side(y, height);
-      }
-    }
-  }
-  return balance;
+  return lookcommon::testing::balance_on(image, width, height, rgb(0xEAE9E8));
 }
 
 TEST(KeramikLookTest, PointsTrianglesWhereAsked) {

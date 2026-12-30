@@ -5,39 +5,30 @@
 #include <libmaterialook/materia_look.hpp>
 
 #include <gtest/gtest.h>
-#include <libngui/gfx/canvas.hpp>
-#include <libngui/gfx/extension/backend.hpp>
+#include <liblookcommon/testing/frames.hpp>
+#include <liblookcommon/testing/pixels.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
-#include <libngui/gfx/skia_backend.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
 #include <libngui/look/window_decorator.hpp>
 #include <libngui/test/image.hpp>
-#include <libngui/test/render.hpp>
-#include <libngui/text/text_system.hpp>
 #include <libngui/window_defs.hpp>
 
 #include <cstdint>
 #include <cstdlib>
 #include <memory>
-#include <utility>
 
 namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::draw_frame;
+using lookcommon::testing::is_near;
 
 std::unique_ptr<look::WindowDecorator> make_frame(WindowLook window_look,
                                                   WindowFlags flags = {}) {
-  auto frame = materialook::create_materia_look()->create_window_decorator(
-      text::TextSystem::get_default());
-  frame->set_window_look(window_look);
-  frame->set_flags(flags);
-  frame->set_content_size({300, 200});
-  frame->set_focus(true);
-  frame->set_title("Materia");
-  return frame;
+  return lookcommon::testing::make_frame(*materialook::create_materia_look(),
+                                         "Materia", window_look, flags);
 }
 
 gfx::Point middle(const gfx::Rect& rect) {
@@ -118,26 +109,7 @@ TEST(MateriaWindowTest, ResizesAtEveryEdge) {
 }
 
 test::Image drawn(look::WindowDecorator& frame, bool dark) {
-  gfx::Canvas canvas(frame.bounds());
-  const gfx::extension::Caps caps;
-  const look::Palette palette = materialook::materia_palette(dark);
-  look::DrawContext context{.canvas = canvas,
-                            .caps = caps,
-                            .palette = palette,
-                            .text = text::TextSystem::get_default(),
-                            .scale = 1};
-  frame.draw(context);
-  gfx::SkiaBackend backend;
-  auto image = test::render_to_image(backend, *canvas.finish());
-  EXPECT_TRUE(image.has_value());
-  return image.has_value() ? *std::move(image) : test::Image{};
-}
-
-bool is_near(const test::Rgba8& pixel, std::uint32_t color, int tolerance = 2) {
-  return std::abs(pixel.r - static_cast<int>(color >> 16U)) <= tolerance &&
-         std::abs(pixel.g - static_cast<int>((color >> 8U) & 0xFFU)) <=
-             tolerance &&
-         std::abs(pixel.b - static_cast<int>(color & 0xFFU)) <= tolerance;
+  return draw_frame(frame, materialook::materia_palette(dark));
 }
 
 TEST(MateriaWindowTest, DrawsTheTitleBarOfTheTheme) {

@@ -5,6 +5,7 @@
 #include <libfvwmlook/fvwm_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/pixels.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/extension/backend.hpp>
@@ -14,7 +15,6 @@
 #include <libngui/text/text_system.hpp>
 
 #include <cmath>
-#include <cstdint>
 #include <limits>
 #include <optional>
 
@@ -22,12 +22,7 @@ namespace {
 
 using namespace ngui;
 using look::ColorRole;
-
-constexpr gfx::Color color(std::uint32_t value) {
-  return gfx::Color::from_rgba8(static_cast<std::uint8_t>(value >> 16U),
-                                static_cast<std::uint8_t>(value >> 8U),
-                                static_cast<std::uint8_t>(value), 255);
-}
+using lookcommon::testing::color;
 
 TEST(FvwmLookTest, RegistersOnceUnderItsId) {
   // What is tested: register_fvwm_look() twice in one registry, and find() for
