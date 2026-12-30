@@ -24,16 +24,16 @@ several looks at once.
 
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
-| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [Mist](mist-look.md#differences), [Sawfish](sawfish-look.md#differences) |
-| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences) |
+| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences), [Window Maker](windowmaker-look.md#differences), [Fluxbox](fluxbox-look.md#differences), [Enlightenment 0.16](enlightenment16-look.md#differences), [AfterStep](afterstep-look.md#differences), [Sawfish](sawfish-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Nimbus](nimbus-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
 | The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench, GEM, Fusion, Plastik, Keramik, Plan 9, SerenityOS, Nimbus, QtCurve and KDE 2 below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences) |
-| The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant), [Plan 9](plan9-look.md#differences), [Sawfish](sawfish-look.md#differences) |
-| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences) |
+| The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant), [Plan 9](plan9-look.md#differences), [Fluxbox](fluxbox-look.md#differences), [Enlightenment 0.16](enlightenment16-look.md#differences), [AfterStep](afterstep-look.md#differences), [Sawfish](sawfish-look.md#differences) |
+| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
-| A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [Mist](mist-look.md#differences) |
-| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [Sawfish](sawfish-look.md#differences) |
+| A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences) |
+| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences), [Window Maker](windowmaker-look.md#differences), [Fluxbox](fluxbox-look.md#differences), [Enlightenment 0.16](enlightenment16-look.md#differences), [AfterStep](afterstep-look.md#differences), [Sawfish](sawfish-look.md#differences) |
 | The look is told of pressed buttons only, not of a pressed title bar or edge | they stay raised | [fvwm](fvwm-look.md#differences) |
 
 The titles of tabs that are not selected have the usual text color in many looks
@@ -86,6 +86,11 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [KDE 1](kde1-look.md#differences) | the label of a pressed button moves by a pixel | it keeps its place | NewGUI |
 | [KDE 1](kde1-look.md#differences) | buttons that are on have every other pixel in the light color, in dark windows in white | the mean of the two colors, in dark windows with the light shade | choice |
 | [Mist](mist-look.md#differences) | the black line of a default button lies outside it | it takes a pixel of the button | NewGUI |
+| [IceWM](icewm-look.md#differences) | the default button has no mark | a black line around it | choice |
+| [IceWM](icewm-look.md#differences) | buttons that are on have a bold label | a plain one | choice |
+| [Window Maker](windowmaker-look.md#differences) | flat buttons show nothing under the mouse | they show their edges | choice |
+| [Window Maker](windowmaker-look.md#differences) | the default button has the sign of the return key | a black line around it | choice |
+| [Fluxbox](fluxbox-look.md#differences) | no buttons but those of windows and of the bar | the surfaces and colors of those | no model |
 
 ## Text fields {#text-fields}
 
@@ -155,6 +160,15 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [KDE 1](kde1-look.md#differences) | chosen text is white on the navy | it keeps its color on a pale tone of the accent | NewGUI |
 | [Mist](mist-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
 | [Mist](mist-look.md#differences) | chosen text is white on the blue | it keeps its color on a pale tone of the accent | NewGUI |
+| [ThinIce](thinice-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
+| [ThinIce](thinice-look.md#differences) | chosen text is white on the blue | it keeps its color on a pale tone of the accent | NewGUI |
+| [IceWM](icewm-look.md#differences) | no edge around the field of the task bar | a sunk line | choice |
+| [IceWM](icewm-look.md#differences) | chosen text lies on a gray | on the accent, or a pale tone of it | choice |
+| [IceWM](icewm-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
+| [Window Maker](windowmaker-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
+| [Fluxbox](fluxbox-look.md#differences) | no invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
+| [AfterStep](afterstep-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
 | [Sawfish](sawfish-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
 
 ## Spinners {#spinners}
@@ -193,6 +207,11 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Human](human-look.md#differences) | buttons above each other, with arrows | side by side, with NewGUI's signs | NewGUI |
 | [Crux](crux-look.md#differences) | buttons above each other, with arrows | side by side, with NewGUI's signs | NewGUI |
 | [KDE 1](kde1-look.md#differences) | plus and minus above each other, or triangles | plus and minus side by side | NewGUI |
+| [IceWM](icewm-look.md#differences) | no spinners | two buttons with the arrows of a scroll bar | no model |
+| [Window Maker](windowmaker-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
+| [Fluxbox](fluxbox-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
+| [AfterStep](afterstep-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
 | [Sawfish](sawfish-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
 
 ## Drop-downs {#drop-downs}
@@ -214,6 +233,11 @@ The color and the place of the text are [shared limits](#shared).
 | [Plan 9](plan9-look.md#differences) | the menus `libpanel` pulls down did not open | a button with a triangle | not measured |
 | [Human](human-look.md#differences) | an orange line and a glow under the mouse | lighter only | NewGUI |
 | [Mist](mist-look.md#differences) | newer combo boxes have a triangle of 9 × 5 | that of the option menus, 5 × 3 | choice |
+| [ThinIce](thinice-look.md#differences) | newer combo boxes have a line and a solid arrow | the triangle of the option menus | choice |
+| [IceWM](icewm-look.md#differences) | no drop-downs | a button with an arrow behind a rule | no model |
+| [Fluxbox](fluxbox-look.md#differences) | no drop-downs | a button with an arrow, of which only the part with the arrow shows that it is pressed | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no drop-downs | a button with an arrow, of which only the part with the arrow turns blue | no model |
+| [AfterStep](afterstep-look.md#differences) | no drop-downs | a button with an arrow, of which only the part with the arrow turns brown | no model |
 | [Sawfish](sawfish-look.md#differences) | no drop-downs | a button with an arrow, of which only the part with the arrow is lit from below | no model |
 
 ## Check boxes, radio buttons and switches {#toggles}
@@ -284,6 +308,18 @@ The color and the place of the text are [shared limits](#shared).
 | [Mist](mist-look.md#differences) | the focus is dots around the label | dots around the sign | NewGUI |
 | [Mist](mist-look.md#differences) | the row gets lighter under the mouse | only the line of a radio button does | NewGUI |
 | [Mist](mist-look.md#differences) | no switches | a slider with two places | no model |
+| [ThinIce](thinice-look.md#differences) | the focus is dots around the label | dots around the sign | NewGUI |
+| [ThinIce](thinice-look.md#differences) | the row gets lighter under the mouse | only the sign does | NewGUI |
+| [ThinIce](thinice-look.md#differences) | disabled ones look the same on and off | those that are on are darker inside | choice |
+| [ThinIce](thinice-look.md#differences) | in dark windows what is on is a darker gray | it has the accent | choice |
+| [ThinIce](thinice-look.md#differences) | no switches | a slider with two places | no model |
+| [IceWM](icewm-look.md#differences) | no check boxes and radio buttons | a sunk box with a cross, a sunk diamond after the menus' mark | no model |
+| [IceWM](icewm-look.md#differences) | no switches | a slider with two places | no model |
+| [Window Maker](windowmaker-look.md#differences) | no check boxes that are neither on nor off | a bar drawn like the check mark | no model |
+| [Window Maker](windowmaker-look.md#differences) | no switches | a slider with two places | no model |
+| [Fluxbox](fluxbox-look.md#differences) | no check boxes, radio buttons or switches | boxes and circles with the mark of a menu, a switch with a handle | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no mixed check boxes and no switches | a bar in the box, a slider with two places | no model |
+| [AfterStep](afterstep-look.md#differences) | no check boxes, radio buttons and switches | white fields with a brown mark, a slider with two places | no model |
 | [Sawfish](sawfish-look.md#differences) | no check boxes, radio buttons and switches | dark with a yellow sign when on, like the buttons of a window; a slider with two places | no model |
 
 ## Sliders and progress bars {#sliders}
@@ -341,6 +377,20 @@ The color and the place of the text are [shared limits](#shared).
 | [KDE 1](kde1-look.md#differences) | Qt's own progress bar has blocks with gaps | KDE's is drawn, without gaps | choice |
 | [Mist](mist-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
 | [Mist](mist-look.md#differences) | progress bars have the blue | those in the cells of a list have a pale tone of the accent | NewGUI |
+| [ThinIce](thinice-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
+| [ThinIce](thinice-look.md#differences) | progress bars have the blue | those in the cells of a list have a pale tone of the accent | NewGUI |
+| [IceWM](icewm-look.md#differences) | no sliders and progress bars | a scroll bar without buttons, a sunk box in the accent | no model |
+| [IceWM](icewm-look.md#differences) | – | bars in the cells of a list have a pale tone of the accent | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | the groove and the done part have every other pixel in the dark color | the mean of the two colors | choice |
+| [Window Maker](windowmaker-look.md#differences) | the lines of the handle leave out a few pixels | they go through | choice |
+| [Window Maker](windowmaker-look.md#differences) | the marks in the done part of a progress bar | up to a pixel beside it | choice |
+| [Window Maker](windowmaker-look.md#differences) | – | bars in the cells of a list have a pale tone of the color of progress bars | NewGUI |
+| [Fluxbox](fluxbox-look.md#differences) | no sliders and progress bars | a groove like the bar below a window, a field filled like a title bar | no model |
+| [Fluxbox](fluxbox-look.md#differences) | – | bars in the cells of a list have a pale tone of the color of progress bars | NewGUI |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no progress bars | the groove of a slider, filled like a title bar | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | – | bars in the cells of a list have a pale tone of the color of progress bars | NewGUI |
+| [AfterStep](afterstep-look.md#differences) | no sliders and progress bars | a violet groove with a blue handle, a field filled like a title bar | no model |
+| [AfterStep](afterstep-look.md#differences) | – | bars in the cells of a list have a pale tone of the color of progress bars | NewGUI |
 | [Sawfish](sawfish-look.md#differences) | no sliders and progress bars | a gray groove with a silver handle, a field filled like the title | no model |
 | [Sawfish](sawfish-look.md#differences) | – | bars in the cells of a list have a pale tone of the color of progress bars | NewGUI |
 
@@ -386,6 +436,18 @@ The color and the place of the text are [shared limits](#shared).
 | [Mist](mist-look.md#differences) | the dots of a drop-down end before its line | they surround the triangle too | NewGUI |
 | [Mist](mist-look.md#differences) | a list with the focus has dots around a row | a line in the accent around the list | NewGUI |
 | [Mist](mist-look.md#differences) | – | the dots in a drop-down are nearer to its edge than in a button | NewGUI |
+| [ThinIce](thinice-look.md#differences) | dots around the whole slider | dots in its handle, in the place of the slashes | NewGUI |
+| [ThinIce](thinice-look.md#differences) | the dots of a drop-down end before its triangle | they surround the triangle too | NewGUI |
+| [ThinIce](thinice-look.md#differences) | a list with the focus has dots around a row | a line in the accent inside its edge | NewGUI |
+| [ThinIce](thinice-look.md#differences) | – | the dots in a drop-down are nearer to its edge than in a button | NewGUI |
+| [IceWM](icewm-look.md#differences) | the dots invert what lies below | they have the color of the text | choice |
+| [IceWM](icewm-look.md#differences) | a list with the focus has dots around a row | dots inside its edge | NewGUI |
+| [IceWM](icewm-look.md#differences) | – | the dots in a drop-down are nearer to its edge than in a button | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | only the cursor in a text field shows the focus | dots in controls, and in the black line of a list | choice |
+| [Window Maker](windowmaker-look.md#differences) | – | the dots in a drop-down are nearer to its edge than in a button | NewGUI |
+| [Fluxbox](fluxbox-look.md#differences) | no controls that could have the focus | a line inside the black one | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | the controls show no focus | a line inside the other one | no model |
+| [AfterStep](afterstep-look.md#differences) | nothing shows the focus | a line inside the black one | no model |
 | [Sawfish](sawfish-look.md#differences) | nothing shows the focus | a line inside the other one | no model |
 
 ## Lists, trees and scroll bars {#lists}
@@ -475,6 +537,19 @@ The color and the place of the text are [shared limits](#shared).
 | [Mist](mist-look.md#differences) | chosen rows are gray while the list has no focus | they always have the accent | choice |
 | [Mist](mist-look.md#differences) | the title of a column gets lighter under the mouse | it stays as it is | NewGUI |
 | [Mist](mist-look.md#differences) | a thumb at the end of its bar has a line of its own | it shares that of the button | – |
+| [ThinIce](thinice-look.md#differences) | chosen rows are gray while the list has no focus | they always have the accent | choice |
+| [ThinIce](thinice-look.md#differences) | the title of a column gets lighter under the mouse | it stays as it is | NewGUI |
+| [IceWM](icewm-look.md#differences) | an arrow of a scroll bar is gray at its end | only if there is nothing to scroll | NewGUI |
+| [IceWM](icewm-look.md#differences) | the buttons of a scroll bar are 15 long | 14 | NewGUI |
+| [IceWM](icewm-look.md#differences) | pressed ones keep a few pixels of the other state | none | choice |
+| [IceWM](icewm-look.md#differences) | no titles of columns | buttons | no model |
+| [Window Maker](windowmaker-look.md#differences) | the buttons of a scroll bar lie side by side at one end | one at each end | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | scroll bars are at the left of a list | at the right | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | the lane of a scroll bar has every other pixel in the dark color | the mean of the two colors | choice |
+| [Window Maker](windowmaker-look.md#differences) | each column is a list of its own, with a gap | titles touch, rows go through | NewGUI |
+| [Fluxbox](fluxbox-look.md#differences) | no lists and scroll bars | rows chosen like items of a menu, a lane with gray handles | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no lists but the box for icons, whose bar is 6 pixels thick and has no buttons | rows chosen in the blue of a window's button, a bar of 15 pixels with buttons | choice |
+| [AfterStep](afterstep-look.md#differences) | no lists and no scroll bars | rows chosen like an item of a menu, a dark lane with a blue handle | no model |
 | [Sawfish](sawfish-look.md#differences) | no lists and no scroll bars | rows chosen in the blue of the title, a gray lane with a silver handle | no model |
 
 ## Tabs {#tabs}
@@ -499,6 +574,13 @@ The color and the place of the text are [shared limits](#shared).
 | [QtCurve](qtcurve-look.md#differences) | tabs at the right of a page | the gradient of those below it | not measured |
 | [KDE 2](kde2-look.md#differences) | the corners of tabs below their page are cut off in several shades | plain corners | choice |
 | [Mist](mist-look.md#differences) | neighbors share a line | each tab has its own at both sides | – |
+| [ThinIce](thinice-look.md#differences) | neighbors share a line | each tab has its own at both sides | – |
+| [IceWM](icewm-look.md#differences) | no tabs | buttons that are open to the page | no model |
+| [Window Maker](windowmaker-look.md#differences) | tabs overlap a little | they stand side by side | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | no tabs beside or below their page | boxes | no model |
+| [Fluxbox](fluxbox-look.md#differences) | no tabs in windows | boxes in a row, the chosen one blue | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no tabs | a row with the corners of a window, the chosen one blue | no model |
+| [AfterStep](afterstep-look.md#differences) | no tabs | the chosen one like a title bar, the others in the color of the window | no model |
 | [Sawfish](sawfish-look.md#differences) | no tabs | the chosen one like the title, the others of silver | no model |
 
 ## Groups and separators {#groups}
@@ -538,6 +620,11 @@ The color and the place of the text are [shared limits](#shared).
 | [Crux](crux-look.md#differences) | the bar between two views is 9 wide | 7, without its outer two lines | NewGUI |
 | [KDE 1](kde1-look.md#differences) | menu bars and tool bars have a handle of slanted lines at the left | none | NewGUI |
 | [Mist](mist-look.md#differences) | status bars have a line above them | none | NewGUI |
+| [ThinIce](thinice-look.md#differences) | status bars have sunk edges | none | NewGUI |
+| [IceWM](icewm-look.md#differences) | no groups | a rule around them | no model |
+| [Fluxbox](fluxbox-look.md#differences) | no groups | a gray line | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no groups with a label | the lines of a sunk area | no model |
+| [AfterStep](afterstep-look.md#differences) | no groups | a gray line | no model |
 | [Sawfish](sawfish-look.md#differences) | no groups | a gray line | no model |
 
 ## Menus and menu bars {#menus}
@@ -585,6 +672,26 @@ The color and the place of the text are [shared limits](#shared).
 | [KDE 1](kde1-look.md#differences) | a line of its own between items | NewGUI's line | NewGUI |
 | [Mist](mist-look.md#differences) | a line of its own between items | NewGUI's line | NewGUI |
 | [Mist](mist-look.md#differences) | items that can be marked have an empty box | none | NewGUI |
+| [ThinIce](thinice-look.md#differences) | items that can be marked have an empty box | none | NewGUI |
+| [IceWM](icewm-look.md#differences) | the text of menus is bold | plain | choice |
+| [IceWM](icewm-look.md#differences) | text and arrow of a chosen item move a pixel | they stay | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | each item is a box, with a black line between two | the menu is one box | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | the menu of programs has a title bar | none | NewGUI |
+| [Window Maker](windowmaker-look.md#differences) | the mark of an item | that of a check box | not measured |
+| [Window Maker](windowmaker-look.md#differences) | the text of disabled items is `#666666` | `#515551`, as in controls | choice |
+| [Window Maker](windowmaker-look.md#differences) | no menu bars | a raised box | no model |
+| [Fluxbox](fluxbox-look.md#differences) | the menu has a title, in blue | none | NewGUI |
+| [Fluxbox](fluxbox-look.md#differences) | the mark of an item is at the right | at the left | NewGUI |
+| [Fluxbox](fluxbox-look.md#differences) | the mark of a chosen item cannot be seen | it turns white | choice |
+| [Fluxbox](fluxbox-look.md#differences) | a black line in a row of its own between items | NewGUI's line | NewGUI |
+| [Fluxbox](fluxbox-look.md#differences) | no menu bars | the gray surface with a black line below | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | the menu has a blue title, and a blue bar below its items | neither | NewGUI |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | the lines around the item of an open submenu are gray | they stay black | NewGUI |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no marks and no menu bars | the cross of a check box, a gray surface with a line below | no model |
+| [AfterStep](afterstep-look.md#differences) | each item is a surface with edges | the menu is one | NewGUI |
+| [AfterStep](afterstep-look.md#differences) | the menu has a title with buttons, and a bar below its items | neither | NewGUI |
+| [AfterStep](afterstep-look.md#differences) | disabled items have a dark text | a shade of the menu's color | NewGUI |
+| [AfterStep](afterstep-look.md#differences) | no marks and no menu bars | a square, a blue surface with a line below | no model |
 | [Sawfish](sawfish-look.md#differences) | the menus are those of GTK | flat, the chosen item in the blue of the title, a cross as the mark | choice |
 
 ## Title bars and windows {#windows}
@@ -678,6 +785,21 @@ The color and the place of the text are [shared limits](#shared).
 | [KDE 1](kde1-look.md#differences) | two buttons at the left, for the window's menu and to show it on all desktops | none | NewGUI |
 | [Mist](mist-look.md#differences) | a triangle at the left opens the window's menu | none | NewGUI |
 | [Mist](mist-look.md#differences) | dots in the lower right corner resize the window | the frame alone does | – |
+| [ThinIce](thinice-look.md#differences) | no frame of its own | Metacity's frame Simple in the theme's colors | choice |
+| [ThinIce](thinice-look.md#differences) | a triangle at the left opens the window's menu | none | NewGUI |
+| [ThinIce](thinice-look.md#differences) | stripes in the lower right corner resize the window | the frame alone does | – |
+| [IceWM](icewm-look.md#differences) | the window's icon at the left opens its menu | none | NewGUI |
+| [IceWM](icewm-look.md#differences) | the title bar and its buttons are pictures | calculated, within 2 of 255 | choice |
+| [IceWM](icewm-look.md#differences) | a sign of its own for maximized windows | that of the others | not measured |
+| [Window Maker](windowmaker-look.md#differences) | a click with another button opens the menu of the window | none | NewGUI |
+| [Fluxbox](fluxbox-look.md#differences) | a button at the left shows the window on all workspaces | none | NewGUI |
+| [Fluxbox](fluxbox-look.md#differences) | a click with another button opens the menu of the window | none | NewGUI |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | a click with another button opens the menu of the window | none | NewGUI |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | a window that cannot be resized keeps the button that maximizes | it is missing | choice |
+| [AfterStep](afterstep-look.md#differences) | two buttons at the left change the window and open its menu | none | NewGUI |
+| [AfterStep](afterstep-look.md#differences) | the sign with two windows rolls up the window | it maximizes | NewGUI |
+| [AfterStep](afterstep-look.md#differences) | a window that cannot be resized keeps all buttons | the one that maximizes is missing | choice |
+| [AfterStep](afterstep-look.md#differences) | pressed buttons of a window without the focus | violet | not measured |
 | [Sawfish](sawfish-look.md#differences) | a button at the left opens the menu of the window | none | NewGUI |
 | [Sawfish](sawfish-look.md#differences) | a window that cannot be resized keeps all buttons | the one that maximizes is missing | choice |
 | [Sawfish](sawfish-look.md#differences) | dialogs have a narrow title bar at the right, without a title | they look like other windows | choice |
@@ -783,6 +905,36 @@ The color and the place of the text are [shared limits](#shared).
 | [Mist](mist-look.md#differences) | one blue | the accent takes its place | choice |
 | [Mist](mist-look.md#differences) | colors of links | blue, violet once visited | not measured |
 | [Mist](mist-look.md#differences) | other releases of GTK 2, Metacity and the theme | only those of Debian 3.1 are drawn | not measured |
+| [ThinIce](thinice-look.md#differences) | no dark colors | chosen ones; their shades follow the engine | no model |
+| [ThinIce](thinice-look.md#differences) | one blue | the accent takes its place | choice |
+| [ThinIce](thinice-look.md#differences) | colors of links | blue, violet once visited | not measured |
+| [ThinIce](thinice-look.md#differences) | other releases, and the version for GTK 1 | only that for GTK 2 in Debian 3.1 is drawn | not measured |
+| [IceWM](icewm-look.md#differences) | no dark colors | chosen ones; their shades follow the original | no model |
+| [IceWM](icewm-look.md#differences) | a tan and a sand | the accent takes the place of both | choice |
+| [IceWM](icewm-look.md#differences) | no colors of links | blue, violet once visited | no model |
+| [IceWM](icewm-look.md#differences) | other themes and releases | only icedesert in Debian 3.1 is drawn | not measured |
+| [Window Maker](windowmaker-look.md#differences) | no dark colors | chosen ones; the title bar keeps its red | no model |
+| [Window Maker](windowmaker-look.md#differences) | a color of its own for every part | the accent takes the place of the red, and colors progress bars and switches | choice |
+| [Window Maker](windowmaker-look.md#differences) | tool tips are balloons with a rounded line | white boxes with a black line | choice |
+| [Window Maker](windowmaker-look.md#differences) | no colors of links | blue, violet once visited | no model |
+| [Window Maker](windowmaker-look.md#differences) | other themes, and Window Maker's own settings | only Debian 3.1's are drawn | not measured |
+| [Fluxbox](fluxbox-look.md#differences) | no dark colors | chosen ones; the title bar keeps its blue | no model |
+| [Fluxbox](fluxbox-look.md#differences) | a style sets both ends of the blue | the accent is the upper one, the lower one is calculated | choice |
+| [Fluxbox](fluxbox-look.md#differences) | no colors of links | blue, violet once visited | no model |
+| [Fluxbox](fluxbox-look.md#differences) | the style names the small font glisp | sizes as with a font of 12 pixels | choice |
+| [Fluxbox](fluxbox-look.md#differences) | many other styles | only Meta is drawn | not measured |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no dark colors | chosen ones | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | the blues are fixed | all are calculated from the accent | choice |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | all text has a shadow | only the title of a window | choice |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | no colors of links and no disabled text | blue, violet once visited; gray | no model |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | the theme writes with 6 to 10 points | sizes as with a font of 12 pixels | choice |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | tool tips are speech bubbles | plain boxes | NewGUI |
+| [Enlightenment 0.16](enlightenment16-look.md#differences) | other themes | only Winter is drawn | not measured |
+| [AfterStep](afterstep-look.md#differences) | no dark colors | chosen ones for windows and lists; the surfaces stay | no model |
+| [AfterStep](afterstep-look.md#differences) | the colors come from a set the user chooses | the brown follows the accent | choice |
+| [AfterStep](afterstep-look.md#differences) | no colors of links | blue, violet once visited | no model |
+| [AfterStep](afterstep-look.md#differences) | three fonts at 16 pixels | the font of the program, sizes as with one of 12 pixels | choice |
+| [AfterStep](afterstep-look.md#differences) | other looks, sets of colors and versions | only the one of the start is drawn | not measured |
 | [Sawfish](sawfish-look.md#differences) | no dark colors | chosen ones | no model |
 | [Sawfish](sawfish-look.md#differences) | the blue is fixed | it follows the accent | choice |
 | [Sawfish](sawfish-look.md#differences) | no colors of links | blue, violet once visited | no model |

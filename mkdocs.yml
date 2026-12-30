@@ -105,6 +105,12 @@ nav:
       - The look Crux: crux-look.md
       - The look KDE 1: kde1-look.md
       - The look Mist: mist-look.md
+      - The look ThinIce: thinice-look.md
+      - The look IceWM: icewm-look.md
+      - The look Window Maker: windowmaker-look.md
+      - The look Fluxbox: fluxbox-look.md
+      - The look Enlightenment 0.16: enlightenment16-look.md
+      - The look AfterStep: afterstep-look.md
       - The look Sawfish: sawfish-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
@@ -168,4 +174,10 @@ nav:
       - "API reference: libcruxlook": https://dirkjink.github.io/NewGUI-Looks/api/libcruxlook/
       - "API reference: libkde1look": https://dirkjink.github.io/NewGUI-Looks/api/libkde1look/
       - "API reference: libmistlook": https://dirkjink.github.io/NewGUI-Looks/api/libmistlook/
+      - "API reference: libthinicelook": https://dirkjink.github.io/NewGUI-Looks/api/libthinicelook/
+      - "API reference: libicewmlook": https://dirkjink.github.io/NewGUI-Looks/api/libicewmlook/
+      - "API reference: libwindowmakerlook": https://dirkjink.github.io/NewGUI-Looks/api/libwindowmakerlook/
+      - "API reference: libfluxboxlook": https://dirkjink.github.io/NewGUI-Looks/api/libfluxboxlook/
+      - "API reference: libenlightenment16look": https://dirkjink.github.io/NewGUI-Looks/api/libenlightenment16look/
+      - "API reference: libaftersteplook": https://dirkjink.github.io/NewGUI-Looks/api/libaftersteplook/
       - "API reference: libsawfishlook": https://dirkjink.github.io/NewGUI-Looks/api/libsawfishlook/
