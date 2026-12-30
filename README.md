@@ -63,6 +63,7 @@ plugins to load.
 | [Crux](docs/crux-look.md) | `crux` | `libcruxlook` | the look of Eazel, the makers of Nautilus, for GNOME: brushed metal in black lines, scroll bar thumbs, sliders and progress bars in a blue-green, and a title bar whose color breaks into little squares, light and dark, with any accent color | Linux with GNOME 1.4 and Nautilus, about 2001 |
 | [KDE 1](docs/kde1-look.md) | `kde1` | `libkde1look` | the first KDE as it started: gray controls with edges of light and shade, what is chosen in navy, and a title in a sunken box that goes over from navy to black, light and dark, with any accent color | Linux with KDE 1, such as Red Hat Linux 6 |
 | [Mist](docs/mist-look.md) | `mist` | `libmistlook` | the look of the GTK theme Mist by Ximian, measured in Debian 3.1: flat light gray controls with one thin line around them, a small square as the mark of check boxes, and a plain title bar in a slate blue with edges of light and shade, light and dark, with any accent color | Linux with GNOME 2, which came with it as one of its themes |
+| [ThinIce](docs/thinice-look.md) | `thinice` | `libthinicelook` | the look of the GTK theme ThinIce, measured in Debian 3.1: flat controls in a cool gray with thin edges of light and shade, slanted handles with two slashes on sliders and scroll bars, a blue corner on the default button, and a striped title in the accent, light and dark, with any accent color | Linux with GNOME, where one could choose it as a theme |
 | [IceWM](docs/icewm-look.md) | `icewm` | `libicewmlook` | the look of the window manager IceWM in its theme icedesert, measured in Debian 3.1: the controls of the window manager itself in a warm gray, scroll bars and what is chosen in tan with black outer edges, focus as dots, and a title bar from white to sand with boxed signs, light and dark, with any accent color | Linux and BSD with the window manager IceWM instead of a desktop |
 
 The looks are original code written from measurements of the themes. They contain
@@ -162,6 +163,7 @@ NewGUI-Looks/
 ├── libcruxlook/              # the look Crux: library and plugin
 ├── libkde1look/              # the look KDE 1: library and plugin
 ├── libmistlook/              # the look Mist: library and plugin
+├── libthinicelook/           # the look ThinIce: library and plugin
 ├── libicewmlook/             # the look IceWM: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin

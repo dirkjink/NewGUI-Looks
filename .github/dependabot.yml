@@ -577,6 +577,20 @@ updates:
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
 
+  # The container the look ThinIce is measured in
+  # (libthinicelook/tools/measure/Dockerfile): the digest of the image that
+  # unpacks Debian's packages.
+  - package-ecosystem: docker
+    directory: /libthinicelook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
+
   # The container the look IceWM is measured in
   # (libicewmlook/tools/measure/Dockerfile): the digest of the image that
   # unpacks Debian's packages.
