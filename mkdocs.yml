@@ -116,6 +116,11 @@ nav:
       - The look Oroborus: oroborus-look.md
       - The look Waimea: waimea-look.md
       - The look Esco: esco-look.md
+      - The look Ocean Dream: ocean-dream-look.md
+      - The look AgingGorilla: aginggorilla-look.md
+      - The look Smokey: smokey-look.md
+      - The look Grand Canyon: grand-canyon-look.md
+      - The look Glider: glider-look.md
       - The look Syllable: syllable-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
@@ -190,4 +195,9 @@ nav:
       - "API reference: liboroboruslook": https://dirkjink.github.io/NewGUI-Looks/api/liboroboruslook/
       - "API reference: libwaimealook": https://dirkjink.github.io/NewGUI-Looks/api/libwaimealook/
       - "API reference: libescolook": https://dirkjink.github.io/NewGUI-Looks/api/libescolook/
+      - "API reference: liboceandreamlook": https://dirkjink.github.io/NewGUI-Looks/api/liboceandreamlook/
+      - "API reference: libaginggorillalook": https://dirkjink.github.io/NewGUI-Looks/api/libaginggorillalook/
+      - "API reference: libsmokeylook": https://dirkjink.github.io/NewGUI-Looks/api/libsmokeylook/
+      - "API reference: libgrandcanyonlook": https://dirkjink.github.io/NewGUI-Looks/api/libgrandcanyonlook/
+      - "API reference: libgliderlook": https://dirkjink.github.io/NewGUI-Looks/api/libgliderlook/
       - "API reference: libsyllablelook": https://dirkjink.github.io/NewGUI-Looks/api/libsyllablelook/

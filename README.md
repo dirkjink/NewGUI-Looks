@@ -74,6 +74,11 @@ plugins to load.
 | [Oroborus](docs/oroborus-look.md) | `oroborus` | `liboroboruslook` | the look of the window manager Oroborus 2.0 in its theme pillage, measured in Debian 3.1: silver title bars, buttons and handles, a blue field with round ends behind the title, round buttons that turn blue when pressed, the same for what is chosen or on, light and dark, with any accent color | Linux and BSD with the window manager Oroborus instead of a desktop |
 | [Waimea](docs/waimea-look.md) | `waimea` | `libwaimealook` | the look of the window manager Waimea 0.4 in its default style, measured in Debian 3.1: title bars and buttons with a gradient from the upper right to the lower left, a green edge below with golden grips, golden handles for all that is dragged, translucent menus, light and dark, with any accent color | Linux and BSD with the window manager Waimea instead of a desktop |
 | [Esco](docs/esco-look.md) | `esco` | `libescolook` | the theme Esco of the window manager Metacity 2.8, measured in Debian 3.1: a frame in the accent with a light and a dark edge, a title on a white tab with a slanted side, buttons that rise under the mouse, the same tabs and gradients in the controls, light and dark, with any accent color | Linux and BSD with GNOME 2, whose window manager Metacity is |
+| [Ocean Dream](docs/ocean-dream-look.md) | `ocean-dream` | `liboceandreamlook` | the theme Ocean Dream of GNOME 2.8, measured in Debian 3.1: a title bar with a beach, on which waves run up from a blue sea, controls in the color of sand with fine lines and missing corners, light and dark, with any accent color instead of the blue | Linux and BSD with GNOME 2 |
+| [AgingGorilla](docs/aginggorilla-look.md) | `aginggorilla` | `libaginggorillalook` | the theme AgingGorilla of the window manager Metacity 2.8, measured in Debian 3.1: a border in black and gray, striped slate behind the title, round golden buttons that hang down from the bar, the same stripes and gold in the controls, light and dark, with any accent color instead of the gold | Linux and BSD with GNOME 2, whose window manager Metacity is |
+| [Smokey](docs/smokey-look.md) | `smokey` | `libsmokeylook` | the theme Smokey Blue of GNOME 2.8, measured in Debian 3.1: a title bar in smoky blue with slanted streaks of light, window buttons of round glass, controls like smoked glass in gray that turn blue under the mouse, fine stripes, light and dark, with any accent color instead of the blue | Linux and BSD with GNOME 2 |
+| [Grand Canyon](docs/grand-canyon-look.md) | `grand-canyon` | `libgrandcanyonlook` | the theme Grand Canyon of GNOME 2.8, measured in Debian 3.1: round sand-colored surfaces with a spot of light in their corner, a dusty rose for what is under the mouse, on or chosen, and a title bar of rose glass with streaks of light, light and dark, with any accent color instead of the rose | Linux and BSD with GNOME 2 |
+| [Glider](docs/glider-look.md) | `glider` | `libgliderlook` | the theme Glider of GNOME 2.8, measured in Debian 3.1: light gray controls with a soft gradient and fine edges, a steel blue for what is chosen, for the focus and for the title bar, light and dark, with any accent color instead of the blue | Linux and BSD with GNOME 2 |
 | [Syllable](docs/syllable-look.md) | `syllable` | `libsyllablelook` | the free system Syllable Desktop 0.6.7 and its window frame Blue: light gray controls with white and dark edges, a green line around what has the focus, menus in a bright blue and a blue title bar with three wide buttons, light and dark, with any accent color instead of the blue | Syllable Desktop, the successor of AtheOS |
 
 The looks are original code written from measurements of the themes. They contain
@@ -184,6 +189,11 @@ NewGUI-Looks/
 ├── liboroboruslook/          # the look Oroborus: library and plugin
 ├── libwaimealook/            # the look Waimea: library and plugin
 ├── libescolook/              # the look Esco: library and plugin
+├── liboceandreamlook/        # the look Ocean Dream: library and plugin
+├── libaginggorillalook/      # the look AgingGorilla: library and plugin
+├── libsmokeylook/            # the look Smokey: library and plugin
+├── libgrandcanyonlook/        # the look Grand Canyon: library and plugin
+├── libgliderlook/             # the look Glider: library and plugin
 ├── libsyllablelook/          # the look Syllable: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
