@@ -21,6 +21,13 @@ of the scripts and workflows, is a file of the template's repository.
   look's names here: the package and target `libyarulook`, the export
   `yarulook::yarulook`, the namespace `yarulook` and the macros `LIBYARULOOK_*`.
 - There is no program package and no nested workspace.
+- [liblookcommon](liblookcommon/README.md) holds what the looks share. It
+  deviates from two rules:
+  [CMK-8](https://dirkjink.github.io/cmake-canonical/spec/cmake/#cmk-8), because
+  its libraries are for tests, always static and named after their part, and
+  [TEST-8](https://dirkjink.github.io/cmake-canonical/spec/testing/#test-8),
+  because the looks' fuzz targets replay their corpus with its
+  `lookcommon::fuzz_main` in place of a `fuzz/regression_main.cpp` of their own.
 - [Dependencies](docs/dependencies.md) lists the submodules, and where one
   deviates from the rules.
 

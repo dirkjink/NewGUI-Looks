@@ -20,6 +20,7 @@ include(CTest)
 
 # The package enables its tests by default only when top-level; in the
 # workspace we want them.
+set(LIBLOOKCOMMON_BUILD_TESTS ON)
 set(LIBYARULOOK_BUILD_TESTS ON)
 set(LIBADWAITALOOK_BUILD_TESTS ON)
 set(LIBBREEZELOOK_BUILD_TESTS ON)
@@ -124,6 +125,8 @@ block()
 endblock()
 
 # --- Packages -------------------------------------------------------------------
+# First what the looks share
+add_subdirectory(liblookcommon)
 add_subdirectory(libyarulook)
 add_subdirectory(libadwaitalook)
 add_subdirectory(libbreezelook)

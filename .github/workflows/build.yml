@@ -479,11 +479,21 @@ jobs:
               && cmake --preset ci -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=OFF \
               && cmake --build --preset ci)
           done
-          # Every package's library or program (layout discovery): a
-          # library lib<name> builds lib<name>.a, a program its own name.
+          # Every package's libraries or program (layout discovery): a library
+          # package builds one or more lib*.a (liblookcommon has one for each
+          # part), a program its own name.
           layout=$(cmake -P .github/scripts/discover-layout.cmake)
-          mapfile -t files < <(jq -r '.packages[]
-            | if .kind == "library" then "\(.path)/\(.name).a" else "\(.path)/\(.name)" end' <<<"$layout")
+          rows=$(jq -r '.packages[] | [.kind, .path, .name] | @tsv' <<<"$layout")
+          files=()
+          while IFS=$'\t' read -r kind path name; do
+            if [ "$kind" = library ]; then
+              libraries=("$RUNNER_TEMP/a/src/build/ci/$path"/lib*.a)
+              test -e "${libraries[0]}"
+              files+=("${libraries[@]#"$RUNNER_TEMP/a/src/build/ci/"}")
+            else
+              files+=("$path/$name")
+            fi
+          done <<<"$rows"
           test "${#files[@]}" -gt 0
           for file in "${files[@]}"; do
             sha256sum "$RUNNER_TEMP/a/src/build/ci/$file" \

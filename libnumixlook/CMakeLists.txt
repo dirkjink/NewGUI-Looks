@@ -176,23 +176,28 @@ libnumixlook_add_unit_test(libnumixlook/numix_colors.test.cpp)
 # of the code under test (cmake-canonical/docs/spec/testing.md, TEST-8). It is built one of two
 # ways:
 # - regression, in every test run and with any compiler: linked with
-#   fuzz/regression_main.cpp, it replays the empty input and its corpus
+#   lookcommon::fuzz_main, it replays the empty input and its corpus
 #   fuzz/corpus/<target>/ (static configurations only, as unit tests);
 # - with LIBNUMIXLOOK_FUZZING (Clang, preset "fuzz"): a libFuzzer executable,
 #   run by the nightly Fuzz workflow.
 # libnumixlook/numix_control_look.fuzz.cpp -> target
 # libnumixlook.numix_control_look.fuzz
+# The drivers of the targets are those of all looks (liblookcommon), which only
+# the fuzz targets need.
+if((LIBNUMIXLOOK_FUZZING OR libnumixlook_unit_tests) AND NOT TARGET lookcommon::testing)
+  find_package(liblookcommon 0.1 CONFIG REQUIRED)
+endif()
 function(libnumixlook_add_fuzz_target source)
   file(RELATIVE_PATH name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
   string(REGEX REPLACE "\\.cpp$" "" name "${name}")
   string(REPLACE "/" "." name "${name}")
   if(LIBNUMIXLOOK_FUZZING)
     add_executable(${name} ${source})
-    target_link_libraries(${name} PRIVATE libnumixlook)
+    target_link_libraries(${name} PRIVATE libnumixlook lookcommon::testing)
     target_link_options(${name} PRIVATE -fsanitize=fuzzer)
   elseif(libnumixlook_unit_tests)
-    add_executable(${name} ${source} ${PROJECT_SOURCE_DIR}/fuzz/regression_main.cpp)
-    target_link_libraries(${name} PRIVATE libnumixlook)
+    add_executable(${name} ${source})
+    target_link_libraries(${name} PRIVATE libnumixlook lookcommon::testing lookcommon::fuzz_main)
     add_test(NAME ${name} COMMAND ${name} ${PROJECT_SOURCE_DIR}/fuzz/corpus/${name})
   endif()
 endfunction()

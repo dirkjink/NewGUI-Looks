@@ -191,6 +191,10 @@ default implementations, for example for `draw_slider_triangle`.
 
 ### Steps
 
+Step 1 is done: [liblookcommon](https://github.com/dirkjink/NewGUI-Looks/tree/main/liblookcommon)
+holds the fuzz drivers and the `main()` that replays the corpora. The figures on
+this page are those from before it.
+
 | Step | Contents | Saving (lines of code) | Risk |
 | --- | --- | ---: | --- |
 | 1 | create the package, fuzz driver and `regression_main` | about 30,000 | low, no production code |

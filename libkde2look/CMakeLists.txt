@@ -176,23 +176,28 @@ libkde2look_add_unit_test(libkde2look/kde2_colors.test.cpp)
 # of the code under test (cmake-canonical/docs/spec/testing.md, TEST-8). It is built one of two
 # ways:
 # - regression, in every test run and with any compiler: linked with
-#   fuzz/regression_main.cpp, it replays the empty input and its corpus
+#   lookcommon::fuzz_main, it replays the empty input and its corpus
 #   fuzz/corpus/<target>/ (static configurations only, as unit tests);
 # - with LIBKDE2LOOK_FUZZING (Clang, preset "fuzz"): a libFuzzer executable,
 #   run by the nightly Fuzz workflow.
 # libkde2look/kde2_control_look.fuzz.cpp -> target
 # libkde2look.kde2_control_look.fuzz
+# The drivers of the targets are those of all looks (liblookcommon), which only
+# the fuzz targets need.
+if((LIBKDE2LOOK_FUZZING OR libkde2look_unit_tests) AND NOT TARGET lookcommon::testing)
+  find_package(liblookcommon 0.1 CONFIG REQUIRED)
+endif()
 function(libkde2look_add_fuzz_target source)
   file(RELATIVE_PATH name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
   string(REGEX REPLACE "\\.cpp$" "" name "${name}")
   string(REPLACE "/" "." name "${name}")
   if(LIBKDE2LOOK_FUZZING)
     add_executable(${name} ${source})
-    target_link_libraries(${name} PRIVATE libkde2look)
+    target_link_libraries(${name} PRIVATE libkde2look lookcommon::testing)
     target_link_options(${name} PRIVATE -fsanitize=fuzzer)
   elseif(libkde2look_unit_tests)
-    add_executable(${name} ${source} ${PROJECT_SOURCE_DIR}/fuzz/regression_main.cpp)
-    target_link_libraries(${name} PRIVATE libkde2look)
+    add_executable(${name} ${source})
+    target_link_libraries(${name} PRIVATE libkde2look lookcommon::testing lookcommon::fuzz_main)
     add_test(NAME ${name} COMMAND ${name} ${PROJECT_SOURCE_DIR}/fuzz/corpus/${name})
   endif()
 endfunction()

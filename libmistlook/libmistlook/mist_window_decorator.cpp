@@ -212,8 +212,11 @@ MistWindowDecorator::resize_areas() const {
   const float buttons_left = button_count() > 0 ? title_end() : frame.x1;
   const float above = std::min(top, frame.y0 + button_top);
   const float bottom = frame.y1 - bottom_height;
-  const float from_x = frame.x0 + corner;
-  const float to_x = frame.x1 - corner;
+  // the corners are at least as long as the bar below is high, which can be
+  // more than half of a frame without buttons
+  const float corner_x = std::min(corner, frame.width() / 2);
+  const float from_x = frame.x0 + corner_x;
+  const float to_x = frame.x1 - corner_x;
   const float from_y = frame.y0 + corner;
   const float to_y = frame.y1 - corner;
   return {
