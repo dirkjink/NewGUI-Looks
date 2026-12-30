@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libicewmlook API reference
+///
+/// libicewmlook is the look IceWM for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// icewmlook::register_icewm_look() and chooses it by its ID,
+/// icewmlook::icewm_look_id, or loads the plugin ngui-look-icewm.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libicewmlook/icewm_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libicewmlook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE icewmlook::icewmlook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace icewmlook
+/// \brief The look IceWM for NewGUI.
