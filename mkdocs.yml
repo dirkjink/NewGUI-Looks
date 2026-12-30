@@ -116,6 +116,7 @@ nav:
       - The look Oroborus: oroborus-look.md
       - The look Waimea: waimea-look.md
       - The look Esco: esco-look.md
+      - The look Ocean Dream: ocean-dream-look.md
       - The look AgingGorilla: aginggorilla-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
@@ -190,4 +191,5 @@ nav:
       - "API reference: liboroboruslook": https://dirkjink.github.io/NewGUI-Looks/api/liboroboruslook/
       - "API reference: libwaimealook": https://dirkjink.github.io/NewGUI-Looks/api/libwaimealook/
       - "API reference: libescolook": https://dirkjink.github.io/NewGUI-Looks/api/libescolook/
+      - "API reference: liboceandreamlook": https://dirkjink.github.io/NewGUI-Looks/api/liboceandreamlook/
       - "API reference: libaginggorillalook": https://dirkjink.github.io/NewGUI-Looks/api/libaginggorillalook/
