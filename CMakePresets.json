@@ -60,6 +60,11 @@
         "LIBCRUXLOOK_BUILD_API_DOCS": "ON",
         "LIBKDE1LOOK_BUILD_API_DOCS": "ON",
         "LIBMISTLOOK_BUILD_API_DOCS": "ON",
+        "LIBTHINICELOOK_BUILD_API_DOCS": "ON",
+        "LIBICEWMLOOK_BUILD_API_DOCS": "ON",
+        "LIBWINDOWMAKERLOOK_BUILD_API_DOCS": "ON",
+        "LIBFLUXBOXLOOK_BUILD_API_DOCS": "ON",
+        "LIBENLIGHTENMENT16LOOK_BUILD_API_DOCS": "ON",
         "LIBAFTERSTEPLOOK_BUILD_API_DOCS": "ON",
         "LIBMENTALOOK_BUILD_API_DOCS": "ON"
       }
@@ -115,6 +120,11 @@
         "LIBCRUXLOOK_FUZZING": "ON",
         "LIBKDE1LOOK_FUZZING": "ON",
         "LIBMISTLOOK_FUZZING": "ON",
+        "LIBTHINICELOOK_FUZZING": "ON",
+        "LIBICEWMLOOK_FUZZING": "ON",
+        "LIBWINDOWMAKERLOOK_FUZZING": "ON",
+        "LIBFLUXBOXLOOK_FUZZING": "ON",
+        "LIBENLIGHTENMENT16LOOK_FUZZING": "ON",
         "LIBAFTERSTEPLOOK_FUZZING": "ON",
         "LIBMENTALOOK_FUZZING": "ON"
       }
@@ -170,6 +180,11 @@
         "libcruxlook_api_docs",
         "libkde1look_api_docs",
         "libmistlook_api_docs",
+        "libthinicelook_api_docs",
+        "libicewmlook_api_docs",
+        "libwindowmakerlook_api_docs",
+        "libfluxboxlook_api_docs",
+        "libenlightenment16look_api_docs",
         "libaftersteplook_api_docs",
         "libmentalook_api_docs"
       ]
