@@ -21,7 +21,6 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 #include <span>
 
 // The look NeXTSTEP's tabs, frames, separators, scroll bars and progress
@@ -45,8 +44,6 @@ constexpr float group_inset = 3;
 
 // --- Progress bars and scroll bars ---
 constexpr float progress_height = 18;
-// the buttons and the thumb of 16, and a pixel on either side
-constexpr float bar_width = 18;
 constexpr float dimple = 5;
 constexpr float scroll_arrow = 9;
 
@@ -181,11 +178,6 @@ void NextstepControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, control_inset, borders);
 }
 
-std::optional<gfx::Color> NextstepControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void NextstepControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -270,15 +262,6 @@ void NextstepControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float NextstepControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
-bool NextstepControlLook::has_scroll_bar_arrows() const { return true; }
-
 void NextstepControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
@@ -288,20 +271,6 @@ void NextstepControlLook::draw_scroll_bar_border(
     fill(context.canvas, rect.inset_by_copy(line_width, line_width),
          groove_gray);
   }
-}
-
-void NextstepControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void NextstepControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove
 }
 
 void NextstepControlLook::draw_scroll_bar_button(

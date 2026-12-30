@@ -38,9 +38,6 @@ constexpr float tab_line = 3;
 constexpr gfx::Color tab_shade = hex(0x000000, 0.17F);
 
 // --- Scroll bars ---
-// The theme's bar is 21 wide; as wide, it would take that much from the content
-// of every list with columns.
-constexpr float bar_width = 16;
 constexpr float thumb_thickness = 8;
 constexpr float thumb_end_inset = 4;
 constexpr Ink thumb_ink{0.3F};
@@ -289,13 +286,6 @@ void BreezeControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float BreezeControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool BreezeControlLook::has_scroll_bar_arrows() const { return false; }
 
 void BreezeControlLook::draw_scroll_bar_border(
@@ -309,14 +299,6 @@ void BreezeControlLook::draw_scroll_bar_border(
   draw_lines(context.canvas, rect,
              border_shade.on(context.palette, ColorRole::document_background),
              content_side(orientation));
-}
-
-void BreezeControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
 }
 
 void BreezeControlLook::draw_scroll_bar_background(

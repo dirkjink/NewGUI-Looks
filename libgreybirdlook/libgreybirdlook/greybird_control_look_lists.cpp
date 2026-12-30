@@ -54,7 +54,6 @@ constexpr Selection title_selection{
     .from = both(1.198F), .to = both(1), .line = both(1.102F)};
 
 // --- Lists ---
-constexpr float list_text_inset = 5;
 constexpr Shade row_hover{.light = hex(0xF3F3F3), .dark = hex(0x363739)};
 constexpr Shade sidebar_fill{.light = hex(0xDAE0E6), .dark = hex(0x222222)};
 // the selected row of a sidebar: sunk, between a dark and a light line
@@ -63,7 +62,6 @@ constexpr FaceShade sidebar_selection{
     .from = {.light = hex(0xD0D8DF), .dark = hex(0x212121)},
     .to = {.light = hex(0xD0D8DF), .dark = hex(0x212121)},
     .last = Shade{.light = hex(0xE7E7E7), .dark = hex(0x424547)}};
-constexpr float title_height = 25;
 constexpr Shade title_text{.light = hex(0x9C9C9C), .dark = hex(0x8E8E8E)};
 
 bool is_sidebar(ListKind kind) {
@@ -124,8 +122,6 @@ void GreybirdControlLook::draw_menu_bar_item_background(
   }
 }
 
-float GreybirdControlLook::menu_corner_radius() const { return 0; }
-
 Insets GreybirdControlLook::menu_shadow_insets() const {
   const float reach = menu_shadow.reach();
   return {.left = reach,
@@ -151,7 +147,7 @@ Insets GreybirdControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -176,11 +172,7 @@ void GreybirdControlLook::draw_menu_item_mark(DrawContext& context,
   draw_sign(context.canvas, box, Sign::check, shown);
 }
 
-bool GreybirdControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool GreybirdControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> GreybirdControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -210,17 +202,6 @@ void GreybirdControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
   }
 }
 
-float GreybirdControlLook::list_row_text_inset(const text::TextSystem& text,
-                                               ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
-
 gfx::Color GreybirdControlLook::list_item_text_color(const Palette& palette,
                                                      ControlStateFlags flags,
                                                      ListKind kind) const {
@@ -246,10 +227,6 @@ void GreybirdControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float GreybirdControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void GreybirdControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -282,8 +259,6 @@ void GreybirdControlLook::draw_sort_indicator(DrawContext& context,
       scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool GreybirdControlLook::bold_sorted_column_title() const { return false; }
-
 text::FontRole GreybirdControlLook::column_title_font_role() const {
   return text::FontRole::bold;
 }
@@ -292,7 +267,5 @@ gfx::Color GreybirdControlLook::column_title_text_color(
     const Palette& palette) const {
   return title_text.for_palette(palette);
 }
-
-bool GreybirdControlLook::column_row_dividers() const { return false; }
 
 }  // namespace greybirdlook::details

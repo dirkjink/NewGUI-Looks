@@ -17,7 +17,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <optional>
 #include <span>
 #include <string_view>
 
@@ -47,8 +46,6 @@ constexpr auto menu_mark =
                                      "#####..", ".###...", "..#...."});
 
 // --- Lists ---
-constexpr float list_text_inset = 3;
-constexpr float title_height = 21;
 constexpr float latch_size = 9;
 
 // The triangle in the title of the sorted column, which points down when the
@@ -113,24 +110,10 @@ void Kde2ControlLook::draw_menu_bar_item_background(
   }
 }
 
-gfx::Color Kde2ControlLook::menu_bar_item_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::menu_selected_item_text);
-}
-
-float Kde2ControlLook::menu_corner_radius() const { return 0; }
-
-Insets Kde2ControlLook::menu_shadow_insets() const { return {}; }
-
-void Kde2ControlLook::draw_menu_shadow(DrawContext& /*context*/,
-                                       gfx::Rect /*menu*/) const {
-  // KDE 2 has none
-}
-
 Insets Kde2ControlLook::menu_item_margins(const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),
           .top = menu_item_room,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = menu_item_room};
 }
 
@@ -158,39 +141,7 @@ void Kde2ControlLook::draw_menu_item_mark(DrawContext& context,
                flags.has(ControlState::disabled) ? theme.pale : color);
 }
 
-bool Kde2ControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool Kde2ControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> Kde2ControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
-
-void Kde2ControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
-                                    const gfx::Color& /*base*/,
-                                    ControlStateFlags flags,
-                                    ListKind /*kind*/) const {
-  // from side to side; KDE does not mark the one under the mouse
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, row,
-         context.palette.get(ColorRole::list_selected_background));
-  }
-}
-
-float Kde2ControlLook::list_row_text_inset(const text::TextSystem& text,
-                                           ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
 
 gfx::Color Kde2ControlLook::list_item_text_color(const Palette& palette,
                                                  ControlStateFlags flags,
@@ -232,10 +183,6 @@ void Kde2ControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float Kde2ControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void Kde2ControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -279,12 +226,6 @@ void Kde2ControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
   draw_pattern(context.canvas, place, rows, 'l', theme.light);
 }
 
-bool Kde2ControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole Kde2ControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color Kde2ControlLook::column_title_text_color(
     const Palette& palette) const {
   // KDE writes them in the color of the lines, which cannot be read on dark
@@ -292,7 +233,5 @@ gfx::Color Kde2ControlLook::column_title_text_color(
   const Theme theme = theme_of(palette);
   return theme.dark ? theme.ink : theme.edge;
 }
-
-bool Kde2ControlLook::column_row_dividers() const { return false; }
 
 }  // namespace kde2look::details

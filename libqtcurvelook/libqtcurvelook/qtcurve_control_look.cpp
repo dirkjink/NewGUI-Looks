@@ -10,17 +10,15 @@
 #include <libqtcurvelook/qtcurve_look.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -42,6 +40,7 @@ namespace qtcurvelook::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -66,15 +65,6 @@ constexpr float field_size = 20;
 constexpr float text_side_inset = 4;
 // the line of a text field and the shadow beside it
 constexpr float text_field_edge = 2 * line_width;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // Whether something is under the mouse that a click would change.
 bool is_hovered(ControlStateFlags flags) {
@@ -281,10 +271,20 @@ void draw_thumb(gfx::Canvas& canvas, const gfx::Rect& rect, const Theme& theme,
       orientation);
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 4;
+constexpr float title_height = 21;
+
 }  // namespace
 
 QtCurveControlLook::QtCurveControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .mark_size = check_box_size,
+                         .switch_size = switch_area,
+                         .slider_thumb = slider_size,
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = scroll_bar_size,
+                         .title_height = title_height}) {}
 
 LookInfo QtCurveControlLook::info() const {
   // KDE takes the desktop's fonts.
@@ -309,84 +309,13 @@ std::optional<Palette> QtCurveControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment QtCurveControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float QtCurveControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float QtCurveControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// The flags and the color to draw a label with. NewGUI would draw a disabled
-// one in a tone of its own.
-struct LabelStyle {
-  LabelStyle(const Palette& palette, ControlStateFlags state,
-             const gfx::Color* text_color)
-      : flags(state & ~ControlStateFlags(ControlState::disabled)) {
-    if (state.has(ControlState::disabled)) {
-      own = disabled_color(theme_of(palette));
-    } else {
-      given = text_color;
-    }
+LabelStyle QtCurveControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
+  if (flags.has(ControlState::disabled)) {
+    return {.color = disabled_color(theme_of(palette))};
   }
-
-  // The color, or nullptr for NewGUI's.
-  [[nodiscard]] const gfx::Color* color() const {
-    return own.has_value() ? &*own : given;
-  }
-
-  ControlStateFlags flags;
-  std::optional<gfx::Color> own;
-  const gfx::Color* given = nullptr;
-};
-
-}  // namespace
-
-void QtCurveControlLook::draw_label(DrawContext& context,
-                                    std::string_view label, gfx::Rect rect,
-                                    const gfx::Color& base,
-                                    ControlStateFlags flags,
-                                    const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, style.color());
-}
-
-void QtCurveControlLook::draw_label(DrawContext& context,
-                                    std::string_view label, gfx::Rect rect,
-                                    const gfx::Color& base,
-                                    ControlStateFlags flags,
-                                    const layout::Alignment& alignment,
-                                    const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, alignment,
-                    style.color());
-}
-
-void QtCurveControlLook::draw_label(DrawContext& context,
-                                    std::string_view label,
-                                    const gfx::Color& base,
-                                    ControlStateFlags flags,
-                                    const gfx::Point& where,
-                                    const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, base, style.flags, where, style.color());
-}
-
-void QtCurveControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::ImageHandle icon,
-    gfx::Rect rect, const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, icon, rect, base, style.flags, alignment,
-                    style.color());
+  return {.color = text_color};
 }
 
 // --- Sizes ---
@@ -408,13 +337,13 @@ Insets QtCurveControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(line_width);
   }
-  return base_->frame_insets(text, frame_type, flags);
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 Insets QtCurveControlLook::background_insets(const text::TextSystem& text,
                                              BackgroundType background_type,
                                              ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
+  Insets insets = flat_look().background_insets(text, background_type, flags);
   if (background_type == BackgroundType::button ||
       background_type == BackgroundType::button_with_pop_up) {
     insets.left = insets.right = scaled(button_side_inset, text);
@@ -458,19 +387,6 @@ Insets QtCurveControlLook::text_control_insets(
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets QtCurveControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(check_box_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
 text::FontRole QtCurveControlLook::button_font_role() const {
   return text::FontRole::plain;
 }
@@ -480,20 +396,6 @@ text::FontRole QtCurveControlLook::group_label_font_role() const {
 }
 
 bool QtCurveControlLook::has_stepper() const { return true; }
-
-std::optional<gfx::Size> QtCurveControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  // NewGUI gives the ends of the bar the room for it
-  const gfx::Size size{scaled(slider_size.w, text),
-                       scaled(slider_size.h, text)};
-  return orientation == layout::Orientation::horizontal
-             ? size
-             : gfx::Size{size.h, size.w};
-}
-
-gfx::Size QtCurveControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
-}
 
 // --- Buttons and drop-downs ---
 
@@ -722,13 +624,6 @@ void QtCurveControlLook::draw_slider_bar(
   }
 }
 
-void QtCurveControlLook::draw_slider_bar(
-    DrawContext& context, gfx::Rect rect, const gfx::Color& base,
-    gfx::Color fill_color, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_bar(context, rect, base, fill_color, fill_color, 0, flags,
-                  orientation);
-}
 void QtCurveControlLook::draw_slider_thumb(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -736,20 +631,6 @@ void QtCurveControlLook::draw_slider_thumb(
     draw_thumb(context.canvas, rect, theme_of(context.palette), flags,
                orientation);
   }
-}
-
-void QtCurveControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // QtCurve has one form of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void QtCurveControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void QtCurveControlLook::draw_slider_hash_marks(

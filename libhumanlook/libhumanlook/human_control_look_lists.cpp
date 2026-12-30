@@ -16,10 +16,8 @@
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
-#include <algorithm>
 #include <array>
 #include <cmath>
-#include <optional>
 
 // The look Human's menus and lists. All sizes and colors:
 // docs/human-look.md.
@@ -42,9 +40,7 @@ constexpr float menu_mark_size = 14;
 constexpr float menu_label_left = 25;
 
 // --- Lists ---
-constexpr float list_text_inset = 3;
 constexpr float list_arrow = 7;
-constexpr float title_height = 24;
 
 // A chosen item of a menu or an open title of a menu bar.
 void draw_chosen(DrawContext& context, const gfx::Rect& rect) {
@@ -106,24 +102,10 @@ void HumanControlLook::draw_menu_bar_item_background(
   }
 }
 
-gfx::Color HumanControlLook::menu_bar_item_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::menu_selected_item_text);
-}
-
-float HumanControlLook::menu_corner_radius() const { return 0; }
-
-Insets HumanControlLook::menu_shadow_insets() const { return {}; }
-
-void HumanControlLook::draw_menu_shadow(DrawContext& /*context*/,
-                                        gfx::Rect /*menu*/) const {
-  // the theme has none
-}
-
 Insets HumanControlLook::menu_item_margins(const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),
           .top = menu_item_room,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = menu_item_room};
 }
 
@@ -145,17 +127,7 @@ void HumanControlLook::draw_menu_item_mark(DrawContext& context,
   draw_check(context.canvas, box, sign);
 }
 
-bool HumanControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool HumanControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> HumanControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
 
 void HumanControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
                                      const gfx::Color& /*base*/,
@@ -167,17 +139,6 @@ void HumanControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
         context.palette.get(ColorRole::list_selected_background);
     constexpr float to = 0.9F;
     fill(context.canvas, row, gradient(row, color, shade(color, to)));
-  }
-}
-
-float HumanControlLook::list_row_text_inset(const text::TextSystem& text,
-                                            ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -227,10 +188,6 @@ void HumanControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float HumanControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void HumanControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -290,17 +247,9 @@ void HumanControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
              scaled(list_arrow, context.text));
 }
 
-bool HumanControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole HumanControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color HumanControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::panel_text);
 }
-
-bool HumanControlLook::column_row_dividers() const { return false; }
 
 }  // namespace humanlook::details

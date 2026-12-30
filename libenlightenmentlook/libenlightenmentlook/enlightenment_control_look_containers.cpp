@@ -18,7 +18,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look Enlightenment's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/enlightenment-look.md.
@@ -37,7 +36,6 @@ constexpr float tab_line = 5;
 constexpr float progress_height = 16;
 
 // --- Scroll bars ---
-constexpr float bar_width = 15;
 constexpr float thumb_thickness = 5;
 
 }  // namespace
@@ -116,11 +114,6 @@ void EnlightenmentControlLook::draw_tab_content_frame(
         rect, {.color = context.palette.get(ColorRole::panel_background)});
   }
   rect = inset_sides(rect, line_width, borders);
-}
-
-std::optional<gfx::Color> EnlightenmentControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
 }
 
 // --- Frames and separators ---
@@ -209,13 +202,6 @@ void EnlightenmentControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float EnlightenmentControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool EnlightenmentControlLook::has_scroll_bar_arrows() const { return false; }
 
 void EnlightenmentControlLook::draw_scroll_bar_border(
@@ -226,20 +212,6 @@ void EnlightenmentControlLook::draw_scroll_bar_border(
     context.canvas.fill_rect(
         rect, {.color = context.palette.get(ColorRole::list_background)});
   }
-}
-
-void EnlightenmentControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void EnlightenmentControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the whole bar
 }
 
 void EnlightenmentControlLook::draw_scroll_bar_button(

@@ -93,7 +93,6 @@ constexpr Tint progress_last{
     .dark = {.lightness = 0.812F, .saturation = 0.682F}};
 
 // --- Scroll bars ---
-constexpr float bar_width = 17;
 constexpr float groove_inset = 2;
 constexpr float groove_radius = 3.5F;
 // between a button and the groove, and between the groove's edge and the thumb
@@ -340,11 +339,6 @@ void OxygenControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(page, line_width, borders);
 }
 
-std::optional<gfx::Color> OxygenControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void OxygenControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -479,15 +473,6 @@ void OxygenControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float OxygenControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
-bool OxygenControlLook::has_scroll_bar_arrows() const { return true; }
-
 void OxygenControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -506,20 +491,6 @@ void OxygenControlLook::draw_scroll_bar_border(
               {.rect = groove_in(rect, orientation),
                .radii = gfx::Radii::uniform(groove_radius)},
               bottom);
-}
-
-void OxygenControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void OxygenControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove, whose ends only it knows
 }
 
 void OxygenControlLook::draw_scroll_bar_button(

@@ -45,7 +45,6 @@ constexpr Shade progress_fill{.light = hex(0xFFFFFF), .dark = hex(0x2B2B2B)};
 constexpr Shade separator_shade{.light = hex(0xDDDDDD), .dark = hex(0x333333)};
 
 // --- Scroll bars ---
-constexpr float bar_width = 13;  // with the line towards the content
 constexpr Shade bar_shade{.light = hex(0xFCFCFC), .dark = hex(0x3D3D3D)};
 constexpr float thumb_thickness = 6;
 constexpr float thumb_end_inset = 3;
@@ -241,13 +240,6 @@ void MintControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float MintControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool MintControlLook::has_scroll_bar_arrows() const { return false; }
 
 void MintControlLook::draw_scroll_bar_border(
@@ -260,14 +252,6 @@ void MintControlLook::draw_scroll_bar_border(
   context.canvas.fill_rect(rect, {.color = bar_fill(context.palette)});
   draw_lines(context.canvas, rect, border_shade.for_palette(context.palette),
              content_side(orientation));
-}
-
-void MintControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
 }
 
 void MintControlLook::draw_scroll_bar_background(

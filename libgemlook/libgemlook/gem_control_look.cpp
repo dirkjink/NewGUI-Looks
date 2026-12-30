@@ -10,17 +10,15 @@
 #include <libgemlook/private/gem_window_decorator.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -32,7 +30,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 
 // The controls of the look GEM: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
@@ -42,6 +39,7 @@ namespace gemlook::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -71,15 +69,6 @@ constexpr float field_size = 20;
 constexpr float text_side_inset = 4;
 // the room for the line and the second one that shows the focus
 constexpr float field_line = 2 * line_width;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // Whether a button exchanges black and white: while it is pressed or on.
 bool is_inverted(ControlStateFlags flags) {
@@ -173,9 +162,23 @@ void draw_thumb(DrawContext& context, gfx::Rect rect, ControlStateFlags flags) {
            shows_focus(flags) ? button_line : line_width);
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 8;
+constexpr float title_height = 18;
+constexpr float scroll_bar_size = 19;
+
 }  // namespace
 
-GemControlLook::GemControlLook() : base_(ngui::look::create_flat_look()) {}
+GemControlLook::GemControlLook()
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = menu_sign_width,
+                         .mark_size = mark_size,
+                         .switch_size = switch_area,
+                         .slider_thumb = {slider_thumb, slider_size},
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = scroll_bar_size,
+                         .title_height = title_height}) {}
 
 LookInfo GemControlLook::info() const {
   // GEM's font belongs to it: the desktop's.
@@ -200,82 +203,15 @@ std::optional<Palette> GemControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment GemControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float GemControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float GemControlLook::default_item_spacing(const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// The flags and the color to draw a label with. NewGUI would draw a disabled
-// one in a tone of its own; on a black button and a black tab it is white.
-struct LabelStyle {
-  LabelStyle(const Palette& palette, ControlStateFlags state,
-             const gfx::Color* text_color)
-      : flags(state & ~ControlStateFlags(ControlState::disabled)) {
-    // check boxes give no color for their labels, buttons and tabs do
-    if (state.has(ControlState::disabled) ||
-        (text_color != nullptr && is_inverted(state))) {
-      own = button_sign_color(palette, state);
-    } else {
-      given = text_color;
-    }
+LabelStyle GemControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
+  // check boxes give no color for their labels, buttons and tabs do
+  if (flags.has(ControlState::disabled) ||
+      (text_color.has_value() && is_inverted(flags))) {
+    return {.color = button_sign_color(palette, flags)};
   }
-
-  // The color, or nullptr for NewGUI's.
-  [[nodiscard]] const gfx::Color* color() const {
-    return own.has_value() ? &*own : given;
-  }
-
-  ControlStateFlags flags;
-  std::optional<gfx::Color> own;
-  const gfx::Color* given = nullptr;
-};
-
-}  // namespace
-
-void GemControlLook::draw_label(DrawContext& context, std::string_view label,
-                                gfx::Rect rect, const gfx::Color& base,
-                                ControlStateFlags flags,
-                                const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, style.color());
-}
-
-void GemControlLook::draw_label(DrawContext& context, std::string_view label,
-                                gfx::Rect rect, const gfx::Color& base,
-                                ControlStateFlags flags,
-                                const layout::Alignment& alignment,
-                                const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, alignment,
-                    style.color());
-}
-
-void GemControlLook::draw_label(DrawContext& context, std::string_view label,
-                                const gfx::Color& base, ControlStateFlags flags,
-                                const gfx::Point& where,
-                                const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, base, style.flags, where, style.color());
-}
-
-void GemControlLook::draw_label(DrawContext& context, std::string_view label,
-                                gfx::ImageHandle icon, gfx::Rect rect,
-                                const gfx::Color& base, ControlStateFlags flags,
-                                const layout::Alignment& alignment,
-                                const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, icon, rect, base, style.flags, alignment,
-                    style.color());
+  return {.color = text_color};
 }
 
 // --- Sizes ---
@@ -300,21 +236,7 @@ Insets GemControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(line_width);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets GemControlLook::background_insets(const text::TextSystem& text,
-                                         BackgroundType background_type,
-                                         ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(menu_sign_width, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> GemControlLook::control_height(
@@ -348,39 +270,9 @@ Insets GemControlLook::text_control_insets(const text::TextSystem& text) const {
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets GemControlLook::mark_focus_insets(const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
-text::FontRole GemControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 std::optional<Insets> GemControlLook::spinner_button_insets(
     const text::TextSystem& /*text*/) const {
   return Insets{.left = 0, .top = 0, .right = 0, .bottom = 0};
-}
-
-std::optional<gfx::Size> GemControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  // NewGUI gives the ends of the bar the room for it
-  const float across = scaled(slider_size, text);
-  const float along = scaled(slider_thumb, text);
-  return orientation == layout::Orientation::horizontal
-             ? gfx::Size{along, across}
-             : gfx::Size{across, along};
-}
-
-gfx::Size GemControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
 }
 
 // --- Buttons and drop-downs ---
@@ -615,35 +507,12 @@ void GemControlLook::draw_slider_bar(
   }
 }
 
-void GemControlLook::draw_slider_bar(DrawContext& context, gfx::Rect rect,
-                                     const gfx::Color& base,
-                                     gfx::Color fill_color,
-                                     ControlStateFlags flags,
-                                     layout::Orientation orientation) const {
-  draw_slider_bar(context, rect, base, fill_color, fill_color, 0, flags,
-                  orientation);
-}
-
 void GemControlLook::draw_slider_thumb(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation /*orientation*/) const {
   if (has_area(rect)) {
     draw_thumb(context, rect, flags);
   }
-}
-
-void GemControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // GEM has one form of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void GemControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void GemControlLook::draw_slider_hash_marks(

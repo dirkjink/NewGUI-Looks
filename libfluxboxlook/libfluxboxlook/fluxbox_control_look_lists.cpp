@@ -13,9 +13,7 @@
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
-#include <algorithm>
 #include <cmath>
-#include <optional>
 
 // The look Fluxbox's menus and lists. All sizes and colors:
 // docs/fluxbox-look.md.
@@ -35,8 +33,6 @@ constexpr float menu_mark_size = 8;
 constexpr float menu_label_left = 18;
 
 // --- Lists ---
-constexpr float list_text_inset = 4;
-constexpr float title_height = 18;
 
 }  // namespace
 
@@ -82,25 +78,11 @@ void FluxboxControlLook::draw_menu_bar_item_background(
   }
 }
 
-gfx::Color FluxboxControlLook::menu_bar_item_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::menu_selected_item_text);
-}
-
-float FluxboxControlLook::menu_corner_radius() const { return 0; }
-
-Insets FluxboxControlLook::menu_shadow_insets() const { return {}; }
-
-void FluxboxControlLook::draw_menu_shadow(DrawContext& /*context*/,
-                                          gfx::Rect /*menu*/) const {
-  // Fluxbox has none
-}
-
 Insets FluxboxControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),
           .top = menu_item_room,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = menu_item_room};
 }
 
@@ -128,39 +110,7 @@ void FluxboxControlLook::draw_menu_item_mark(DrawContext& context,
   fill(context.canvas, mark, shown);
 }
 
-bool FluxboxControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool FluxboxControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> FluxboxControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
-
-void FluxboxControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
-                                       const gfx::Color& /*base*/,
-                                       ControlStateFlags flags,
-                                       ListKind /*kind*/) const {
-  // from side to side; the one under the mouse is not marked
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, row,
-         context.palette.get(ColorRole::list_selected_background));
-  }
-}
-
-float FluxboxControlLook::list_row_text_inset(const text::TextSystem& text,
-                                              ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
 
 gfx::Color FluxboxControlLook::list_item_text_color(const Palette& palette,
                                                     ControlStateFlags flags,
@@ -186,10 +136,6 @@ void FluxboxControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float FluxboxControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void FluxboxControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -231,17 +177,9 @@ void FluxboxControlLook::draw_sort_indicator(DrawContext& context,
              primary ? theme.ink : theme.gray, scale_of(context.text));
 }
 
-bool FluxboxControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole FluxboxControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color FluxboxControlLook::column_title_text_color(
     const Palette& palette) const {
   return theme_of(palette).ink;
 }
-
-bool FluxboxControlLook::column_row_dividers() const { return false; }
 
 }  // namespace fluxboxlook::details

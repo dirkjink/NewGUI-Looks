@@ -12,13 +12,11 @@
 #include <libngui/gfx/rect.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look Xfce's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/xfce-look.md.
@@ -26,7 +24,6 @@
 namespace xfcelook::details {
 
 using lookcommon::page_side;
-using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
 namespace {
@@ -42,7 +39,6 @@ constexpr float group_inset = control_inset;
 
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 20;
-constexpr float scroll_bar_size = 17;
 constexpr float scroll_arrow = 7;
 
 constexpr BorderFlags upper_sides = BorderFlags(Border::left) | Border::top;
@@ -182,11 +178,6 @@ void XfceControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, line_width, borders);
 }
 
-std::optional<gfx::Color> XfceControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void XfceControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -287,15 +278,6 @@ void draw_thumb(DrawContext& context, const gfx::Rect& rect,
 
 }  // namespace
 
-float XfceControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool XfceControlLook::has_scroll_bar_arrows() const { return true; }
-
 void XfceControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -311,20 +293,6 @@ void XfceControlLook::draw_scroll_bar_border(
     draw_thumb(context, rect.inset_by_copy(line_width, line_width),
                orientation);
   }
-}
-
-void XfceControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void XfceControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove
 }
 
 void XfceControlLook::draw_scroll_bar_button(

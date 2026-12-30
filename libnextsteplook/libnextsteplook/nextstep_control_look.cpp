@@ -10,10 +10,10 @@
 #include <libnextsteplook/private/nextstep_window_decorator.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -21,7 +21,6 @@
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -34,7 +33,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 
 // The controls of the look NeXTSTEP: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors: docs/nextstep-look.md.
@@ -43,6 +41,7 @@ namespace nextsteplook::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -82,15 +81,6 @@ constexpr gfx::Size switch_area{38, 18};
 
 // --- Text fields ---
 constexpr float text_side_inset = 5;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // Whether a button shows its surface: a flat one only when there is something
 // to say.
@@ -241,10 +231,22 @@ void draw_thumb(gfx::Canvas& canvas, const gfx::Rect& rect,
   }
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 4;
+constexpr float title_height = 20;
+// the buttons and the thumb of 16, and a pixel on either side
+constexpr float bar_width = 18;
+
 }  // namespace
 
 NextstepControlLook::NextstepControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .mark_size = mark_size,
+                         .switch_size = switch_area,
+                         .slider_thumb = slider_thumb,
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = bar_width,
+                         .title_height = title_height}) {}
 
 LookInfo NextstepControlLook::info() const {
   // NeXTSTEP takes the font of the desktop's settings.
@@ -269,85 +271,13 @@ std::optional<Palette> NextstepControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment NextstepControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float NextstepControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float NextstepControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// How the base look draws a label: disabled in NeXTSTEP's gray instead of the
-// base's own.
-struct LabelStyle {
-  LabelStyle(const Palette& palette, ControlStateFlags given,
-             const gfx::Color* text_color)
-      : flags(given) {
-    if (given.has(ControlState::disabled)) {
-      color = label_color(palette, given);
-      flags = given & ~ControlStateFlags(ControlState::disabled);
-    } else if (text_color != nullptr) {
-      color = *text_color;
-    }
+LabelStyle NextstepControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
+  if (flags.has(ControlState::disabled)) {
+    return {.color = label_color(palette, flags)};
   }
-
-  [[nodiscard]] const gfx::Color* text_color() const {
-    return color.has_value() ? &*color : nullptr;
-  }
-
-  ControlStateFlags flags;
-  std::optional<gfx::Color> color;
-};
-
-}  // namespace
-
-void NextstepControlLook::draw_label(DrawContext& context,
-                                     std::string_view label, gfx::Rect rect,
-                                     const gfx::Color& base,
-                                     ControlStateFlags flags,
-                                     const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags,
-                    style.text_color());
-}
-
-void NextstepControlLook::draw_label(DrawContext& context,
-                                     std::string_view label, gfx::Rect rect,
-                                     const gfx::Color& base,
-                                     ControlStateFlags flags,
-                                     const layout::Alignment& alignment,
-                                     const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, alignment,
-                    style.text_color());
-}
-
-void NextstepControlLook::draw_label(DrawContext& context,
-                                     std::string_view label,
-                                     const gfx::Color& base,
-                                     ControlStateFlags flags,
-                                     const gfx::Point& where,
-                                     const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, base, style.flags, where,
-                    style.text_color());
-}
-
-void NextstepControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::ImageHandle icon,
-    gfx::Rect rect, const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, icon, rect, base, style.flags, alignment,
-                    style.text_color());
+  return {.color = text_color};
 }
 
 // --- Sizes ---
@@ -366,13 +296,13 @@ Insets NextstepControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(control_inset);
   }
-  return base_->frame_insets(text, frame_type, flags);
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 Insets NextstepControlLook::background_insets(const text::TextSystem& text,
                                               BackgroundType background_type,
                                               ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
+  Insets insets = flat_look().background_insets(text, background_type, flags);
   if (background_type == BackgroundType::button ||
       background_type == BackgroundType::button_with_pop_up) {
     insets.left = insets.right = scaled(button_side_inset, text);
@@ -417,42 +347,12 @@ Insets NextstepControlLook::text_control_insets(
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets NextstepControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
-text::FontRole NextstepControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 std::optional<Insets> NextstepControlLook::spinner_button_insets(
     const text::TextSystem& /*text*/) const {
   return Insets{.left = 0,
                 .top = control_inset,
                 .right = control_inset,
                 .bottom = control_inset};
-}
-
-std::optional<gfx::Size> NextstepControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  const float along = scaled(slider_thumb.w, text);
-  const float across = scaled(slider_thumb.h, text);
-  return orientation == layout::Orientation::horizontal
-             ? gfx::Size{along, across}
-             : gfx::Size{across, along};
-}
-
-gfx::Size NextstepControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
 }
 
 // --- Buttons and drop-downs ---
@@ -691,20 +591,6 @@ void NextstepControlLook::draw_slider_thumb(
   }
   draw_thumb(context.canvas, rect, orientation);
   draw_focus(context, rect.inset_by_copy(control_inset, control_inset), flags);
-}
-
-void NextstepControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // NeXTSTEP has one kind of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void NextstepControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void NextstepControlLook::draw_slider_hash_marks(

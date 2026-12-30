@@ -125,6 +125,9 @@ void draw_double_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
 void draw_wide_arrow(gfx::Canvas& canvas, const gfx::Rect& rect, bool up,
                      const gfx::Color& color, float scale);
 
+/// How wide a scroll bar is.
+inline constexpr float scroll_bar_size = 16;
+
 /// \param length A length at the font size of 12 pixels.
 /// \param text The text system with the plain font in use.
 /// \return \a length for that font, whole pixels.

@@ -113,6 +113,9 @@ void draw_ring(gfx::Canvas& canvas, const gfx::Rect& rect,
                BorderFlags borders = ngui::look::all_borders,
                float radius = corner_radius);
 
+/// How wide a scroll bar is.
+inline constexpr float scroll_bar_size = 15;
+
 /// \param length A length in QtCurve.
 /// \param text The text system with the plain font in use.
 /// \return \a length for that font, whole pixels.

@@ -191,10 +191,10 @@ default implementations, for example for `draw_slider_triangle`.
 
 ### Steps
 
-Steps 1 to 4 are done: [liblookcommon](https://github.com/dirkjink/NewGUI-Looks/tree/main/liblookcommon)
+All five steps are done: [liblookcommon](https://github.com/dirkjink/NewGUI-Looks/tree/main/liblookcommon)
 holds the fuzz drivers, the `main()` that replays the corpora, the helpers of
 the functional tests, the free drawing functions, and the base classes of the
-window frames. The unit tests keep their own, because they do without
+window frames and of the controls. The unit tests keep their own, because they do without
 GoogleTest and Skia. The figures on this page are those from before step 1.
 
 In step 3 only functions moved that draw the same. The others stay in the looks:
@@ -212,6 +212,21 @@ Step 4 needed three classes instead of one, because six looks, such as Fusion,
 resize on the frame and also outside it. Looks whose areas that resize are
 arranged in another way, such as those with a bar below the content alone,
 override them. Where the buttons are and what a frame draws stays in the look.
+
+Step 5 needed one hook only, `label_style()`: the color of a label, how far it
+is moved, and the color of the light copy below it. All 60 looks draw their
+labels by it; before, there were more than 25 ways to do so. The measures of a
+theme, such as the size of a check box, are data that the look hands to the base
+class. What stays in the looks although it is the same in some of them:
+
+- the drawing of buttons, tabs and sliders, because the functions it calls
+  differ in every look;
+- `menu_item_margins`, `text_control_insets` and `list_item_text_color`, which
+  exist in three or four versions; one function for all would need switches.
+
+This saved about 13,400 lines of code (by tokei, less the new class and its
+tests), about twice the estimate: the headers shrink too, by every method that a
+look no longer declares.
 
 | Step | Contents | Saving (lines of code) | Risk |
 | --- | --- | ---: | --- |

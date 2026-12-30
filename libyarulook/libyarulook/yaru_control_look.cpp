@@ -10,17 +10,15 @@
 #include <libyarulook/yaru_look.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -32,7 +30,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 
 // The controls of the Yaru look: labels, buttons, check boxes, text fields,
 // sliders and switches. Menus and lists are in yaru_control_look_lists.cpp,
@@ -43,6 +40,7 @@ namespace yarulook::details {
 
 using lookcommon::is_on;
 using lookcommon::shows_focus;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -108,15 +106,6 @@ constexpr Shadow knob_shadow{
 
 // --- Text fields ---
 constexpr float text_side_inset = 9;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 bool is_pressed(ControlStateFlags flags) {
   return flags.has_any(ControlState::clicked | ControlState::activated |
@@ -327,9 +316,23 @@ gfx::Rect draw_mark_box(DrawContext& context, const gfx::Rect& rect,
   return box;
 }
 
+// --- Lists and scroll bars ---
+constexpr float title_height = 27;
+// A scroll bar beside its content
+constexpr float bar_width = 14;
+
 }  // namespace
 
-YaruControlLook::YaruControlLook() : base_(ngui::look::create_flat_look()) {}
+YaruControlLook::YaruControlLook()
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = drop_down_room,
+                         .mark_size = mark_size,
+                         .mark_room = focus_width,
+                         .switch_size = switch_track,
+                         .slider_thumb = {slider_thumb, slider_thumb},
+                         .scroll_bar_width = bar_width,
+                         .title_height = title_height}) {}
 
 LookInfo YaruControlLook::info() const {
   // The fonts stay NewGUI's: the desktop's Ubuntu Sans is not among those
@@ -353,86 +356,16 @@ std::optional<Palette> YaruControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment YaruControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float YaruControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float YaruControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// How the base look draws a label: disabled in Yaru's gray instead of the
-// base's own, white on the default button.
-struct LabelStyle {
-  LabelStyle(const Palette& palette, ControlStateFlags given,
-             const gfx::Color* text_color)
-      : flags(given) {
-    if (given.has(ControlState::disabled)) {
-      color = disabled_text.for_palette(palette);
-      flags = given & ~ControlStateFlags(ControlState::disabled);
-    } else if (given.has(ControlState::default_button)) {
-      color = on_accent;
-    } else if (text_color != nullptr) {
-      color = *text_color;
-    }
+LabelStyle YaruControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
+  if (flags.has(ControlState::disabled)) {
+    return {.color = disabled_text.for_palette(palette)};
   }
-
-  [[nodiscard]] const gfx::Color* text_color() const {
-    return color.has_value() ? &*color : nullptr;
+  if (flags.has(ControlState::default_button)) {
+    return {.color = on_accent};
   }
-
-  ControlStateFlags flags;
-  std::optional<gfx::Color> color;
-};
-
-}  // namespace
-
-void YaruControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 gfx::Rect rect, const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags,
-                    style.text_color());
-}
-
-void YaruControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 gfx::Rect rect, const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const layout::Alignment& alignment,
-                                 const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, alignment,
-                    style.text_color());
-}
-
-void YaruControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const gfx::Point& where,
-                                 const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, base, style.flags, where,
-                    style.text_color());
-}
-
-void YaruControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 gfx::ImageHandle icon, gfx::Rect rect,
-                                 const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const layout::Alignment& alignment,
-                                 const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, icon, rect, base, style.flags, alignment,
-                    style.text_color());
+  return {.color = text_color};
 }
 
 // --- Sizes ---
@@ -453,21 +386,7 @@ Insets YaruControlLook::frame_insets(const text::TextSystem& text,
       // clear of the rounded corners
       return even(4);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets YaruControlLook::background_insets(const text::TextSystem& text,
-                                          BackgroundType background_type,
-                                          ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(drop_down_room, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> YaruControlLook::control_height(
@@ -501,17 +420,8 @@ Insets YaruControlLook::text_control_insets(
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets YaruControlLook::mark_focus_insets(const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(focus_width, std::floor((height - scaled(mark_size, text)) / 2));
-  return {
-      .left = focus_width, .top = room, .right = focus_width, .bottom = room};
+text::FontRole YaruControlLook::group_label_font_role() const {
+  return text::FontRole::bold;
 }
 
 std::optional<gfx::Color> YaruControlLook::group_background(
@@ -536,16 +446,6 @@ std::optional<Insets> YaruControlLook::spinner_button_insets(
     const text::TextSystem& /*text*/) const {
   return Insets{
       .left = 0, .top = line_width, .right = line_width, .bottom = line_width};
-}
-
-std::optional<gfx::Size> YaruControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation /*orientation*/) const {
-  const float side = scaled(slider_thumb, text);
-  return gfx::Size{side, side};
-}
-
-gfx::Size YaruControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_track.w, text), scaled(switch_track.h, text)};
 }
 
 // --- Buttons and drop-downs ---
@@ -837,20 +737,6 @@ void YaruControlLook::draw_slider_thumb(
         capsule_of(circle.inset_by_copy(-focus_width, -focus_width)),
         capsule_of(circle), {.color = focus_color(palette)});
   }
-}
-
-void YaruControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // the theme has one kind of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void YaruControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void YaruControlLook::draw_slider_hash_marks(

@@ -39,7 +39,6 @@ constexpr float tab_focus_inset_to_page = 2;
 
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 20;
-constexpr float scroll_bar_size = 19;
 // the buttons and the handle lie inside its lines
 constexpr float scroll_button_size = 15;
 
@@ -229,15 +228,6 @@ void GliderControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float GliderControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool GliderControlLook::has_scroll_bar_arrows() const { return true; }
-
 void GliderControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -254,20 +244,6 @@ void GliderControlLook::draw_scroll_bar_border(
                              ? rect.inset_by_copy(field_inset, button)
                              : rect.inset_by_copy(button, field_inset);
   draw_thumb(context.canvas, room, knob_face(theme, State::rest), orientation);
-}
-
-void GliderControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void GliderControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the whole bar
 }
 
 void GliderControlLook::draw_scroll_bar_button(

@@ -12,12 +12,10 @@
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
-#include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look GEM's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/gem-look.md.
@@ -39,9 +37,6 @@ constexpr float group_inset = 3;
 
 // --- Progress bars ---
 constexpr float bar_height = 16;
-
-// --- Scroll bars, with the line at both sides ---
-constexpr float scroll_bar_size = 19;
 
 // A tab: one of the buttons of which GEM lets one choose one, which is black.
 void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,
@@ -123,11 +118,6 @@ void GemControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, line_width, borders);
 }
 
-std::optional<gfx::Color> GemControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void GemControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -200,15 +190,6 @@ void GemControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float GemControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool GemControlLook::has_scroll_bar_arrows() const { return true; }
-
 void GemControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -228,20 +209,6 @@ void GemControlLook::draw_scroll_bar_border(
   if (length > 2 * side && !flags.has(ControlState::disabled)) {
     draw_pattern(context.canvas, trough, inks.paper, inks.tint);
   }
-}
-
-void GemControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void GemControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the pattern
 }
 
 void GemControlLook::draw_scroll_bar_button(

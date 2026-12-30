@@ -7,7 +7,7 @@ It holds what the looks draw with and what their tests have in common:
 
 | CMake target | What it is |
 | --- | --- |
-| `lookcommon::lookcommon` | what the looks draw with: parts of rectangles, lines, dots, triangles and patterns (`drawing.hpp`), colors (`colors.hpp`), soft shadows (`shadow.hpp`); and the base classes of their window frames (`window_frame.hpp`) |
+| `lookcommon::lookcommon` | what the looks draw with: parts of rectangles, lines, dots, triangles and patterns (`drawing.hpp`), colors (`colors.hpp`), soft shadows (`shadow.hpp`); and the base classes of their controls (`themed_control_look.hpp`) and window frames (`window_frame.hpp`) |
 | `lookcommon::testing` | the drivers `ControlLookFuzzer` and `fuzz_window_decorator()`, which turn a fuzz target's input into calls of a look and check what it leaves |
 | `lookcommon::test_helpers` | what the functional tests share: drawing controls and window frames into images, comparing colors, writing parts of an image as text, text systems with made-up fonts |
 | `lookcommon::fuzz_main` | the `main()` that replays a corpus in every test run, in place of libFuzzer |
@@ -23,6 +23,13 @@ Skia.
 functions that only have the name in common. Some looks keep an `over()`, a
 `draw_lines()` or a `draw_dotted()` of their own, because the shared one rounds
 otherwise or draws other pixels.
+
+**Controls:** a look's control look derives from `ThemedControlLook`. It gives the
+measures of its theme as `ControlMeasures`, says with `label_style()` what color a
+label has, and draws the controls. The base class turns the measures into sizes,
+draws the labels, and answers what nearly all themes decide the same way. A
+theme that decides otherwise overrides that method; there are no switches for
+it.
 
 **Window frames:** a look's decorator derives from one of three classes and gives
 its measures, where the buttons are, and what everything looks like.

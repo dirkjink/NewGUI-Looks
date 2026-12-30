@@ -39,7 +39,6 @@ constexpr float tab_focus_inset = 4;
 
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 20;
-constexpr float scroll_bar_size = 15;
 
 // A tab: it lies over the last pixel of the one before it, so that the two
 // share a line. The chosen one covers the line of the page.
@@ -243,15 +242,6 @@ void OceanDreamControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float OceanDreamControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool OceanDreamControlLook::has_scroll_bar_arrows() const { return true; }
-
 void OceanDreamControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -266,20 +256,6 @@ void OceanDreamControlLook::draw_scroll_bar_border(
                              ? rect.inset_by_copy(0, scroll_bar_size)
                              : rect.inset_by_copy(scroll_bar_size, 0);
   draw_thumb(context.canvas, room, knob_face(theme, State::rest), orientation);
-}
-
-void OceanDreamControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void OceanDreamControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the whole bar
 }
 
 void OceanDreamControlLook::draw_scroll_bar_button(

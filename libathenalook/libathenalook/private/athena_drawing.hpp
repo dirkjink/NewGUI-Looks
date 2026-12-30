@@ -60,6 +60,9 @@ struct Inks {
 /// \return Whether it has the wide border: the mouse or the focus is on it.
 [[nodiscard]] bool is_marked(ControlStateFlags flags);
 
+/// How wide a scroll bar is.
+inline constexpr float bar_width = 16;
+
 /// \param length A length at the font size of 10 pt.
 /// \param text The text system with the plain font in use.
 /// \return \a length for that font, whole pixels.

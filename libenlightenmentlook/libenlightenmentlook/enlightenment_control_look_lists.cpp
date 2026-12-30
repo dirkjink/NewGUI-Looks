@@ -34,8 +34,6 @@ constexpr float menu_mark_left = 5;
 constexpr float menu_label_left = 23;
 
 // --- Lists ---
-constexpr float list_text_inset = 5;
-constexpr float title_height = 23;
 
 }  // namespace
 
@@ -81,13 +79,6 @@ void EnlightenmentControlLook::draw_menu_bar_item_background(
   }
 }
 
-gfx::Color EnlightenmentControlLook::menu_bar_item_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::menu_selected_item_text);
-}
-
-float EnlightenmentControlLook::menu_corner_radius() const { return 0; }
-
 Insets EnlightenmentControlLook::menu_shadow_insets() const {
   const float reach = menu_shadow.reach();
   return {.left = std::ceil(reach),
@@ -113,7 +104,7 @@ Insets EnlightenmentControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -133,13 +124,7 @@ void EnlightenmentControlLook::draw_menu_item_mark(
                  : color);
 }
 
-bool EnlightenmentControlLook::highlights_menu_field_label() const {
-  return false;
-}
-
 // --- Lists ---
-
-bool EnlightenmentControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> EnlightenmentControlLook::list_background(
     const Palette& /*palette*/, ListKind /*kind*/) const {
@@ -160,17 +145,6 @@ void EnlightenmentControlLook::draw_list_row(DrawContext& context,
   if (flags.has(ControlState::activated)) {
     draw_face(context.canvas, row,
               context.palette.get(ColorRole::list_selected_background));
-  }
-}
-
-float EnlightenmentControlLook::list_row_text_inset(
-    const text::TextSystem& text, ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -195,10 +169,6 @@ void EnlightenmentControlLook::draw_list_latch(
 }
 
 // --- Column lists ---
-
-float EnlightenmentControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void EnlightenmentControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -232,11 +202,5 @@ void EnlightenmentControlLook::draw_sort_indicator(DrawContext& context,
                      : disabled_text.for_palette(context.palette),
              scaled(2 * arrow_half, context.text) / 2);
 }
-
-bool EnlightenmentControlLook::bold_sorted_column_title() const {
-  return false;
-}
-
-bool EnlightenmentControlLook::column_row_dividers() const { return false; }
 
 }  // namespace enlightenmentlook::details

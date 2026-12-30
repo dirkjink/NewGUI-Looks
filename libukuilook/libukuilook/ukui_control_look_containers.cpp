@@ -40,7 +40,6 @@ constexpr float tab_line_length = 16;
 constexpr float progress_height = 18;
 
 // --- Scroll bars ---
-constexpr float bar_width = 16;
 constexpr float thumb_thickness = 4;
 constexpr float thumb_held_thickness = 8;
 constexpr float thumb_end_inset = 2;
@@ -249,13 +248,6 @@ void UKUIControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float UKUIControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool UKUIControlLook::has_scroll_bar_arrows() const { return false; }
 
 void UKUIControlLook::draw_scroll_bar_border(
@@ -266,20 +258,6 @@ void UKUIControlLook::draw_scroll_bar_border(
     context.canvas.fill_rect(
         rect, {.color = context.palette.get(ColorRole::list_background)});
   }
-}
-
-void UKUIControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void UKUIControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the whole bar
 }
 
 void UKUIControlLook::draw_scroll_bar_button(

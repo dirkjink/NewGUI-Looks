@@ -42,7 +42,6 @@ constexpr float progress_height = 6;
 constexpr Shade progress_trough{.light = hex(0xCFD6E6), .dark = hex(0x2D303B)};
 
 // --- Scroll bars ---
-constexpr float bar_width = 13;
 // the bar's first column is a line towards the content
 constexpr Shade trough_fill{.light = hex(0xFCFCFC), .dark = hex(0x3E434F)};
 constexpr float thumb_thickness = 6;
@@ -227,13 +226,6 @@ void ArcControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float ArcControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool ArcControlLook::has_scroll_bar_arrows() const { return false; }
 
 void ArcControlLook::draw_scroll_bar_border(
@@ -255,20 +247,6 @@ void ArcControlLook::draw_scroll_bar_border(
     context.canvas.fill_rect(trough,
                              {.color = trough_fill.for_palette(palette)});
   }
-}
-
-void ArcControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void ArcControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the trough, whose ends only it knows
 }
 
 void ArcControlLook::draw_scroll_bar_button(

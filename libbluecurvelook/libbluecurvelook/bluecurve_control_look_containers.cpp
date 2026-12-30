@@ -11,13 +11,10 @@
 #include <libngui/gfx/rect.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
-#include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look Bluecurve's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/bluecurve-look.md.
@@ -25,7 +22,6 @@
 namespace bluecurvelook::details {
 
 using lookcommon::page_side;
-using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
 namespace {
@@ -41,7 +37,6 @@ constexpr float group_inset = 4;
 
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 20;
-constexpr float scroll_bar_size = 15;
 constexpr float scroll_arrow = 7;
 constexpr int thumb_grips = 3;
 constexpr int handle_grips = 5;
@@ -152,11 +147,6 @@ void BluecurveControlLook::draw_tab_content_frame(DrawContext& context,
   draw_edges(context.canvas, rect, theme.light, theme.edge, borders);
 }
 
-std::optional<gfx::Color> BluecurveControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void BluecurveControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -228,15 +218,6 @@ void BluecurveControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float BluecurveControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool BluecurveControlLook::has_scroll_bar_arrows() const { return true; }
-
 void BluecurveControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -253,20 +234,6 @@ void BluecurveControlLook::draw_scroll_bar_border(
   }
   draw_lines(context.canvas, rect, theme.soft);
   fill(context.canvas, rect, theme.trough);
-}
-
-void BluecurveControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void BluecurveControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove
 }
 
 void BluecurveControlLook::draw_scroll_bar_button(

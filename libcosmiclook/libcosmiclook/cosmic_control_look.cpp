@@ -10,17 +10,15 @@
 #include <libcosmiclook/private/cosmic_window_decorator.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/font.hpp>
@@ -41,6 +39,7 @@
 namespace cosmiclook::details {
 
 using lookcommon::is_on;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -96,15 +95,6 @@ constexpr float field_line = 2;
 constexpr float text_side_inset = 10;
 // How much of the accent lies below selected text
 constexpr float selection_opacity = 0.35F;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // A button is activated while it is on, but also while the mouse holds it.
 bool is_held(ControlStateFlags flags) {
@@ -282,10 +272,20 @@ void draw_rail(DrawContext& context, const gfx::Rect& rect,
                      context.palette.get(ColorRole::panel_background))});
 }
 
+// --- Lists and scroll bars ---
+constexpr float title_height = 32;
+constexpr float bar_width = 12;
+
 }  // namespace
 
 CosmicControlLook::CosmicControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .mark_size = mark_size,
+                         .mark_room = focus_room,
+                         .switch_size = switch_area,
+                         .switch_room = focus_room,
+                         .scroll_bar_width = bar_width,
+                         .title_height = title_height}) {}
 
 LookInfo CosmicControlLook::info() const {
   // The theme shows the font of the desktop's settings, Open Sans unless the
@@ -311,68 +311,33 @@ std::optional<Palette> CosmicControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment CosmicControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float CosmicControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float CosmicControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
 namespace {
 
-// How the base look draws a label: in the theme's color for its state instead
-// of the base's own.
-struct LabelStyle {
-  LabelStyle(const Palette& palette, ControlStateFlags given,
-             const gfx::Color* text_color)
-      : flags(given) {
-    const bool disabled = given.has(ControlState::disabled);
-    flags.clear(ControlState::disabled);
-    if (given.has(ControlState::default_button)) {
-      color = text_on_accent(palette);
-      if (disabled) {
-        color = over(color->with_alpha(disabled_opacity),
-                     accent_surface(palette, given));
-      }
-    } else if (disabled) {
-      color = disabled_text.for_palette(palette);
-    } else if (given.has(ControlState::flat) || is_selected_tab(given)) {
-      color = accent_text(palette);
-    } else if (text_color != nullptr) {
-      color = *text_color;
-    }
-  }
-
-  // A tab view marks the label of its selected tab; controls have is_control.
-  static bool is_selected_tab(ControlStateFlags flags) {
-    return flags.has(ControlState::activated) &&
-           !flags.has(ControlState::is_control);
-  }
-
-  [[nodiscard]] const gfx::Color* text_color() const {
-    return color.has_value() ? &*color : nullptr;
-  }
-
-  ControlStateFlags flags;
-  std::optional<gfx::Color> color;
-};
+// A tab view marks the label of its selected tab; controls have is_control.
+bool is_selected_tab(ControlStateFlags flags) {
+  return flags.has(ControlState::activated) &&
+         !flags.has(ControlState::is_control);
+}
 
 }  // namespace
 
-void CosmicControlLook::draw_label(DrawContext& context, std::string_view label,
-                                   gfx::Rect rect, const gfx::Color& base,
-                                   ControlStateFlags flags,
-                                   const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags,
-                    style.text_color());
+LabelStyle CosmicControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
+  const bool disabled = flags.has(ControlState::disabled);
+  if (flags.has(ControlState::default_button)) {
+    const gfx::Color color = text_on_accent(palette);
+    return {.color = disabled ? over(color.with_alpha(disabled_opacity),
+                                     accent_surface(palette, flags))
+                              : color};
+  }
+  if (disabled) {
+    return {.color = disabled_text.for_palette(palette)};
+  }
+  if (flags.has(ControlState::flat) || is_selected_tab(flags)) {
+    return {.color = accent_text(palette)};
+  }
+  return {.color = text_color};
 }
 
 void CosmicControlLook::draw_label(DrawContext& context, std::string_view label,
@@ -380,35 +345,13 @@ void CosmicControlLook::draw_label(DrawContext& context, std::string_view label,
                                    ControlStateFlags flags,
                                    const layout::Alignment& alignment,
                                    const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
   DrawContext own = context;
   std::optional<text::Font> bold;
-  if (LabelStyle::is_selected_tab(flags) && context.font == nullptr) {
+  if (is_selected_tab(flags) && context.font == nullptr) {
     own.font = &bold.emplace(text::Font::bold());
   }
-  base_->draw_label(own, label, rect, base, style.flags, alignment,
-                    style.text_color());
-}
-
-void CosmicControlLook::draw_label(DrawContext& context, std::string_view label,
-                                   const gfx::Color& base,
-                                   ControlStateFlags flags,
-                                   const gfx::Point& where,
-                                   const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, base, style.flags, where,
-                    style.text_color());
-}
-
-void CosmicControlLook::draw_label(DrawContext& context, std::string_view label,
-                                   gfx::ImageHandle icon, gfx::Rect rect,
-                                   const gfx::Color& base,
-                                   ControlStateFlags flags,
-                                   const layout::Alignment& alignment,
-                                   const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, icon, rect, base, style.flags, alignment,
-                    style.text_color());
+  ThemedControlLook::draw_label(own, label, rect, base, flags, alignment,
+                                text_color);
 }
 
 // --- Sizes ---
@@ -430,13 +373,13 @@ Insets CosmicControlLook::frame_insets(const text::TextSystem& text,
       // clear of the round corners
       return even(corner_radius / 2);
   }
-  return base_->frame_insets(text, frame_type, flags);
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 Insets CosmicControlLook::background_insets(const text::TextSystem& text,
                                             BackgroundType background_type,
                                             ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
+  Insets insets = flat_look().background_insets(text, background_type, flags);
   if (background_type == BackgroundType::button ||
       background_type == BackgroundType::button_with_pop_up) {
     insets.left = insets.right = scaled(button_side_inset, text) - line_width;
@@ -477,25 +420,16 @@ Insets CosmicControlLook::text_control_insets(
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets CosmicControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(focus_room, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = focus_room, .top = room, .right = focus_room, .bottom = room};
-}
-
 Insets CosmicControlLook::button_focus_insets(
     const text::TextSystem& /*text*/, ControlStateFlags /*flags*/) const {
   return {.left = focus_room,
           .top = focus_room,
           .right = focus_room,
           .bottom = focus_room};
+}
+
+text::FontRole CosmicControlLook::group_label_font_role() const {
+  return text::FontRole::bold;
 }
 
 std::optional<gfx::Color> CosmicControlLook::group_background(
@@ -517,11 +451,6 @@ std::optional<gfx::Size> CosmicControlLook::slider_thumb_size(
   return orientation == layout::Orientation::horizontal
              ? gfx::Size{along, across}
              : gfx::Size{across, along};
-}
-
-gfx::Size CosmicControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text) + (2 * focus_room),
-          scaled(switch_area.h, text) + (2 * focus_room)};
 }
 
 // --- Buttons and drop-downs ---
@@ -773,20 +702,6 @@ void CosmicControlLook::draw_slider_thumb(
       capsule_of(thumb),
       {.color = accent_surface(
            palette, flags & ControlStateFlags(ControlState::disabled))});
-}
-
-void CosmicControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // the theme has one kind of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void CosmicControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void CosmicControlLook::draw_slider_hash_marks(

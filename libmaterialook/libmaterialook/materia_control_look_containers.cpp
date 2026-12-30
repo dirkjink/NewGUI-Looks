@@ -40,7 +40,6 @@ constexpr float selected_line = 2;
 constexpr float progress_height = 4;
 
 // --- Scroll bars ---
-constexpr float bar_width = 17;
 // the bar's first column is a line towards the content
 constexpr float thumb_thickness = 8;
 constexpr float thumb_end_inset = 4;
@@ -248,13 +247,6 @@ void MateriaControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float MateriaControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool MateriaControlLook::has_scroll_bar_arrows() const { return false; }
 
 void MateriaControlLook::draw_scroll_bar_border(
@@ -274,20 +266,6 @@ void MateriaControlLook::draw_scroll_bar_border(
   if (has_area(trough)) {
     context.canvas.fill_rect(trough, {.color = page_fill(palette)});
   }
-}
-
-void MateriaControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void MateriaControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the trough, whose ends only it knows
 }
 
 void MateriaControlLook::draw_scroll_bar_button(

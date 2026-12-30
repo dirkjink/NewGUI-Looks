@@ -42,12 +42,10 @@ constexpr gfx::Color menu_band_color = hex(0xBEBBB8);
 constexpr Face menu_bar_face = falling_face(hex(0xEBEAE9), hex(0xE4E3E1));
 
 // --- Lists ---
-constexpr float list_text_inset = 4;
 constexpr Tint row_hover_from{
     .own = hex(0xE1ECFA), .tone = {.lightness = 1.353F, .saturation = 1.368F}};
 constexpr Tint row_hover_to{
     .own = hex(0xCFE0F6), .tone = {.lightness = 1.291F, .saturation = 1.311F}};
-constexpr float title_height = 24;
 constexpr Face title_row{
     .first = hex(0xFFFFFF),
     .from = hex(0xF8F7F7),
@@ -105,8 +103,6 @@ void ClearlooksControlLook::draw_menu_bar_item_background(
   }
 }
 
-float ClearlooksControlLook::menu_corner_radius() const { return 0; }
-
 Insets ClearlooksControlLook::menu_shadow_insets() const {
   return {.left = menu_band,
           .top = menu_band,
@@ -135,7 +131,7 @@ Insets ClearlooksControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -154,13 +150,7 @@ void ClearlooksControlLook::draw_menu_item_mark(DrawContext& context,
             flags.has(ControlState::disabled) ? menu_disabled_text : color);
 }
 
-bool ClearlooksControlLook::highlights_menu_field_label() const {
-  return false;
-}
-
 // --- Lists ---
-
-bool ClearlooksControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> ClearlooksControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -194,17 +184,6 @@ void ClearlooksControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
   }
 }
 
-float ClearlooksControlLook::list_row_text_inset(const text::TextSystem& text,
-                                                 ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
-
 gfx::Color ClearlooksControlLook::list_item_text_color(
     const Palette& palette, ControlStateFlags flags, ListKind /*kind*/) const {
   if (flags.has(ControlState::disabled)) {
@@ -225,10 +204,6 @@ void ClearlooksControlLook::draw_list_latch(
 }
 
 // --- Column lists ---
-
-float ClearlooksControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void ClearlooksControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -259,17 +234,9 @@ void ClearlooksControlLook::draw_sort_indicator(DrawContext& context,
       scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool ClearlooksControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole ClearlooksControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color ClearlooksControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::panel_text);
 }
-
-bool ClearlooksControlLook::column_row_dividers() const { return false; }
 
 }  // namespace clearlookslook::details

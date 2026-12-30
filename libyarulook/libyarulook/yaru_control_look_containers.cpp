@@ -41,8 +41,6 @@ constexpr Shade tab_hover{.light = hex(0xD9D9D9), .dark = hex(0x161616)};
 constexpr float group_radius = 12;
 constexpr Shade separator{.light = hex(0xD9D9D9), .dark = hex(0x202020)};
 
-// A scroll bar beside its content
-constexpr float bar_width = 14;
 constexpr float thumb_thickness = 8;
 constexpr float thumb_end_inset = 3;
 constexpr Shade bar_fill{.light = hex(0xD4D4D4), .dark = hex(0x2A2A2A)};
@@ -274,13 +272,6 @@ void YaruControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float YaruControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool YaruControlLook::has_scroll_bar_arrows() const { return false; }
 
 bool YaruControlLook::scroll_bars_overlay() const { return true; }
@@ -297,14 +288,6 @@ void YaruControlLook::draw_scroll_bar_border(
   draw_lines(context.canvas, rect, border_shade.for_palette(palette),
              orientation == layout::Orientation::horizontal ? Border::top
                                                             : Border::left);
-}
-
-void YaruControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
 }
 
 void YaruControlLook::draw_scroll_bar_background(

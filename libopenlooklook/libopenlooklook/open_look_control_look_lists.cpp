@@ -15,7 +15,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <optional>
 
 // The look OPEN LOOK's menus and lists. All sizes and colors:
 // docs/open-look-look.md.
@@ -39,11 +38,9 @@ constexpr float menu_selection_side = 3;
 constexpr float menu_selection_gap = 2;
 
 // --- Lists ---
-constexpr float list_text_inset = 5;
 constexpr float latch_size = 14;
 constexpr float latch_arrow = 3;
 constexpr float sort_arrow = 4;
-constexpr float title_height = 20;
 
 // The shape of an item under the mouse: a pressed button.
 void draw_chosen_item(DrawContext& context, const gfx::Rect& rect) {
@@ -101,20 +98,6 @@ void OpenLookControlLook::draw_menu_bar_item_background(
   }
 }
 
-gfx::Color OpenLookControlLook::menu_bar_item_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::menu_selected_item_text);
-}
-
-float OpenLookControlLook::menu_corner_radius() const { return 0; }
-
-Insets OpenLookControlLook::menu_shadow_insets() const { return {}; }
-
-void OpenLookControlLook::draw_menu_shadow(DrawContext& /*context*/,
-                                           gfx::Rect /*menu*/) const {
-  // OPEN LOOK has none
-}
-
 Insets OpenLookControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   // the item is its font's line and the margins, and a pixel to the next item
@@ -127,7 +110,7 @@ Insets OpenLookControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -147,17 +130,7 @@ void OpenLookControlLook::draw_menu_item_mark(DrawContext& context,
                  : color);
 }
 
-bool OpenLookControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool OpenLookControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> OpenLookControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
 
 void OpenLookControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
                                         const gfx::Color& /*base*/,
@@ -168,17 +141,6 @@ void OpenLookControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
     draw_surface(context.canvas, row, panel_shades(context.palette),
                  Edge::sunken,
                  context.palette.get(ColorRole::list_selected_background));
-  }
-}
-
-float OpenLookControlLook::list_row_text_inset(const text::TextSystem& text,
-                                               ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -215,10 +177,6 @@ void OpenLookControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float OpenLookControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void OpenLookControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -265,8 +223,6 @@ void OpenLookControlLook::draw_sort_indicator(DrawContext& context,
              scaled(sort_arrow, context.text));
 }
 
-bool OpenLookControlLook::bold_sorted_column_title() const { return false; }
-
 text::FontRole OpenLookControlLook::column_title_font_role() const {
   return text::FontRole::bold;
 }
@@ -275,7 +231,5 @@ gfx::Color OpenLookControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::list_item_text);
 }
-
-bool OpenLookControlLook::column_row_dividers() const { return false; }
 
 }  // namespace openlooklook::details

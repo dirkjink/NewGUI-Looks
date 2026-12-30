@@ -41,8 +41,6 @@ constexpr float menu_label_left = 32;
 
 // --- Lists ---
 constexpr float row_hover_opacity = 0.04F;
-constexpr float list_text_inset = 5;
-constexpr float title_height = 29;
 
 // The theme's lines between and below the titles of columns, and the titles.
 gfx::Color title_color(const Palette& palette, float opacity) {
@@ -132,7 +130,7 @@ Insets MateriaControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -154,11 +152,7 @@ void MateriaControlLook::draw_menu_item_mark(DrawContext& context,
                  .is_disabled = flags.has(ControlState::disabled)});
 }
 
-bool MateriaControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool MateriaControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> MateriaControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -179,17 +173,6 @@ void MateriaControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
         {.color = accent_of(context.palette).with_alpha(selection_opacity)});
   } else if (flags.has(ControlState::hover)) {
     draw_veil(context, row, row_hover_opacity);
-  }
-}
-
-float MateriaControlLook::list_row_text_inset(const text::TextSystem& text,
-                                              ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -216,10 +199,6 @@ void MateriaControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float MateriaControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void MateriaControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -252,17 +231,9 @@ void MateriaControlLook::draw_sort_indicator(DrawContext& context,
       scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool MateriaControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole MateriaControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color MateriaControlLook::column_title_text_color(
     const Palette& palette) const {
   return title_color(palette, hint_opacity);
 }
-
-bool MateriaControlLook::column_row_dividers() const { return false; }
 
 }  // namespace materialook::details

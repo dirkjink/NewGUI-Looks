@@ -15,7 +15,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <optional>
 
 // The look Motif's menus and lists. All sizes and colors:
 // docs/motif-look.md.
@@ -35,10 +34,7 @@ constexpr float menu_mark_size = 10;
 constexpr float menu_label_left = 20;
 
 // --- Lists ---
-constexpr float list_text_inset = 3;
 constexpr float list_arrow = 9;
-// a column's title is a button without the room for the focus
-constexpr float title_height = 26;
 
 // A title or an item of a menu that is open or selected: sunk, with the edge
 // of what is pressed in CDE's menus.
@@ -93,15 +89,6 @@ void MotifControlLook::draw_menu_bar_item_background(
   }
 }
 
-float MotifControlLook::menu_corner_radius() const { return 0; }
-
-Insets MotifControlLook::menu_shadow_insets() const { return {}; }
-
-void MotifControlLook::draw_menu_shadow(DrawContext& /*context*/,
-                                        gfx::Rect /*menu*/) const {
-  // Motif has none
-}
-
 Insets MotifControlLook::menu_item_margins(const text::TextSystem& text) const {
   // the item is its font's line and the margins, and a pixel to the next item
   const text::FontHeight height = text.height(text::FontRole::plain);
@@ -113,7 +100,7 @@ Insets MotifControlLook::menu_item_margins(const text::TextSystem& text) const {
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -139,39 +126,7 @@ void MotifControlLook::draw_menu_item_mark(DrawContext& context,
              flags.has(ControlState::disabled) ? shades.dark : color);
 }
 
-bool MotifControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool MotifControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> MotifControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
-
-void MotifControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
-                                     const gfx::Color& /*base*/,
-                                     ControlStateFlags flags,
-                                     ListKind /*kind*/) const {
-  // from side to side; Motif does not mark the one under the mouse
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, row,
-         context.palette.get(ColorRole::list_selected_background));
-  }
-}
-
-float MotifControlLook::list_row_text_inset(const text::TextSystem& text,
-                                            ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
 
 gfx::Color MotifControlLook::list_item_text_color(const Palette& palette,
                                                   ControlStateFlags flags,
@@ -195,10 +150,6 @@ void MotifControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float MotifControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void MotifControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -241,17 +192,9 @@ void MotifControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
              scaled(list_arrow, context.text));
 }
 
-bool MotifControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole MotifControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color MotifControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::panel_text);
 }
-
-bool MotifControlLook::column_row_dividers() const { return false; }
 
 }  // namespace motiflook::details

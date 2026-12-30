@@ -137,6 +137,9 @@ void draw_rule(gfx::Canvas& canvas, gfx::Rect& rect, const Surface& surface,
 void draw_grip(gfx::Canvas& canvas, const gfx::Rect& rect,
                const Surface& surface, layout::Orientation orientation);
 
+/// How wide a scroll bar is.
+inline constexpr float scroll_bar_size = 16;
+
 /// \param length A length at the font size of 12 pixels.
 /// \param text The text system with the plain font in use.
 /// \return \a length for that font, whole pixels.

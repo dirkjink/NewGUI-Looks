@@ -10,17 +10,15 @@
 #include <libenlightenment16look/private/enlightenment16_window_decorator.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -44,6 +42,7 @@ namespace enlightenment16look::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -72,15 +71,6 @@ constexpr gfx::Size switch_area{36, 16};
 
 // --- Text fields ---
 constexpr float text_side_inset = 4;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // Whether a button shows its border: a flat one only when there is something to
 // say.
@@ -196,10 +186,23 @@ gfx::Rect groove_of(const gfx::Rect& rect, layout::Orientation orientation) {
       slider_groove, orientation);
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 4;
+constexpr float title_height = 18;
+constexpr float scroll_bar_size = 15;
+
 }  // namespace
 
 Enlightenment16ControlLook::Enlightenment16ControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = drop_down_width,
+                         .mark_size = mark_size,
+                         .switch_size = switch_area,
+                         .slider_thumb = slider_thumb,
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = scroll_bar_size,
+                         .title_height = title_height}) {}
 
 LookInfo Enlightenment16ControlLook::info() const {
   // the font is the desktop's
@@ -225,81 +228,17 @@ std::optional<Palette> Enlightenment16ControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment Enlightenment16ControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float Enlightenment16ControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float Enlightenment16ControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// Draws a label with \a draw(flags, color): a disabled one is gray, one on a
-// button that is blue, or on the chosen tab, has the color for that.
-template <typename Draw>
-void draw_colored(const Palette& palette, ControlStateFlags flags,
-                  const gfx::Color* text_color, const Draw& draw) {
-  const bool disabled = flags.has(ControlState::disabled);
+LabelStyle Enlightenment16ControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
   // other labels, such as those of check boxes, stand beside their control and
   // have no color of their own
-  if (!disabled && (text_color == nullptr ||
-                    !(is_pressed(flags) || is_on(flags) || is_hot(flags)))) {
-    draw(flags, text_color);
-    return;
+  if (!flags.has(ControlState::disabled) &&
+      (!text_color.has_value() ||
+       !(is_pressed(flags) || is_on(flags) || is_hot(flags)))) {
+    return {.color = text_color};
   }
-  const gfx::Color ink = ink_on(palette, flags);
-  draw(flags & ~ControlStateFlags(ControlState::disabled), &ink);
-}
-
-}  // namespace
-
-void Enlightenment16ControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::Rect rect,
-    const gfx::Color& base, ControlStateFlags flags,
-    const gfx::Color* text_color) const {
-  draw_colored(context.palette, flags, text_color,
-               [&](ControlStateFlags state, const gfx::Color* color) {
-                 base_->draw_label(context, label, rect, base, state, color);
-               });
-}
-
-void Enlightenment16ControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::Rect rect,
-    const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
-  draw_colored(context.palette, flags, text_color,
-               [&](ControlStateFlags state, const gfx::Color* color) {
-                 base_->draw_label(context, label, rect, base, state, alignment,
-                                   color);
-               });
-}
-
-void Enlightenment16ControlLook::draw_label(
-    DrawContext& context, std::string_view label, const gfx::Color& base,
-    ControlStateFlags flags, const gfx::Point& where,
-    const gfx::Color* text_color) const {
-  draw_colored(context.palette, flags, text_color,
-               [&](ControlStateFlags state, const gfx::Color* color) {
-                 base_->draw_label(context, label, base, state, where, color);
-               });
-}
-
-void Enlightenment16ControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::ImageHandle icon,
-    gfx::Rect rect, const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
-  draw_colored(context.palette, flags, text_color,
-               [&](ControlStateFlags state, const gfx::Color* color) {
-                 base_->draw_label(context, label, icon, rect, base, state,
-                                   alignment, color);
-               });
+  return {.color = ink_on(palette, flags)};
 }
 
 // --- Sizes ---
@@ -321,21 +260,7 @@ Insets Enlightenment16ControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(list_inset);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets Enlightenment16ControlLook::background_insets(
-    const text::TextSystem& text, BackgroundType background_type,
-    ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(drop_down_width, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> Enlightenment16ControlLook::control_height(
@@ -367,38 +292,7 @@ Insets Enlightenment16ControlLook::text_control_insets(
       .left = side, .top = field_inset, .right = side, .bottom = field_inset};
 }
 
-Insets Enlightenment16ControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
-text::FontRole Enlightenment16ControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 bool Enlightenment16ControlLook::has_stepper() const { return true; }
-
-std::optional<gfx::Size> Enlightenment16ControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  const gfx::Size size{scaled(slider_thumb.w, text),
-                       scaled(slider_thumb.h, text)};
-  return orientation == layout::Orientation::horizontal
-             ? size
-             : gfx::Size{size.h, size.w};
-}
-
-gfx::Size Enlightenment16ControlLook::switch_size(
-    const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
-}
 
 // --- Buttons and drop-downs ---
 
@@ -694,34 +588,12 @@ void Enlightenment16ControlLook::draw_slider_bar(
   context.canvas.restore();
 }
 
-void Enlightenment16ControlLook::draw_slider_bar(
-    DrawContext& context, gfx::Rect rect, const gfx::Color& base,
-    gfx::Color fill_color, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_bar(context, rect, base, fill_color, fill_color, 0, flags,
-                  orientation);
-}
-
 void Enlightenment16ControlLook::draw_slider_thumb(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
   if (has_area(rect)) {
     draw_thumb(context, rect, flags, orientation);
   }
-}
-
-void Enlightenment16ControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // there is one kind of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void Enlightenment16ControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void Enlightenment16ControlLook::draw_slider_hash_marks(

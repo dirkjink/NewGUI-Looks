@@ -10,10 +10,10 @@
 #include <libplastiklook/private/plastik_window_decorator.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -21,7 +21,6 @@
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -34,7 +33,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 
 // The controls of the look Plastik: labels, buttons, check boxes, text fields,
 // sliders and switches. All sizes and colors: docs/plastik-look.md.
@@ -43,6 +41,7 @@ namespace plastiklook::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -71,15 +70,6 @@ constexpr float field_size = 22;
 constexpr float text_side_inset = 4;
 // the room for the line and the one inside it
 constexpr float field_line = 2 * line_width;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // Whether something is under the mouse that a click would change.
 bool is_hovered(ControlStateFlags flags) {
@@ -287,10 +277,23 @@ Bevel mark_filling(const Theme& theme, ControlStateFlags flags) {
   return filling;
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 4;
+constexpr float title_height = 22;
+constexpr float scroll_bar_size = 16;
+
 }  // namespace
 
 PlastikControlLook::PlastikControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = menu_sign_width,
+                         .mark_size = check_box_size,
+                         .switch_size = switch_area,
+                         .slider_thumb = {thumb_width, thumb_length},
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = scroll_bar_size,
+                         .title_height = title_height}) {}
 
 LookInfo PlastikControlLook::info() const {
   // KDE's programs take the desktop's fonts.
@@ -315,109 +318,14 @@ std::optional<Palette> PlastikControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment PlastikControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float PlastikControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float PlastikControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// The flags and the color to draw a label with. NewGUI would draw a disabled
-// one in a tone of its own.
-struct LabelStyle {
-  LabelStyle(const Palette& palette, ControlStateFlags state,
-             const gfx::Color* text_color)
-      : flags(state & ~ControlStateFlags(ControlState::disabled)) {
-    if (state.has(ControlState::disabled)) {
-      const Theme theme = theme_of(palette);
-      own = disabled_color(theme);
-      below = lit(theme.panel);
-    } else {
-      given = text_color;
-    }
+LabelStyle PlastikControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
+  if (!flags.has(ControlState::disabled)) {
+    return {.color = text_color};
   }
-
-  // The color, or nullptr for NewGUI's.
-  [[nodiscard]] const gfx::Color* color() const {
-    return own.has_value() ? &*own : given;
-  }
-
-  ControlStateFlags flags;
-  std::optional<gfx::Color> own;
-  // The color of the same label a pixel further to the right and below, which
-  // makes a disabled one look engraved.
-  std::optional<gfx::Color> below;
-  const gfx::Color* given = nullptr;
-};
-
-}  // namespace
-
-void PlastikControlLook::draw_label(DrawContext& context,
-                                    std::string_view label, gfx::Rect rect,
-                                    const gfx::Color& base,
-                                    ControlStateFlags flags,
-                                    const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  if (style.below.has_value()) {
-    base_->draw_label(context, label,
-                      rect.offset_by_copy(line_width, line_width), base,
-                      style.flags, &*style.below);
-  }
-  base_->draw_label(context, label, rect, base, style.flags, style.color());
-}
-
-void PlastikControlLook::draw_label(DrawContext& context,
-                                    std::string_view label, gfx::Rect rect,
-                                    const gfx::Color& base,
-                                    ControlStateFlags flags,
-                                    const layout::Alignment& alignment,
-                                    const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  if (style.below.has_value()) {
-    base_->draw_label(context, label,
-                      rect.offset_by_copy(line_width, line_width), base,
-                      style.flags, alignment, &*style.below);
-  }
-  base_->draw_label(context, label, rect, base, style.flags, alignment,
-                    style.color());
-}
-
-void PlastikControlLook::draw_label(DrawContext& context,
-                                    std::string_view label,
-                                    const gfx::Color& base,
-                                    ControlStateFlags flags,
-                                    const gfx::Point& where,
-                                    const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  if (style.below.has_value()) {
-    base_->draw_label(context, label, base, style.flags,
-                      gfx::Point{where.x + line_width, where.y + line_width},
-                      &*style.below);
-  }
-  base_->draw_label(context, label, base, style.flags, where, style.color());
-}
-
-void PlastikControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::ImageHandle icon,
-    gfx::Rect rect, const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  if (style.below.has_value()) {
-    base_->draw_label(context, label,
-                      rect.offset_by_copy(line_width, line_width), base,
-                      style.flags, alignment, &*style.below);
-  }
-  base_->draw_label(context, label, icon, rect, base, style.flags, alignment,
-                    style.color());
+  const Theme theme = theme_of(palette);
+  return {.color = disabled_color(theme), .below = lit(theme.panel)};
 }
 
 // --- Sizes ---
@@ -438,21 +346,7 @@ Insets PlastikControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(line_width);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets PlastikControlLook::background_insets(const text::TextSystem& text,
-                                             BackgroundType background_type,
-                                             ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(menu_sign_width, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> PlastikControlLook::control_height(
@@ -486,43 +380,13 @@ Insets PlastikControlLook::text_control_insets(
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets PlastikControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(check_box_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
 text::FontRole PlastikControlLook::button_font_role() const {
-  return text::FontRole::plain;
-}
-
-text::FontRole PlastikControlLook::group_label_font_role() const {
   return text::FontRole::plain;
 }
 
 std::optional<Insets> PlastikControlLook::spinner_button_insets(
     const text::TextSystem& /*text*/) const {
   return Insets{.left = 0, .top = 0, .right = 0, .bottom = 0};
-}
-
-std::optional<gfx::Size> PlastikControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  // NewGUI gives the ends of the bar the room for it
-  const gfx::Size level{scaled(thumb_width, text), scaled(thumb_length, text)};
-  return orientation == layout::Orientation::horizontal
-             ? level
-             : gfx::Size{level.h, level.w};
-}
-
-gfx::Size PlastikControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
 }
 
 // --- Buttons and drop-downs ---
@@ -800,13 +664,6 @@ void PlastikControlLook::draw_slider_bar(
   }
 }
 
-void PlastikControlLook::draw_slider_bar(
-    DrawContext& context, gfx::Rect rect, const gfx::Color& base,
-    gfx::Color fill_color, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_bar(context, rect, base, fill_color, fill_color, 0, flags,
-                  orientation);
-}
 void PlastikControlLook::draw_slider_thumb(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -818,20 +675,6 @@ void PlastikControlLook::draw_slider_thumb(
                shows_focus(flags) ? theme.focus : line_color(theme, flags),
                disabled ? theme.panel : theme.button, orientation);
   }
-}
-
-void PlastikControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // the thumb always points at the scale
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void PlastikControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void PlastikControlLook::draw_slider_hash_marks(

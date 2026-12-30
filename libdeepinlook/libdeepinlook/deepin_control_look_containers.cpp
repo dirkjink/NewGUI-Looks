@@ -21,7 +21,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look Deepin's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/deepin-look.md.
@@ -47,7 +46,6 @@ constexpr Shade progress_trough{.light = hex(0xE0E0E0), .dark = hex(0x3A3A3A)};
 constexpr Tone progress_end{.light = 0.3F, .dark = 0.3F};
 
 // --- Scroll bars ---
-constexpr float bar_width = 16;
 constexpr float thumb_thickness = 6;
 constexpr float thumb_held_thickness = 8;
 constexpr float thumb_side_inset = 2;
@@ -169,11 +167,6 @@ void DeepinControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, line_width, borders);
 }
 
-std::optional<gfx::Color> DeepinControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void DeepinControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -258,13 +251,6 @@ void DeepinControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float DeepinControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool DeepinControlLook::has_scroll_bar_arrows() const { return false; }
 
 void DeepinControlLook::draw_scroll_bar_border(
@@ -275,20 +261,6 @@ void DeepinControlLook::draw_scroll_bar_border(
     context.canvas.fill_rect(
         rect, {.color = context.palette.get(ColorRole::list_background)});
   }
-}
-
-void DeepinControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void DeepinControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the whole bar
 }
 
 void DeepinControlLook::draw_scroll_bar_button(

@@ -12,13 +12,11 @@
 #include <libngui/gfx/rect.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look ThinIce's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/thinice-look.md.
@@ -26,7 +24,6 @@
 namespace thinicelook::details {
 
 using lookcommon::page_side;
-using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
 namespace {
@@ -45,7 +42,6 @@ constexpr float group_inset = control_inset;
 
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 20;
-constexpr float scroll_bar_size = 13;
 constexpr float scroll_arrow = 5;
 
 constexpr BorderFlags upper_sides = BorderFlags(Border::left) | Border::top;
@@ -153,11 +149,6 @@ void ThinIceControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, field_inset, borders);
 }
 
-std::optional<gfx::Color> ThinIceControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void ThinIceControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -240,15 +231,6 @@ void ThinIceControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float ThinIceControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool ThinIceControlLook::has_scroll_bar_arrows() const { return true; }
-
 void ThinIceControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -268,20 +250,6 @@ void ThinIceControlLook::draw_scroll_bar_border(
                     : inside.inset_by_copy(button, 0),
                 surface_of(theme.paper), orientation);
   }
-}
-
-void ThinIceControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void ThinIceControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the whole bar
 }
 
 void ThinIceControlLook::draw_scroll_bar_button(

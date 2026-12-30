@@ -19,7 +19,6 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look Metal's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/metal-look.md.
@@ -50,7 +49,6 @@ constexpr float group_inset = 3;
 constexpr float bar_height = 14;
 
 // --- Scroll bars: with a light line at the right or below ---
-constexpr float scroll_bar_size = 17;
 constexpr float scroll_arrow = 4;
 constexpr float grip_lines = 3;
 constexpr float grip_start = 4;
@@ -257,11 +255,6 @@ void MetalControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, line_width, borders);
 }
 
-std::optional<gfx::Color> MetalControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void MetalControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -333,15 +326,6 @@ void MetalControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float MetalControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool MetalControlLook::has_scroll_bar_arrows() const { return true; }
-
 void MetalControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -362,20 +346,6 @@ void MetalControlLook::draw_scroll_bar_border(
   if (!disabled) {
     draw_lines(context.canvas, trough, theme.shade, near);
   }
-}
-
-void MetalControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void MetalControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew it
 }
 
 void MetalControlLook::draw_scroll_bar_button(

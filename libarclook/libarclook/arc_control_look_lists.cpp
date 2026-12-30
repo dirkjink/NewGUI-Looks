@@ -40,9 +40,7 @@ constexpr float menu_label_left = 29;
 constexpr Shade menu_bar_fill{.light = hex(0xE7E8EB), .dark = hex(0x2F343F)};
 
 // --- Lists ---
-constexpr float list_text_inset = 5;
 constexpr Shade sidebar_fill{.light = hex(0xFBFBFC), .dark = hex(0x3C4150)};
-constexpr float title_height = 25;
 constexpr Shade title_text{.light = hex(0x7D8189), .dark = hex(0xB6BCC6)};
 constexpr Shade title_line{.light = hex(0xDADBDC), .dark = hex(0x4E515E)};
 
@@ -103,8 +101,6 @@ void ArcControlLook::draw_menu_bar_item_background(
   }
 }
 
-float ArcControlLook::menu_corner_radius() const { return 0; }
-
 Insets ArcControlLook::menu_shadow_insets() const {
   // the light variant's reaches further
   const float reach = menu_shadow.reach();
@@ -131,7 +127,7 @@ Insets ArcControlLook::menu_item_margins(const text::TextSystem& text) const {
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -150,11 +146,7 @@ void ArcControlLook::draw_menu_item_mark(DrawContext& context,
                 check_radius, Sign::check, flags.has(ControlState::disabled));
 }
 
-bool ArcControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool ArcControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> ArcControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -172,17 +164,6 @@ void ArcControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
   // row under the mouse
   if (flags.has(ControlState::activated)) {
     draw_selection(context, row);
-  }
-}
-
-float ArcControlLook::list_row_text_inset(const text::TextSystem& text,
-                                          ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -209,10 +190,6 @@ void ArcControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float ArcControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void ArcControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -244,8 +221,6 @@ void ArcControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
       scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool ArcControlLook::bold_sorted_column_title() const { return false; }
-
 text::FontRole ArcControlLook::column_title_font_role() const {
   return text::FontRole::bold;
 }
@@ -254,7 +229,5 @@ gfx::Color ArcControlLook::column_title_text_color(
     const Palette& palette) const {
   return title_text.for_palette(palette);
 }
-
-bool ArcControlLook::column_row_dividers() const { return false; }
 
 }  // namespace arclook::details

@@ -77,6 +77,7 @@ target_sources(liblookcommon
     liblookcommon/colors.cpp
     liblookcommon/drawing.cpp
     liblookcommon/shadow.cpp
+    liblookcommon/themed_control_look.cpp
     liblookcommon/window_frame.cpp
   # Public API. Base dir is the package root, so the include path is
   # <liblookcommon/...> in the build tree and after installation.
@@ -86,6 +87,7 @@ target_sources(liblookcommon
       liblookcommon/colors.hpp
       liblookcommon/drawing.hpp
       liblookcommon/shadow.hpp
+      liblookcommon/themed_control_look.hpp
       liblookcommon/window_frame.hpp
   # Generated headers need their own file set: base dirs of one file set must
   # not nest, and the binary dir usually sits below the source dir.

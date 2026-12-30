@@ -10,18 +10,16 @@
 #include <libwindowsclassiclook/windows_classic_look.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -33,7 +31,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 
 // The controls of the look Windows Classic: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
@@ -43,6 +40,7 @@ namespace windowsclassiclook::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -77,15 +75,6 @@ constexpr gfx::Size switch_area{34, 16};
 // --- Text fields ---
 constexpr float field_size = 21;
 constexpr float text_side_inset = 5;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 bool is_sunken(ControlStateFlags flags) {
   return is_on(flags) || is_pressed(flags);
@@ -257,10 +246,23 @@ void draw_thumb(DrawContext& context, const gfx::Rect& rect,
   }
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 3;
+constexpr float title_height = 17;
+constexpr float bar_width = 16;
+
 }  // namespace
 
 WindowsClassicControlLook::WindowsClassicControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = button_arrow_room,
+                         .mark_size = mark_size,
+                         .switch_size = switch_area,
+                         .slider_thumb = slider_thumb,
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = bar_width,
+                         .title_height = title_height}) {}
 
 LookInfo WindowsClassicControlLook::info() const {
   // Windows takes the font of the desktop's settings.
@@ -286,97 +288,19 @@ std::optional<Palette> WindowsClassicControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment WindowsClassicControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float WindowsClassicControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float WindowsClassicControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// Draws a label by \a draw, which gets the distance from its place, its flags
-// and its color. Disabled it is embossed: once in the light, once in gray.
-template <typename Draw>
-void draw_with_emboss(const Palette& palette, ControlStateFlags flags,
-                      const gfx::Color* text_color, bool emboss,
-                      const Draw& draw) {
+LabelStyle WindowsClassicControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool has_icon) const {
   if (!flags.has(ControlState::disabled)) {
-    draw(0.0F, flags, text_color);
-    return;
+    return {.color = text_color};
   }
   const Shades shades = panel_shades(palette);
-  const ControlStateFlags enabled =
-      flags & ~ControlStateFlags(ControlState::disabled);
-  if (emboss) {
-    draw(line_width, enabled, &shades.emboss);
-  }
-  draw(0.0F, enabled, &shades.disabled);
-}
-
-gfx::Rect moved(const gfx::Rect& rect, float by) {
-  return {rect.x0 + by, rect.y0 + by, rect.x1 + by, rect.y1 + by};
-}
-
-}  // namespace
-
-void WindowsClassicControlLook::draw_label(DrawContext& context,
-                                           std::string_view label,
-                                           gfx::Rect rect,
-                                           const gfx::Color& base,
-                                           ControlStateFlags flags,
-                                           const gfx::Color* text_color) const {
-  draw_with_emboss(
-      context.palette, flags, text_color, true,
-      [&](float by, ControlStateFlags state, const gfx::Color* color) {
-        base_->draw_label(context, label, moved(rect, by), base, state, color);
-      });
-}
-
-void WindowsClassicControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::Rect rect,
-    const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
-  draw_with_emboss(
-      context.palette, flags, text_color, true,
-      [&](float by, ControlStateFlags state, const gfx::Color* color) {
-        base_->draw_label(context, label, moved(rect, by), base, state,
-                          alignment, color);
-      });
-}
-
-void WindowsClassicControlLook::draw_label(DrawContext& context,
-                                           std::string_view label,
-                                           const gfx::Color& base,
-                                           ControlStateFlags flags,
-                                           const gfx::Point& where,
-                                           const gfx::Color* text_color) const {
-  draw_with_emboss(
-      context.palette, flags, text_color, true,
-      [&](float by, ControlStateFlags state, const gfx::Color* color) {
-        base_->draw_label(context, label, base, state,
-                          gfx::Point{where.x + by, where.y + by}, color);
-      });
-}
-
-void WindowsClassicControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::ImageHandle icon,
-    gfx::Rect rect, const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
+  LabelStyle style{.color = shades.disabled};
   // an icon would be there twice
-  draw_with_emboss(
-      context.palette, flags, text_color, icon == gfx::ImageHandle{},
-      [&](float by, ControlStateFlags state, const gfx::Color* color) {
-        base_->draw_label(context, label, icon, moved(rect, by), base, state,
-                          alignment, color);
-      });
+  if (!has_icon) {
+    style.below = shades.emboss;
+  }
+  return style;
 }
 
 // --- Sizes ---
@@ -396,21 +320,7 @@ Insets WindowsClassicControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(edge_width);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets WindowsClassicControlLook::background_insets(
-    const text::TextSystem& text, BackgroundType background_type,
-    ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(button_arrow_room, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> WindowsClassicControlLook::control_height(
@@ -446,41 +356,10 @@ Insets WindowsClassicControlLook::text_control_insets(
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets WindowsClassicControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
-text::FontRole WindowsClassicControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 std::optional<Insets> WindowsClassicControlLook::spinner_button_insets(
     const text::TextSystem& /*text*/) const {
   return Insets{
       .left = 0, .top = edge_width, .right = edge_width, .bottom = edge_width};
-}
-
-std::optional<gfx::Size> WindowsClassicControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  const float along = scaled(slider_thumb.w, text);
-  const float across = scaled(slider_thumb.h, text);
-  return orientation == layout::Orientation::horizontal
-             ? gfx::Size{along, across}
-             : gfx::Size{across, along};
-}
-
-gfx::Size WindowsClassicControlLook::switch_size(
-    const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
 }
 
 // --- Buttons and drop-downs ---
@@ -741,20 +620,6 @@ void WindowsClassicControlLook::draw_slider_thumb(
   draw_thumb(context, rect, patterned ? shades.groove : shades.surface,
              orientation == layout::Orientation::horizontal);
   draw_focus(context, rect.inset_by_copy(edge_width, edge_width), flags);
-}
-
-void WindowsClassicControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // the usual thumb has a tip already
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void WindowsClassicControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void WindowsClassicControlLook::draw_slider_hash_marks(

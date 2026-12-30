@@ -17,7 +17,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <optional>
 
 // The look OS/2 Warp's menus and lists. All sizes and colors:
 // docs/os2-warp-look.md.
@@ -39,11 +38,9 @@ constexpr float menu_label_left = 17;
 constexpr float menu_selection_inset = 3;
 
 // --- Lists ---
-constexpr float list_text_inset = 3;
 constexpr float latch_size = 14;
 constexpr float latch_sign = 5;
 constexpr float sort_arrow = 3;
-constexpr float title_height = 17;
 
 constexpr BorderFlags sides = BorderFlags(Border::left) | Border::right;
 
@@ -96,20 +93,6 @@ void Os2WarpControlLook::draw_menu_bar_item_background(
   }
 }
 
-gfx::Color Os2WarpControlLook::menu_bar_item_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::menu_selected_item_text);
-}
-
-float Os2WarpControlLook::menu_corner_radius() const { return 0; }
-
-Insets Os2WarpControlLook::menu_shadow_insets() const { return {}; }
-
-void Os2WarpControlLook::draw_menu_shadow(DrawContext& /*context*/,
-                                          gfx::Rect /*menu*/) const {
-  // OS/2 has none
-}
-
 Insets Os2WarpControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   // the item is its font's line and the margins, and a pixel to the next item
@@ -122,7 +105,7 @@ Insets Os2WarpControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -168,39 +151,7 @@ void Os2WarpControlLook::draw_menu_item_mark(DrawContext& context,
   draw(right, bottom, shades.darkest);
 }
 
-bool Os2WarpControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool Os2WarpControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> Os2WarpControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
-
-void Os2WarpControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
-                                       const gfx::Color& /*base*/,
-                                       ControlStateFlags flags,
-                                       ListKind /*kind*/) const {
-  // from side to side; OS/2 does not mark the one under the mouse
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, row,
-         context.palette.get(ColorRole::list_selected_background));
-  }
-}
-
-float Os2WarpControlLook::list_row_text_inset(const text::TextSystem& text,
-                                              ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
 
 gfx::Color Os2WarpControlLook::list_item_text_color(const Palette& palette,
                                                     ControlStateFlags flags,
@@ -250,10 +201,6 @@ void Os2WarpControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 
 // --- Column lists ---
 
-float Os2WarpControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
-
 void Os2WarpControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags) const {
@@ -290,17 +237,9 @@ void Os2WarpControlLook::draw_sort_indicator(DrawContext& context,
              scaled(sort_arrow, context.text));
 }
 
-bool Os2WarpControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole Os2WarpControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color Os2WarpControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::list_item_text);
 }
-
-bool Os2WarpControlLook::column_row_dividers() const { return false; }
 
 }  // namespace os2warplook::details

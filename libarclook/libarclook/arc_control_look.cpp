@@ -10,17 +10,15 @@
 #include <libarclook/private/arc_window_decorator.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -32,7 +30,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 
 // The controls of the look Arc: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors: docs/arc-look.md.
@@ -40,6 +37,7 @@
 namespace arclook::details {
 
 using lookcommon::is_on;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -103,15 +101,6 @@ constexpr float invalid_veil = 0.2F;
 constexpr float text_side_inset = 7;
 // the accent over a spinner's button the mouse holds
 constexpr float spinner_pressed = 0.35F;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // The surface and the border of a button.
 struct Box {
@@ -287,9 +276,25 @@ gfx::Color field_color(const Palette& palette, ControlStateFlags flags) {
   return palette.get(ColorRole::document_background);
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 5;
+constexpr float title_height = 25;
+constexpr float bar_width = 13;
+
 }  // namespace
 
-ArcControlLook::ArcControlLook() : base_(ngui::look::create_flat_look()) {}
+ArcControlLook::ArcControlLook()
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = drop_down_room,
+                         .mark_size = mark_size,
+                         .mark_room = mark_room,
+                         .switch_size = switch_area,
+                         .switch_room = switch_room,
+                         .slider_thumb = {slider_thumb, slider_thumb},
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = bar_width,
+                         .title_height = title_height}) {}
 
 LookInfo ArcControlLook::info() const {
   // The theme shows the font of the desktop's settings.
@@ -314,91 +319,20 @@ std::optional<Palette> ArcControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment ArcControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float ArcControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float ArcControlLook::default_item_spacing(const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// How the base look draws a label: disabled in Arc's gray instead of the
-// base's own, on the accent in white.
-struct LabelStyle {
-  LabelStyle(const Palette& palette, ControlStateFlags given,
-             const gfx::Color* text_color)
-      : flags(given & ~ControlStateFlags(ControlState::disabled)) {
-    if (is_colored_button(given, text_color)) {
-      color = label_color(palette, given);
-    } else if (given.has(ControlState::disabled)) {
-      color = disabled_text.for_palette(palette);
-    } else if (text_color != nullptr) {
-      color = *text_color;
-    }
+LabelStyle ArcControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
+  // check boxes give no color for their labels, buttons do; the label of a
+  // selected tab is no control's
+  if (flags.has(ControlState::default_button) ||
+      (text_color.has_value() && flags.has(ControlState::is_control) &&
+       is_colored(flags))) {
+    return {.color = label_color(palette, flags)};
   }
-
-  // Check boxes give no color for their labels, buttons do; the label of a
-  // selected tab is no control's.
-  static bool is_colored_button(ControlStateFlags flags,
-                                const gfx::Color* text_color) {
-    return flags.has(ControlState::default_button) ||
-           (text_color != nullptr && flags.has(ControlState::is_control) &&
-            is_colored(flags));
+  if (flags.has(ControlState::disabled)) {
+    return {.color = disabled_text.for_palette(palette)};
   }
-
-  [[nodiscard]] const gfx::Color* text_color() const {
-    return color.has_value() ? &*color : nullptr;
-  }
-
-  ControlStateFlags flags;
-  std::optional<gfx::Color> color;
-};
-
-}  // namespace
-
-void ArcControlLook::draw_label(DrawContext& context, std::string_view label,
-                                gfx::Rect rect, const gfx::Color& base,
-                                ControlStateFlags flags,
-                                const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags,
-                    style.text_color());
-}
-
-void ArcControlLook::draw_label(DrawContext& context, std::string_view label,
-                                gfx::Rect rect, const gfx::Color& base,
-                                ControlStateFlags flags,
-                                const layout::Alignment& alignment,
-                                const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, alignment,
-                    style.text_color());
-}
-
-void ArcControlLook::draw_label(DrawContext& context, std::string_view label,
-                                const gfx::Color& base, ControlStateFlags flags,
-                                const gfx::Point& where,
-                                const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, base, style.flags, where,
-                    style.text_color());
-}
-
-void ArcControlLook::draw_label(DrawContext& context, std::string_view label,
-                                gfx::ImageHandle icon, gfx::Rect rect,
-                                const gfx::Color& base, ControlStateFlags flags,
-                                const layout::Alignment& alignment,
-                                const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, icon, rect, base, style.flags, alignment,
-                    style.text_color());
+  return {.color = text_color};
 }
 
 // --- Sizes ---
@@ -417,21 +351,7 @@ Insets ArcControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::group:
       return even(line_width);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets ArcControlLook::background_insets(const text::TextSystem& text,
-                                         BackgroundType background_type,
-                                         ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(drop_down_room, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> ArcControlLook::control_height(
@@ -464,37 +384,10 @@ Insets ArcControlLook::text_control_insets(const text::TextSystem& text) const {
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets ArcControlLook::mark_focus_insets(const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(mark_room, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = mark_room, .top = room, .right = mark_room, .bottom = room};
-}
-
-text::FontRole ArcControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 std::optional<Insets> ArcControlLook::spinner_button_insets(
     const text::TextSystem& /*text*/) const {
   return Insets{
       .left = 0, .top = line_width, .right = line_width, .bottom = line_width};
-}
-
-std::optional<gfx::Size> ArcControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation /*orientation*/) const {
-  const float side = scaled(slider_thumb, text);
-  return gfx::Size{side, side};
-}
-
-gfx::Size ArcControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text) + (2 * switch_room),
-          scaled(switch_area.h, text) + (2 * switch_room)};
 }
 
 // --- Buttons and drop-downs ---
@@ -753,20 +646,6 @@ void ArcControlLook::draw_slider_thumb(
            (flags.has(ControlState::hover) ? button_hover : button_fill)
                .for_palette(palette),
            shows_focus(flags) ? accent : thumb_line.for_palette(palette));
-}
-
-void ArcControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // the theme has one kind of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void ArcControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void ArcControlLook::draw_slider_hash_marks(
