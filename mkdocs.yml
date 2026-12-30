@@ -114,6 +114,7 @@ nav:
       - The look Sawfish: sawfish-look.md
       - The look Openbox: openbox-look.md
       - The look Oroborus: oroborus-look.md
+      - The look Waimea: waimea-look.md
       - The look Esco: esco-look.md
       - Differences from the themes: differences.md
       - Dependencies: dependencies.md
@@ -186,4 +187,5 @@ nav:
       - "API reference: libsawfishlook": https://dirkjink.github.io/NewGUI-Looks/api/libsawfishlook/
       - "API reference: libopenboxlook": https://dirkjink.github.io/NewGUI-Looks/api/libopenboxlook/
       - "API reference: liboroboruslook": https://dirkjink.github.io/NewGUI-Looks/api/liboroboruslook/
+      - "API reference: libwaimealook": https://dirkjink.github.io/NewGUI-Looks/api/libwaimealook/
       - "API reference: libescolook": https://dirkjink.github.io/NewGUI-Looks/api/libescolook/
