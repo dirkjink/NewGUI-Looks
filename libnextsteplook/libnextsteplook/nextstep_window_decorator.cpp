@@ -8,8 +8,10 @@
 #include <libnextsteplook/private/nextstep_control_look.hpp>
 #include <libnextsteplook/private/nextstep_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -30,7 +32,6 @@ namespace nextsteplook::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
 using ngui::look::Palette;
@@ -82,31 +83,7 @@ void draw_cross(gfx::Canvas& canvas, const gfx::Rect& box,
 }  // namespace
 
 NextstepWindowDecorator::NextstepWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool NextstepWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool NextstepWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool NextstepWindowDecorator::is_enabled(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return is_minimizable();
-    default:
-      return false;
-  }
-}
+    : lookcommon::WindowFrame(text, {.order = buttons}) {}
 
 bool NextstepWindowDecorator::has_resize_bar() const {
   return has_title_bar() && is_resizable();
@@ -124,34 +101,12 @@ float NextstepWindowDecorator::corner_length() const {
   return std::min(resize_corner, std::floor(bar_width() / 2));
 }
 
-gfx::Rect NextstepWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets NextstepWindowDecorator::edges() const {
   const float top = has_title_bar() ? title_bar_height : line_width;
-  const float width = has_title_bar() ? bar_width() : size.w;
   const float bottom =
       has_resize_bar() ? resize_height + line_width : line_width;
-  return {-line_width, -top, width + line_width, size.h + bottom};
-}
-
-gfx::Rect NextstepWindowDecorator::bounds() const {
-  // there is no shadow
-  return frame_rect();
-}
-
-std::vector<gfx::Rect> NextstepWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  return {{frame.x0, frame.y0, frame.x1, 0},
-          {frame.x0, 0, 0, bottom},
-          {frame.x1 - line_width, 0, frame.x1, bottom},
-          {frame.x0, bottom, frame.x1, frame.y1}};
+  return {
+      .left = line_width, .top = top, .right = line_width, .bottom = bottom};
 }
 
 gfx::Rect NextstepWindowDecorator::title_bar_rect() const {
@@ -193,26 +148,6 @@ NextstepWindowDecorator::resize_areas() const {
            .region = Region::left_bottom_corner},
           {.rect = {left, corner.y0, corner.x0, corner.y1},
            .region = Region::bottom_border}};
-}
-
-Region NextstepWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the rest of the bar below is in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void NextstepWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
 }
 
 Shades NextstepWindowDecorator::title_shades(const Palette& palette) const {
@@ -324,10 +259,7 @@ void NextstepWindowDecorator::draw_title(DrawContext& context) const {
   }
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::bold;
-  const std::string shown =
-      system.string_width(title(), role) <= room
-          ? title()
-          : system.truncate(title(), room, text::TruncationMode::end, role);
+  const std::string shown = fitted_title(system, role, room);
   const float width = system.string_width(shown, role);
   const text::FontHeight height = system.height(role);
   const float baseline =

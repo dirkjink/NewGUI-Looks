@@ -8,8 +8,10 @@
 #include <libwaimealook/private/waimea_control_look.hpp>
 #include <libwaimealook/private/waimea_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
@@ -31,7 +33,6 @@ namespace waimealook::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::BorderFlags;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
@@ -85,33 +86,8 @@ std::span<const std::string_view> sign_of(Region button) {
 }  // namespace
 
 WaimeaWindowDecorator::WaimeaWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool WaimeaWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool WaimeaWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool WaimeaWindowDecorator::is_enabled(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return is_minimizable();
-    case Region::zoom_button:
-      return is_zoomable() && is_resizable();
-    default:
-      return false;
-  }
-}
+    : lookcommon::WindowFrame(
+          text, {.order = buttons, .zoom_needs_resizing = true}) {}
 
 float WaimeaWindowDecorator::bar_width() const {
   const auto count = static_cast<float>(std::ranges::count_if(
@@ -119,29 +95,16 @@ float WaimeaWindowDecorator::bar_width() const {
   return std::max(content_size().w, (count * button_size) + least_title);
 }
 
-gfx::Rect WaimeaWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets WaimeaWindowDecorator::edges() const {
   const float top = has_title_bar() ? title_height : line_width;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-line_width, -top, width + line_width, size.h + edge_height};
+  return {.left = line_width,
+          .top = top,
+          .right = line_width,
+          .bottom = edge_height};
 }
 
-gfx::Rect WaimeaWindowDecorator::bounds() const { return frame_rect(); }
-
 std::vector<gfx::Rect> WaimeaWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  return {{frame.x0, frame.y0, frame.x1, 0},
-          {frame.x0, 0, 0, bottom},
-          {content_size().w, 0, frame.x1, bottom},
-          {frame.x0, bottom, frame.x1, frame.y1}};
+  return sides(content_size().w);
 }
 
 gfx::Rect WaimeaWindowDecorator::title_bar_rect() const {
@@ -207,10 +170,6 @@ Region WaimeaWindowDecorator::region_at(gfx::Point where) const {
     return Region::none;
   }
   return has_title_bar() ? Region::title_bar : Region::top_border;
-}
-
-void WaimeaWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
 }
 
 void WaimeaWindowDecorator::draw(DrawContext& context) {
@@ -304,10 +263,7 @@ void WaimeaWindowDecorator::draw_title(DrawContext& context,
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::plain;
   const float most = area.width();
-  const std::string shown =
-      system.string_width(title(), role) <= most
-          ? title()
-          : system.truncate(title(), most, text::TruncationMode::end, role);
+  const std::string shown = fitted_title(system, role, most);
   // at the right end
   const float left =
       std::floor(std::max(area.x0, area.x1 - system.string_width(shown, role)));

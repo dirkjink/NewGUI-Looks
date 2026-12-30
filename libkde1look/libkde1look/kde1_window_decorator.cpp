@@ -8,8 +8,10 @@
 #include <libkde1look/private/kde1_control_look.hpp>
 #include <libkde1look/private/kde1_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -32,7 +34,6 @@ namespace kde1look::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
 using ngui::look::Palette;
@@ -100,33 +101,7 @@ void draw_sign(gfx::Canvas& canvas, gfx::Point origin, Region button) {
 }  // namespace
 
 Kde1WindowDecorator::Kde1WindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool Kde1WindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool Kde1WindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool Kde1WindowDecorator::is_enabled(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return is_minimizable();
-    case Region::zoom_button:
-      return is_zoomable();
-    default:
-      return false;
-  }
-}
+    : lookcommon::WindowFrame(text, {.order = buttons}) {}
 
 float Kde1WindowDecorator::buttons_width() const {
   float width = 0;
@@ -143,32 +118,16 @@ float Kde1WindowDecorator::bar_width() const {
   return std::max(content_size().w, buttons_width());
 }
 
-gfx::Rect Kde1WindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets Kde1WindowDecorator::edges() const {
   const float top = has_title_bar() ? title_height : frame_width;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-frame_width, -top, width + frame_width, size.h + frame_width};
-}
-
-gfx::Rect Kde1WindowDecorator::bounds() const {
-  // these windows have no shadow
-  return frame_rect();
+  return {.left = frame_width,
+          .top = top,
+          .right = frame_width,
+          .bottom = frame_width};
 }
 
 std::vector<gfx::Rect> Kde1WindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  return {{frame.x0, frame.y0, frame.x1, 0},
-          {frame.x0, 0, 0, bottom},
-          {std::max(0.0F, content_size().w), 0, frame.x1, bottom},
-          {frame.x0, bottom, frame.x1, frame.y1}};
+  return sides(content_size().w);
 }
 
 gfx::Rect Kde1WindowDecorator::title_bar_rect() const {
@@ -198,76 +157,12 @@ gfx::Rect Kde1WindowDecorator::button_rect(Region button) const {
   return {right - button_size, top, right, top + button_size};
 }
 
-gfx::Rect Kde1WindowDecorator::resize_rect() const {
-  if (!has_border() || !is_resizable()) {
-    return {0, 0, 0, 0};
-  }
-  // where the two arms of the corner meet; they are in resize_areas()
-  const gfx::Rect frame = frame_rect();
-  return {frame.x1 - frame_width, frame.y1 - frame_width, frame.x1, frame.y1};
-}
-
 std::vector<ngui::look::WindowDecorator::ResizeArea>
 Kde1WindowDecorator::resize_areas() const {
-  if (!has_border() || !is_resizable()) {
-    return {};
-  }
-  // the frame itself: strips along the edges, and corners of two arms each,
-  // which reach as far as the marked one
-  const gfx::Rect frame = frame_rect();
-  const float corner =
-      std::max(frame_width,
-               std::min({corner_size, frame.width() / 2, frame.height() / 2}));
-  const float left = frame.x0 + frame_width;
-  const float right = frame.x1 - frame_width;
-  const float top = frame.y0 + (has_title_bar() ? button_top : frame_width);
-  const float bottom = frame.y1 - frame_width;
-  const float from_x = frame.x0 + corner;
-  const float to_x = frame.x1 - corner;
-  const float from_y = frame.y0 + corner;
-  const float to_y = frame.y1 - corner;
-  return {
-      {.rect = {frame.x0, from_y, left, to_y}, .region = Region::left_border},
-      {.rect = {right, from_y, frame.x1, to_y}, .region = Region::right_border},
-      {.rect = {from_x, frame.y0, to_x, top}, .region = Region::top_border},
-      {.rect = {from_x, bottom, to_x, frame.y1},
-       .region = Region::bottom_border},
-      {.rect = {frame.x0, frame.y0, from_x, top},
-       .region = Region::left_top_corner},
-      {.rect = {frame.x0, top, left, from_y},
-       .region = Region::left_top_corner},
-      {.rect = {to_x, frame.y0, frame.x1, top},
-       .region = Region::right_top_corner},
-      {.rect = {right, top, frame.x1, from_y},
-       .region = Region::right_top_corner},
-      {.rect = {frame.x0, bottom, from_x, frame.y1},
-       .region = Region::left_bottom_corner},
-      {.rect = {frame.x0, to_y, left, bottom},
-       .region = Region::left_bottom_corner},
-      {.rect = {to_x, bottom, right, frame.y1},
-       .region = Region::right_bottom_corner},
-      {.rect = {right, to_y, frame.x1, bottom},
-       .region = Region::right_bottom_corner}};
-}
-
-Region Kde1WindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the window's other edges are in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void Kde1WindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
+  // the frame itself: strips along the edges, and corners of two arms each
+  gfx::Insets grip = edges();
+  grip.top = has_title_bar() ? button_top : frame_width;
+  return resize_strips(grip, corner_within(corner_size, frame_width));
 }
 
 void Kde1WindowDecorator::draw(DrawContext& context) {
@@ -371,10 +266,7 @@ void Kde1WindowDecorator::draw_title(DrawContext& context) const {
   const float room = area.width() - (2 * title_margin);
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::bold;
-  const std::string shown =
-      system.string_width(title(), role) <= room
-          ? title()
-          : system.truncate(title(), room, text::TruncationMode::end, role);
+  const std::string shown = fitted_title(system, role, room);
   const text::FontHeight height = system.height(role);
   const float baseline =
       ((area.y0 + area.y1) / 2) + ((height.ascent - height.descent) / 2);

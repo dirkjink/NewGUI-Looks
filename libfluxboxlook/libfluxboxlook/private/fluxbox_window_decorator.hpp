@@ -6,6 +6,8 @@
 
 #include <libfluxboxlook/private/fluxbox_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/look/control_look.hpp>
@@ -26,13 +28,10 @@ namespace fluxboxlook::details {
 /// window that cannot be resized has no bar below. Windows without a title bar
 /// (bordered, modal) get the line and that bar alone, windows without border
 /// nothing.
-class FluxboxWindowDecorator final : public ngui::look::WindowDecorator {
+class FluxboxWindowDecorator final : public lookcommon::WindowFrame {
  public:
   explicit FluxboxWindowDecorator(const ngui::text::TextSystem& text);
 
-  [[nodiscard]] ngui::gfx::Rect bounds() const override;
-  [[nodiscard]] std::vector<ngui::gfx::Rect> footprint() const override;
-  [[nodiscard]] Region region_at(ngui::gfx::Point where) const override;
   [[nodiscard]] ngui::gfx::Rect button_rect(Region button) const override;
   [[nodiscard]] ngui::gfx::Rect title_bar_rect() const override;
   [[nodiscard]] ngui::gfx::Rect resize_rect() const override;
@@ -41,19 +40,12 @@ class FluxboxWindowDecorator final : public ngui::look::WindowDecorator {
   void draw(ngui::look::DrawContext& context) override;
 
  protected:
-  void state_changed(Change change) override;
+  [[nodiscard]] ngui::gfx::Insets edges() const override;
 
  private:
-  /// \return The window with its title bar.
-  [[nodiscard]] ngui::gfx::Rect frame_rect() const;
-  [[nodiscard]] bool has_title_bar() const;
-  [[nodiscard]] bool has_border() const;
-  /// \return How many buttons the title bar has.
-  [[nodiscard]] int button_count() const;
   /// \return The title bar's width: the content's, but at
   /// least room for the buttons.
-  [[nodiscard]] float bar_width() const;
-  [[nodiscard]] bool is_enabled(Region button) const;
+  [[nodiscard]] float bar_width() const override;
   /// \return How high the bar is that resizes the window; 0 without one.
   [[nodiscard]] float resize_bar_height() const;
   /// Draws the title bar with its buttons and the title.

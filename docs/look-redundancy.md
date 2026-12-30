@@ -191,9 +191,10 @@ default implementations, for example for `draw_slider_triangle`.
 
 ### Steps
 
-Steps 1 to 3 are done: [liblookcommon](https://github.com/dirkjink/NewGUI-Looks/tree/main/liblookcommon)
+Steps 1 to 4 are done: [liblookcommon](https://github.com/dirkjink/NewGUI-Looks/tree/main/liblookcommon)
 holds the fuzz drivers, the `main()` that replays the corpora, the helpers of
-the functional tests, and the free drawing functions. The unit tests keep their own, because they do without
+the functional tests, the free drawing functions, and the base classes of the
+window frames. The unit tests keep their own, because they do without
 GoogleTest and Skia. The figures on this page are those from before step 1.
 
 In step 3 only functions moved that draw the same. The others stay in the looks:
@@ -206,6 +207,11 @@ In step 3 only functions moved that draw the same. The others stay in the looks:
   translucent colors in rectangles less than two pixels wide and stays.
 - `scaled`, `toned`, `is_light`, `shade` and `draw_arrow` depend on the measures
   of the look, or exist in too many versions.
+
+Step 4 needed three classes instead of one, because six looks, such as Fusion,
+resize on the frame and also outside it. Looks whose areas that resize are
+arranged in another way, such as those with a bar below the content alone,
+override them. Where the buttons are and what a frame draws stays in the look.
 
 | Step | Contents | Saving (lines of code) | Risk |
 | --- | --- | ---: | --- |

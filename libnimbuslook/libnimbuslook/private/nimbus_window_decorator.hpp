@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <liblookcommon/window_frame.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
@@ -24,35 +26,23 @@ namespace nimbuslook::details {
 /// windows only the last. Dialogs without a title bar (modal) get the frame
 /// alone, other windows without one (bordered) a line, windows without border
 /// nothing. The frame resizes the window.
-class NimbusWindowDecorator final : public ngui::look::WindowDecorator {
+class NimbusWindowDecorator final : public lookcommon::ThinFrame {
  public:
   explicit NimbusWindowDecorator(const ngui::text::TextSystem& text);
 
-  [[nodiscard]] ngui::gfx::Rect bounds() const override;
-  [[nodiscard]] std::vector<ngui::gfx::Rect> footprint() const override;
-  [[nodiscard]] Region region_at(ngui::gfx::Point where) const override;
   [[nodiscard]] ngui::gfx::Rect button_rect(Region button) const override;
   [[nodiscard]] ngui::gfx::Rect title_bar_rect() const override;
-  [[nodiscard]] ngui::gfx::Rect resize_rect() const override;
-  [[nodiscard]] std::vector<ResizeArea> resize_areas() const override;
 
   void draw(ngui::look::DrawContext& context) override;
 
  protected:
-  void state_changed(Change change) override;
+  [[nodiscard]] ngui::gfx::Insets edges() const override;
+  [[nodiscard]] float top_grip() const override;
 
  private:
-  /// \return The window with its frame.
-  [[nodiscard]] ngui::gfx::Rect box_rect() const;
-  /// \return The width of the frame around the content.
-  [[nodiscard]] float edge() const;
-  [[nodiscard]] bool has_title_bar() const;
-  [[nodiscard]] bool has_border() const;
   /// \return The title bar's width: the content's, but at
   /// least room for the buttons.
-  [[nodiscard]] float bar_width() const;
-  /// \return Whether the title bar shows \a button.
-  [[nodiscard]] bool is_shown(Region button) const;
+  [[nodiscard]] float bar_width() const override;
   /// \return The title bar as it is drawn, with the frame at its ends.
   [[nodiscard]] ngui::gfx::Rect bar_rect() const;
   /// \return The title bar without the buttons.

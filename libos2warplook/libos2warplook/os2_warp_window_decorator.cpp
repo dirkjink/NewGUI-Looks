@@ -8,8 +8,10 @@
 #include <libos2warplook/private/os2_warp_control_look.hpp>
 #include <libos2warplook/private/os2_warp_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
@@ -97,17 +99,7 @@ void draw_cut_square(gfx::Canvas& canvas, const gfx::Rect& area,
 }  // namespace
 
 Os2WarpWindowDecorator::Os2WarpWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool Os2WarpWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool Os2WarpWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
+    : lookcommon::WindowFrame(text, {.order = buttons}) {}
 
 bool Os2WarpWindowDecorator::is_enabled(Region button) const {
   return is_shown(button) && (button != Region::close_button || is_closable());
@@ -142,34 +134,15 @@ float Os2WarpWindowDecorator::bar_width() const {
                   static_cast<float>(shown) * caption_height_of(window_look()));
 }
 
-gfx::Rect Os2WarpWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets Os2WarpWindowDecorator::edges() const {
   const gfx::Size edge = border();
   const float top =
       has_title_bar() ? edge.h + caption_height_of(window_look()) : edge.h;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-edge.w, -top, width + edge.w, size.h + edge.h};
-}
-
-gfx::Rect Os2WarpWindowDecorator::bounds() const {
-  // these windows have no shadow
-  return frame_rect();
+  return {.left = edge.w, .top = top, .right = edge.w, .bottom = edge.h};
 }
 
 std::vector<gfx::Rect> Os2WarpWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  return {{frame.x0, frame.y0, frame.x1, 0},
-          {frame.x0, 0, 0, bottom},
-          {std::max(0.0F, content_size().w), 0, frame.x1, bottom},
-          {frame.x0, bottom, frame.x1, frame.y1}};
+  return sides(content_size().w);
 }
 
 gfx::Rect Os2WarpWindowDecorator::title_bar_rect() const {
@@ -200,77 +173,14 @@ gfx::Rect Os2WarpWindowDecorator::button_rect(Region button) const {
   return is_enabled(button) ? button_area(button) : gfx::Rect{0, 0, 0, 0};
 }
 
-gfx::Rect Os2WarpWindowDecorator::resize_rect() const {
-  if (!has_border() || !is_resizable()) {
-    return {0, 0, 0, 0};
-  }
-  // where the two arms of the corner meet; they are in resize_areas()
-  const gfx::Rect frame = frame_rect();
-  return {frame.x1 - frame_width, frame.y1 - frame_height, frame.x1, frame.y1};
-}
-
 std::vector<ngui::look::WindowDecorator::ResizeArea>
 Os2WarpWindowDecorator::resize_areas() const {
-  if (!has_border() || !is_resizable()) {
-    return {};
-  }
-  // the frame itself: strips along the edges, and corners of two arms each,
-  // which reach as far as the title bar is high
+  // the frame itself: strips along the edges, and corners of two arms each
+  // the corners reach as far as the title bar is high
   constexpr float corner_length = frame_height + caption_height;
-  const gfx::Rect frame = frame_rect();
-  const float corner = std::max(
-      frame_height,
-      std::min({corner_length, frame.width() / 2, frame.height() / 2}));
-  const float left = frame.x0 + frame_width;
-  const float right = frame.x1 - frame_width;
-  const float top = frame.y0 + frame_height;
-  const float bottom = frame.y1 - frame_height;
-  const float from_x = frame.x0 + corner;
-  const float to_x = frame.x1 - corner;
-  const float from_y = frame.y0 + corner;
-  const float to_y = frame.y1 - corner;
-  return {
-      {.rect = {frame.x0, from_y, left, to_y}, .region = Region::left_border},
-      {.rect = {right, from_y, frame.x1, to_y}, .region = Region::right_border},
-      {.rect = {from_x, frame.y0, to_x, top}, .region = Region::top_border},
-      {.rect = {from_x, bottom, to_x, frame.y1},
-       .region = Region::bottom_border},
-      {.rect = {frame.x0, frame.y0, from_x, top},
-       .region = Region::left_top_corner},
-      {.rect = {frame.x0, top, left, from_y},
-       .region = Region::left_top_corner},
-      {.rect = {to_x, frame.y0, frame.x1, top},
-       .region = Region::right_top_corner},
-      {.rect = {right, top, frame.x1, from_y},
-       .region = Region::right_top_corner},
-      {.rect = {frame.x0, bottom, from_x, frame.y1},
-       .region = Region::left_bottom_corner},
-      {.rect = {frame.x0, to_y, left, bottom},
-       .region = Region::left_bottom_corner},
-      {.rect = {to_x, bottom, right, frame.y1},
-       .region = Region::right_bottom_corner},
-      {.rect = {right, to_y, frame.x1, bottom},
-       .region = Region::right_bottom_corner}};
-}
-
-Region Os2WarpWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the window's other edges are in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void Os2WarpWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
+  gfx::Insets grip = edges();
+  grip.top = frame_height;
+  return resize_strips(grip, corner_within(corner_length, frame_height));
 }
 
 void Os2WarpWindowDecorator::draw(DrawContext& context) {
@@ -353,10 +263,7 @@ void Os2WarpWindowDecorator::draw_caption(DrawContext& context) const {
   }
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::plain;
-  const std::string shown =
-      system.string_width(title(), role) <= room
-          ? title()
-          : system.truncate(title(), room, text::TruncationMode::end, role);
+  const std::string shown = fitted_title(system, role, room);
   const text::FontHeight height = system.height(role);
   const float baseline =
       ((area.y0 + area.y1) / 2) + ((height.ascent - height.descent) / 2);

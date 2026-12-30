@@ -8,8 +8,10 @@
 #include <libaftersteplook/private/afterstep_control_look.hpp>
 #include <libaftersteplook/private/afterstep_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
@@ -31,7 +33,6 @@ namespace aftersteplook::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::BorderFlags;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
@@ -91,38 +92,8 @@ Sign sign_of(Region button) {
 }  // namespace
 
 AfterstepWindowDecorator::AfterstepWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool AfterstepWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool AfterstepWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool AfterstepWindowDecorator::is_enabled(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return is_minimizable();
-    case Region::zoom_button:
-      return is_zoomable() && is_resizable();
-    default:
-      return false;
-  }
-}
-
-int AfterstepWindowDecorator::button_count() const {
-  return static_cast<int>(std::ranges::count_if(
-      buttons, [this](Region button) { return is_enabled(button); }));
-}
+    : lookcommon::WindowFrame(
+          text, {.order = buttons, .zoom_needs_resizing = true}) {}
 
 float AfterstepWindowDecorator::bar_width() const {
   const auto count = static_cast<float>(button_count());
@@ -134,30 +105,12 @@ float AfterstepWindowDecorator::resize_bar_height() const {
   return has_border() ? resize_height : 0;
 }
 
-gfx::Rect AfterstepWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets AfterstepWindowDecorator::edges() const {
   const float top = frame_width + (has_title_bar() ? title_height : 0);
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-frame_width, -top, width + frame_width,
-          size.h + resize_bar_height() + frame_width};
-}
-
-gfx::Rect AfterstepWindowDecorator::bounds() const { return frame_rect(); }
-
-std::vector<gfx::Rect> AfterstepWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  return {{frame.x0, frame.y0, frame.x1, 0},
-          {frame.x0, 0, 0, bottom},
-          {frame.x1 - frame_width, 0, frame.x1, bottom},
-          {frame.x0, bottom, frame.x1, frame.y1}};
+  return {.left = frame_width,
+          .top = top,
+          .right = frame_width,
+          .bottom = resize_bar_height() + frame_width};
 }
 
 gfx::Rect AfterstepWindowDecorator::title_bar_rect() const {
@@ -207,26 +160,6 @@ AfterstepWindowDecorator::resize_areas() const {
           {.rect = {frame.x0, right.y0, from, frame.y1},
            .region = Region::left_bottom_corner},
           {.rect = right, .region = Region::right_bottom_corner}};
-}
-
-Region AfterstepWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the rest of the bar that resizes is in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void AfterstepWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
 }
 
 void AfterstepWindowDecorator::draw(DrawContext& context) {
@@ -325,11 +258,7 @@ void AfterstepWindowDecorator::draw_title(DrawContext& context,
   gfx::Canvas& canvas = context.canvas;
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::plain;
-  const std::string shown =
-      system.string_width(title(), role) <= area.width()
-          ? title()
-          : system.truncate(title(), area.width(), text::TruncationMode::end,
-                            role);
+  const std::string shown = fitted_title(system, role, area.width());
   const text::FontHeight height = system.height(role);
   const float baseline =
       ((area.y0 + area.y1) / 2) + ((height.ascent - height.descent) / 2);

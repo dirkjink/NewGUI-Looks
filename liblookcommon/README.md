@@ -7,7 +7,7 @@ It holds what the looks draw with and what their tests have in common:
 
 | CMake target | What it is |
 | --- | --- |
-| `lookcommon::lookcommon` | what the looks draw with: parts of rectangles, lines, dots, triangles and patterns (`drawing.hpp`), colors (`colors.hpp`), soft shadows (`shadow.hpp`) |
+| `lookcommon::lookcommon` | what the looks draw with: parts of rectangles, lines, dots, triangles and patterns (`drawing.hpp`), colors (`colors.hpp`), soft shadows (`shadow.hpp`); and the base classes of their window frames (`window_frame.hpp`) |
 | `lookcommon::testing` | the drivers `ControlLookFuzzer` and `fuzz_window_decorator()`, which turn a fuzz target's input into calls of a look and check what it leaves |
 | `lookcommon::test_helpers` | what the functional tests share: drawing controls and window frames into images, comparing colors, writing parts of an image as text, text systems with made-up fonts |
 | `lookcommon::fuzz_main` | the `main()` that replays a corpus in every test run, in place of libFuzzer |
@@ -23,6 +23,15 @@ Skia.
 functions that only have the name in common. Some looks keep an `over()`, a
 `draw_lines()` or a `draw_dotted()` of their own, because the shared one rounds
 otherwise or draws other pixels.
+
+**Window frames:** a look's decorator derives from one of three classes and gives
+its measures, where the buttons are, and what everything looks like.
+
+| Class | Resizes | Looks |
+| --- | --- | --- |
+| `WindowFrame` | on a visible frame | 39, such as Fluxbox, Motif and Windows Classic |
+| `ShadowFrame` | in the shadow around the window | 17, such as Breeze, Arc and Yaru |
+| `ThinFrame` | on the frame, and outside it where that is a mere line | 6, such as Fusion and Plastik |
 
 **What stays in a look's tests:** what makes up the look, such as its palette,
 the measured colors and patterns, the size of a button, and a tolerance other
