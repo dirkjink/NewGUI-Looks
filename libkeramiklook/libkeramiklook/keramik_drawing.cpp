@@ -7,6 +7,7 @@
 #include <libkeramiklook/private/keramik_colors.hpp>
 #include <libkeramiklook/private/keramik_control_look.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -15,7 +16,6 @@
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
-#include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -30,7 +30,6 @@
 namespace keramiklook::details {
 
 using ngui::look::ColorRole;
-using ngui::look::ControlState;
 
 namespace {
 
@@ -44,10 +43,6 @@ float scaled(float length, const text::TextSystem& text) {
                     theme_font_size);
 }
 
-bool has_area(const gfx::Rect& rect) {
-  return rect.is_finite() && !rect.is_empty();
-}
-
 Theme theme_of(const Palette& palette) {
   const gfx::Color panel = palette.get(ColorRole::panel_background);
   const auto get = [&](ColorRole role) {
@@ -58,40 +53,6 @@ Theme theme_of(const Palette& palette) {
           .base = get(ColorRole::document_background),
           .button = get(ColorRole::control_background),
           .accent = get(ColorRole::menu_selected_background)};
-}
-
-gfx::Rect band_of(const gfx::Rect& rect, float thickness,
-                  layout::Orientation orientation) {
-  // on whole pixels: half a pixel would blur both of its edges
-  const auto start = [](float from, float to, float thick) {
-    return std::max(from, std::floor((from + to - thick) / 2));
-  };
-  if (orientation == layout::Orientation::horizontal) {
-    const float thick = std::min(thickness, rect.height());
-    const float y = start(rect.y0, rect.y1, thick);
-    return {rect.x0, y, rect.x1, y + thick};
-  }
-  const float thick = std::min(thickness, rect.width());
-  const float x = start(rect.x0, rect.x1, thick);
-  return {x, rect.y0, x + thick, rect.y1};
-}
-
-gfx::Rect box_in(const gfx::Rect& rect, gfx::Size size, bool whole) {
-  const float width = std::min(size.w, rect.width());
-  const float height = std::min(size.h, rect.height());
-  const auto half = [whole](float room) {
-    return whole ? std::floor(room / 2) : room / 2;
-  };
-  const float x = rect.x0 + half(rect.width() - width);
-  const float y = rect.y0 + half(rect.height() - height);
-  return {x, y, x + width, y + height};
-}
-
-gfx::Rect inset_sides(const gfx::Rect& rect, float by, BorderFlags borders) {
-  return {rect.x0 + (borders.has(Border::left) ? by : 0),
-          rect.y0 + (borders.has(Border::top) ? by : 0),
-          rect.x1 - (borders.has(Border::right) ? by : 0),
-          rect.y1 - (borders.has(Border::bottom) ? by : 0)};
 }
 
 void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
@@ -109,20 +70,6 @@ void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
     fill(canvas, {std::max(inner.x1, left), top, rect.x1, bottom}, color);
   }
   rect = inner;
-}
-
-bool shows_focus(ControlStateFlags flags) {
-  return flags.has(ControlState::focused) && !flags.has(ControlState::disabled);
-}
-
-void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Paint& paint) {
-  if (has_area(rect)) {
-    canvas.fill_rect(rect, paint);
-  }
-}
-
-void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Color& color) {
-  fill(canvas, rect, gfx::Paint{.color = color});
 }
 
 gfx::Radii radii_of(BorderFlags borders, float radius) {
@@ -148,29 +95,6 @@ void draw_box(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& line,
   rect = inset_sides(rect, line_width, borders);
   fill_round(canvas, rect,
              radii_of(borders, std::max(0.0F, radius - line_width)), inside);
-}
-
-gfx::Rect strip_of(const gfx::Rect& rect, Border side, float from, float to) {
-  gfx::Rect strip = rect;
-  switch (side) {
-    case Border::top:
-      strip.y0 = std::min(rect.y0 + from, rect.y1);
-      strip.y1 = std::min(rect.y0 + to, rect.y1);
-      break;
-    case Border::bottom:
-      strip.y0 = std::max(rect.y1 - to, rect.y0);
-      strip.y1 = std::max(rect.y1 - from, rect.y0);
-      break;
-    case Border::left:
-      strip.x0 = std::min(rect.x0 + from, rect.x1);
-      strip.x1 = std::min(rect.x0 + to, rect.x1);
-      break;
-    case Border::right:
-      strip.x0 = std::max(rect.x1 - to, rect.x0);
-      strip.x1 = std::max(rect.x1 - from, rect.x0);
-      break;
-  }
-  return strip;
 }
 
 namespace {
@@ -326,32 +250,7 @@ void draw_sunken_lines(gfx::Canvas& canvas, gfx::Rect& rect,
 
 void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
                  const gfx::Color& color) {
-  // a view's size is not bounded, a screen's is
-  constexpr float longest = 8192;
-  constexpr float period = 2 * line_width;
-  if (!has_area(rect) || rect.width() < period || rect.height() < period) {
-    return;
-  }
-  const auto dots = [&](float length) {
-    return static_cast<std::int32_t>(
-        std::ceil(std::floor(std::min(length, longest)) / period));
-  };
-  const std::int32_t across = dots(rect.width());
-  const std::int32_t down = dots(rect.height() - line_width);
-  const auto dot = [&](float x, float y) {
-    fill(canvas, {x, y, x + line_width, y + line_width}, color);
-  };
-  for (std::int32_t i = 0; i < across; i++) {
-    const float x = rect.x0 + (static_cast<float>(i) * period);
-    dot(x, rect.y0);
-    dot(x, rect.y1 - line_width);
-  }
-  // the first ones are those of the line above
-  for (std::int32_t i = 1; i < down; i++) {
-    const float y = rect.y0 + (static_cast<float>(i) * period);
-    dot(rect.x0, y);
-    dot(rect.x1 - line_width, y);
-  }
+  lookcommon::draw_dotted_sides(canvas, rect, color);
 }
 
 void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,

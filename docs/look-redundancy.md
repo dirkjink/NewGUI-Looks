@@ -191,10 +191,21 @@ default implementations, for example for `draw_slider_triangle`.
 
 ### Steps
 
-Steps 1 and 2 are done: [liblookcommon](https://github.com/dirkjink/NewGUI-Looks/tree/main/liblookcommon)
-holds the fuzz drivers, the `main()` that replays the corpora, and the helpers of
-the functional tests. The unit tests keep their own, because they do without
+Steps 1 to 3 are done: [liblookcommon](https://github.com/dirkjink/NewGUI-Looks/tree/main/liblookcommon)
+holds the fuzz drivers, the `main()` that replays the corpora, the helpers of
+the functional tests, and the free drawing functions. The unit tests keep their own, because they do without
 GoogleTest and Skia. The figures on this page are those from before step 1.
+
+In step 3 only functions moved that draw the same. The others stay in the looks:
+
+- `over` is computed in two ways that round differently, which shows in a few
+  pixels. The 17 looks with the first way share it, 15 keep the other one.
+- `draw_lines` had three versions. Two of them, of 53 looks, draw the same from
+  one pixel on; in a rectangle narrower than that one of them drew beyond it,
+  which the shared one does not. The third one, of 7 looks, differs with
+  translucent colors in rectangles less than two pixels wide and stays.
+- `scaled`, `toned`, `is_light`, `shade` and `draw_arrow` depend on the measures
+  of the look, or exist in too many versions.
 
 | Step | Contents | Saving (lines of code) | Risk |
 | --- | --- | ---: | --- |

@@ -5,6 +5,7 @@
 #include <libyarulook/private/yaru_colors.hpp>
 #include <libyarulook/yaru_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

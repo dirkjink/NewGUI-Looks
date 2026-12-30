@@ -5,6 +5,7 @@
 #include <libfusionlook/fusion_look.hpp>
 #include <libfusionlook/private/fusion_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

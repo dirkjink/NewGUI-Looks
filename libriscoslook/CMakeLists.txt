@@ -39,6 +39,10 @@ include(CMakePackageConfigHelpers)
 if(NOT TARGET ngui::ngui)
   find_package(libngui 0.1 CONFIG REQUIRED)
 endif()
+# What all looks draw with, and the drivers of their fuzz targets
+if(NOT TARGET lookcommon::lookcommon)
+  find_package(liblookcommon 0.1 CONFIG REQUIRED)
+endif()
 
 # --- Version compatibility ------------------------------------------------------
 # Semantic versioning: a new major version may break the API and ABI, and so
@@ -116,7 +120,7 @@ target_sources(libriscoslook
 
 # NewGUI's headers use C++23, and the public header includes them.
 target_compile_features(libriscoslook PUBLIC cxx_std_23)
-target_link_libraries(libriscoslook PUBLIC ngui::ngui)
+target_link_libraries(libriscoslook PUBLIC ngui::ngui PRIVATE lookcommon::lookcommon)
 if(NOT BUILD_SHARED_LIBS)
   target_compile_definitions(libriscoslook PUBLIC LIBRISCOSLOOK_STATIC_DEFINE)
 endif()
@@ -140,7 +144,7 @@ set_target_properties(libriscoslook_plugin PROPERTIES
 target_include_directories(libriscoslook_plugin PRIVATE ${PROJECT_SOURCE_DIR} ${PROJECT_BINARY_DIR})
 target_compile_definitions(libriscoslook_plugin PRIVATE LIBRISCOSLOOK_STATIC_DEFINE)
 target_compile_features(libriscoslook_plugin PRIVATE cxx_std_23)
-target_link_libraries(libriscoslook_plugin PRIVATE ngui::ngui)
+target_link_libraries(libriscoslook_plugin PRIVATE ngui::ngui lookcommon::lookcommon)
 
 # --- Unit tests -------------------------------------------------------------------
 # Unit tests (*.test.cpp next to the code) exercise internals. With hidden
@@ -164,7 +168,7 @@ function(libriscoslook_add_unit_test source)
   string(REGEX REPLACE "\\.cpp$" "" test_name "${test_name}")
   string(REPLACE "/" "." test_name "${test_name}")
   add_executable(${test_name} ${source})
-  target_link_libraries(${test_name} PRIVATE libriscoslook)
+  target_link_libraries(${test_name} PRIVATE libriscoslook lookcommon::lookcommon)
   add_test(NAME ${test_name} COMMAND ${test_name})
 endfunction()
 
@@ -182,11 +186,6 @@ libriscoslook_add_unit_test(libriscoslook/risc_os_colors.test.cpp)
 #   run by the nightly Fuzz workflow.
 # libriscoslook/risc_os_control_look.fuzz.cpp -> target
 # libriscoslook.risc_os_control_look.fuzz
-# The drivers of the targets are those of all looks (liblookcommon), which only
-# the fuzz targets need.
-if((LIBRISCOSLOOK_FUZZING OR libriscoslook_unit_tests) AND NOT TARGET lookcommon::testing)
-  find_package(liblookcommon 0.1 CONFIG REQUIRED)
-endif()
 function(libriscoslook_add_fuzz_target source)
   file(RELATIVE_PATH name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
   string(REGEX REPLACE "\\.cpp$" "" name "${name}")

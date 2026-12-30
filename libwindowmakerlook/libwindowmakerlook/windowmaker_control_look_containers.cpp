@@ -6,6 +6,7 @@
 #include <libwindowmakerlook/private/windowmaker_control_look.hpp>
 #include <libwindowmakerlook/private/windowmaker_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -28,6 +29,7 @@
 
 namespace windowmakerlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -53,21 +55,6 @@ constexpr float group_inset = control_inset;
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 16;
 constexpr float scroll_bar_size = 20;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // The arrow in a button of a scroll bar: its color, and pixels between that and
 // the button's

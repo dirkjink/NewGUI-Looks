@@ -5,6 +5,7 @@
 #include <libplan9look/plan9_look.hpp>
 #include <libplan9look/private/plan9_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

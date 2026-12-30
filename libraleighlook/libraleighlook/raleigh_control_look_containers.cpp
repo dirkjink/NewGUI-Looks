@@ -6,6 +6,7 @@
 #include <libraleighlook/private/raleigh_control_look.hpp>
 #include <libraleighlook/private/raleigh_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace raleighlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -45,21 +47,6 @@ constexpr float scroll_arrow = 7;
 
 constexpr BorderFlags upper_sides = BorderFlags(Border::left) | Border::top;
 constexpr BorderFlags lower_sides = BorderFlags(Border::right) | Border::bottom;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // A line around a tab: light above and at the left, black below and at the
 // right, without the pixels in the corners, and a dark one inside the black.

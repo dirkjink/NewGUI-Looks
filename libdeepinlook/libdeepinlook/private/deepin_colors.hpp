@@ -4,46 +4,20 @@
 
 #pragma once
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/look/palette.hpp>
 
-#include <cstdint>
-
 namespace deepinlook::details {
 
-/// A color in Deepin's light and dark variant.
-struct Shade {
-  ngui::gfx::Color light;  ///< In the light variant.
-  ngui::gfx::Color dark;   ///< In the dark variant.
-
-  /// \param palette The palette drawn with.
-  /// \return The color of the variant \a palette belongs to.
-  [[nodiscard]] ngui::gfx::Color for_palette(
-      const ngui::look::Palette& palette) const {
-    return palette.is_dark() ? dark : light;
-  }
-};
-
-/// \param rgb The color as 0xRRGGBB.
-/// \param alpha Its opacity, 0 to 1.
-/// \return The color.
-constexpr ngui::gfx::Color hex(std::uint32_t rgb, float alpha = 1.0F) {
-  return ngui::gfx::Color::from_rgba8(static_cast<std::uint8_t>(rgb >> 16U),
-                                      static_cast<std::uint8_t>(rgb >> 8U),
-                                      static_cast<std::uint8_t>(rgb), 255)
-      .with_alpha(alpha);
-}
+using lookcommon::hex;
+using lookcommon::over;
+using lookcommon::Shade;
 
 /// Deepin's blue, the accent color unless the system has another one.
 inline constexpr Shade blue{.light = hex(0x0081FF), .dark = hex(0x024CCA)};
-
-/// \param color A color, possibly translucent.
-/// \param under The opaque color below it.
-/// \return What one sees: an opaque color.
-[[nodiscard]] ngui::gfx::Color over(const ngui::gfx::Color& color,
-                                    const ngui::gfx::Color& under);
 
 /// \param color An opaque color.
 /// \param by How much lighter to make it: 0 to 1 of the way to white, or 0 to

@@ -5,6 +5,7 @@
 #include <libworkbenchlook/private/workbench_colors.hpp>
 #include <libworkbenchlook/workbench_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

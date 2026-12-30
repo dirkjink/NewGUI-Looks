@@ -7,18 +7,26 @@
 #include <libkeramiklook/private/keramik_colors.hpp>
 #include <libkeramiklook/private/keramik_control_look.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
-#include <libngui/gfx/size.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
 namespace keramiklook::details {
+
+using lookcommon::band_of;
+using lookcommon::box_in;
+using lookcommon::fill;
+using lookcommon::has_area;
+using lookcommon::inset_sides;
+using lookcommon::shows_focus;
+using lookcommon::strip_of;
 
 /// The width of the lines.
 inline constexpr float line_width = 1;
@@ -29,18 +37,6 @@ inline constexpr float shadow_size = 2;
 
 /// How round the corners of controls are.
 inline constexpr float corner_radius = 4;
-
-/// Fills \a rect if there is anything of it.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle.
-/// \param paint Its color or gradient.
-void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Paint& paint);
-
-/// Fills \a rect if there is anything of it.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle.
-/// \param color Its color.
-void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Color& color);
 
 /// \param borders The sides with a line.
 /// \param radius How round the corners are.
@@ -67,14 +63,6 @@ void draw_box(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& line,
               const gfx::Paint& inside,
               BorderFlags borders = ngui::look::all_borders,
               float radius = corner_radius);
-
-/// \param rect A rectangle.
-/// \param side One of its sides.
-/// \param from The distance from \a side at which the strip begins.
-/// \param to The one at which it ends, at most at the other side.
-/// \return The strip along \a side.
-[[nodiscard]] gfx::Rect strip_of(const gfx::Rect& rect, Border side, float from,
-                                 float to);
 
 /// Draws a shining surface.
 /// \param canvas The canvas to draw on.
@@ -139,35 +127,9 @@ void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
 /// \return \a length for that font, whole pixels.
 [[nodiscard]] float scaled(float length, const text::TextSystem& text);
 
-/// \param rect A rectangle.
-/// \return Whether there is anything to draw in \a rect: it is finite and not
-/// empty. Views hand over whatever their layout gave.
-[[nodiscard]] bool has_area(const gfx::Rect& rect);
-
 /// \param palette The palette drawn with.
 /// \return The colors of windows and controls.
 [[nodiscard]] Theme theme_of(const Palette& palette);
-
-/// \param rect A rectangle.
-/// \param thickness How thick the band is, at most as \a rect.
-/// \param orientation The direction the band runs in.
-/// \return A band in the middle of \a rect, from end to end.
-[[nodiscard]] gfx::Rect band_of(const gfx::Rect& rect, float thickness,
-                                layout::Orientation orientation);
-
-/// \param rect A rectangle.
-/// \param size The size of the box, at most as \a rect has room for.
-/// \param whole Whether it begins on whole pixels.
-/// \return A box in the middle of \a rect.
-[[nodiscard]] gfx::Rect box_in(const gfx::Rect& rect, gfx::Size size,
-                               bool whole = true);
-
-/// \param rect A rectangle.
-/// \param by How far to move the sides in \a borders inwards.
-/// \param borders The sides to move.
-/// \return The smaller rectangle.
-[[nodiscard]] gfx::Rect inset_sides(const gfx::Rect& rect, float by,
-                                    BorderFlags borders);
 
 /// Draws a line on each side of \a rect in \a borders.
 /// \param canvas The canvas to draw on.
@@ -178,10 +140,6 @@ void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
 void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
                 BorderFlags borders = ngui::look::all_borders,
                 float thickness = line_width);
-
-/// \param flags The state of a control.
-/// \return Whether it shows the keyboard focus.
-[[nodiscard]] bool shows_focus(ControlStateFlags flags);
 
 /// Draws an arrow in the middle of \a rect, twice as wide as deep.
 /// \param canvas The canvas to draw on.

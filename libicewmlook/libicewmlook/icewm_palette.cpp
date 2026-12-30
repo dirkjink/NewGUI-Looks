@@ -6,6 +6,7 @@
 #include <libicewmlook/private/icewm_colors.hpp>
 #include <libicewmlook/private/icewm_drawing.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

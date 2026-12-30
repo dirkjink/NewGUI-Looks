@@ -6,6 +6,7 @@
 #include <libmintlook/private/mint_control_look.hpp>
 #include <libmintlook/private/mint_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -26,6 +27,7 @@
 
 namespace mintlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -48,21 +50,6 @@ constexpr Shade bar_shade{.light = hex(0xFCFCFC), .dark = hex(0x3D3D3D)};
 constexpr float thumb_thickness = 6;
 constexpr float thumb_end_inset = 3;
 constexpr Shade thumb_hover{.light = hex(0xBABABA), .dark = hex(0x676767)};
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // \a side and the two beside it: the sides of a tab without its page.
 BorderFlags all_but_page(Border side) {

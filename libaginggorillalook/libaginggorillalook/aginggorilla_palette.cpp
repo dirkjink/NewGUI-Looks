@@ -5,6 +5,7 @@
 #include <libaginggorillalook/aginggorilla_look.hpp>
 #include <libaginggorillalook/private/aginggorilla_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

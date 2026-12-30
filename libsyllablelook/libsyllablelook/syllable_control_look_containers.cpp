@@ -6,6 +6,7 @@
 #include <libsyllablelook/private/syllable_control_look.hpp>
 #include <libsyllablelook/private/syllable_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -22,6 +23,7 @@
 
 namespace syllablelook::details {
 
+using lookcommon::page_side;
 using ngui::look::ControlState;
 
 namespace {
@@ -38,21 +40,6 @@ constexpr float tab_focus_inset = 4;
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 18;
 constexpr float scroll_bar_size = 16;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // Turns a tab above its page into one at another side.
 class TabPlace {

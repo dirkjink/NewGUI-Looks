@@ -5,6 +5,7 @@
 #include <libbluecurvelook/bluecurve_look.hpp>
 #include <libbluecurvelook/private/bluecurve_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

@@ -6,6 +6,7 @@
 #include <libadwaitalook/private/adwaita_control_look.hpp>
 #include <libadwaitalook/private/adwaita_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -26,6 +27,7 @@
 
 namespace adwaitalook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -54,21 +56,6 @@ constexpr float indicator_inset = 4;
 constexpr Shade indicator_edge{.light = hex(0xFFFFFF, 0.4F),
                                .dark = hex(0x000000, 0.4F)};
 constexpr float overlay_trough_opacity = 0.10F;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // A strip \a thickness thick along \a side inside \a rect.
 gfx::Rect strip_along(const gfx::Rect& rect, Border side, float thickness) {

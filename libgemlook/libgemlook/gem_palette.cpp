@@ -5,6 +5,7 @@
 #include <libgemlook/gem_look.hpp>
 #include <libgemlook/private/gem_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

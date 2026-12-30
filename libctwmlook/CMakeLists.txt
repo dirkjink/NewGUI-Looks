@@ -39,6 +39,10 @@ include(CMakePackageConfigHelpers)
 if(NOT TARGET ngui::ngui)
   find_package(libngui 0.1 CONFIG REQUIRED)
 endif()
+# What all looks draw with, and the drivers of their fuzz targets
+if(NOT TARGET lookcommon::lookcommon)
+  find_package(liblookcommon 0.1 CONFIG REQUIRED)
+endif()
 # The controls are those of the look Athena, NetBSD's own programs being
 # drawn by the Athena widgets.
 if(NOT TARGET athenalook::athenalook)
@@ -125,7 +129,7 @@ target_sources(libctwmlook
 
 # NewGUI's headers use C++23, and the public header includes them.
 target_compile_features(libctwmlook PUBLIC cxx_std_23)
-target_link_libraries(libctwmlook PUBLIC ngui::ngui PRIVATE athenalook::athenalook)
+target_link_libraries(libctwmlook PUBLIC ngui::ngui PRIVATE athenalook::athenalook lookcommon::lookcommon)
 if(NOT BUILD_SHARED_LIBS)
   target_compile_definitions(libctwmlook PUBLIC LIBCTWMLOOK_STATIC_DEFINE)
 endif()
@@ -150,7 +154,7 @@ set_target_properties(libctwmlook_plugin PROPERTIES
 target_include_directories(libctwmlook_plugin PRIVATE ${PROJECT_SOURCE_DIR} ${PROJECT_BINARY_DIR})
 target_compile_definitions(libctwmlook_plugin PRIVATE LIBCTWMLOOK_STATIC_DEFINE)
 target_compile_features(libctwmlook_plugin PRIVATE cxx_std_23)
-target_link_libraries(libctwmlook_plugin PRIVATE ngui::ngui athenalook::athenalook)
+target_link_libraries(libctwmlook_plugin PRIVATE ngui::ngui athenalook::athenalook lookcommon::lookcommon)
 
 # --- Unit tests -------------------------------------------------------------------
 # Unit tests (*.test.cpp next to the code) exercise internals. With hidden
@@ -174,7 +178,7 @@ function(libctwmlook_add_unit_test source)
   string(REGEX REPLACE "\\.cpp$" "" test_name "${test_name}")
   string(REPLACE "/" "." test_name "${test_name}")
   add_executable(${test_name} ${source})
-  target_link_libraries(${test_name} PRIVATE libctwmlook)
+  target_link_libraries(${test_name} PRIVATE libctwmlook lookcommon::lookcommon)
   add_test(NAME ${test_name} COMMAND ${test_name})
 endfunction()
 
@@ -192,11 +196,6 @@ libctwmlook_add_unit_test(libctwmlook/ctwm_colors.test.cpp)
 #   run by the nightly Fuzz workflow.
 # libctwmlook/ctwm_window_decorator.fuzz.cpp -> target
 # libctwmlook.ctwm_window_decorator.fuzz
-# The drivers of the targets are those of all looks (liblookcommon), which only
-# the fuzz targets need.
-if((LIBCTWMLOOK_FUZZING OR libctwmlook_unit_tests) AND NOT TARGET lookcommon::testing)
-  find_package(liblookcommon 0.1 CONFIG REQUIRED)
-endif()
 function(libctwmlook_add_fuzz_target source)
   file(RELATIVE_PATH name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
   string(REGEX REPLACE "\\.cpp$" "" name "${name}")

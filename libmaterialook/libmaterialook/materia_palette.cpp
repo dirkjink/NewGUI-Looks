@@ -5,6 +5,7 @@
 #include <libmaterialook/materia_look.hpp>
 #include <libmaterialook/private/materia_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

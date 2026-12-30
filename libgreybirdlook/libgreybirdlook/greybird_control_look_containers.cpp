@@ -6,6 +6,7 @@
 #include <libgreybirdlook/private/greybird_control_look.hpp>
 #include <libgreybirdlook/private/greybird_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -28,6 +29,7 @@
 
 namespace greybirdlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -69,21 +71,6 @@ constexpr ThumbShade thumb_hover{
 constexpr ThumbShade thumb_pressed{
     .from = {.light = hex(0xC6C6C6), .dark = hex(0x343637)},
     .to = {.light = hex(0xC6C6C6), .dark = hex(0x343637)}};
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // A tab in its part \a rect of the bar, which leaves a gap to the next one.
 gfx::Rect tab_in(const gfx::Rect& rect, Border side) {

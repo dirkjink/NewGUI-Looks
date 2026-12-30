@@ -5,6 +5,7 @@
 #include <libthinicelook/private/thinice_colors.hpp>
 #include <libthinicelook/thinice_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

@@ -5,6 +5,7 @@
 #include <libwaimealook/private/waimea_colors.hpp>
 #include <libwaimealook/waimea_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

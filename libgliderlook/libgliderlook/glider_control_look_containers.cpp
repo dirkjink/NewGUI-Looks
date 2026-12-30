@@ -6,6 +6,7 @@
 #include <libgliderlook/private/glider_control_look.hpp>
 #include <libgliderlook/private/glider_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -23,6 +24,7 @@
 
 namespace gliderlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ControlState;
 
 namespace {
@@ -40,21 +42,6 @@ constexpr float bar_height = 20;
 constexpr float scroll_bar_size = 19;
 // the buttons and the handle lie inside its lines
 constexpr float scroll_button_size = 15;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // A tab: it lies over the last pixel of the one before it. The chosen one
 // covers the lines of the page.

@@ -6,6 +6,7 @@
 #include <libclearlookslook/private/clearlooks_control_look.hpp>
 #include <libclearlookslook/private/clearlooks_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -28,6 +29,8 @@
 
 namespace clearlookslook::details {
 
+using lookcommon::page_side;
+using lookcommon::strip_of;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -96,40 +99,6 @@ constexpr Tint thumb_line{.own = hex(0x5982B6),
                           .tone = {.lightness = 0.772F, .saturation = 0.745F}};
 constexpr Tint thumb_grips{.own = hex(0x728295),
                            .tone = {.lightness = 0.749F, .saturation = 0.271F}};
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
-
-// The part of \a rect whose distance from \a side is \a from to \a to.
-gfx::Rect strip_of(const gfx::Rect& rect, Border side, float from, float to) {
-  switch (side) {
-    case Border::top:
-      return {rect.x0, std::min(rect.y0 + from, rect.y1), rect.x1,
-              std::min(rect.y0 + to, rect.y1)};
-    case Border::bottom:
-      return {rect.x0, std::max(rect.y1 - to, rect.y0), rect.x1,
-              std::max(rect.y1 - from, rect.y0)};
-    case Border::left:
-      return {std::min(rect.x0 + from, rect.x1), rect.y0,
-              std::min(rect.x0 + to, rect.x1), rect.y1};
-    case Border::right:
-      return {std::max(rect.x1 - to, rect.x0), rect.y0,
-              std::max(rect.x1 - from, rect.x0), rect.y1};
-  }
-  return rect;
-}
 
 // Fills \a rect with a gradient that begins at \a side.
 void fill_face(gfx::Canvas& canvas, const gfx::Rect& rect, const Face& face,

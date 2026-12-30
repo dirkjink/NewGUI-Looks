@@ -5,6 +5,7 @@
 #include <libwindowmakerlook/private/windowmaker_colors.hpp>
 #include <libwindowmakerlook/windowmaker_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

@@ -5,6 +5,7 @@
 #include <libkde2look/kde2_look.hpp>
 #include <libkde2look/private/kde2_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

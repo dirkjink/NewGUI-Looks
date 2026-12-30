@@ -39,6 +39,10 @@ include(CMakePackageConfigHelpers)
 if(NOT TARGET ngui::ngui)
   find_package(libngui 0.1 CONFIG REQUIRED)
 endif()
+# What all looks draw with, and the drivers of their fuzz targets
+if(NOT TARGET lookcommon::lookcommon)
+  find_package(liblookcommon 0.1 CONFIG REQUIRED)
+endif()
 
 # --- Version compatibility ------------------------------------------------------
 # Semantic versioning: a new major version may break the API and ABI, and so
@@ -116,7 +120,7 @@ target_sources(libescolook
 
 # NewGUI's headers use C++23, and the public header includes them.
 target_compile_features(libescolook PUBLIC cxx_std_23)
-target_link_libraries(libescolook PUBLIC ngui::ngui)
+target_link_libraries(libescolook PUBLIC ngui::ngui PRIVATE lookcommon::lookcommon)
 if(NOT BUILD_SHARED_LIBS)
   target_compile_definitions(libescolook PUBLIC LIBESCOLOOK_STATIC_DEFINE)
 endif()
@@ -140,7 +144,7 @@ set_target_properties(libescolook_plugin PROPERTIES
 target_include_directories(libescolook_plugin PRIVATE ${PROJECT_SOURCE_DIR} ${PROJECT_BINARY_DIR})
 target_compile_definitions(libescolook_plugin PRIVATE LIBESCOLOOK_STATIC_DEFINE)
 target_compile_features(libescolook_plugin PRIVATE cxx_std_23)
-target_link_libraries(libescolook_plugin PRIVATE ngui::ngui)
+target_link_libraries(libescolook_plugin PRIVATE ngui::ngui lookcommon::lookcommon)
 
 # --- Unit tests -------------------------------------------------------------------
 # Unit tests (*.test.cpp next to the code) exercise internals. With hidden
@@ -164,7 +168,7 @@ function(libescolook_add_unit_test source)
   string(REGEX REPLACE "\\.cpp$" "" test_name "${test_name}")
   string(REPLACE "/" "." test_name "${test_name}")
   add_executable(${test_name} ${source})
-  target_link_libraries(${test_name} PRIVATE libescolook)
+  target_link_libraries(${test_name} PRIVATE libescolook lookcommon::lookcommon)
   add_test(NAME ${test_name} COMMAND ${test_name})
 endfunction()
 
@@ -182,11 +186,6 @@ libescolook_add_unit_test(libescolook/esco_colors.test.cpp)
 #   run by the nightly Fuzz workflow.
 # libescolook/esco_control_look.fuzz.cpp -> target
 # libescolook.esco_control_look.fuzz
-# The drivers of the targets are those of all looks (liblookcommon), which only
-# the fuzz targets need.
-if((LIBESCOLOOK_FUZZING OR libescolook_unit_tests) AND NOT TARGET lookcommon::testing)
-  find_package(liblookcommon 0.1 CONFIG REQUIRED)
-endif()
 function(libescolook_add_fuzz_target source)
   file(RELATIVE_PATH name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
   string(REGEX REPLACE "\\.cpp$" "" name "${name}")

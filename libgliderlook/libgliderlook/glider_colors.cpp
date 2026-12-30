@@ -13,11 +13,6 @@ namespace gliderlook::details {
 
 namespace gfx = ngui::gfx;
 
-gfx::Color mix(const gfx::Color& from, const gfx::Color& to, float part) {
-  return {std::lerp(from.r, to.r, part), std::lerp(from.g, to.g, part),
-          std::lerp(from.b, to.b, part), from.a};
-}
-
 gfx::Color shade(const gfx::Color& color, float factor) {
   // In the model of hue, lightness and saturation the hue stays, so each
   // channel keeps its place between the smallest and the largest one: these

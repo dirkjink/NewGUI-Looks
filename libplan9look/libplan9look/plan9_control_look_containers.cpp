@@ -6,6 +6,7 @@
 #include <libplan9look/private/plan9_control_look.hpp>
 #include <libplan9look/private/plan9_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace plan9look::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -43,21 +45,6 @@ constexpr float scroll_bar_size = 12;
 // --- Splitters: the line between Acme's columns, and the box at its start ---
 constexpr float splitter_line = 2;
 constexpr float grip_length = 16;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // The button of a tab at \a side of its page: filled if \a selected, else with
 // a border.

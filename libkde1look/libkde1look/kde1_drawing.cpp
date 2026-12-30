@@ -9,10 +9,8 @@
 
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
-#include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -20,7 +18,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <cstddef>
 #include <cstdint>
 #include <span>
 #include <string_view>
@@ -28,7 +25,6 @@
 namespace kde1look::details {
 
 using ngui::look::ColorRole;
-using ngui::look::ControlState;
 
 namespace {
 
@@ -110,84 +106,12 @@ float scaled(float length, const text::TextSystem& text) {
                     theme_font_size);
 }
 
-bool has_area(const gfx::Rect& rect) {
-  return rect.is_finite() && !rect.is_empty();
-}
-
 Shades panel_shades(const Palette& palette) {
   return shades_of(palette.get(ColorRole::panel_background));
 }
 
 Shades menu_shades(const Palette& palette) {
   return shades_of(palette.get(ColorRole::menu_background));
-}
-
-gfx::Rect band_of(const gfx::Rect& rect, float thickness,
-                  layout::Orientation orientation) {
-  // on whole pixels: half a pixel would blur both of its edges
-  const auto start = [](float from, float to, float thick) {
-    return std::max(from, std::floor((from + to - thick) / 2));
-  };
-  if (orientation == layout::Orientation::horizontal) {
-    const float thick = std::min(thickness, rect.height());
-    const float y = start(rect.y0, rect.y1, thick);
-    return {rect.x0, y, rect.x1, y + thick};
-  }
-  const float thick = std::min(thickness, rect.width());
-  const float x = start(rect.x0, rect.x1, thick);
-  return {x, rect.y0, x + thick, rect.y1};
-}
-
-gfx::Rect box_in(const gfx::Rect& rect, gfx::Size size) {
-  const float width = std::min(size.w, rect.width());
-  const float height = std::min(size.h, rect.height());
-  const float x = rect.x0 + std::floor((rect.width() - width) / 2);
-  const float y = rect.y0 + std::floor((rect.height() - height) / 2);
-  return {x, y, x + width, y + height};
-}
-
-gfx::Rect inset_sides(const gfx::Rect& rect, float by, BorderFlags borders) {
-  return {rect.x0 + (borders.has(Border::left) ? by : 0),
-          rect.y0 + (borders.has(Border::top) ? by : 0),
-          rect.x1 - (borders.has(Border::right) ? by : 0),
-          rect.y1 - (borders.has(Border::bottom) ? by : 0)};
-}
-
-void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
-                BorderFlags borders) {
-  const gfx::Rect inner = inset_sides(rect, line_width, borders);
-  if (has_area(rect)) {
-    const gfx::Paint paint{.color = color};
-    // the horizontal lines from side to side, the vertical ones between
-    // them, so that no pixel is drawn twice
-    if (borders.has(Border::top)) {
-      canvas.fill_rect({rect.x0, rect.y0, rect.x1, rect.y0 + line_width},
-                       paint);
-    }
-    if (borders.has(Border::bottom)) {
-      canvas.fill_rect({rect.x0, rect.y1 - line_width, rect.x1, rect.y1},
-                       paint);
-    }
-    if (borders.has(Border::left) && inner.y0 < inner.y1) {
-      canvas.fill_rect({rect.x0, inner.y0, rect.x0 + line_width, inner.y1},
-                       paint);
-    }
-    if (borders.has(Border::right) && inner.y0 < inner.y1) {
-      canvas.fill_rect({rect.x1 - line_width, inner.y0, rect.x1, inner.y1},
-                       paint);
-    }
-  }
-  rect = inner;
-}
-
-bool shows_focus(ControlStateFlags flags) {
-  return flags.has(ControlState::focused) && !flags.has(ControlState::disabled);
-}
-
-void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Color& color) {
-  if (has_area(rect)) {
-    canvas.fill_rect(rect, {.color = color});
-  }
 }
 
 void draw_edge(gfx::Canvas& canvas, gfx::Rect& rect, const Shades& shades,
@@ -321,35 +245,6 @@ void draw_control_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
   }
   draw_arrow(canvas, rect, direction, disabled ? shades.disabled : color,
              depth);
-}
-
-void draw_pattern(gfx::Canvas& canvas, const gfx::Rect& rect,
-                  std::span<const std::string_view> rows, char wanted,
-                  const gfx::Color& color) {
-  if (!has_area(rect) || rows.empty() || rows.front().empty()) {
-    return;
-  }
-  // each cell begins and ends on a whole pixel, so that no line gets lost
-  const auto place = [](float start, float size, std::size_t index,
-                        std::size_t count) {
-    return start + std::round(size * static_cast<float>(index) /
-                              static_cast<float>(count));
-  };
-  for (std::size_t row = 0; row < rows.size(); row++) {
-    const std::string_view cells = rows[row];
-    const float top = place(rect.y0, rect.height(), row, rows.size());
-    const float bottom = place(rect.y0, rect.height(), row + 1, rows.size());
-    std::size_t from = cells.find(wanted);
-    while (from != std::string_view::npos) {
-      const std::size_t to =
-          std::min(cells.find_first_not_of(wanted, from), cells.size());
-      fill(canvas,
-           gfx::Rect{place(rect.x0, rect.width(), from, cells.size()), top,
-                     place(rect.x0, rect.width(), to, cells.size()), bottom},
-           color);
-      from = cells.find(wanted, to);
-    }
-  }
 }
 
 void draw_check(gfx::Canvas& canvas, const gfx::Rect& box,

@@ -9,6 +9,7 @@
 #include <libadwaitalook/private/adwaita_drawing.hpp>
 #include <libadwaitalook/private/adwaita_window_decorator.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -41,6 +42,8 @@
 
 namespace adwaitalook::details {
 
+using lookcommon::is_on;
+using lookcommon::shows_focus;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -198,10 +201,6 @@ std::optional<gfx::Color> button_color(const Palette& palette,
   return (hover ? button_hover : button_fill).for_palette(palette);
 }
 
-bool shows_focus(ControlStateFlags flags) {
-  return flags.has(ControlState::focused) && !flags.has(ControlState::disabled);
-}
-
 // Takes the focus from a state.
 constexpr ControlStateFlags unfocused{ControlState::focused};
 
@@ -312,11 +311,6 @@ gfx::Color mark_color(const Palette& palette, ControlStateFlags flags,
   }
   return (flags.has(ControlState::hover) ? mark_off_hover : mark_off)
       .for_palette(palette);
-}
-
-bool is_on(ControlStateFlags flags) {
-  return flags.has_any(ControlState::activated |
-                       ControlState::partially_activated);
 }
 
 // The box of a check box or radio button in the middle of \a rect, rounded by

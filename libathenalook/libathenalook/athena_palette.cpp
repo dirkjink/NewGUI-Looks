@@ -5,6 +5,7 @@
 #include <libathenalook/athena_look.hpp>
 #include <libathenalook/private/athena_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

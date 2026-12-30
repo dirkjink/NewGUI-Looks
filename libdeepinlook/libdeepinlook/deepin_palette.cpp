@@ -5,6 +5,7 @@
 #include <libdeepinlook/deepin_look.hpp>
 #include <libdeepinlook/private/deepin_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

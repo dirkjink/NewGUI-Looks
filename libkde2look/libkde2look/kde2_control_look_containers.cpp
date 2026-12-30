@@ -6,6 +6,7 @@
 #include <libkde2look/private/kde2_control_look.hpp>
 #include <libkde2look/private/kde2_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace kde2look::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -49,21 +51,6 @@ constexpr float scroll_arrow = 8;
 constexpr float block_width = 7;
 constexpr float block_step = 9;
 constexpr float block_height = 13;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // A tab: a box that is open to its page, on whose line the others stand.
 void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,

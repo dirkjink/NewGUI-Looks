@@ -6,6 +6,7 @@
 #include <libdeepinlook/private/deepin_control_look.hpp>
 #include <libdeepinlook/private/deepin_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -27,6 +28,7 @@
 
 namespace deepinlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -54,21 +56,6 @@ constexpr Shade thumb_line{.light = hex(0x767676), .dark = hex(0x515151)};
 constexpr Shade thumb_fill{.light = hex(0x7C7C7C), .dark = hex(0x595959)};
 constexpr Shade thumb_held_line{.light = hex(0x474747), .dark = hex(0x929292)};
 constexpr Shade thumb_held_fill{.light = hex(0x4B4B4B), .dark = hex(0x979797)};
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // A tab in its part \a rect of the bar: a pill of its own, with a gap to the
 // next one.

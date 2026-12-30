@@ -6,6 +6,7 @@
 #include <libkeramiklook/private/keramik_control_look.hpp>
 #include <libkeramiklook/private/keramik_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace keramiklook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -48,21 +50,6 @@ constexpr float scroll_bar_size = 16;
 // the line around its buttons, and the one around its thumb
 constexpr Tone bar_line{.color = 0.51F, .white = 0.01F};
 constexpr Tone thumb_line{.color = 0.36F, .white = 0.21F};
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // Turns what is drawn for a tab above its page to the side of \a bar at which
 // the tabs stand. `x` goes along the bar and `y` towards the page.

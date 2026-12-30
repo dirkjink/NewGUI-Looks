@@ -8,6 +8,7 @@
 #include <libathenalook/private/athena_drawing.hpp>
 #include <libathenalook/private/athena_window_decorator.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -37,6 +38,7 @@
 
 namespace athenalook::details {
 
+using lookcommon::is_pressed;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -75,10 +77,6 @@ float text_view_height(const text::TextSystem& system) {
   const text::FontHeight height = system.height(text::FontRole::plain);
   return std::ceil(height.ascent + height.descent + height.leading + 1) +
          (2 * text_view_inset);
-}
-
-bool is_pressed(ControlStateFlags flags) {
-  return flags.has(ControlState::clicked) && !flags.has(ControlState::disabled);
 }
 
 // Whether a button is black: while it is pressed and while it is on.

@@ -5,6 +5,7 @@
 #include <libmintlook/mint_look.hpp>
 #include <libmintlook/private/mint_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

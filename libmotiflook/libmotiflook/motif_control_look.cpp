@@ -9,6 +9,7 @@
 #include <libmotiflook/private/motif_drawing.hpp>
 #include <libmotiflook/private/motif_window_decorator.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -39,6 +40,7 @@
 
 namespace motiflook::details {
 
+using lookcommon::is_on;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -80,11 +82,6 @@ float text_view_height(const text::TextSystem& system) {
   const text::FontHeight height = system.height(text::FontRole::plain);
   return std::ceil(height.ascent + height.descent + height.leading + 1) +
          (2 * text_view_inset);
-}
-
-bool is_on(ControlStateFlags flags) {
-  return flags.has_any(ControlState::activated |
-                       ControlState::partially_activated);
 }
 
 bool is_sunken(ControlStateFlags flags) {

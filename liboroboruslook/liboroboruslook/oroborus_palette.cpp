@@ -5,6 +5,7 @@
 #include <liboroboruslook/oroborus_look.hpp>
 #include <liboroboruslook/private/oroborus_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

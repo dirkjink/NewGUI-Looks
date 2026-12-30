@@ -5,6 +5,7 @@
 #include <libkeramiklook/keramik_look.hpp>
 #include <libkeramiklook/private/keramik_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

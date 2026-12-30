@@ -13,7 +13,6 @@
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
-#include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -57,10 +56,6 @@ float scaled(float length, const text::TextSystem& text) {
                     theme_font_size);
 }
 
-bool has_area(const gfx::Rect& rect) {
-  return rect.is_finite() && !rect.is_empty();
-}
-
 gfx::Color accent_of(const Palette& palette) {
   return palette.get(ColorRole::status_bar);
 }
@@ -101,86 +96,6 @@ gfx::RRect capsule_of(const gfx::Rect& rect) {
   const float radius =
       std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
   return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
-gfx::Rect band_of(const gfx::Rect& rect, float thickness,
-                  layout::Orientation orientation) {
-  // on whole pixels: half a pixel would blur both of its edges
-  const auto start = [](float from, float to, float thick) {
-    return std::max(from, std::floor((from + to - thick) / 2));
-  };
-  if (orientation == layout::Orientation::horizontal) {
-    const float thick = std::min(thickness, rect.height());
-    const float y = start(rect.y0, rect.y1, thick);
-    return {rect.x0, y, rect.x1, y + thick};
-  }
-  const float thick = std::min(thickness, rect.width());
-  const float x = start(rect.x0, rect.x1, thick);
-  return {x, rect.y0, x + thick, rect.y1};
-}
-
-gfx::Rect square_in(const gfx::Rect& rect, float side) {
-  const float half =
-      std::max(0.0F, std::min({side, rect.width(), rect.height()})) / 2;
-  const float x = (rect.x0 + rect.x1) / 2;
-  const float y = (rect.y0 + rect.y1) / 2;
-  return {x - half, y - half, x + half, y + half};
-}
-
-gfx::Rect inset_sides(const gfx::Rect& rect, float by, BorderFlags borders) {
-  return {rect.x0 + (borders.has(Border::left) ? by : 0),
-          rect.y0 + (borders.has(Border::top) ? by : 0),
-          rect.x1 - (borders.has(Border::right) ? by : 0),
-          rect.y1 - (borders.has(Border::bottom) ? by : 0)};
-}
-
-gfx::Radii inner_radii(const gfx::Radii& radii, float by) {
-  const auto inner = [by](float radius) { return std::max(0.0F, radius - by); };
-  return {.tl = inner(radii.tl),
-          .tr = inner(radii.tr),
-          .br = inner(radii.br),
-          .bl = inner(radii.bl)};
-}
-
-void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
-                BorderFlags borders) {
-  const gfx::Rect inner = inset_sides(rect, line_width, borders);
-  if (has_area(rect)) {
-    const gfx::Paint paint{.color = color};
-    // the horizontal lines from side to side, the vertical ones between
-    // them, so that no pixel is drawn twice
-    if (borders.has(Border::top)) {
-      canvas.fill_rect({rect.x0, rect.y0, rect.x1, rect.y0 + line_width},
-                       paint);
-    }
-    if (borders.has(Border::bottom)) {
-      canvas.fill_rect({rect.x0, rect.y1 - line_width, rect.x1, rect.y1},
-                       paint);
-    }
-    if (borders.has(Border::left) && inner.y0 < inner.y1) {
-      canvas.fill_rect({rect.x0, inner.y0, rect.x0 + line_width, inner.y1},
-                       paint);
-    }
-    if (borders.has(Border::right) && inner.y0 < inner.y1) {
-      canvas.fill_rect({rect.x1 - line_width, inner.y0, rect.x1, inner.y1},
-                       paint);
-    }
-  }
-  rect = inner;
-}
-
-bool shows_focus(ControlStateFlags flags) {
-  return flags.has(ControlState::focused) && !flags.has(ControlState::disabled);
-}
-
-gfx::Radii radii_of(float radius, BorderFlags borders) {
-  const auto corner = [&](Border one, Border other) {
-    return borders.has(one) && borders.has(other) ? radius : 0.0F;
-  };
-  return {.tl = corner(Border::top, Border::left),
-          .tr = corner(Border::top, Border::right),
-          .br = corner(Border::bottom, Border::right),
-          .bl = corner(Border::bottom, Border::left)};
 }
 
 void draw_box(gfx::Canvas& canvas, const gfx::RRect& shape,

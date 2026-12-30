@@ -7,19 +7,23 @@
 #include <libenlightenmentlook/private/enlightenment_colors.hpp>
 #include <libenlightenmentlook/private/enlightenment_control_look.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
-#include <cstdint>
-#include <optional>
-
 namespace enlightenmentlook::details {
+
+using lookcommon::band_of;
+using lookcommon::draw_lines;
+using lookcommon::has_area;
+using lookcommon::inset_sides;
+using lookcommon::shows_focus;
+using lookcommon::square_in;
 
 /// The width of the theme's lines.
 inline constexpr float line_width = 1;
@@ -71,45 +75,9 @@ void draw_raised(gfx::Canvas& canvas, const gfx::RRect& shape,
 /// \return \a length for that font, whole pixels.
 [[nodiscard]] float scaled(float length, const text::TextSystem& text);
 
-/// \param rect A rectangle.
-/// \return Whether there is anything to draw in \a rect: it is finite and not
-/// empty. Views hand over whatever their layout gave.
-[[nodiscard]] bool has_area(const gfx::Rect& rect);
-
 /// \param palette The palette drawn with.
 /// \return The accent color.
 [[nodiscard]] gfx::Color accent_of(const Palette& palette);
-
-/// \param rect A rectangle.
-/// \param thickness How thick the band is, at most as \a rect.
-/// \param orientation The direction the band runs in.
-/// \return A band in the middle of \a rect, from end to end.
-[[nodiscard]] gfx::Rect band_of(const gfx::Rect& rect, float thickness,
-                                layout::Orientation orientation);
-
-/// \param rect A rectangle.
-/// \param side The side of the square, at most as \a rect has room for.
-/// \return A square in the middle of \a rect.
-[[nodiscard]] gfx::Rect square_in(const gfx::Rect& rect, float side);
-
-/// \param rect A rectangle.
-/// \param by How far to move the sides in \a borders inwards.
-/// \param borders The sides to move.
-/// \return The smaller rectangle.
-[[nodiscard]] gfx::Rect inset_sides(const gfx::Rect& rect, float by,
-                                    BorderFlags borders);
-
-/// Draws a line on each side of \a rect in \a borders.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle; on return the area inside the lines.
-/// \param color The lines' color.
-/// \param borders The sides to draw.
-void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
-                BorderFlags borders);
-
-/// \param flags The state of a control.
-/// \return Whether it shows the keyboard focus.
-[[nodiscard]] bool shows_focus(ControlStateFlags flags);
 
 /// Draws the brackets of the keyboard focus: a line at the top and at the
 /// bottom, whose ends are bent towards each other.

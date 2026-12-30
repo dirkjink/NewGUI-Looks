@@ -5,6 +5,7 @@
 #include <libgrandcanyonlook/grand_canyon_look.hpp>
 #include <libgrandcanyonlook/private/grand_canyon_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

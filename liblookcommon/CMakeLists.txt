@@ -47,7 +47,11 @@ else()
 endif()
 
 # --- Library targets ----------------------------------------------------------
-# Libraries for the looks' tests, never linked into a look:
+# Always static, unlike CMK-8: internal to this repository, the libraries need
+# no stable ABI and no exports, and each look's plugin stays a single file.
+# - liblookcommon (lookcommon::lookcommon), what the looks draw with. It gets
+#   into shared libraries and plugins, hence position independent;
+# and for the looks' tests, never linked into a look:
 # - liblookcommon_testing (lookcommon::testing), the fuzz drivers;
 # - liblookcommon_test_helpers (lookcommon::test_helpers), what the functional
 #   tests share. Apart, because the fuzz targets need neither GoogleTest nor
@@ -55,18 +59,47 @@ endif()
 # - liblookcommon_fuzz_main (lookcommon::fuzz_main), the main() that replays a
 #   fuzz target's corpus in place of libFuzzer. Apart, because libFuzzer brings
 #   a main() of its own.
-# Always static, unlike CMK-8: internal to this repository, they need no stable
-# ABI and no exports, and a library with main() cannot be a DLL. For the same
-# reason there is no library liblookcommon yet.
 configure_file(liblookcommon/version.hpp.in ${PROJECT_BINARY_DIR}/liblookcommon/version.hpp @ONLY)
+
+add_library(liblookcommon STATIC)
+add_library(lookcommon::lookcommon ALIAS liblookcommon)
+set_target_properties(liblookcommon PROPERTIES
+  OUTPUT_NAME               lookcommon
+  EXPORT_NAME               lookcommon
+  # Debug and Release installed into one prefix (multi-config) must not
+  # overwrite each other.
+  DEBUG_POSTFIX             d
+  POSITION_INDEPENDENT_CODE ON
+  CXX_VISIBILITY_PRESET     hidden
+  VISIBILITY_INLINES_HIDDEN ON)
+target_sources(liblookcommon
+  PRIVATE
+    liblookcommon/colors.cpp
+    liblookcommon/drawing.cpp
+    liblookcommon/shadow.cpp
+  # Public API. Base dir is the package root, so the include path is
+  # <liblookcommon/...> in the build tree and after installation.
+  PUBLIC FILE_SET HEADERS
+    BASE_DIRS ${PROJECT_SOURCE_DIR}
+    FILES
+      liblookcommon/colors.hpp
+      liblookcommon/drawing.hpp
+      liblookcommon/shadow.hpp
+  # Generated headers need their own file set: base dirs of one file set must
+  # not nest, and the binary dir usually sits below the source dir.
+  PUBLIC FILE_SET generated TYPE HEADERS
+    BASE_DIRS ${PROJECT_BINARY_DIR}
+    FILES
+      ${PROJECT_BINARY_DIR}/liblookcommon/version.hpp)
+# NewGUI's headers use C++23, and the public headers include them.
+target_compile_features(liblookcommon PUBLIC cxx_std_23)
+target_link_libraries(liblookcommon PUBLIC ngui::ngui)
 
 add_library(liblookcommon_testing STATIC)
 add_library(lookcommon::testing ALIAS liblookcommon_testing)
 set_target_properties(liblookcommon_testing PROPERTIES
   OUTPUT_NAME               lookcommon_testing
   EXPORT_NAME               testing
-  # Debug and Release installed into one prefix (multi-config) must not
-  # overwrite each other.
   DEBUG_POSTFIX             d
   CXX_VISIBILITY_PRESET     hidden
   VISIBILITY_INLINES_HIDDEN ON)
@@ -74,26 +107,17 @@ target_sources(liblookcommon_testing
   PRIVATE
     liblookcommon/testing/control_look_fuzzer.cpp
     liblookcommon/testing/window_decorator_fuzzer.cpp
-  # Public API. Base dir is the package root, so the include path is
-  # <liblookcommon/...> in the build tree and after installation.
   PUBLIC FILE_SET HEADERS
     BASE_DIRS ${PROJECT_SOURCE_DIR}
     FILES
       liblookcommon/testing/control_look_fuzzer.hpp
       liblookcommon/testing/window_decorator_fuzzer.hpp
-  # Generated headers need their own file set: base dirs of one file set must
-  # not nest, and the binary dir usually sits below the source dir.
-  PUBLIC FILE_SET generated TYPE HEADERS
-    BASE_DIRS ${PROJECT_BINARY_DIR}
-    FILES
-      ${PROJECT_BINARY_DIR}/liblookcommon/version.hpp
   # Internal headers: usable while building, never installed.
   PRIVATE FILE_SET private TYPE HEADERS
     BASE_DIRS ${PROJECT_SOURCE_DIR}
     FILES
       liblookcommon/testing/private/check.hpp
       liblookcommon/testing/private/fuzz_input.hpp)
-# NewGUI's headers use C++23, and the public headers include them.
 target_compile_features(liblookcommon_testing PUBLIC cxx_std_23)
 target_link_libraries(liblookcommon_testing PUBLIC ngui::ngui)
 
@@ -107,7 +131,7 @@ set_target_properties(liblookcommon_fuzz_main PROPERTIES
   VISIBILITY_INLINES_HIDDEN ON)
 target_compile_features(liblookcommon_fuzz_main PRIVATE cxx_std_23)
 
-set(liblookcommon_installed_targets liblookcommon_testing liblookcommon_fuzz_main)
+set(liblookcommon_installed_targets liblookcommon liblookcommon_testing liblookcommon_fuzz_main)
 if(TARGET ngui::testkit_main AND TARGET ngui::skia)
   # ngui::testkit_main needs it, but does not make it visible here
   find_package(GTest CONFIG REQUIRED)

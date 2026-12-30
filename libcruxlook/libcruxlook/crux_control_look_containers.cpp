@@ -6,6 +6,7 @@
 #include <libcruxlook/private/crux_control_look.hpp>
 #include <libcruxlook/private/crux_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -25,6 +26,7 @@
 
 namespace cruxlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -45,21 +47,6 @@ constexpr float group_inset = 4;
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 20;
 constexpr float scroll_bar_size = 15;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // The strip of \a rect that lies \a from to \a to pixels from its side \a side.
 gfx::Rect strip(const gfx::Rect& rect, Border side, float from, float to) {

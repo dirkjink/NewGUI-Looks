@@ -6,6 +6,7 @@
 #include <libarclook/private/arc_control_look.hpp>
 #include <libarclook/private/arc_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -26,6 +27,7 @@
 
 namespace arclook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -46,21 +48,6 @@ constexpr Shade trough_fill{.light = hex(0xFCFCFC), .dark = hex(0x3E434F)};
 constexpr float thumb_thickness = 6;
 constexpr float thumb_end_inset = 3;
 constexpr Shade thumb_hover{.light = hex(0xC7C9CD), .dark = hex(0x676B78)};
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 void draw_tab(DrawContext& context, const gfx::Rect& tab,
               const gfx::Color& fill, Border side) {
