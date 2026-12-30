@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libwaimealook API reference
+///
+/// libwaimealook is the look Waimea for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// waimealook::register_waimea_look() and chooses it by its ID,
+/// waimealook::waimea_look_id, or loads the plugin ngui-look-waimea.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libwaimealook/waimea_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libwaimealook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE waimealook::waimealook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace waimealook
+/// \brief The look Waimea for NewGUI.

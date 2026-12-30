@@ -64,6 +64,7 @@ set(LIBHUMANLOOK_BUILD_TESTS ON)
 set(LIBCRUXLOOK_BUILD_TESTS ON)
 set(LIBKDE1LOOK_BUILD_TESTS ON)
 set(LIBMISTLOOK_BUILD_TESTS ON)
+set(LIBWAIMEALOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -151,4 +152,5 @@ add_subdirectory(libhumanlook)
 add_subdirectory(libcruxlook)
 add_subdirectory(libkde1look)
 add_subdirectory(libmistlook)
+add_subdirectory(libwaimealook)
 add_subdirectory(libmentalook)
