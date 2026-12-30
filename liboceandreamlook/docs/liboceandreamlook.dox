@@ -1,0 +1,25 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage liboceandreamlook API reference
+///
+/// liboceandreamlook is the look Ocean Dream for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// oceandreamlook::register_ocean_dream_look() and chooses it by its ID,
+/// oceandreamlook::ocean_dream_look_id, or loads the plugin
+/// ngui-look-ocean-dream.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <liboceandreamlook/ocean_dream_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(liboceandreamlook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE oceandreamlook::oceandreamlook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace oceandreamlook
+/// \brief The look Ocean Dream for NewGUI.
