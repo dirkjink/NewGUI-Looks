@@ -8,8 +8,10 @@
 #include <libsyllablelook/private/syllable_control_look.hpp>
 #include <libsyllablelook/private/syllable_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -32,7 +34,6 @@ namespace syllablelook::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
 using Region = ngui::look::WindowDecorator::Region;
@@ -158,33 +159,8 @@ void draw_plate(gfx::Canvas& canvas, const gfx::Rect& rect,
 }  // namespace
 
 SyllableWindowDecorator::SyllableWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool SyllableWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool SyllableWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool SyllableWindowDecorator::is_enabled(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return is_minimizable();
-    case Region::zoom_button:
-      return is_zoomable() && is_resizable();
-    default:
-      return false;
-  }
-}
+    : lookcommon::WindowFrame(
+          text, {.order = buttons, .zoom_needs_resizing = true}) {}
 
 float SyllableWindowDecorator::bar_width() const {
   return std::max(content_size().w, buttons_width + least_title);
@@ -201,29 +177,16 @@ float SyllableWindowDecorator::title_end() const {
   return end - title_room;
 }
 
-gfx::Rect SyllableWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets SyllableWindowDecorator::edges() const {
   const float top = has_title_bar() ? title_height : frame_width;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-frame_width, -top, width + frame_width, size.h + frame_width};
+  return {.left = frame_width,
+          .top = top,
+          .right = frame_width,
+          .bottom = frame_width};
 }
 
-gfx::Rect SyllableWindowDecorator::bounds() const { return frame_rect(); }
-
 std::vector<gfx::Rect> SyllableWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  return {{frame.x0, frame.y0, frame.x1, 0},
-          {frame.x0, 0, 0, bottom},
-          {content_size().w, 0, frame.x1, bottom},
-          {frame.x0, bottom, frame.x1, frame.y1}};
+  return sides(content_size().w);
 }
 
 gfx::Rect SyllableWindowDecorator::title_bar_rect() const {
@@ -248,15 +211,6 @@ gfx::Rect SyllableWindowDecorator::button_rect(Region button) const {
   const float right = bar_width() - place;
   const float top = resize_top - title_height;
   return {right - button_size.w, top, right, top + button_size.h};
-}
-
-gfx::Rect SyllableWindowDecorator::resize_rect() const {
-  if (!has_border() || !is_resizable()) {
-    return {0, 0, 0, 0};
-  }
-  // where the two arms of the corner meet; they are in resize_areas()
-  const gfx::Rect frame = frame_rect();
-  return {frame.x1 - frame_width, frame.y1 - frame_width, frame.x1, frame.y1};
 }
 
 std::vector<ngui::look::WindowDecorator::ResizeArea>
@@ -293,26 +247,6 @@ SyllableWindowDecorator::resize_areas() const {
        .region = Region::right_bottom_corner},
       {.rect = {right, to_y, frame.x1, bottom},
        .region = Region::right_bottom_corner}};
-}
-
-Region SyllableWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the window's other edges are in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void SyllableWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
 }
 
 void SyllableWindowDecorator::draw(DrawContext& context) {
@@ -392,10 +326,7 @@ void SyllableWindowDecorator::draw_title(DrawContext& context,
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::plain;
   const float most = area.width();
-  const std::string shown =
-      system.string_width(title(), role) <= most
-          ? title()
-          : system.truncate(title(), most, text::TruncationMode::end, role);
+  const std::string shown = fitted_title(system, role, most);
   const text::ShapedText text = system.shape(shown, role);
   const text::FontHeight height = system.height(role);
   const float baseline = std::round(((area.y0 + area.y1) / 2) +

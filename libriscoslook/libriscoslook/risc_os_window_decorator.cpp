@@ -8,8 +8,10 @@
 #include <libriscoslook/private/risc_os_control_look.hpp>
 #include <libriscoslook/private/risc_os_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
@@ -109,49 +111,20 @@ void draw_size_sign(gfx::Canvas& canvas, const gfx::Rect& box,
 }  // namespace
 
 RiscOsWindowDecorator::RiscOsWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool RiscOsWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool RiscOsWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool RiscOsWindowDecorator::is_shown(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  const bool small = window_look() == WindowLook::floating;
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return !small && is_minimizable();
-    case Region::zoom_button:
-      return !small && is_zoomable();
-    default:
-      return false;
-  }
-}
+    : lookcommon::WindowFrame(text,
+                              {.order = buttons, .small_only_closes = true}) {}
 
 float RiscOsWindowDecorator::bar_width() const {
-  const auto shown = std::ranges::count_if(
-      buttons, [this](Region button) { return is_shown(button); });
+  const int shown = button_count();
   return std::max(content_size().w, static_cast<float>(shown) * cell_width);
 }
 
-gfx::Rect RiscOsWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets RiscOsWindowDecorator::edges() const {
   const float top = has_title_bar() ? frame_line + caption_height : frame_line;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-frame_line, -top, width + frame_line, size.h + frame_line};
+  return {.left = frame_line,
+          .top = top,
+          .right = frame_line,
+          .bottom = frame_line};
 }
 
 gfx::Rect RiscOsWindowDecorator::bounds() const {
@@ -166,14 +139,7 @@ std::vector<gfx::Rect> RiscOsWindowDecorator::footprint() const {
   if (!has_border()) {
     return {};
   }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  std::vector<gfx::Rect> footprint{
-      {frame.x0, frame.y0, frame.x1, 0},
-      {frame.x0, 0, 0, bottom},
-      {std::max(0.0F, content_size().w), 0, frame.x1, bottom},
-      {frame.x0, bottom, frame.x1, frame.y1}};
+  std::vector<gfx::Rect> footprint = sides(content_size().w);
   if (const gfx::Rect corner = resize_rect(); !corner.is_empty()) {
     footprint.push_back(corner);
   }
@@ -192,7 +158,7 @@ gfx::Rect RiscOsWindowDecorator::title_bar_rect() const {
 }
 
 gfx::Rect RiscOsWindowDecorator::button_rect(Region button) const {
-  if (!is_shown(button)) {
+  if (!is_enabled(button)) {
     return {0, 0, 0, 0};
   }
   const gfx::Rect bar = title_bar_rect();
@@ -200,7 +166,7 @@ gfx::Rect RiscOsWindowDecorator::button_rect(Region button) const {
     return {bar.x0, bar.y0, bar.x0 + cell_width, bar.y1};
   }
   const float right =
-      button == Region::minimize_button && is_shown(Region::zoom_button)
+      button == Region::minimize_button && is_enabled(Region::zoom_button)
           ? bar.x1 - cell_width
           : bar.x1;
   return {right - cell_width, bar.y0, right, bar.y1};
@@ -209,7 +175,7 @@ gfx::Rect RiscOsWindowDecorator::button_rect(Region button) const {
 gfx::Rect RiscOsWindowDecorator::caption_rect() const {
   gfx::Rect area = title_bar_rect();
   for (const Region button : buttons) {
-    if (!is_shown(button)) {
+    if (!is_enabled(button)) {
       continue;
     }
     const gfx::Rect cell = button_rect(button);
@@ -241,67 +207,13 @@ gfx::Rect RiscOsWindowDecorator::resize_rect() const {
 
 std::vector<ngui::look::WindowDecorator::ResizeArea>
 RiscOsWindowDecorator::resize_areas() const {
-  if (!has_border() || !is_resizable()) {
-    return {};
-  }
   // strips along the line around the window and outside it, whose ends resize
   // by the corner
-  const gfx::Rect frame = frame_rect();
-  const gfx::Rect outside =
-      frame.inset_by_copy(-resize_outside, -resize_outside);
-  const float corner = std::max(
-      0.0F, std::min({resize_corner, frame.width() / 3, frame.height() / 3}));
-  const float left = frame.x0 + frame_line;
-  const float right = frame.x1 - frame_line;
-  const float top = frame.y0 + frame_line;
-  const float bottom = frame.y1 - frame_line;
-  const float from_x = frame.x0 + corner;
-  const float to_x = frame.x1 - corner;
-  const float from_y = frame.y0 + corner;
-  const float to_y = frame.y1 - corner;
-  return {
-      {.rect = {outside.x0, from_y, left, to_y}, .region = Region::left_border},
-      {.rect = {right, from_y, outside.x1, to_y},
-       .region = Region::right_border},
-      {.rect = {from_x, outside.y0, to_x, top}, .region = Region::top_border},
-      {.rect = {from_x, bottom, to_x, outside.y1},
-       .region = Region::bottom_border},
-      {.rect = {outside.x0, outside.y0, from_x, top},
-       .region = Region::left_top_corner},
-      {.rect = {outside.x0, top, left, from_y},
-       .region = Region::left_top_corner},
-      {.rect = {to_x, outside.y0, outside.x1, top},
-       .region = Region::right_top_corner},
-      {.rect = {right, top, outside.x1, from_y},
-       .region = Region::right_top_corner},
-      {.rect = {outside.x0, bottom, from_x, outside.y1},
-       .region = Region::left_bottom_corner},
-      {.rect = {outside.x0, to_y, left, bottom},
-       .region = Region::left_bottom_corner},
-      {.rect = {to_x, bottom, outside.x1, outside.y1},
-       .region = Region::right_bottom_corner},
-      {.rect = {right, to_y, outside.x1, bottom},
-       .region = Region::right_bottom_corner}};
-}
-
-Region RiscOsWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the window's other edges are in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void RiscOsWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
+  return resize_strips({.left = frame_line,
+                        .top = frame_line,
+                        .right = frame_line,
+                        .bottom = frame_line},
+                       corner_within(resize_corner, 0, 3), resize_outside);
 }
 
 void RiscOsWindowDecorator::draw(DrawContext& context) {
@@ -387,10 +299,7 @@ void RiscOsWindowDecorator::draw_caption(DrawContext& context,
   }
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::plain;
-  const std::string shown =
-      system.string_width(title(), role) <= room
-          ? title()
-          : system.truncate(title(), room, text::TruncationMode::end, role);
+  const std::string shown = fitted_title(system, role, room);
   const text::FontHeight height = system.height(role);
   const float width = system.string_width(shown, role);
   const float baseline =

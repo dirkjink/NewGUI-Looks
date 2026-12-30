@@ -8,8 +8,10 @@
 #include <libnimbuslook/private/nimbus_control_look.hpp>
 #include <libnimbuslook/private/nimbus_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
@@ -26,13 +28,11 @@
 #include <cstdint>
 #include <ranges>
 #include <string>
-#include <vector>
 
 namespace nimbuslook::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
 using Region = ngui::look::WindowDecorator::Region;
@@ -165,86 +165,26 @@ void draw_sign(gfx::Canvas& canvas, const gfx::Rect& cell, Region button,
 }  // namespace
 
 NimbusWindowDecorator::NimbusWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool NimbusWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool NimbusWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool NimbusWindowDecorator::is_shown(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  const bool small = window_look() == WindowLook::floating;
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return !small && is_minimizable();
-    case Region::zoom_button:
-      return !small && is_zoomable();
-    default:
-      return false;
-  }
-}
+    : lookcommon::ThinFrame(text, {.order = buttons, .small_only_closes = true},
+                            {.edge = frame_width,
+                             .line = line_width,
+                             .width = resize_width,
+                             .corner = resize_corner}) {}
 
 float NimbusWindowDecorator::bar_width() const {
-  const auto shown = std::ranges::count_if(
-      buttons, [this](Region button) { return is_shown(button); });
+  const int shown = button_count();
   return std::max(content_size().w,
                   static_cast<float>(shown) * (button_size.w + button_gap));
 }
 
-float NimbusWindowDecorator::edge() const {
-  return window_look() == WindowLook::bordered ? line_width : frame_width;
-}
-
-gfx::Rect NimbusWindowDecorator::box_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets NimbusWindowDecorator::edges() const {
   const float side = edge();
   const float top = has_title_bar() ? caption_height : side;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-side, -top, width + side, size.h + side};
+  return {.left = side, .top = top, .right = side, .bottom = side};
 }
 
-gfx::Rect NimbusWindowDecorator::bounds() const {
-  gfx::Rect bounds = box_rect();
-  if (!has_border()) {
-    return bounds;
-  }
-  if (is_resizable()) {
-    // where one takes hold of a thin line, there is room outside it
-    const float outside = std::max(0.0F, resize_width - edge());
-    bounds = bounds.inset_by_copy(-outside, -outside);
-  }
-  return bounds;
-}
-
-std::vector<gfx::Rect> NimbusWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = box_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  std::vector<gfx::Rect> footprint{
-      {frame.x0, frame.y0, frame.x1, 0},
-      {frame.x0, 0, 0, bottom},
-      {std::max(0.0F, content_size().w), 0, frame.x1, bottom},
-      {frame.x0, bottom, frame.x1, frame.y1}};
-  for (const ResizeArea& area : resize_areas()) {
-    footprint.push_back(area.rect);
-  }
-  return footprint;
+float NimbusWindowDecorator::top_grip() const {
+  return has_title_bar() ? button_top : edge();
 }
 
 gfx::Rect NimbusWindowDecorator::title_bar_rect() const {
@@ -256,12 +196,12 @@ gfx::Rect NimbusWindowDecorator::title_bar_rect() const {
 }
 
 gfx::Rect NimbusWindowDecorator::bar_rect() const {
-  const gfx::Rect frame = box_rect();
+  const gfx::Rect frame = frame_rect();
   return {frame.x0, frame.y0, frame.x1, 0};
 }
 
 gfx::Rect NimbusWindowDecorator::button_rect(Region button) const {
-  if (!is_shown(button)) {
+  if (!is_enabled(button)) {
     return {0, 0, 0, 0};
   }
   const gfx::Rect bar = bar_rect();
@@ -271,7 +211,7 @@ gfx::Rect NimbusWindowDecorator::button_rect(Region button) const {
     if (other == button) {
       break;
     }
-    if (is_shown(other)) {
+    if (is_enabled(other)) {
       right -= button_size.w + button_gap;
     }
   }
@@ -282,88 +222,15 @@ gfx::Rect NimbusWindowDecorator::button_rect(Region button) const {
 gfx::Rect NimbusWindowDecorator::caption_rect() const {
   gfx::Rect area = bar_rect();
   for (const Region button : buttons) {
-    if (is_shown(button)) {
+    if (is_enabled(button)) {
       area.x1 = std::min(area.x1, button_rect(button).x0);
     }
   }
   return area;
 }
 
-gfx::Rect NimbusWindowDecorator::resize_rect() const {
-  if (!has_border() || !is_resizable()) {
-    return {0, 0, 0, 0};
-  }
-  // the corner of the frame; resize_areas() has what is beside it
-  const gfx::Rect outside = bounds();
-  const gfx::Rect frame = box_rect();
-  return {frame.x1 - edge(), frame.y1 - edge(), outside.x1, outside.y1};
-}
-
-std::vector<ngui::look::WindowDecorator::ResizeArea>
-NimbusWindowDecorator::resize_areas() const {
-  if (!has_border() || !is_resizable()) {
-    return {};
-  }
-  // the frame, whose ends resize by the corner
-  const gfx::Rect frame = box_rect();
-  const gfx::Rect outside = bounds();
-  const float corner = std::max(
-      0.0F, std::min({resize_corner, frame.width() / 3, frame.height() / 3}));
-  const float left = frame.x0 + edge();
-  const float right = frame.x1 - edge();
-  const float top = frame.y0 + (has_title_bar() ? button_top : edge());
-  const float bottom = frame.y1 - edge();
-  const float from_x = frame.x0 + corner;
-  const float to_x = frame.x1 - corner;
-  const float from_y = frame.y0 + corner;
-  const float to_y = frame.y1 - corner;
-  return {
-      {.rect = {outside.x0, from_y, left, to_y}, .region = Region::left_border},
-      {.rect = {right, from_y, outside.x1, to_y},
-       .region = Region::right_border},
-      {.rect = {from_x, outside.y0, to_x, top}, .region = Region::top_border},
-      {.rect = {from_x, bottom, to_x, outside.y1},
-       .region = Region::bottom_border},
-      {.rect = {outside.x0, outside.y0, from_x, top},
-       .region = Region::left_top_corner},
-      {.rect = {outside.x0, top, left, from_y},
-       .region = Region::left_top_corner},
-      {.rect = {to_x, outside.y0, outside.x1, top},
-       .region = Region::right_top_corner},
-      {.rect = {right, top, outside.x1, from_y},
-       .region = Region::right_top_corner},
-      {.rect = {outside.x0, bottom, from_x, outside.y1},
-       .region = Region::left_bottom_corner},
-      {.rect = {outside.x0, to_y, left, bottom},
-       .region = Region::left_bottom_corner},
-      {.rect = {to_x, bottom, outside.x1, outside.y1},
-       .region = Region::right_bottom_corner},
-      {.rect = {right, to_y, outside.x1, bottom},
-       .region = Region::right_bottom_corner}};
-}
-
-Region NimbusWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the window's other edges are in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void NimbusWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
-}
-
 void NimbusWindowDecorator::draw(DrawContext& context) {
-  const gfx::Rect frame = box_rect();
+  const gfx::Rect frame = frame_rect();
   if (!has_border() || !has_area(frame)) {
     return;
   }
@@ -391,7 +258,7 @@ void NimbusWindowDecorator::draw_frame(DrawContext& context) const {
     return theme.from_gray(hex(focus ? active : behind));
   };
   gfx::Canvas& canvas = context.canvas;
-  gfx::Rect box = box_rect();
+  gfx::Rect box = frame_rect();
   const gfx::Color line = context.palette.get(
       focus ? ColorRole::window_border : ColorRole::window_inactive_border);
   if (edge() < frame_width) {
@@ -407,7 +274,7 @@ void NimbusWindowDecorator::draw_frame(DrawContext& context) const {
     return;
   }
   // a light line, lightest above and below
-  const float top = box_rect().y0;
+  const float top = frame_rect().y0;
   const gfx::Rect all = box;
   const bool goes_on = draw_layer(frame_radius - line_width,
                                   {.color = gray(0xCCCFD5, 0xC0C4CB)});
@@ -476,11 +343,7 @@ void NimbusWindowDecorator::draw_caption(DrawContext& context) const {
   gfx::Canvas& canvas = context.canvas;
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::bold;
-  const std::string shown =
-      system.string_width(title(), role) <= area.width()
-          ? title()
-          : system.truncate(title(), area.width(), text::TruncationMode::end,
-                            role);
+  const std::string shown = fitted_title(system, role, area.width());
   const text::FontHeight height = system.height(role);
   const float baseline =
       ((area.y0 + area.y1) / 2) + ((height.ascent - height.descent) / 2);

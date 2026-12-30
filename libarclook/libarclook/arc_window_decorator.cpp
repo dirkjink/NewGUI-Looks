@@ -8,8 +8,10 @@
 #include <libarclook/private/arc_control_look.hpp>
 #include <libarclook/private/arc_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -25,13 +27,11 @@
 #include <array>
 #include <cmath>
 #include <string>
-#include <vector>
 
 namespace arclook::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
 using ngui::look::Palette;
@@ -118,38 +118,9 @@ void draw_button_sign(gfx::Canvas& canvas, Region button, const gfx::Rect& area,
 }  // namespace
 
 ArcWindowDecorator::ArcWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool ArcWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool ArcWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool ArcWindowDecorator::is_enabled(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return is_minimizable();
-    case Region::zoom_button:
-      return is_zoomable();
-    default:
-      return false;
-  }
-}
-
-int ArcWindowDecorator::button_count() const {
-  return static_cast<int>(std::ranges::count_if(
-      buttons, [this](Region button) { return is_enabled(button); }));
-}
+    : lookcommon::ShadowFrame(
+          text, {.order = buttons},
+          {.corner = resize_corner, .outside = resize_outside}) {}
 
 float ArcWindowDecorator::bar_width() const {
   const int count = button_count();
@@ -160,14 +131,9 @@ float ArcWindowDecorator::bar_width() const {
   return std::max(content_size().w, needed);
 }
 
-gfx::Rect ArcWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets ArcWindowDecorator::edges() const {
   const float top = has_title_bar() ? title_bar_height : 0;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {0, -top, width, size.h};
+  return {.left = 0, .top = top, .right = 0, .bottom = 0};
 }
 
 gfx::Rect ArcWindowDecorator::bounds() const {
@@ -179,115 +145,16 @@ gfx::Rect ArcWindowDecorator::bounds() const {
   return frame.inset_by_copy(-reach, -reach);
 }
 
-std::vector<gfx::Rect> ArcWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  std::vector<gfx::Rect> footprint;
-  if (const gfx::Rect bar = title_bar_rect(); !bar.is_empty()) {
-    footprint.push_back(bar);
-  }
-  if (const gfx::Rect corner = resize_rect(); !corner.is_empty()) {
-    footprint.push_back(corner);
-  }
-  for (const ResizeArea& area : resize_areas()) {
-    footprint.push_back(area.rect);
-  }
-  return footprint;
-}
-
-gfx::Rect ArcWindowDecorator::title_bar_rect() const {
-  if (!has_title_bar()) {
-    return {0, 0, 0, 0};
-  }
-  const gfx::Rect frame = frame_rect();
-  return {frame.x0, frame.y0, frame.x1, 0};
-}
-
 gfx::Rect ArcWindowDecorator::button_rect(Region button) const {
   if (!is_enabled(button)) {
     return {0, 0, 0, 0};
   }
   // from the right, without gaps for the buttons the window does without
-  float x = bar_width() - button_center;
-  for (const Region other : buttons) {
-    if (other == button) {
-      break;
-    }
-    if (is_enabled(other)) {
-      x -= button_distance;
-    }
-  }
+  const float x = bar_width() - button_center -
+                  (static_cast<float>(place_of(button)) * button_distance);
   const float y = button_middle - title_bar_height;
   const float half = button_size / 2;
   return {x - half, y - half, x + half, y + half};
-}
-
-gfx::Rect ArcWindowDecorator::resize_rect() const {
-  if (!has_border() || !is_resizable()) {
-    return {0, 0, 0, 0};
-  }
-  const gfx::Size size = content_size();
-  const gfx::Rect frame = frame_rect();
-  // at most a third of a small content, which keeps its middle
-  return {size.w - std::max(0.0F, std::min(resize_corner, size.w / 3)),
-          size.h - std::max(0.0F, std::min(resize_corner, size.h / 3)),
-          frame.x1 + resize_outside, frame.y1 + resize_outside};
-}
-
-std::vector<ngui::look::WindowDecorator::ResizeArea>
-ArcWindowDecorator::resize_areas() const {
-  if (!has_border() || !is_resizable()) {
-    return {};
-  }
-  // strips along the edges, out in the shadow, squares at the corners; the
-  // right bottom corner is resize_rect()
-  const gfx::Rect frame = frame_rect();
-  const float width = std::max(0.0F, frame.width());
-  const float height = std::max(0.0F, frame.height());
-  const float corner = std::min({resize_corner, width / 3, height / 3});
-  const float out = resize_outside;
-  return {
-      {.rect = {frame.x0 - out, frame.y0 + corner, frame.x0, frame.y1 - corner},
-       .region = Region::left_border},
-      {.rect = {frame.x1, frame.y0 + corner, frame.x1 + out, frame.y1 - corner},
-       .region = Region::right_border},
-      {.rect = {frame.x0 + corner, frame.y0 - out, frame.x1 - corner, frame.y0},
-       .region = Region::top_border},
-      {.rect = {frame.x0 + corner, frame.y1, frame.x1 - corner, frame.y1 + out},
-       .region = Region::bottom_border},
-      {.rect = {frame.x0 - out, frame.y0 - out, frame.x0 + corner, frame.y0},
-       .region = Region::left_top_corner},
-      {.rect = {frame.x1 - corner, frame.y0 - out, frame.x1 + out, frame.y0},
-       .region = Region::right_top_corner},
-      {.rect = {frame.x0 - out, frame.y1 - corner, frame.x0, frame.y1 + out},
-       .region = Region::left_bottom_corner}};
-}
-
-Region ArcWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  if (title_bar_rect().contains(where)) {
-    return Region::title_bar;
-  }
-  if (!frame_rect().contains(where)) {
-    return Region::none;
-  }
-  // the window's edges are in resize_areas(), outside it
-  return Region::none;
-}
-
-void ArcWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
 }
 
 void ArcWindowDecorator::draw(DrawContext& context) {
@@ -398,11 +265,7 @@ void ArcWindowDecorator::draw_title(DrawContext& context) const {
   }
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::bold;
-  const std::string shown =
-      system.string_width(title(), role) <= right - left
-          ? title()
-          : system.truncate(title(), right - left, text::TruncationMode::end,
-                            role);
+  const std::string shown = fitted_title(system, role, right - left);
   const float width = system.string_width(shown, role);
   const float centered = (bar_width() - width) / 2;
   const float x = std::max(left, std::min(centered, right - width));

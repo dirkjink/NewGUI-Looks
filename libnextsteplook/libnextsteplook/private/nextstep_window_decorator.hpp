@@ -6,7 +6,9 @@
 
 #include <libnextsteplook/private/nextstep_colors.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/look/control_look.hpp>
@@ -27,13 +29,10 @@ namespace nextsteplook::details {
 /// A button the window's flags take away is left out and the title takes its
 /// place. Windows without a title bar (bordered, modal) get the line alone,
 /// windows without border nothing. Without the focus the title bar is gray.
-class NextstepWindowDecorator final : public ngui::look::WindowDecorator {
+class NextstepWindowDecorator final : public lookcommon::WindowFrame {
  public:
   explicit NextstepWindowDecorator(const ngui::text::TextSystem& text);
 
-  [[nodiscard]] ngui::gfx::Rect bounds() const override;
-  [[nodiscard]] std::vector<ngui::gfx::Rect> footprint() const override;
-  [[nodiscard]] Region region_at(ngui::gfx::Point where) const override;
   [[nodiscard]] ngui::gfx::Rect button_rect(Region button) const override;
   [[nodiscard]] ngui::gfx::Rect title_bar_rect() const override;
   [[nodiscard]] ngui::gfx::Rect resize_rect() const override;
@@ -42,21 +41,16 @@ class NextstepWindowDecorator final : public ngui::look::WindowDecorator {
   void draw(ngui::look::DrawContext& context) override;
 
  protected:
-  void state_changed(Change change) override;
+  [[nodiscard]] ngui::gfx::Insets edges() const override;
 
  private:
-  /// \return The window with its title bar.
-  [[nodiscard]] ngui::gfx::Rect frame_rect() const;
-  [[nodiscard]] bool has_title_bar() const;
-  [[nodiscard]] bool has_border() const;
   /// \return Whether there is a bar below the content that resizes the window.
   [[nodiscard]] bool has_resize_bar() const;
   /// \return The title bar's width: the content's, but at least room for the
   /// buttons.
-  [[nodiscard]] float bar_width() const;
+  [[nodiscard]] float bar_width() const override;
   /// \return How far the bar's corners reach along it: at most half of it.
   [[nodiscard]] float corner_length() const;
-  [[nodiscard]] bool is_enabled(Region button) const;
   /// \param palette The palette drawn with.
   /// \return The colors of the title bar: the accent's with the focus.
   [[nodiscard]] Shades title_shades(const ngui::look::Palette& palette) const;

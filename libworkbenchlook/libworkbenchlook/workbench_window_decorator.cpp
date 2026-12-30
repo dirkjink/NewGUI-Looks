@@ -8,8 +8,10 @@
 #include <libworkbenchlook/private/workbench_control_look.hpp>
 #include <libworkbenchlook/private/workbench_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
@@ -132,39 +134,12 @@ void draw_size_sign(gfx::Canvas& canvas, const gfx::Rect& area,
 }  // namespace
 
 WorkbenchWindowDecorator::WorkbenchWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
+    : lookcommon::WindowFrame(text,
+                              {.order = buttons, .small_only_closes = true}) {}
 
-bool WorkbenchWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool WorkbenchWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool WorkbenchWindowDecorator::is_shown(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  const bool small = window_look() == WindowLook::floating;
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return !small && is_minimizable();
-    case Region::zoom_button:
-      return !small && is_zoomable();
-    default:
-      return false;
-  }
-}
-
-float WorkbenchWindowDecorator::content_width() const {
+float WorkbenchWindowDecorator::bar_width() const {
   // the title bar reaches over the frame at both sides
-  const auto shown = std::ranges::count_if(
-      buttons, [this](Region button) { return is_shown(button); });
+  const int shown = button_count();
   const float needed =
       has_title_bar()
           ? (static_cast<float>(shown) * cell_width) - (2 * border_width)
@@ -172,30 +147,19 @@ float WorkbenchWindowDecorator::content_width() const {
   return std::max(content_size().w, needed);
 }
 
-gfx::Rect WorkbenchWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets WorkbenchWindowDecorator::edges() const {
   const float top = has_title_bar() ? caption_height : border_width;
-  return {-border_width, -top, content_width() + border_width,
-          size.h + border_width};
+  return {.left = border_width,
+          .top = top,
+          .right = border_width,
+          .bottom = border_width};
 }
-
-gfx::Rect WorkbenchWindowDecorator::bounds() const { return frame_rect(); }
 
 std::vector<gfx::Rect> WorkbenchWindowDecorator::footprint() const {
   if (!has_border()) {
     return {};
   }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  std::vector<gfx::Rect> footprint{
-      {frame.x0, frame.y0, frame.x1, 0},
-      {frame.x0, 0, 0, bottom},
-      {std::max(0.0F, content_size().w), 0, frame.x1, bottom},
-      {frame.x0, bottom, frame.x1, frame.y1}};
+  std::vector<gfx::Rect> footprint = sides(content_size().w);
   if (const gfx::Rect corner = resize_rect(); !corner.is_empty()) {
     footprint.push_back(corner);
   }
@@ -212,7 +176,7 @@ gfx::Rect WorkbenchWindowDecorator::title_bar_rect() const {
 }
 
 gfx::Rect WorkbenchWindowDecorator::button_rect(Region button) const {
-  if (!is_shown(button)) {
+  if (!is_enabled(button)) {
     return {0, 0, 0, 0};
   }
   const gfx::Rect bar = title_bar_rect();
@@ -220,7 +184,7 @@ gfx::Rect WorkbenchWindowDecorator::button_rect(Region button) const {
     return {bar.x0, bar.y0, bar.x0 + cell_width, bar.y1};
   }
   const float right =
-      button == Region::zoom_button && is_shown(Region::minimize_button)
+      button == Region::zoom_button && is_enabled(Region::minimize_button)
           ? bar.x1 - cell_width
           : bar.x1;
   return {right - cell_width, bar.y0, right, bar.y1};
@@ -229,7 +193,7 @@ gfx::Rect WorkbenchWindowDecorator::button_rect(Region button) const {
 gfx::Rect WorkbenchWindowDecorator::caption_rect() const {
   gfx::Rect area = title_bar_rect();
   for (const Region button : buttons) {
-    if (!is_shown(button)) {
+    if (!is_enabled(button)) {
       continue;
     }
     const gfx::Rect cell = button_rect(button);
@@ -297,26 +261,6 @@ WorkbenchWindowDecorator::resize_areas() const {
        .region = Region::right_bottom_corner},
       {.rect = {right, to_y, frame.x1, bottom},
        .region = Region::right_bottom_corner}};
-}
-
-Region WorkbenchWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the window's other edges are in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void WorkbenchWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
 }
 
 void WorkbenchWindowDecorator::draw(DrawContext& context) {
@@ -404,10 +348,7 @@ void WorkbenchWindowDecorator::draw_caption(DrawContext& context,
   }
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::plain;
-  const std::string shown =
-      system.string_width(title(), role) <= room
-          ? title()
-          : system.truncate(title(), room, text::TruncationMode::end, role);
+  const std::string shown = fitted_title(system, role, room);
   const text::FontHeight height = system.height(role);
   const float baseline =
       ((area.y0 + area.y1) / 2) + ((height.ascent - height.descent) / 2);

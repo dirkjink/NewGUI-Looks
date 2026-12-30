@@ -6,8 +6,10 @@
 
 #include <libyarulook/private/yaru_colors.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -28,7 +30,6 @@ namespace yarulook::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
 using ngui::look::Palette;
@@ -74,38 +75,10 @@ constexpr std::array buttons{Region::close_button, Region::zoom_button,
 }  // namespace
 
 YaruWindowDecorator::YaruWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool YaruWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool YaruWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool YaruWindowDecorator::is_enabled(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return is_minimizable();
-    case Region::zoom_button:
-      return is_zoomable();
-    default:
-      return false;
-  }
-}
-
-int YaruWindowDecorator::button_count() const {
-  return static_cast<int>(std::ranges::count_if(
-      buttons, [this](Region button) { return is_enabled(button); }));
-}
+    : lookcommon::ShadowFrame(text, {.order = buttons},
+                              {.corner = resize_corner,
+                               .outside = resize_outside,
+                               .inside = outline_width}) {}
 
 float YaruWindowDecorator::bar_width() const {
   const int count = button_count();
@@ -116,15 +89,12 @@ float YaruWindowDecorator::bar_width() const {
   return std::max(content_size().w, needed);
 }
 
-gfx::Rect YaruWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets YaruWindowDecorator::edges() const {
   const float top = has_title_bar() ? title_bar_height : 0;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-outline_width, -top - outline_width, width + outline_width,
-          size.h + outline_width};
+  return {.left = outline_width,
+          .top = top + outline_width,
+          .right = outline_width,
+          .bottom = outline_width};
 }
 
 gfx::Rect YaruWindowDecorator::bounds() const {
@@ -142,12 +112,7 @@ std::vector<gfx::Rect> YaruWindowDecorator::footprint() const {
   if (!has_border()) {
     return {};
   }
-  const gfx::Size size = content_size();
-  const gfx::Rect frame = frame_rect();
-  std::vector<gfx::Rect> footprint{{frame.x0, frame.y0, frame.x1, 0},
-                                   {frame.x0, 0, 0, size.h},
-                                   {size.w, 0, frame.x1, size.h},
-                                   {frame.x0, size.h, frame.x1, frame.y1}};
+  std::vector<gfx::Rect> footprint = sides(content_size().w);
   if (const gfx::Rect corner = resize_rect(); !corner.is_empty()) {
     footprint.push_back(corner);
   }
@@ -157,79 +122,16 @@ std::vector<gfx::Rect> YaruWindowDecorator::footprint() const {
   return footprint;
 }
 
-gfx::Rect YaruWindowDecorator::title_bar_rect() const {
-  if (!has_title_bar()) {
-    return {0, 0, 0, 0};
-  }
-  const gfx::Rect frame = frame_rect();
-  return {frame.x0, frame.y0, frame.x1, 0};
-}
-
 gfx::Rect YaruWindowDecorator::button_rect(Region button) const {
   if (!is_enabled(button)) {
     return {0, 0, 0, 0};
   }
   // from the right, without gaps for the buttons the window does without
-  float x = bar_width() - button_center;
-  for (const Region other : buttons) {
-    if (other == button) {
-      break;
-    }
-    if (is_enabled(other)) {
-      x -= button_distance;
-    }
-  }
+  const float x = bar_width() - button_center -
+                  (static_cast<float>(place_of(button)) * button_distance);
   const float y = button_center - title_bar_height;
   const float half = button_size / 2;
   return {x - half, y - half, x + half, y + half};
-}
-
-gfx::Rect YaruWindowDecorator::resize_rect() const {
-  if (!has_border() || !is_resizable()) {
-    return {0, 0, 0, 0};
-  }
-  const gfx::Size size = content_size();
-  const gfx::Rect frame = frame_rect();
-  // at most a third of a small content, which keeps its middle
-  return {size.w - std::max(0.0F, std::min(resize_corner, size.w / 3)),
-          size.h - std::max(0.0F, std::min(resize_corner, size.h / 3)),
-          frame.x1 + resize_outside, frame.y1 + resize_outside};
-}
-
-std::vector<ngui::look::WindowDecorator::ResizeArea>
-YaruWindowDecorator::resize_areas() const {
-  if (!has_border() || !is_resizable()) {
-    return {};
-  }
-  // strips along the outline and out into the shadow, squares at the
-  // corners; the right bottom corner is resize_rect()
-  const gfx::Rect frame = frame_rect();
-  const float width = std::max(0.0F, frame.width());
-  const float height = std::max(0.0F, frame.height());
-  const float corner = std::min({resize_corner, width / 3, height / 3});
-  const float out = resize_outside;
-  const float in = outline_width;
-  return {{.rect = {frame.x0 - out, frame.y0 + corner, frame.x0 + in,
-                    frame.y1 - corner},
-           .region = Region::left_border},
-          {.rect = {frame.x1 - in, frame.y0 + corner, frame.x1 + out,
-                    frame.y1 - corner},
-           .region = Region::right_border},
-          {.rect = {frame.x0 + corner, frame.y0 - out, frame.x1 - corner,
-                    frame.y0 + in},
-           .region = Region::top_border},
-          {.rect = {frame.x0 + corner, frame.y1 - in, frame.x1 - corner,
-                    frame.y1 + out},
-           .region = Region::bottom_border},
-          {.rect = {frame.x0 - out, frame.y0 - out, frame.x0 + corner,
-                    frame.y0 + in},
-           .region = Region::left_top_corner},
-          {.rect = {frame.x1 - corner, frame.y0 - out, frame.x1 + out,
-                    frame.y0 + in},
-           .region = Region::right_top_corner},
-          {.rect = {frame.x0 - out, frame.y1 - corner, frame.x0 + in,
-                    frame.y1 + out},
-           .region = Region::left_bottom_corner}};
 }
 
 Region YaruWindowDecorator::region_at(gfx::Point where) const {
@@ -269,10 +171,6 @@ Region YaruWindowDecorator::region_at(gfx::Point where) const {
     return Region::left_border;
   }
   return right ? Region::right_border : Region::none;
-}
-
-void YaruWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
 }
 
 void YaruWindowDecorator::draw(DrawContext& context) {
@@ -393,11 +291,7 @@ void YaruWindowDecorator::draw_title(DrawContext& context) const {
   }
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::bold;
-  const std::string shown =
-      system.string_width(title(), role) <= right - left
-          ? title()
-          : system.truncate(title(), right - left, text::TruncationMode::end,
-                            role);
+  const std::string shown = fitted_title(system, role, right - left);
   const float width = system.string_width(shown, role);
   const float centered = (bar_width() - width) / 2;
   const float x = std::max(left, std::min(centered, right - width));

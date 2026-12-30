@@ -43,6 +43,13 @@ target_link_libraries(liblookcommon-tests.drawing PRIVATE
 gtest_discover_tests(liblookcommon-tests.drawing
   TEST_PREFIX liblookcommon-tests.drawing. PROPERTIES TIMEOUT 120)
 
+# liblookcommon-tests.frames: the base classes of the window frames.
+add_executable(liblookcommon-tests.frames frames/driver.cpp)
+target_link_libraries(liblookcommon-tests.frames PRIVATE
+  lookcommon::lookcommon lookcommon::test_helpers ngui::testkit_main)
+gtest_discover_tests(liblookcommon-tests.frames
+  TEST_PREFIX liblookcommon-tests.frames. PROPERTIES TIMEOUT 120)
+
 # liblookcommon-tests.replay: lookcommon::fuzz_main in a program like a look's
 # fuzz target, run with corpora written here.
 add_executable(liblookcommon-tests.replay replay/driver.cpp)

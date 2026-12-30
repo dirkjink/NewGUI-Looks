@@ -4,7 +4,9 @@
 
 #pragma once
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/look/control_look.hpp>
@@ -25,33 +27,25 @@ namespace serenityoslook::details {
 /// lower title bar without stripes; windows without a title bar (bordered,
 /// modal) get the edge alone, windows without border nothing. The frame resizes
 /// the window at every edge and corner.
-class SerenityOsWindowDecorator final : public ngui::look::WindowDecorator {
+class SerenityOsWindowDecorator final : public lookcommon::WindowFrame {
  public:
   explicit SerenityOsWindowDecorator(const ngui::text::TextSystem& text);
 
   [[nodiscard]] ngui::gfx::Rect bounds() const override;
   [[nodiscard]] std::vector<ngui::gfx::Rect> footprint() const override;
-  [[nodiscard]] Region region_at(ngui::gfx::Point where) const override;
   [[nodiscard]] ngui::gfx::Rect button_rect(Region button) const override;
   [[nodiscard]] ngui::gfx::Rect title_bar_rect() const override;
-  [[nodiscard]] ngui::gfx::Rect resize_rect() const override;
   [[nodiscard]] std::vector<ResizeArea> resize_areas() const override;
 
   void draw(ngui::look::DrawContext& context) override;
 
  protected:
-  void state_changed(Change change) override;
+  [[nodiscard]] ngui::gfx::Insets edges() const override;
 
  private:
-  /// \return The window with its title bar.
-  [[nodiscard]] ngui::gfx::Rect frame_rect() const;
-  [[nodiscard]] bool has_title_bar() const;
-  [[nodiscard]] bool has_border() const;
   /// \return The title bar's width: the content's, but at
   /// least room for the buttons.
-  [[nodiscard]] float bar_width() const;
-  /// \return Whether the title bar has \a button.
-  [[nodiscard]] bool is_enabled(Region button) const;
+  [[nodiscard]] float bar_width() const override;
   void draw_button(ngui::look::DrawContext& context, Region button) const;
   void draw_caption(ngui::look::DrawContext& context) const;
   /// Draws the title with its shadow.

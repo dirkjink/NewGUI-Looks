@@ -8,8 +8,10 @@
 #include <liboroboruslook/private/oroborus_control_look.hpp>
 #include <liboroboruslook/private/oroborus_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
 #include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
@@ -34,7 +36,6 @@ namespace oroboruslook::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::BorderFlags;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
@@ -113,38 +114,8 @@ gfx::Paint hollow(const gfx::Rect& rect, float shadow, float light) {
 }  // namespace
 
 OroborusWindowDecorator::OroborusWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool OroborusWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool OroborusWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool OroborusWindowDecorator::is_enabled(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return is_minimizable();
-    case Region::zoom_button:
-      return is_zoomable() && is_resizable();
-    default:
-      return false;
-  }
-}
-
-int OroborusWindowDecorator::button_count() const {
-  return static_cast<int>(std::ranges::count_if(
-      buttons, [this](Region button) { return is_enabled(button); }));
-}
+    : lookcommon::WindowFrame(
+          text, {.order = buttons, .zoom_needs_resizing = true}) {}
 
 float OroborusWindowDecorator::bar_width() const {
   const auto count = static_cast<float>(button_count());
@@ -152,29 +123,16 @@ float OroborusWindowDecorator::bar_width() const {
                                         field_left + least_field + field_right);
 }
 
-gfx::Rect OroborusWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets OroborusWindowDecorator::edges() const {
   const float top = has_title_bar() ? title_height : frame_width;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-frame_width, -top, width + frame_width, size.h + frame_width};
+  return {.left = frame_width,
+          .top = top,
+          .right = frame_width,
+          .bottom = frame_width};
 }
 
-gfx::Rect OroborusWindowDecorator::bounds() const { return frame_rect(); }
-
 std::vector<gfx::Rect> OroborusWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  return {{frame.x0, frame.y0, frame.x1, 0},
-          {frame.x0, 0, 0, bottom},
-          {content_size().w, 0, frame.x1, bottom},
-          {frame.x0, bottom, frame.x1, frame.y1}};
+  return sides(content_size().w);
 }
 
 gfx::Rect OroborusWindowDecorator::title_bar_rect() const {
@@ -197,15 +155,6 @@ gfx::Rect OroborusWindowDecorator::button_rect(Region button) const {
   }
   constexpr float top = line_width + 1 - title_height;
   return {left, top, left + button_width, top + button_height};
-}
-
-gfx::Rect OroborusWindowDecorator::resize_rect() const {
-  if (!has_border() || !is_resizable()) {
-    return {0, 0, 0, 0};
-  }
-  // the right lower corner; the rest is in resize_areas()
-  const gfx::Rect frame = frame_rect();
-  return {frame.x1 - frame_width, frame.y1 - frame_width, frame.x1, frame.y1};
 }
 
 std::vector<ngui::look::WindowDecorator::ResizeArea>
@@ -256,10 +205,6 @@ Region OroborusWindowDecorator::region_at(gfx::Point where) const {
     return Region::right_border;
   }
   return where.y >= content_size().h ? Region::bottom_border : Region::none;
-}
-
-void OroborusWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
 }
 
 void OroborusWindowDecorator::draw(DrawContext& context) {
@@ -425,10 +370,7 @@ void OroborusWindowDecorator::draw_title(DrawContext& context,
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::plain;
   const float most = area.width();
-  const std::string shown =
-      system.string_width(title(), role) <= most
-          ? title()
-          : system.truncate(title(), most, text::TruncationMode::end, role);
+  const std::string shown = fitted_title(system, role, most);
   // in the middle of the field
   const float left =
       area.x0 +

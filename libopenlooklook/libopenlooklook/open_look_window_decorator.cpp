@@ -8,7 +8,9 @@
 #include <libopenlooklook/private/open_look_control_look.hpp>
 #include <libopenlooklook/private/open_look_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
@@ -128,68 +130,26 @@ void draw_pin(gfx::Canvas& canvas, const gfx::Rect& area, const Shades& shades,
 }  // namespace
 
 OpenLookWindowDecorator::OpenLookWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool OpenLookWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool OpenLookWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool OpenLookWindowDecorator::is_shown(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return !is_small(window_look()) && is_minimizable();
-    case Region::zoom_button:
-      return !is_small(window_look()) && is_zoomable();
-    default:
-      return false;
-  }
-}
+    : lookcommon::WindowFrame(text,
+                              {.order = buttons, .small_only_closes = true}) {}
 
 float OpenLookWindowDecorator::bar_width() const {
-  const auto shown = std::ranges::count_if(
-      buttons, [this](Region button) { return is_shown(button); });
+  const int shown = button_count();
   return std::max(content_size().w, static_cast<float>(shown) * cell_width);
 }
 
-gfx::Rect OpenLookWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets OpenLookWindowDecorator::edges() const {
   const float top = has_title_bar()
                         ? frame_width + caption_height_of(window_look())
                         : frame_width;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-frame_width, -top, width + frame_width, size.h + frame_width};
-}
-
-gfx::Rect OpenLookWindowDecorator::bounds() const {
-  // these windows have no shadow
-  return frame_rect();
+  return {.left = frame_width,
+          .top = top,
+          .right = frame_width,
+          .bottom = frame_width};
 }
 
 std::vector<gfx::Rect> OpenLookWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  return {{frame.x0, frame.y0, frame.x1, 0},
-          {frame.x0, 0, 0, bottom},
-          {std::max(0.0F, content_size().w), 0, frame.x1, bottom},
-          {frame.x0, bottom, frame.x1, frame.y1}};
+  return sides(content_size().w);
 }
 
 gfx::Rect OpenLookWindowDecorator::title_bar_rect() const {
@@ -201,7 +161,7 @@ gfx::Rect OpenLookWindowDecorator::title_bar_rect() const {
 }
 
 gfx::Rect OpenLookWindowDecorator::button_rect(Region button) const {
-  if (!is_shown(button)) {
+  if (!is_enabled(button)) {
     return {0, 0, 0, 0};
   }
   const gfx::Rect bar = title_bar_rect();
@@ -209,7 +169,7 @@ gfx::Rect OpenLookWindowDecorator::button_rect(Region button) const {
     return {bar.x1 - cell_width, bar.y0, bar.x1, bar.y1 - edge_width};
   }
   const float left =
-      button == Region::close_button && is_shown(Region::minimize_button)
+      button == Region::close_button && is_enabled(Region::minimize_button)
           ? bar.x0 + cell_width
           : bar.x0;
   return {left, bar.y0, left + cell_width, bar.y1 - edge_width};
@@ -219,7 +179,7 @@ gfx::Rect OpenLookWindowDecorator::caption_rect() const {
   gfx::Rect area = title_bar_rect();
   area.y1 -= edge_width;
   for (const Region button : buttons) {
-    if (!is_shown(button)) {
+    if (!is_enabled(button)) {
       continue;
     }
     const gfx::Rect cell = button_rect(button);
@@ -232,76 +192,14 @@ gfx::Rect OpenLookWindowDecorator::caption_rect() const {
   return area;
 }
 
-gfx::Rect OpenLookWindowDecorator::resize_rect() const {
-  if (!has_border() || !is_resizable()) {
-    return {0, 0, 0, 0};
-  }
-  // where the two arms of the corner meet; they are in resize_areas()
-  const gfx::Rect frame = frame_rect();
-  return {frame.x1 - frame_width, frame.y1 - frame_width, frame.x1, frame.y1};
-}
-
 std::vector<ngui::look::WindowDecorator::ResizeArea>
 OpenLookWindowDecorator::resize_areas() const {
-  if (!has_border() || !is_resizable()) {
-    return {};
-  }
-  // the frame itself: strips along the edges, and corners of two arms each,
-  // longer than one sees them, so that they are easy to hit
+  // the frame itself: strips along the edges, and corners of two arms each
+  // the corners are longer than one sees them, so that they are easy to hit
   constexpr float reach = 2 * corner_length;
-  const gfx::Rect frame = frame_rect();
-  const float corner = std::max(
-      frame_width, std::min({reach, frame.width() / 2, frame.height() / 2}));
-  const float left = frame.x0 + frame_width;
-  const float right = frame.x1 - frame_width;
-  const float top = frame.y0 + frame_width;
-  const float bottom = frame.y1 - frame_width;
-  const float from_x = frame.x0 + corner;
-  const float to_x = frame.x1 - corner;
-  const float from_y = frame.y0 + corner;
-  const float to_y = frame.y1 - corner;
-  return {
-      {.rect = {frame.x0, from_y, left, to_y}, .region = Region::left_border},
-      {.rect = {right, from_y, frame.x1, to_y}, .region = Region::right_border},
-      {.rect = {from_x, frame.y0, to_x, top}, .region = Region::top_border},
-      {.rect = {from_x, bottom, to_x, frame.y1},
-       .region = Region::bottom_border},
-      {.rect = {frame.x0, frame.y0, from_x, top},
-       .region = Region::left_top_corner},
-      {.rect = {frame.x0, top, left, from_y},
-       .region = Region::left_top_corner},
-      {.rect = {to_x, frame.y0, frame.x1, top},
-       .region = Region::right_top_corner},
-      {.rect = {right, top, frame.x1, from_y},
-       .region = Region::right_top_corner},
-      {.rect = {frame.x0, bottom, from_x, frame.y1},
-       .region = Region::left_bottom_corner},
-      {.rect = {frame.x0, to_y, left, bottom},
-       .region = Region::left_bottom_corner},
-      {.rect = {to_x, bottom, right, frame.y1},
-       .region = Region::right_bottom_corner},
-      {.rect = {right, to_y, frame.x1, bottom},
-       .region = Region::right_bottom_corner}};
-}
-
-Region OpenLookWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the window's other edges are in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void OpenLookWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
+  gfx::Insets grip = edges();
+  grip.top = frame_width;
+  return resize_strips(grip, corner_within(reach, frame_width));
 }
 
 void OpenLookWindowDecorator::draw(DrawContext& context) {
@@ -393,10 +291,7 @@ void OpenLookWindowDecorator::draw_caption(DrawContext& context) const {
   }
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::bold;
-  const std::string shown =
-      system.string_width(title(), role) <= room
-          ? title()
-          : system.truncate(title(), room, text::TruncationMode::end, role);
+  const std::string shown = fitted_title(system, role, room);
   const text::FontHeight height = system.height(role);
   const float width = system.string_width(shown, role);
   const float baseline =

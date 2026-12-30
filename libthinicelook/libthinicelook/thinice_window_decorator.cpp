@@ -8,8 +8,10 @@
 #include <libthinicelook/private/thinice_control_look.hpp>
 #include <libthinicelook/private/thinice_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
@@ -31,7 +33,6 @@ namespace thinicelook::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::BorderFlags;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
@@ -67,11 +68,6 @@ constexpr std::array buttons{Region::close_button, Region::zoom_button,
 // How far a corner of the frame, which resizes in two directions, reaches along
 // the edges
 constexpr float corner_length = 20;
-
-float corner_length_of(const gfx::Rect& frame) {
-  return std::max(frame_width, std::min({corner_length, frame.width() / 2,
-                                         frame.height() / 2}));
-}
 
 // The signs of the buttons, as measured
 constexpr auto close_sign = std::to_array<std::string_view>(
@@ -135,67 +131,19 @@ TitleColors title_colors_of(const Theme& theme, bool focus) {
 }  // namespace
 
 ThinIceWindowDecorator::ThinIceWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool ThinIceWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool ThinIceWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool ThinIceWindowDecorator::is_enabled(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return is_minimizable();
-    case Region::zoom_button:
-      return is_zoomable();
-    default:
-      return false;
-  }
-}
-
-int ThinIceWindowDecorator::button_count() const {
-  return static_cast<int>(std::ranges::count_if(
-      buttons, [this](Region button) { return is_enabled(button); }));
-}
+    : lookcommon::WindowFrame(text, {.order = buttons}) {}
 
 float ThinIceWindowDecorator::bar_width() const {
   const auto count = static_cast<float>(button_count());
   return std::max(content_size().w, count * button_step);
 }
 
-gfx::Rect ThinIceWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets ThinIceWindowDecorator::edges() const {
   const float top = has_title_bar() ? title_bar_height : frame_width;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-frame_width, -top, width + frame_width, size.h + frame_width};
-}
-
-gfx::Rect ThinIceWindowDecorator::bounds() const { return frame_rect(); }
-
-std::vector<gfx::Rect> ThinIceWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  return {{frame.x0, frame.y0, frame.x1, 0},
-          {frame.x0, 0, 0, bottom},
-          {frame.x1 - frame_width, 0, frame.x1, bottom},
-          {frame.x0, bottom, frame.x1, frame.y1}};
+  return {.left = frame_width,
+          .top = top,
+          .right = frame_width,
+          .bottom = frame_width};
 }
 
 gfx::Rect ThinIceWindowDecorator::title_bar_rect() const {
@@ -212,27 +160,12 @@ gfx::Rect ThinIceWindowDecorator::button_rect(Region button) const {
     return {0, 0, 0, 0};
   }
   // from the right, without gaps for the ones the window does without
-  int place = 0;
-  for (const Region other : buttons) {
-    if (other == button) {
-      break;
-    }
-    place += is_enabled(other) ? 1 : 0;
-  }
+  const int place = place_of(button);
   const gfx::Rect frame = frame_rect();
   const float right =
       frame.x1 - button_inset - (static_cast<float>(place) * button_step);
   const float top = frame.y0 + button_top;
   return {right - button_size.w, top, right, top + button_size.h};
-}
-
-gfx::Rect ThinIceWindowDecorator::resize_rect() const {
-  if (!has_border() || !is_resizable()) {
-    return {0, 0, 0, 0};
-  }
-  // where the two arms of the corner meet; they are in resize_areas()
-  const gfx::Rect frame = frame_rect();
-  return {frame.x1 - frame_width, frame.y1 - frame_width, frame.x1, frame.y1};
 }
 
 std::vector<ngui::look::WindowDecorator::ResizeArea>
@@ -242,7 +175,7 @@ ThinIceWindowDecorator::resize_areas() const {
   }
   // the frame itself: strips along the edges, and corners of two arms each
   const gfx::Rect frame = frame_rect();
-  const float corner = corner_length_of(frame);
+  const float corner = corner_within(corner_length, frame_width);
   const float left = frame.x0 + frame_width;
   const float right = frame.x1 - frame_width;
   // the last button of a title bar reaches into the frame
@@ -285,26 +218,6 @@ ThinIceWindowDecorator::resize_areas() const {
        .region = Region::right_bottom_corner},
       {.rect = {beside, to_y, frame.x1, bottom},
        .region = Region::right_bottom_corner}};
-}
-
-Region ThinIceWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the window's other edges are in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void ThinIceWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
 }
 
 void ThinIceWindowDecorator::draw(DrawContext& context) {
@@ -414,11 +327,7 @@ void ThinIceWindowDecorator::draw_title(DrawContext& context,
   gfx::Canvas& canvas = context.canvas;
   const text::TextSystem& system = context.text;
   constexpr text::FontRole role = text::FontRole::plain;
-  const std::string shown =
-      system.string_width(title(), role) <= area.width()
-          ? title()
-          : system.truncate(title(), area.width(), text::TruncationMode::end,
-                            role);
+  const std::string shown = fitted_title(system, role, area.width());
   const text::FontHeight height = system.height(role);
   const float baseline =
       ((area.y0 + area.y1) / 2) + ((height.ascent - height.descent) / 2);

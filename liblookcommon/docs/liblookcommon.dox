@@ -7,7 +7,9 @@
 /// liblookcommon is what the look packages of NewGUI-Looks share. It is internal
 /// to them: its API may change with every version. It holds what they
 /// draw with, such as lookcommon::draw_lines(), lookcommon::over() and
-/// lookcommon::draw_shadow(), the drivers of their fuzz targets,
+/// lookcommon::draw_shadow(), the base classes of their window frames,
+/// lookcommon::WindowFrame, lookcommon::ShadowFrame and lookcommon::ThinFrame,
+/// the drivers of their fuzz targets,
 /// lookcommon::testing::ControlLookFuzzer and
 /// lookcommon::testing::fuzz_window_decorator(), and the helpers of their
 /// functional tests, such as lookcommon::testing::draw_control() and

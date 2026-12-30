@@ -8,8 +8,10 @@
 #include <libsawfishlook/private/sawfish_control_look.hpp>
 #include <libsawfishlook/private/sawfish_drawing.hpp>
 
+#include <liblookcommon/window_frame.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
@@ -31,7 +33,6 @@ namespace sawfishlook::details {
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
-using ngui::WindowLook;
 using ngui::look::BorderFlags;
 using ngui::look::ColorRole;
 using ngui::look::DrawContext;
@@ -117,38 +118,8 @@ Edge edge_of(const Theme& theme) {
 }  // namespace
 
 SawfishWindowDecorator::SawfishWindowDecorator(const text::TextSystem& text)
-    : ngui::look::WindowDecorator(text) {}
-
-bool SawfishWindowDecorator::has_title_bar() const {
-  const WindowLook look = window_look();
-  return look == WindowLook::titled || look == WindowLook::document ||
-         look == WindowLook::floating;
-}
-
-bool SawfishWindowDecorator::has_border() const {
-  return window_look() != WindowLook::no_border;
-}
-
-bool SawfishWindowDecorator::is_enabled(Region button) const {
-  if (!has_title_bar()) {
-    return false;
-  }
-  switch (button) {
-    case Region::close_button:
-      return is_closable();
-    case Region::minimize_button:
-      return is_minimizable();
-    case Region::zoom_button:
-      return is_zoomable() && is_resizable();
-    default:
-      return false;
-  }
-}
-
-int SawfishWindowDecorator::button_count() const {
-  return static_cast<int>(std::ranges::count_if(
-      buttons, [this](Region button) { return is_enabled(button); }));
-}
+    : lookcommon::WindowFrame(
+          text, {.order = buttons, .zoom_needs_resizing = true}) {}
 
 float SawfishWindowDecorator::bar_width() const {
   const auto count = static_cast<float>(button_count());
@@ -156,29 +127,16 @@ float SawfishWindowDecorator::bar_width() const {
                                         title_left + title_right + arcs_width);
 }
 
-gfx::Rect SawfishWindowDecorator::frame_rect() const {
-  const gfx::Size size = content_size();
-  if (!has_border()) {
-    return {0, 0, size.w, size.h};
-  }
+gfx::Insets SawfishWindowDecorator::edges() const {
   const float top = has_title_bar() ? title_height : frame_width;
-  const float width = has_title_bar() ? bar_width() : size.w;
-  return {-frame_width, -top, width + frame_width, size.h + frame_width};
+  return {.left = frame_width,
+          .top = top,
+          .right = frame_width,
+          .bottom = frame_width};
 }
 
-gfx::Rect SawfishWindowDecorator::bounds() const { return frame_rect(); }
-
 std::vector<gfx::Rect> SawfishWindowDecorator::footprint() const {
-  if (!has_border()) {
-    return {};
-  }
-  // the frame around the content
-  const gfx::Rect frame = frame_rect();
-  const float bottom = std::max(0.0F, content_size().h);
-  return {{frame.x0, frame.y0, frame.x1, 0},
-          {frame.x0, 0, 0, bottom},
-          {content_size().w, 0, frame.x1, bottom},
-          {frame.x0, bottom, frame.x1, frame.y1}};
+  return sides(content_size().w);
 }
 
 gfx::Rect SawfishWindowDecorator::title_bar_rect() const {
@@ -203,15 +161,6 @@ gfx::Rect SawfishWindowDecorator::button_rect(Region button) const {
   return {right - button_width, top, right, top + button_height};
 }
 
-gfx::Rect SawfishWindowDecorator::resize_rect() const {
-  if (!has_border() || !is_resizable()) {
-    return {0, 0, 0, 0};
-  }
-  // the right lower corner; the rest is in resize_areas()
-  const gfx::Rect frame = frame_rect();
-  return {frame.x1 - frame_width, frame.y1 - frame_width, frame.x1, frame.y1};
-}
-
 std::vector<ngui::look::WindowDecorator::ResizeArea>
 SawfishWindowDecorator::resize_areas() const {
   const gfx::Rect corner = resize_rect();
@@ -231,26 +180,6 @@ SawfishWindowDecorator::resize_areas() const {
            .region = Region::left_bottom_corner},
           {.rect = {frame.x1 - end, corner.y0, frame.x1, frame.y1},
            .region = Region::right_bottom_corner}};
-}
-
-Region SawfishWindowDecorator::region_at(gfx::Point where) const {
-  if (!has_border()) {
-    return Region::none;
-  }
-  for (const Region button : buttons) {
-    if (button_rect(button).contains(where)) {
-      return button;
-    }
-  }
-  if (resize_rect().contains(where)) {
-    return Region::right_bottom_corner;
-  }
-  // the rest of what resizes is in resize_areas()
-  return title_bar_rect().contains(where) ? Region::title_bar : Region::none;
-}
-
-void SawfishWindowDecorator::state_changed(Change /*change*/) {
-  // The geometry follows from the state as it is asked for.
 }
 
 void SawfishWindowDecorator::draw(DrawContext& context) {
@@ -325,10 +254,7 @@ void SawfishWindowDecorator::draw_title_bar(DrawContext& context) const {
   const text::TextSystem& system = context.text;
   const float most =
       std::max(0.0F, room - bar.x0 - title_left - title_right - arcs_width);
-  const std::string shown =
-      system.string_width(title(), role) <= most
-          ? title()
-          : system.truncate(title(), most, text::TruncationMode::end, role);
+  const std::string shown = fitted_title(system, role, most);
   const float width =
       std::min(most, std::ceil(system.string_width(shown, role)));
   const float end = bar.x0 + title_left + width + title_right;
