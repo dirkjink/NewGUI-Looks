@@ -24,16 +24,16 @@ several looks at once.
 
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
-| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences), [Window Maker](windowmaker-look.md#differences), [Fluxbox](fluxbox-look.md#differences), [Enlightenment 0.16](enlightenment16-look.md#differences), [AfterStep](afterstep-look.md#differences), [Sawfish](sawfish-look.md#differences), [Openbox](openbox-look.md#differences), [Oroborus](oroborus-look.md#differences), [Waimea](waimea-look.md#differences), [Esco](esco-look.md#differences), [Grand Canyon](grand-canyon-look.md#differences) |
-| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [Grand Canyon](grand-canyon-look.md#differences) |
+| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences), [Window Maker](windowmaker-look.md#differences), [Fluxbox](fluxbox-look.md#differences), [Enlightenment 0.16](enlightenment16-look.md#differences), [AfterStep](afterstep-look.md#differences), [Sawfish](sawfish-look.md#differences), [Openbox](openbox-look.md#differences), [Oroborus](oroborus-look.md#differences), [Waimea](waimea-look.md#differences), [Esco](esco-look.md#differences), [Ocean Dream](ocean-dream-look.md#differences), [AgingGorilla](aginggorilla-look.md#differences), [Smokey](smokey-look.md#differences), [Grand Canyon](grand-canyon-look.md#differences) |
+| The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [Ocean Dream](ocean-dream-look.md#differences), [Smokey](smokey-look.md#differences), [Grand Canyon](grand-canyon-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Nimbus](nimbus-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
 | The text of a drop-down is placed like an item of a menu | it stands 1 to 2 pixels above the middle, in OPEN LOOK, RISC OS, Workbench, GEM, Fusion, Plastik, Keramik, Plan 9, SerenityOS, Nimbus, QtCurve and KDE 2 below it | [Deepin](deepin-look.md#differences) (1), [Materia](materia-look.md#differences) and [Oxygen](oxygen-look.md#differences) (1.5), [Menta](menta-look.md#differences) and [UKUI](ukui-look.md#differences) (2), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences) |
 | The text of a drop-down has the color of the menu's items | where menus and buttons differ in brightness, drop-downs have the colors of menus | [Ambiance](ambiance-look.md#differences), [Athena](athena-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences) (light variant), [Plan 9](plan9-look.md#differences), [Fluxbox](fluxbox-look.md#differences), [Enlightenment 0.16](enlightenment16-look.md#differences), [AfterStep](afterstep-look.md#differences), [Sawfish](sawfish-look.md#differences), [Openbox](openbox-look.md#differences), [Oroborus](oroborus-look.md#differences) |
-| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences), [Grand Canyon](grand-canyon-look.md#differences) |
+| The color of a text field's text stays | an invalid field or selected text cannot turn white or exchange its colors | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Materia](materia-look.md#differences), [Motif](motif-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences); see [text fields](#text-fields), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences), [Ocean Dream](ocean-dream-look.md#differences), [Smokey](smokey-look.md#differences), [Grand Canyon](grand-canyon-look.md#differences) |
 | The look is not told whether a button is held or stays on | under the mouse it is drawn as held, otherwise as on, in the accent | [Deepin](deepin-look.md#differences), [UKUI](ukui-look.md#differences) |
 | A view cannot draw outside its rectangle, and has no room around it | rings, shadows and lines of light lie inside the control, are shorter or are missing | [COSMIC](cosmic-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences) |
-| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences), [Window Maker](windowmaker-look.md#differences), [Fluxbox](fluxbox-look.md#differences), [Enlightenment 0.16](enlightenment16-look.md#differences), [AfterStep](afterstep-look.md#differences), [Sawfish](sawfish-look.md#differences), [Openbox](openbox-look.md#differences), [Grand Canyon](grand-canyon-look.md#differences) |
+| No button for the window's menu, only those to close, maximize and minimize | the button at the left closes (Motif, fvwm) or minimizes (ctwm, OPEN LOOK) at a click; Windows Classic and OS/2 Warp have none there, RISC OS and Workbench lack the one that puts the window behind the others | [Motif](motif-look.md#differences), [fvwm](fvwm-look.md#differences), [ctwm](ctwm-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences), [Window Maker](windowmaker-look.md#differences), [Fluxbox](fluxbox-look.md#differences), [Enlightenment 0.16](enlightenment16-look.md#differences), [AfterStep](afterstep-look.md#differences), [Sawfish](sawfish-look.md#differences), [Openbox](openbox-look.md#differences), [Ocean Dream](ocean-dream-look.md#differences), [Smokey](smokey-look.md#differences), [Grand Canyon](grand-canyon-look.md#differences) |
 | The look is told of pressed buttons only, not of a pressed title bar or edge | they stay raised | [fvwm](fvwm-look.md#differences) |
 
 The titles of tabs that are not selected have the usual text color in many looks
@@ -91,6 +91,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Window Maker](windowmaker-look.md#differences) | flat buttons show nothing under the mouse | they show their edges | choice |
 | [Window Maker](windowmaker-look.md#differences) | the default button has the sign of the return key | a black line around it | choice |
 | [Fluxbox](fluxbox-look.md#differences) | no buttons but those of windows and of the bar | the surfaces and colors of those | no model |
+| [Ocean Dream](ocean-dream-look.md#differences) | the white copy below disabled text is there everywhere | not in dark windows and not beside an icon | choice |
+| [Smokey](smokey-look.md#differences) | disabled text has a white edge below | it is flat | choice |
 | [Grand Canyon](grand-canyon-look.md#differences) | the white copy below disabled text is there everywhere | not in dark windows and not beside an icon | choice |
 | [Grand Canyon](grand-canyon-look.md#differences) | a button that is disabled and on | a trace of rose inside the outline | not measured |
 
@@ -176,6 +178,11 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Oroborus](oroborus-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
 | [Waimea](waimea-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
 | [Esco](esco-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
+| [Ocean Dream](ocean-dream-look.md#differences) | no color for invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
+| [Ocean Dream](ocean-dream-look.md#differences) | chosen text is on the blue | it keeps its color on a pale tone of the accent | NewGUI |
+| [AgingGorilla](aginggorilla-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
+| [Smokey](smokey-look.md#differences) | no color for invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
+| [Smokey](smokey-look.md#differences) | chosen text is on the blue | it keeps its color on a pale tone of the accent | NewGUI |
 | [Grand Canyon](grand-canyon-look.md#differences) | no color for invalid fields | a red line, `#B00020`, in dark colors `#FF8A8A` | no model |
 | [Grand Canyon](grand-canyon-look.md#differences) | chosen text is on the rose | it keeps its color on a pale tone of the accent | NewGUI |
 
@@ -225,6 +232,8 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Oroborus](oroborus-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
 | [Waimea](waimea-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
 | [Esco](esco-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
+| [AgingGorilla](aginggorilla-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
+| [Smokey](smokey-look.md#differences) | two small buttons in the default style of GTK | in the surfaces of the theme | choice |
 | [Grand Canyon](grand-canyon-look.md#differences) | the buttons share a bluish gray frame with the text field | they lie beside it in the edges of the other controls | choice |
 
 ## Drop-downs {#drop-downs}
@@ -256,6 +265,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Oroborus](oroborus-look.md#differences) | no drop-downs | a button with an arrow, of which only the part with the arrow turns blue | no model |
 | [Waimea](waimea-look.md#differences) | no drop-downs | a button with an arrow, of which only the part with the arrow shows that it is pressed | no model |
 | [Esco](esco-look.md#differences) | no drop-downs | a button with an arrow on a part like a title bar, which alone shows that it is pressed | no model |
+| [Ocean Dream](ocean-dream-look.md#differences) | newer combo boxes have an arrow that points down | the arrow to the left of option menus | choice |
+| [AgingGorilla](aginggorilla-look.md#differences) | no drop-downs | a button with a round golden one at its end, which alone shows that it is pressed | no model |
+| [Smokey](smokey-look.md#differences) | newer combo boxes have one triangle behind a line | the two triangles of option menus | choice |
 | [Grand Canyon](grand-canyon-look.md#differences) | newer combo boxes have one triangle behind a line | the two triangles of option menus | choice |
 
 ## Check boxes, radio buttons and switches {#toggles}
@@ -343,6 +355,12 @@ The color and the place of the text are [shared limits](#shared).
 | [Oroborus](oroborus-look.md#differences) | no check boxes, radio buttons and switches | blue with a white sign when on; a round button in a field like that behind the title | no model |
 | [Waimea](waimea-look.md#differences) | no check boxes, radio buttons and switches | blue with a white sign when on; a golden handle in a green field | no model |
 | [Esco](esco-look.md#differences) | no check boxes, radio buttons and switches | blue with a white sign when on; a handle like a button in a blue field | no model |
+| [Ocean Dream](ocean-dream-look.md#differences) | the focus is dots around the label | dots around the mark | NewGUI |
+| [Ocean Dream](ocean-dream-look.md#differences) | no switches | a lane that has the accent where it is on, with the handle of a scroll bar | no model |
+| [AgingGorilla](aginggorilla-look.md#differences) | no check boxes, radio buttons and switches | golden with a white sign when on; a round handle over a striped bar | no model |
+| [Smokey](smokey-look.md#differences) | a check box that is neither on nor off has the default style of GTK | blue with a line in it | choice |
+| [Smokey](smokey-look.md#differences) | the focus is dots around the label | a line inside the mark | NewGUI |
+| [Smokey](smokey-look.md#differences) | no switches | a lane that is blue where it is on, with a gray handle | no model |
 | [Grand Canyon](grand-canyon-look.md#differences) | a check box that is neither on nor off is a white square, the default style of GTK | a rose disk with a bar | choice |
 | [Grand Canyon](grand-canyon-look.md#differences) | the focus is dots around the label | dots inside the mark | NewGUI |
 | [Grand Canyon](grand-canyon-look.md#differences) | no switches | a lane, rose where it is on, with a handle of sand | no model |
@@ -426,6 +444,14 @@ The color and the place of the text are [shared limits](#shared).
 | [Waimea](waimea-look.md#differences) | – | bars in the cells of a list have a pale tone of the color of progress bars | NewGUI |
 | [Esco](esco-look.md#differences) | no sliders and progress bars | a groove with a handle like the frame of a window, a bar like its title bar | no model |
 | [Esco](esco-look.md#differences) | – | bars in the cells of a list have a pale tone of the accent | NewGUI |
+| [Ocean Dream](ocean-dream-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
+| [Ocean Dream](ocean-dream-look.md#differences) | – | bars in the cells of a list have a pale tone of the accent | NewGUI |
+| [AgingGorilla](aginggorilla-look.md#differences) | no sliders and progress bars | a groove with a round golden handle, a golden bar | no model |
+| [AgingGorilla](aginggorilla-look.md#differences) | – | bars in the cells of a list have a pale tone of the accent | NewGUI |
+| [Smokey](smokey-look.md#differences) | progress bars have the default style of GTK and another blue | the blue surface of the theme in a lane | choice |
+| [Smokey](smokey-look.md#differences) | a disabled handle has a short line in its middle | it is plain | choice |
+| [Smokey](smokey-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
+| [Smokey](smokey-look.md#differences) | – | bars in the cells of a list have a pale tone of the accent | NewGUI |
 | [Grand Canyon](grand-canyon-look.md#differences) | the part before the value is never colored | it is if the program gives a color | NewGUI |
 | [Grand Canyon](grand-canyon-look.md#differences) | progress bars are always of sand | a color the program gives tints them | choice |
 | [Grand Canyon](grand-canyon-look.md#differences) | – | bars in the cells of a list have a pale tone of the accent | NewGUI |
@@ -489,6 +515,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Oroborus](oroborus-look.md#differences) | nothing shows the focus | a line inside the other one | no model |
 | [Waimea](waimea-look.md#differences) | nothing shows the focus | a line inside the other one | no model |
 | [Esco](esco-look.md#differences) | nothing shows the focus | a line inside the other one | no model |
+| [AgingGorilla](aginggorilla-look.md#differences) | nothing shows the focus | a golden line inside the other one | no model |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -595,6 +622,11 @@ The color and the place of the text are [shared limits](#shared).
 | [Oroborus](oroborus-look.md#differences) | no lists and no scroll bars | rows chosen in the blue of the title, a light gray lane with a silver handle | no model |
 | [Waimea](waimea-look.md#differences) | no lists and no scroll bars | rows chosen like items of a menu, a light gray lane with a golden handle | no model |
 | [Esco](esco-look.md#differences) | no lists and no scroll bars | rows chosen in the gradient of a title bar, a gray lane with a handle like the frame of a window | no model |
+| [Ocean Dream](ocean-dream-look.md#differences) | a list with the focus has dots around a row | a line in the accent around the list | NewGUI |
+| [Ocean Dream](ocean-dream-look.md#differences) | a chosen row gets gray when its list has no focus | it keeps the accent | NewGUI |
+| [AgingGorilla](aginggorilla-look.md#differences) | no lists and no scroll bars | rows chosen in the stripes of a title bar, a gray lane with a golden handle | no model |
+| [Smokey](smokey-look.md#differences) | a list with the focus has dots around a row | a line in the accent around the list | NewGUI |
+| [Smokey](smokey-look.md#differences) | with nothing to scroll the buttons stay blue | they are gray, without a handle | choice |
 | [Grand Canyon](grand-canyon-look.md#differences) | a list with the focus has dots around a row | a line in the accent around the list | NewGUI |
 | [Grand Canyon](grand-canyon-look.md#differences) | a chosen row gets the color of windows when its list has no focus | it keeps the accent | NewGUI |
 | [Grand Canyon](grand-canyon-look.md#differences) | a button of a scroll bar turns back to sand while it is held | it is rose | choice |
@@ -634,6 +666,10 @@ The color and the place of the text are [shared limits](#shared).
 | [Oroborus](oroborus-look.md#differences) | no tabs | the chosen one like the title, the others of silver, with round corners | no model |
 | [Waimea](waimea-look.md#differences) | no tabs | the chosen one like the title of a menu, the others like buttons | no model |
 | [Esco](esco-look.md#differences) | no tabs | like the one behind the title: the left corner cut off, the chosen one white | no model |
+| [Ocean Dream](ocean-dream-look.md#differences) | the label of the chosen tab is bold | it is plain | NewGUI |
+| [Ocean Dream](ocean-dream-look.md#differences) | a light line at the upper edge of the page | none | – |
+| [AgingGorilla](aginggorilla-look.md#differences) | no tabs | the chosen one like a title bar, the others like buttons | no model |
+| [Smokey](smokey-look.md#differences) | a pale line above each tab | none | – |
 | [Grand Canyon](grand-canyon-look.md#differences) | tabs at the sides have the default style of GTK | they look like the others | choice |
 
 ## Groups and separators {#groups}
@@ -683,6 +719,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Oroborus](oroborus-look.md#differences) | no groups | a gray line | no model |
 | [Waimea](waimea-look.md#differences) | no groups | a gray line | no model |
 | [Esco](esco-look.md#differences) | no groups | a gray line | no model |
+| [AgingGorilla](aginggorilla-look.md#differences) | no groups | a gray line | no model |
 
 ## Menus and menu bars {#menus}
 
@@ -758,6 +795,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Waimea](waimea-look.md#differences) | labels at the right, with `[x]` as the mark behind them | labels at the left, with a cross before them | NewGUI |
 | [Waimea](waimea-look.md#differences) | a bar with a title above the items | none | NewGUI |
 | [Esco](esco-look.md#differences) | no menus of its own | the color of windows, the chosen item in the gradient of a title bar | no model |
+| [AgingGorilla](aginggorilla-look.md#differences) | no menus of its own | the color of windows, the chosen item in the stripes of a title bar | no model |
 
 ## Title bars and windows {#windows}
 
@@ -888,6 +926,16 @@ The color and the place of the text are [shared limits](#shared).
 | [Esco](esco-look.md#differences) | a window that cannot be resized has a gap instead of the button that maximizes | the other button moves up | choice |
 | [Esco](esco-look.md#differences) | dialogs have a thinner frame and a gray title | the frame of the other windows | choice |
 | [Esco](esco-look.md#differences) | maximized windows have no frame at the sides and another sign | they look like the others | NewGUI |
+| [Ocean Dream](ocean-dream-look.md#differences) | a starfish that opens the menu of the window | none, the title and the shore are further to the left | NewGUI |
+| [Ocean Dream](ocean-dream-look.md#differences) | the beach is an image with grains of sand and spray | gradients | choice |
+| [Ocean Dream](ocean-dream-look.md#differences) | a title that is too long | it ends in an ellipsis | choice |
+| [AgingGorilla](aginggorilla-look.md#differences) | a button that opens the menu of the window | none, the title begins further to the left | NewGUI |
+| [AgingGorilla](aginggorilla-look.md#differences) | the round buttons are images | they are drawn, with a slightly different rim | choice |
+| [AgingGorilla](aginggorilla-look.md#differences) | a pressed button looks the same | its gradient is turned | choice |
+| [AgingGorilla](aginggorilla-look.md#differences) | a title that is too long is cut off | it ends in an ellipsis | choice |
+| [Smokey](smokey-look.md#differences) | a button that opens the menu of the window | none, the title begins further to the left | NewGUI |
+| [Smokey](smokey-look.md#differences) | a drag at the upper corners does nothing | it resizes the window | choice |
+| [Smokey](smokey-look.md#differences) | a title that is too long | it ends in an ellipsis | choice |
 | [Grand Canyon](grand-canyon-look.md#differences) | a button that opens the menu of the window | none, the title begins further to the left | NewGUI |
 | [Grand Canyon](grand-canyon-look.md#differences) | a drag at the upper corners does nothing | it resizes the window | choice |
 | [Grand Canyon](grand-canyon-look.md#differences) | a title that is too long | it ends in an ellipsis | choice |
@@ -1040,6 +1088,21 @@ The color and the place of the text are [shared limits](#shared).
 | [Esco](esco-look.md#differences) | the title of a dark window without the focus can hardly be read | it is lighter | choice |
 | [Esco](esco-look.md#differences) | no colors of links | blue, violet once visited | no model |
 | [Esco](esco-look.md#differences) | other versions of the theme | only that of Metacity 2.8.8 is drawn | not measured |
+| [Ocean Dream](ocean-dream-look.md#differences) | no dark colors | what the engine makes of chosen ones; disabled text and the arrow of a drop-down are lighter | no model |
+| [Ocean Dream](ocean-dream-look.md#differences) | always blue | what is chosen follows the accent, the window frame does not | choice |
+| [Ocean Dream](ocean-dream-look.md#differences) | colors of tool tips | that of windows | not measured |
+| [Ocean Dream](ocean-dream-look.md#differences) | colors of links | blue, violet once visited | not measured |
+| [Ocean Dream](ocean-dream-look.md#differences) | other releases of GTK 2, Metacity and the themes | only those of Debian 3.1 are drawn | not measured |
+| [AgingGorilla](aginggorilla-look.md#differences) | always golden | the gold follows the accent | choice |
+| [AgingGorilla](aginggorilla-look.md#differences) | no colors of links | blue, violet once visited | no model |
+| [AgingGorilla](aginggorilla-look.md#differences) | other versions of the theme | only that of Metacity 2.8.8 is drawn | not measured |
+| [Smokey](smokey-look.md#differences) | the surfaces of controls are images | gradients of four colors | choice |
+| [Smokey](smokey-look.md#differences) | the background of windows has stripes everywhere | only in menus, menu bars and the frame, and in each control anew | NewGUI |
+| [Smokey](smokey-look.md#differences) | no dark colors, the images stay light | chosen ones | no model |
+| [Smokey](smokey-look.md#differences) | the images of controls are always blue | they follow the accent too | choice |
+| [Smokey](smokey-look.md#differences) | the title bar gets lighter and darker with GTK's color for what is chosen | it keeps its brightness | choice |
+| [Smokey](smokey-look.md#differences) | colors of links | blue, violet once visited | not measured |
+| [Smokey](smokey-look.md#differences) | other releases of GTK 2, Metacity and the theme | only those of Debian 3.1 are drawn | not measured |
 | [Grand Canyon](grand-canyon-look.md#differences) | the surfaces of controls are images | rings and gradients | choice |
 | [Grand Canyon](grand-canyon-look.md#differences) | no dark colors, the images stay light | chosen ones | no model |
 | [Grand Canyon](grand-canyon-look.md#differences) | the images of controls always have their rose | they follow the accent too | choice |

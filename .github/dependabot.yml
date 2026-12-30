@@ -731,6 +731,48 @@ updates:
           # from one Ubuntu to the next, such as 24.04 to 24.10
           - version-update:semver-minor
 
+  # The container the look Ocean Dream is measured in
+  # (liboceandreamlook/tools/measure/Dockerfile): the digest of the image that
+  # unpacks Debian's packages.
+  - package-ecosystem: docker
+    directory: /liboceandreamlook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
+
+  # The container the look AgingGorilla is measured in
+  # (libaginggorillalook/tools/measure/Dockerfile): the digest of the image that
+  # unpacks Debian's packages.
+  - package-ecosystem: docker
+    directory: /libaginggorillalook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
+
+  # The container the look Smokey is measured in
+  # (libsmokeylook/tools/measure/Dockerfile): the digest of the image that
+  # unpacks Debian's packages.
+  - package-ecosystem: docker
+    directory: /libsmokeylook/tools/measure
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+          # from one Ubuntu to the next, such as 24.04 to 24.10
+          - version-update:semver-minor
+
   # The container the look Grand Canyon is measured in
   # (libgrandcanyonlook/tools/measure/Dockerfile): the digest of the image that
   # unpacks Debian's packages.
