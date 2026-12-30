@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage liboroboruslook API reference
+///
+/// liboroboruslook is the look Oroborus for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// oroboruslook::register_oroborus_look() and chooses it by its ID,
+/// oroboruslook::oroborus_look_id, or loads the plugin ngui-look-oroborus.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <liboroboruslook/oroborus_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(liboroboruslook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE oroboruslook::oroboruslook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace oroboruslook
+/// \brief The look Oroborus for NewGUI.
