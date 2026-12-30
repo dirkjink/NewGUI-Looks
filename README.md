@@ -192,8 +192,8 @@ NewGUI-Looks/
 ├── liboceandreamlook/        # the look Ocean Dream: library and plugin
 ├── libaginggorillalook/      # the look AgingGorilla: library and plugin
 ├── libsmokeylook/            # the look Smokey: library and plugin
-├── libgrandcanyonlook/        # the look Grand Canyon: library and plugin
-├── libgliderlook/             # the look Glider: library and plugin
+├── libgrandcanyonlook/       # the look Grand Canyon: library and plugin
+├── libgliderlook/            # the look Glider: library and plugin
 ├── libsyllablelook/          # the look Syllable: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
