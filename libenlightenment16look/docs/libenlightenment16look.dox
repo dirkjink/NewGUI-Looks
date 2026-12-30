@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libenlightenment16look API reference
+///
+/// libenlightenment16look is the look Enlightenment 0.16 for NewGUI:
+/// controls, colors and window frame. An application registers it with
+/// enlightenment16look::register_enlightenment16_look() and chooses it by its ID,
+/// enlightenment16look::enlightenment16_look_id, or loads the plugin ngui-look-enlightenment16.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libenlightenment16look/enlightenment16_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libenlightenment16look 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE enlightenment16look::enlightenment16look)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace enlightenment16look
+/// \brief The look Enlightenment 0.16 for NewGUI.
