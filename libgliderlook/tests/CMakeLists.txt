@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
+#
+# SPDX-License-Identifier: MIT
+
+# Functional tests: build in-tree (via add_subdirectory) or standalone against
+# an installed libgliderlook and NewGUI with its test kit and Skia:
+#   cmake -S libgliderlook/tests -B build/tests -DCMAKE_PREFIX_PATH=<install-prefix>
+cmake_minimum_required(VERSION 3.28...4.4)
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_CURRENT_BINARY_DIR)
+  message(FATAL_ERROR "In-source builds are not supported. Remove CMakeCache.txt "
+                      "and CMakeFiles/, then configure with -B <dir> or a preset.")
+endif()
+project(libgliderlook-tests LANGUAGES CXX)
+
+if(PROJECT_IS_TOP_LEVEL)
+  include(CTest)
+endif()
+# In-tree the alias already exists; standalone it comes from the package.
+if(NOT TARGET gliderlook::gliderlook)
+  find_package(libgliderlook 0.1 CONFIG REQUIRED)
+endif()
+
+find_package(GTest CONFIG REQUIRED)
+include(GoogleTest)
+
+# libgliderlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
+# the look, as in an application.
+foreach(group IN ITEMS look window plugin)
+  add_executable(libgliderlook-tests.${group} ${group}/driver.cpp)
+  target_link_libraries(libgliderlook-tests.${group} PRIVATE
+    gliderlook::gliderlook ngui::skia ngui::testkit_main)
+  gtest_discover_tests(libgliderlook-tests.${group}
+    TEST_PREFIX libgliderlook-tests.${group}. PROPERTIES TIMEOUT 120)
+endforeach()
+target_compile_definitions(libgliderlook-tests.plugin PRIVATE
+  LIBGLIDERLOOK_TEST_PLUGIN="$<TARGET_FILE:gliderlook::plugin>")
+if(TARGET libgliderlook_plugin)
+  add_dependencies(libgliderlook-tests.plugin libgliderlook_plugin)
+endif()
