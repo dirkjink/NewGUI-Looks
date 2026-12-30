@@ -74,6 +74,7 @@ with the P1204R0 layout. The template states and explains the rules
 | [The look Glider](glider-look.md) | what it measures, where it differs from the original, how to measure again |
 | [The look Syllable](syllable-look.md) | what it measures, where it differs from the original, how to measure again |
 | [Differences from the themes](differences.md) | where the looks differ from their themes, all in one place, ordered by control, with the reasons |
+| [Redundant code in the look packages](look-redundancy.md) | where the packages repeat each other, and a proposal for a common library |
 | [Dependencies](dependencies.md) | the submodules, their versions and licenses |
 | [Conventions](project/CONVENTION.md) | where the rules of this repository are: in the template |
 | [Security policy](project/SECURITY.md) | how to report a vulnerability; security measures in place |
