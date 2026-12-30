@@ -75,6 +75,7 @@ set(LIBOPENBOXLOOK_BUILD_TESTS ON)
 set(LIBOROBORUSLOOK_BUILD_TESTS ON)
 set(LIBWAIMEALOOK_BUILD_TESTS ON)
 set(LIBESCOLOOK_BUILD_TESTS ON)
+set(LIBGRANDCANYONLOOK_BUILD_TESTS ON)
 set(LIBMENTALOOK_BUILD_TESTS ON)
 
 # --- NewGUI (external/NewGUI) ---------------------------------------------------
@@ -173,4 +174,5 @@ add_subdirectory(libopenboxlook)
 add_subdirectory(liboroboruslook)
 add_subdirectory(libwaimealook)
 add_subdirectory(libescolook)
+add_subdirectory(libgrandcanyonlook)
 add_subdirectory(libmentalook)
