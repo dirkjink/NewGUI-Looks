@@ -100,7 +100,8 @@ TEST(MistWindowTest, FramesWindowsByTheirLook) {
 
 TEST(MistWindowTest, ResizesByItsFrame) {
   // What is tested: resize_areas() and resize_rect() of a resizable window, of
-  //   a very small one and of one that is not resizable.
+  //   a very small one, of a very narrow one without a title bar and of one
+  //   that is not resizable.
   // Success criteria: every point of the frame resizes, by the corner within 20
   //   of it; the areas lie in the frame's bounds and in none of the buttons or
   //   the content; none for a fixed window.
@@ -124,6 +125,14 @@ TEST(MistWindowTest, ResizesByItsFrame) {
         EXPECT_FALSE(area.rect.intersects(frame->button_rect(button)));
       }
     }
+  }
+  // Without buttons, the frame is as narrow as the content: narrower than the
+  // bar below it is high.
+  const auto narrow = make_frame(WindowLook::bordered);
+  narrow->set_content_size({0, 9});
+  EXPECT_FALSE(narrow->resize_areas().empty());
+  for (const look::WindowDecorator::ResizeArea& area : narrow->resize_areas()) {
+    EXPECT_TRUE(area.rect.is_empty() || narrow->bounds().contains(area.rect));
   }
   const auto frame = make_frame(WindowLook::titled);
   const auto region_at = [&frame](gfx::Point where) {
