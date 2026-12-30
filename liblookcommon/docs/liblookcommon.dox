@@ -1,0 +1,27 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage liblookcommon API reference
+///
+/// liblookcommon is what the look packages of NewGUI-Looks share. It is internal
+/// to them: its API may change with every version. So far it holds the drivers
+/// of their fuzz targets, lookcommon::testing::ControlLookFuzzer and
+/// lookcommon::testing::fuzz_window_decorator().
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <liblookcommon/testing/control_look_fuzzer.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(liblookcommon 0.1 CONFIG REQUIRED)
+/// target_link_libraries(fuzz_target PRIVATE lookcommon::testing)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace lookcommon
+/// \brief What the look packages share.
+
+/// \namespace lookcommon::testing
+/// \brief What the tests of the look packages share; never linked into a look.

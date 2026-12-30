@@ -1,0 +1,154 @@
+# SPDX-FileCopyrightText: 2026 The NewGUI Authors
+#
+# SPDX-License-Identifier: MIT
+
+cmake_minimum_required(VERSION 3.28...4.4)
+
+# In-source builds would drop the generated header (version.hpp)
+# right next to the real ones in liblookcommon/liblookcommon/. Checked before project()
+# so it fails before compiler detection.
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_CURRENT_BINARY_DIR)
+  message(FATAL_ERROR "In-source builds are not supported. Remove CMakeCache.txt "
+                      "and CMakeFiles/, then configure with -B <dir> or a preset.")
+endif()
+
+project(liblookcommon VERSION 0.1.0
+  DESCRIPTION "What the look packages of NewGUI-Looks share; internal to them"
+  LANGUAGES CXX)
+
+# Tests are on by default only when this package is the top-level project.
+# A workspace (superbuild) switches them on explicitly; a third-party
+# consumer pulling liblookcommon in via add_subdirectory/FetchContent does not.
+if(PROJECT_IS_TOP_LEVEL)
+  include(CTest)
+endif()
+option(LIBLOOKCOMMON_BUILD_TESTS "Build liblookcommon unit and functional tests" ${PROJECT_IS_TOP_LEVEL})
+option(LIBLOOKCOMMON_BUILD_API_DOCS "Add the target liblookcommon_api_docs (requires Doxygen)" OFF)
+
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+
+# NewGUI's core, and of its test kit the header <libngui/test/look_calls.hpp>:
+# an installed NewGUI has it only when built with LIBNGUI_BUILD_TESTKIT.
+if(NOT TARGET ngui::ngui)
+  find_package(libngui 0.1 CONFIG REQUIRED)
+endif()
+
+# --- Version compatibility ------------------------------------------------------
+# Semantic versioning: a new major version may break the API, and so may every
+# new minor version while the major version is 0. The installed package's
+# compatibility follows that: SameMinorVersion during 0.x, SameMajorVersion
+# from 1.0 on (CMK-14).
+if(PROJECT_VERSION_MAJOR EQUAL 0)
+  set(liblookcommon_compatibility SameMinorVersion)
+else()
+  set(liblookcommon_compatibility SameMajorVersion)
+endif()
+
+# --- Library targets ----------------------------------------------------------
+# Two libraries for the looks' tests, never linked into a look:
+# - liblookcommon_testing (lookcommon::testing), the fuzz drivers;
+# - liblookcommon_fuzz_main (lookcommon::fuzz_main), the main() that replays a
+#   fuzz target's corpus in place of libFuzzer. Apart, because libFuzzer brings
+#   a main() of its own.
+# Always static, unlike CMK-8: internal to this repository, they need no stable
+# ABI and no exports, and a library with main() cannot be a DLL. For the same
+# reason there is no library liblookcommon yet.
+configure_file(liblookcommon/version.hpp.in ${PROJECT_BINARY_DIR}/liblookcommon/version.hpp @ONLY)
+
+add_library(liblookcommon_testing STATIC)
+add_library(lookcommon::testing ALIAS liblookcommon_testing)
+set_target_properties(liblookcommon_testing PROPERTIES
+  OUTPUT_NAME               lookcommon_testing
+  EXPORT_NAME               testing
+  # Debug and Release installed into one prefix (multi-config) must not
+  # overwrite each other.
+  DEBUG_POSTFIX             d
+  CXX_VISIBILITY_PRESET     hidden
+  VISIBILITY_INLINES_HIDDEN ON)
+target_sources(liblookcommon_testing
+  PRIVATE
+    liblookcommon/testing/control_look_fuzzer.cpp
+    liblookcommon/testing/window_decorator_fuzzer.cpp
+  # Public API. Base dir is the package root, so the include path is
+  # <liblookcommon/...> in the build tree and after installation.
+  PUBLIC FILE_SET HEADERS
+    BASE_DIRS ${PROJECT_SOURCE_DIR}
+    FILES
+      liblookcommon/testing/control_look_fuzzer.hpp
+      liblookcommon/testing/window_decorator_fuzzer.hpp
+  # Generated headers need their own file set: base dirs of one file set must
+  # not nest, and the binary dir usually sits below the source dir.
+  PUBLIC FILE_SET generated TYPE HEADERS
+    BASE_DIRS ${PROJECT_BINARY_DIR}
+    FILES
+      ${PROJECT_BINARY_DIR}/liblookcommon/version.hpp
+  # Internal headers: usable while building, never installed.
+  PRIVATE FILE_SET private TYPE HEADERS
+    BASE_DIRS ${PROJECT_SOURCE_DIR}
+    FILES
+      liblookcommon/testing/private/check.hpp
+      liblookcommon/testing/private/fuzz_input.hpp)
+# NewGUI's headers use C++23, and the public headers include them.
+target_compile_features(liblookcommon_testing PUBLIC cxx_std_23)
+target_link_libraries(liblookcommon_testing PUBLIC ngui::ngui)
+
+add_library(liblookcommon_fuzz_main STATIC liblookcommon/testing/regression_main.cpp)
+add_library(lookcommon::fuzz_main ALIAS liblookcommon_fuzz_main)
+set_target_properties(liblookcommon_fuzz_main PROPERTIES
+  OUTPUT_NAME               lookcommon_fuzz_main
+  EXPORT_NAME               fuzz_main
+  DEBUG_POSTFIX             d
+  CXX_VISIBILITY_PRESET     hidden
+  VISIBILITY_INLINES_HIDDEN ON)
+target_compile_features(liblookcommon_fuzz_main PRIVATE cxx_std_23)
+
+# --- Unit tests -------------------------------------------------------------------
+# Unit tests (*.test.cpp next to the code) exercise internals. The libraries
+# are always static, so they run in shared configurations too.
+# liblookcommon_add_unit_test(<source>): <source> is relative to the calling
+# directory. liblookcommon/testing/fuzz_input.test.cpp -> target
+# liblookcommon.testing.fuzz_input.test
+function(liblookcommon_add_unit_test source)
+  if(NOT BUILD_TESTING OR NOT LIBLOOKCOMMON_BUILD_TESTS)
+    return()
+  endif()
+  file(RELATIVE_PATH test_name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
+  string(REGEX REPLACE "\\.cpp$" "" test_name "${test_name}")
+  string(REPLACE "/" "." test_name "${test_name}")
+  add_executable(${test_name} ${source})
+  target_link_libraries(${test_name} PRIVATE liblookcommon_testing)
+  add_test(NAME ${test_name} COMMAND ${test_name})
+endfunction()
+
+liblookcommon_add_unit_test(liblookcommon/testing/fuzz_input.test.cpp)
+
+# --- API reference ----------------------------------------------------------------
+if(LIBLOOKCOMMON_BUILD_API_DOCS)
+  include(cmake/liblookcommon-api-docs.cmake)
+endif()
+
+# --- Installation and package export -------------------------------------------
+install(TARGETS liblookcommon_testing liblookcommon_fuzz_main EXPORT liblookcommon-targets
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  FILE_SET HEADERS
+  FILE_SET generated)
+install(EXPORT liblookcommon-targets
+  NAMESPACE   lookcommon::
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/liblookcommon)
+configure_package_config_file(cmake/liblookcommon-config.cmake.in
+  ${PROJECT_BINARY_DIR}/liblookcommon-config.cmake
+  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/liblookcommon)
+write_basic_package_version_file(${PROJECT_BINARY_DIR}/liblookcommon-config-version.cmake
+  COMPATIBILITY ${liblookcommon_compatibility})
+install(FILES
+    ${PROJECT_BINARY_DIR}/liblookcommon-config.cmake
+    ${PROJECT_BINARY_DIR}/liblookcommon-config-version.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/liblookcommon)
+install(FILES LICENSE
+  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/liblookcommon)
+
+# --- Functional tests -------------------------------------------------------------
+if(BUILD_TESTING AND LIBLOOKCOMMON_BUILD_TESTS)
+  add_subdirectory(tests)
+endif()

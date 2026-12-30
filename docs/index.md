@@ -80,6 +80,7 @@ with the P1204R0 layout. The template states and explains the rules
 | [Security policy](project/SECURITY.md) | how to report a vulnerability; security measures in place |
 | [Test evidence](tests/test-evidence.md) | every test of the latest run on `main`, with its rationale |
 | [Coverage report](https://dirkjink.github.io/NewGUI-Looks/coverage/) | line and branch coverage of the packages' code |
+| [API reference: liblookcommon](https://dirkjink.github.io/NewGUI-Looks/api/liblookcommon/) | what the looks share, internal to them; generated with Doxygen from the public headers |
 | [API reference: libyarulook](https://dirkjink.github.io/NewGUI-Looks/api/libyarulook/) | generated with Doxygen from the public headers |
 | [API reference: libadwaitalook](https://dirkjink.github.io/NewGUI-Looks/api/libadwaitalook/) | generated with Doxygen from the public headers |
 | [API reference: libbreezelook](https://dirkjink.github.io/NewGUI-Looks/api/libbreezelook/) | generated with Doxygen from the public headers |

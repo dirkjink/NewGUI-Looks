@@ -220,6 +220,7 @@ NewGUI-Looks/
 ├── vcpkg-configuration.json  # vcpkg registry, pinned to the commit NewGUI uses
 ├── docs/                     # the documentation: the looks and the dependencies
 ├── external/NewGUI/          # NewGUI, a git submodule
+├── liblookcommon/            # what the looks share: so far the drivers of their fuzz targets
 ├── libadwaitalook/           # the Adwaita look: library and plugin
 ├── libbreezelook/            # the Breeze look: library and plugin
 ├── libmintlook/              # the Mint-Y look: library and plugin

@@ -16,6 +16,7 @@
         "docs-policy"
       ],
       "cacheVariables": {
+        "LIBLOOKCOMMON_BUILD_API_DOCS": "ON",
         "LIBYARULOOK_BUILD_API_DOCS": "ON",
         "LIBADWAITALOOK_BUILD_API_DOCS": "ON",
         "LIBBREEZELOOK_BUILD_API_DOCS": "ON",
@@ -158,6 +159,7 @@
       "configurePreset": "docs",
       "targets": [
         "all",
+        "liblookcommon_api_docs",
         "libyarulook_api_docs",
         "libadwaitalook_api_docs",
         "libbreezelook_api_docs",

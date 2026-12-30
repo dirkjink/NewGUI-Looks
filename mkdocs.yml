@@ -140,6 +140,7 @@ nav:
       # Copied into the site after the build: gcovr's HTML report and
       # Doxygen's HTML output, one reference per library package.
       - Coverage report: https://dirkjink.github.io/NewGUI-Looks/coverage/
+      - "API reference: liblookcommon": https://dirkjink.github.io/NewGUI-Looks/api/liblookcommon/
       - "API reference: libyarulook": https://dirkjink.github.io/NewGUI-Looks/api/libyarulook/
       - "API reference: libadwaitalook": https://dirkjink.github.io/NewGUI-Looks/api/libadwaitalook/
       - "API reference: libbreezelook": https://dirkjink.github.io/NewGUI-Looks/api/libbreezelook/
