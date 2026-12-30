@@ -6,6 +6,7 @@
 
 #include <libctwmlook/private/ctwm_colors.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/point.hpp>
@@ -25,6 +26,9 @@
 #include <vector>
 
 namespace ctwmlook::details {
+
+using lookcommon::fill;
+using lookcommon::has_area;
 
 namespace gfx = ngui::gfx;
 namespace text = ngui::text;
@@ -54,18 +58,6 @@ constexpr std::array buttons{Region::minimize_button, Region::close_button,
                              Region::zoom_button};
 
 constexpr float title_margin = 3;
-
-bool has_area(const gfx::Rect& rect) {
-  return std::isfinite(rect.x0) && std::isfinite(rect.y0) &&
-         std::isfinite(rect.x1) && std::isfinite(rect.y1) &&
-         rect.x1 > rect.x0 && rect.y1 > rect.y0;
-}
-
-void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Color& color) {
-  if (has_area(rect)) {
-    canvas.fill_rect(rect, {.color = color});
-  }
-}
 
 // How far the corners of \a frame reach along its edges: at most half of them.
 float corner_length_of(const gfx::Rect& frame) {

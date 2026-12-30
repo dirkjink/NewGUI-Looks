@@ -7,6 +7,7 @@
 #include <libgemlook/private/gem_colors.hpp>
 #include <libgemlook/private/gem_control_look.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -14,9 +15,14 @@
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
-#include <cstdint>
-
 namespace gemlook::details {
+
+using lookcommon::band_of;
+using lookcommon::box_in;
+using lookcommon::fill;
+using lookcommon::has_area;
+using lookcommon::inset_sides;
+using lookcommon::shows_focus;
 
 /// The width of the lines.
 inline constexpr float line_width = 1;
@@ -78,44 +84,14 @@ void draw_focus(DrawContext& context, const gfx::Rect& rect,
 void draw_outline_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                         ArrowDirection direction, const gfx::Color& color);
 
-/// Fills \a rect if there is anything of it.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle.
-/// \param color Its color.
-void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Color& color);
-
 /// \param length A length in GEM.
 /// \param text The text system with the plain font in use.
 /// \return \a length for that font, whole pixels.
 [[nodiscard]] float scaled(float length, const text::TextSystem& text);
 
-/// \param rect A rectangle.
-/// \return Whether there is anything to draw in \a rect: it is finite and not
-/// empty. Views hand over whatever their layout gave.
-[[nodiscard]] bool has_area(const gfx::Rect& rect);
-
 /// \param palette The palette drawn with.
 /// \return The two colors of windows and controls, and their mixtures.
 [[nodiscard]] Inks inks_of(const Palette& palette);
-
-/// \param rect A rectangle.
-/// \param thickness How thick the band is, at most as \a rect.
-/// \param orientation The direction the band runs in.
-/// \return A band in the middle of \a rect, from end to end.
-[[nodiscard]] gfx::Rect band_of(const gfx::Rect& rect, float thickness,
-                                layout::Orientation orientation);
-
-/// \param rect A rectangle.
-/// \param size The size of the box, at most as \a rect has room for.
-/// \return A box in the middle of \a rect, on whole pixels.
-[[nodiscard]] gfx::Rect box_in(const gfx::Rect& rect, gfx::Size size);
-
-/// \param rect A rectangle.
-/// \param by How far to move the sides in \a borders inwards.
-/// \param borders The sides to move.
-/// \return The smaller rectangle.
-[[nodiscard]] gfx::Rect inset_sides(const gfx::Rect& rect, float by,
-                                    BorderFlags borders);
 
 /// Draws a line on each side of \a rect in \a borders.
 /// \param canvas The canvas to draw on.
@@ -126,10 +102,6 @@ void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Color& color);
 void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
                 BorderFlags borders = ngui::look::all_borders,
                 float thickness = line_width);
-
-/// \param flags The state of a control.
-/// \return Whether it shows the keyboard focus.
-[[nodiscard]] bool shows_focus(ControlStateFlags flags);
 
 /// Draws an arrow in the middle of \a rect, in steps of whole pixels.
 /// \param canvas The canvas to draw on.

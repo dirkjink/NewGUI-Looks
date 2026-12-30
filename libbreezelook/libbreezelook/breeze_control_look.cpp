@@ -9,6 +9,7 @@
 #include <libbreezelook/private/breeze_drawing.hpp>
 #include <libbreezelook/private/breeze_window_decorator.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -41,6 +42,7 @@
 
 namespace breezelook::details {
 
+using lookcommon::is_on;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -113,11 +115,6 @@ bool is_marked(ControlStateFlags flags) {
   return !flags.has(ControlState::disabled) &&
          flags.has_any(ControlState::hover | ControlState::focused |
                        ControlState::clicked);
-}
-
-bool is_on(ControlStateFlags flags) {
-  return flags.has_any(ControlState::activated |
-                       ControlState::partially_activated);
 }
 
 // The surface and the border of a control; what is empty is not drawn.

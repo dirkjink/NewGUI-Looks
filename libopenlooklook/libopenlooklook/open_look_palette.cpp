@@ -5,6 +5,7 @@
 #include <libopenlooklook/open_look_look.hpp>
 #include <libopenlooklook/private/open_look_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

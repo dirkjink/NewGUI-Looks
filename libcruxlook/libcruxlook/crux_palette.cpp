@@ -5,6 +5,7 @@
 #include <libcruxlook/crux_look.hpp>
 #include <libcruxlook/private/crux_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

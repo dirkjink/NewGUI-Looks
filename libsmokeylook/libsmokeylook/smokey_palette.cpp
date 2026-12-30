@@ -5,6 +5,7 @@
 #include <libsmokeylook/private/smokey_colors.hpp>
 #include <libsmokeylook/smokey_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

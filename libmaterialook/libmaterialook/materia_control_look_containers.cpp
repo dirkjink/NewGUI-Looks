@@ -6,6 +6,7 @@
 #include <libmaterialook/private/materia_control_look.hpp>
 #include <libmaterialook/private/materia_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -25,6 +26,7 @@
 
 namespace materialook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -57,21 +59,6 @@ gfx::Color page_line(const Palette& palette) {
 // Its lines on the window.
 gfx::Color window_line(const Palette& palette) {
   return gray(palette, divider_opacity);
-}
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
 }
 
 // \a thickness of \a rect at \a side.

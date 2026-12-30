@@ -5,6 +5,7 @@
 #include <libkde1look/kde1_look.hpp>
 #include <libkde1look/private/kde1_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

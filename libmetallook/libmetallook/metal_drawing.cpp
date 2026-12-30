@@ -16,7 +16,6 @@
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
-#include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -31,7 +30,6 @@
 namespace metallook::details {
 
 using ngui::look::ColorRole;
-using ngui::look::ControlState;
 
 namespace {
 
@@ -73,10 +71,6 @@ float scaled(float length, const text::TextSystem& text) {
                     theme_font_size);
 }
 
-bool has_area(const gfx::Rect& rect) {
-  return rect.is_finite() && !rect.is_empty();
-}
-
 Theme theme_of(const Palette& palette) {
   const gfx::Color panel = palette.get(ColorRole::panel_background);
   const auto get = [&](ColorRole role) {
@@ -89,37 +83,6 @@ Theme theme_of(const Palette& palette) {
           .line = get(ColorRole::control_border),
           .strong = get(ColorRole::menu_selected_background),
           .frame = get(ColorRole::window_border)};
-}
-
-gfx::Rect band_of(const gfx::Rect& rect, float thickness,
-                  layout::Orientation orientation) {
-  // on whole pixels: half a pixel would blur both of its edges
-  const auto start = [](float from, float to, float thick) {
-    return std::max(from, std::floor((from + to - thick) / 2));
-  };
-  if (orientation == layout::Orientation::horizontal) {
-    const float thick = std::min(thickness, rect.height());
-    const float y = start(rect.y0, rect.y1, thick);
-    return {rect.x0, y, rect.x1, y + thick};
-  }
-  const float thick = std::min(thickness, rect.width());
-  const float x = start(rect.x0, rect.x1, thick);
-  return {x, rect.y0, x + thick, rect.y1};
-}
-
-gfx::Rect box_in(const gfx::Rect& rect, gfx::Size size) {
-  const float width = std::min(size.w, rect.width());
-  const float height = std::min(size.h, rect.height());
-  const float x = rect.x0 + std::floor((rect.width() - width) / 2);
-  const float y = rect.y0 + std::floor((rect.height() - height) / 2);
-  return {x, y, x + width, y + height};
-}
-
-gfx::Rect inset_sides(const gfx::Rect& rect, float by, BorderFlags borders) {
-  return {rect.x0 + (borders.has(Border::left) ? by : 0),
-          rect.y0 + (borders.has(Border::top) ? by : 0),
-          rect.x1 - (borders.has(Border::right) ? by : 0),
-          rect.y1 - (borders.has(Border::bottom) ? by : 0)};
 }
 
 void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
@@ -137,20 +100,6 @@ void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
     fill(canvas, {std::max(inner.x1, left), top, rect.x1, bottom}, color);
   }
   rect = inner;
-}
-
-bool shows_focus(ControlStateFlags flags) {
-  return flags.has(ControlState::focused) && !flags.has(ControlState::disabled);
-}
-
-void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Paint& paint) {
-  if (has_area(rect)) {
-    canvas.fill_rect(rect, paint);
-  }
-}
-
-void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Color& color) {
-  fill(canvas, rect, gfx::Paint{.color = color});
 }
 
 Face face_of(const Theme& theme, float length) {

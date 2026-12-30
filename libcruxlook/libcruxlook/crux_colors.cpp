@@ -14,11 +14,6 @@ namespace cruxlook::details {
 
 namespace gfx = ngui::gfx;
 
-gfx::Color mix(const gfx::Color& from, const gfx::Color& to, float part) {
-  return {std::lerp(from.r, to.r, part), std::lerp(from.g, to.g, part),
-          std::lerp(from.b, to.b, part), from.a};
-}
-
 gfx::Color tone(const gfx::Color& color, float step) {
   const float at = std::clamp(step, 0.0F, 2.0F);
   return at <= 1 ? mix(hex(0x000000, color.a), color, at)

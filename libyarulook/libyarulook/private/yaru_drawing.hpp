@@ -7,9 +7,9 @@
 #include <libyarulook/private/yaru_colors.hpp>
 #include <libyarulook/private/yaru_control_look.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/look/control_look.hpp>
@@ -17,6 +17,13 @@
 #include <libngui/text/text_system.hpp>
 
 namespace yarulook::details {
+
+using lookcommon::band_of;
+using lookcommon::draw_lines;
+using lookcommon::has_area;
+using lookcommon::inner_radii;
+using lookcommon::inset_sides;
+using lookcommon::square_in;
 
 /// The width of the theme's borders and separators.
 inline constexpr float line_width = 1;
@@ -39,11 +46,6 @@ inline constexpr Shade trough{.light = hex(0xE3E3E3), .dark = hex(0x202020)};
 /// \return \a length for that font, whole pixels.
 [[nodiscard]] float scaled(float length, const text::TextSystem& text);
 
-/// \param rect A rectangle.
-/// \return Whether there is anything to draw in \a rect: it is finite and not
-/// empty. Views hand over whatever their layout gave.
-[[nodiscard]] bool has_area(const gfx::Rect& rect);
-
 /// \param palette The palette drawn with.
 /// \return The accent color.
 [[nodiscard]] gfx::Color accent_of(const Palette& palette);
@@ -55,38 +57,6 @@ inline constexpr Shade trough{.light = hex(0xE3E3E3), .dark = hex(0x202020)};
 /// \param rect A rectangle.
 /// \return \a rect rounded by half its smaller side.
 [[nodiscard]] gfx::RRect capsule_of(const gfx::Rect& rect);
-
-/// \param rect A rectangle.
-/// \param thickness How thick the band is, at most as \a rect.
-/// \param orientation The direction the band runs in.
-/// \return A band in the middle of \a rect, from end to end.
-[[nodiscard]] gfx::Rect band_of(const gfx::Rect& rect, float thickness,
-                                layout::Orientation orientation);
-
-/// \param rect A rectangle.
-/// \param side The side of the square, at most as \a rect has room for.
-/// \return A square in the middle of \a rect.
-[[nodiscard]] gfx::Rect square_in(const gfx::Rect& rect, float side);
-
-/// \param rect A rectangle.
-/// \param by How far to move the sides in \a borders inwards.
-/// \param borders The sides to move.
-/// \return The smaller rectangle.
-[[nodiscard]] gfx::Rect inset_sides(const gfx::Rect& rect, float by,
-                                    BorderFlags borders);
-
-/// \param radii The radii of a rounded rectangle.
-/// \param by How far inside it the wanted one lies.
-/// \return The radii there; a square corner stays square.
-[[nodiscard]] gfx::Radii inner_radii(const gfx::Radii& radii, float by);
-
-/// Draws a line on each side of \a rect in \a borders.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle; on return the area inside the lines.
-/// \param color The lines' color.
-/// \param borders The sides to draw.
-void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
-                BorderFlags borders);
 
 /// Draws the solid triangle of Yaru's arrow icons in the middle of \a rect.
 /// \param canvas The canvas to draw on.

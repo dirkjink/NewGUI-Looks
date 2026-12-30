@@ -13,11 +13,6 @@ namespace grandcanyonlook::details {
 
 namespace gfx = ngui::gfx;
 
-gfx::Color mix(const gfx::Color& from, const gfx::Color& to, float part) {
-  return {std::lerp(from.r, to.r, part), std::lerp(from.g, to.g, part),
-          std::lerp(from.b, to.b, part), from.a};
-}
-
 float brightness(const gfx::Color& color) {
   return (0.3F * color.r) + (0.59F * color.g) + (0.11F * color.b);
 }

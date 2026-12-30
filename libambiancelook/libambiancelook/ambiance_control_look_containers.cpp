@@ -6,6 +6,7 @@
 #include <libambiancelook/private/ambiance_control_look.hpp>
 #include <libambiancelook/private/ambiance_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -28,6 +29,7 @@
 
 namespace ambiancelook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -60,21 +62,6 @@ constexpr float bar_width = 12;
 // the thumb at the bar's outer edge, narrow until the mouse is over it
 constexpr float thumb_narrow = 5;
 constexpr float thumb_wide = 10;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // A paint that goes from the outer edge of a tab bar in \a rect to the page.
 gfx::Paint to_page_paint(const gfx::Rect& rect, Border side,

@@ -5,6 +5,7 @@
 #include <liboxygenlook/oxygen_look.hpp>
 #include <liboxygenlook/private/oxygen_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

@@ -6,6 +6,7 @@
 #include <libnumixlook/private/numix_control_look.hpp>
 #include <libnumixlook/private/numix_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -26,6 +27,7 @@
 
 namespace numixlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -55,21 +57,6 @@ constexpr Shade thumb_hover{.light = hex(0x434343), .dark = hex(0x141414)};
 // the accent's tone while the mouse holds it
 constexpr float thumb_pressed = 0.92F;
 constexpr float dark_thumb_pressed = 1.165F;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // The strip of \a rect along \a side, \a thickness wide.
 gfx::Rect edge_of(const gfx::Rect& rect, float thickness, Border side) {

@@ -5,6 +5,7 @@
 #include <libsawfishlook/private/sawfish_colors.hpp>
 #include <libsawfishlook/sawfish_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

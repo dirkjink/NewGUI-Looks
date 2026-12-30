@@ -5,6 +5,7 @@
 #include <libserenityoslook/private/serenityos_colors.hpp>
 #include <libserenityoslook/serenityos_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

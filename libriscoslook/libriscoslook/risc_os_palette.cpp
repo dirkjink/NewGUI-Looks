@@ -5,6 +5,7 @@
 #include <libriscoslook/private/risc_os_colors.hpp>
 #include <libriscoslook/risc_os_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

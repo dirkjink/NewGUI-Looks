@@ -9,6 +9,7 @@
 #include <libyarulook/private/yaru_window_decorator.hpp>
 #include <libyarulook/yaru_look.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -40,6 +41,8 @@
 
 namespace yarulook::details {
 
+using lookcommon::is_on;
+using lookcommon::shows_focus;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -157,10 +160,6 @@ std::optional<ButtonColors> button_colors(const Palette& palette,
     return of(button_pressed, border_shade);
   }
   return of(hover ? button_hover : button_fill, border_shade);
-}
-
-bool shows_focus(ControlStateFlags flags) {
-  return flags.has(ControlState::focused) && !flags.has(ControlState::disabled);
 }
 
 // Takes the focus from a state.
@@ -293,11 +292,6 @@ MarkColors mark_colors(const Palette& palette, ControlStateFlags flags,
   return {.fill = fill.for_palette(palette),
           .border = mark_off_border.for_palette(palette),
           .mark = on_accent};
-}
-
-bool is_on(ControlStateFlags flags) {
-  return flags.has_any(ControlState::activated |
-                       ControlState::partially_activated);
 }
 
 // The box of a check box or radio button in the middle of \a rect, rounded by

@@ -4,21 +4,13 @@
 
 #pragma once
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
-
-#include <cstdint>
 
 namespace kde2look::details {
 
-/// \param rgb The color as 0xRRGGBB.
-/// \param alpha Its opacity, 0 to 1.
-/// \return The color.
-constexpr ngui::gfx::Color hex(std::uint32_t rgb, float alpha = 1.0F) {
-  return ngui::gfx::Color::from_rgba8(static_cast<std::uint8_t>(rgb >> 16U),
-                                      static_cast<std::uint8_t>(rgb >> 8U),
-                                      static_cast<std::uint8_t>(rgb), 255)
-      .with_alpha(alpha);
-}
+using lookcommon::hex;
+using lookcommon::mix;
 
 /// Makes a color lighter as Qt 2 does: every channel times a factor; what goes
 /// beyond white makes it paler instead. The brightness is a whole number of
@@ -34,13 +26,6 @@ constexpr ngui::gfx::Color hex(std::uint32_t rgb, float alpha = 1.0F) {
 /// \return The darker color, as opaque as \a color.
 [[nodiscard]] ngui::gfx::Color darker(const ngui::gfx::Color& color,
                                       float divisor);
-
-/// \param from A color.
-/// \param to Another one.
-/// \param part How much of \a to there is, 0 to 1.
-/// \return The mixture, as opaque as \a from.
-[[nodiscard]] ngui::gfx::Color mix(const ngui::gfx::Color& from,
-                                   const ngui::gfx::Color& to, float part);
 
 /// \param color An opaque color.
 /// \return Whether text on it has to be black.

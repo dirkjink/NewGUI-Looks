@@ -6,6 +6,7 @@
 #include <libclearlookslook/private/clearlooks_colors.hpp>
 #include <libclearlookslook/private/clearlooks_drawing.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

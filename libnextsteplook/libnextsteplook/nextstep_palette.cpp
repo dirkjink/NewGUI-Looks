@@ -5,6 +5,7 @@
 #include <libnextsteplook/nextstep_look.hpp>
 #include <libnextsteplook/private/nextstep_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

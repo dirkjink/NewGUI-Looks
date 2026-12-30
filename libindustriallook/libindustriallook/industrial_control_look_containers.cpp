@@ -6,6 +6,7 @@
 #include <libindustriallook/private/industrial_control_look.hpp>
 #include <libindustriallook/private/industrial_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -25,6 +26,7 @@
 
 namespace industriallook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -43,21 +45,6 @@ constexpr float group_inset = 4;
 constexpr float bar_height = 20;
 constexpr float scroll_bar_size = 15;
 constexpr float scroll_arrow = 7;
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
-
 // A button or the thumb of a scroll bar: a box with a fine edge below and at
 // the right.
 void draw_bar_part(DrawContext& context, const gfx::Rect& rect,

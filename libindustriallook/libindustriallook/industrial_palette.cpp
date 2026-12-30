@@ -5,6 +5,7 @@
 #include <libindustriallook/industrial_look.hpp>
 #include <libindustriallook/private/industrial_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

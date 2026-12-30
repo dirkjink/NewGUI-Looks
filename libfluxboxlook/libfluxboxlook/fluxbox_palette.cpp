@@ -5,6 +5,7 @@
 #include <libfluxboxlook/fluxbox_look.hpp>
 #include <libfluxboxlook/private/fluxbox_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

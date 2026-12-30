@@ -6,6 +6,7 @@
 #include <libmotiflook/private/motif_control_look.hpp>
 #include <libmotiflook/private/motif_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/point.hpp>
@@ -27,6 +28,8 @@
 
 namespace motiflook::details {
 
+using lookcommon::page_side;
+using lookcommon::strip_of;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -45,44 +48,10 @@ constexpr float group_inset = 3;
 constexpr float progress_height = 15;
 constexpr float bar_width = 13;
 
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
-
 // The edge of a tab or a page at \a side: light falls from the upper left.
 gfx::Color edge_color(const Shades& shades, Border side) {
   return side == Border::top || side == Border::left ? shades.light
                                                      : shades.dark;
-}
-
-// The part of \a rect whose distance from \a side is at most \a thickness.
-gfx::Rect strip_of(const gfx::Rect& rect, Border side, float thickness) {
-  switch (side) {
-    case Border::top:
-      return {rect.x0, rect.y0, rect.x1,
-              std::min(rect.y0 + thickness, rect.y1)};
-    case Border::bottom:
-      return {rect.x0, std::max(rect.y1 - thickness, rect.y0), rect.x1,
-              rect.y1};
-    case Border::left:
-      return {rect.x0, rect.y0, std::min(rect.x0 + thickness, rect.x1),
-              rect.y1};
-    case Border::right:
-      return {std::max(rect.x1 - thickness, rect.x0), rect.y0, rect.x1,
-              rect.y1};
-  }
-  return rect;
 }
 
 // A tab at \a side of its page: lines on three sides with two corners cut off.

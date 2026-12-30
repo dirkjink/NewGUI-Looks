@@ -4,23 +4,14 @@
 
 #pragma once
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
 
-#include <cstdint>
-
 namespace serenityoslook::details {
 
-/// \param rgb The color as 0xRRGGBB.
-/// \param alpha Its opacity, 0 to 1.
-/// \return The color.
-constexpr ngui::gfx::Color hex(std::uint32_t rgb, float alpha = 1.0F) {
-  return ngui::gfx::Color::from_rgba8(static_cast<std::uint8_t>(rgb >> 16U),
-                                      static_cast<std::uint8_t>(rgb >> 8U),
-                                      static_cast<std::uint8_t>(rgb), 255)
-      .with_alpha(alpha);
-}
+using lookcommon::hex;
 
 /// Where the title bar of the active window begins in the scheme "Default"
 /// unless the system has an accent color, and the same in the scheme "Dark".

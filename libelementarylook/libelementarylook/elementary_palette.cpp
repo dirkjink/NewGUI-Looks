@@ -5,6 +5,7 @@
 #include <libelementarylook/elementary_look.hpp>
 #include <libelementarylook/private/elementary_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

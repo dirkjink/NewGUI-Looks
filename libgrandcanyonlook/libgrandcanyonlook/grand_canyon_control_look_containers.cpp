@@ -6,6 +6,7 @@
 #include <libgrandcanyonlook/private/grand_canyon_control_look.hpp>
 #include <libgrandcanyonlook/private/grand_canyon_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -29,6 +30,7 @@
 
 namespace grandcanyonlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -43,21 +45,6 @@ constexpr float tab_step = 2;
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 20;
 constexpr float scroll_bar_size = 16;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // The surface of a tab gets lost in the color of its page.
 void draw_mist(gfx::Canvas& canvas, const gfx::Rect& tab, const Theme& theme,

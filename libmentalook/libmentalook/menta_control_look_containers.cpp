@@ -6,6 +6,7 @@
 #include <libmentalook/private/menta_control_look.hpp>
 #include <libmentalook/private/menta_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -28,6 +29,7 @@
 
 namespace mentalook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -64,21 +66,6 @@ constexpr Face arrow_button = falling_face(hex(0xBEBEBE), hex(0xD5D5D5));
 constexpr Face arrow_pressed = falling_face(hex(0xABABAB), hex(0xBEBEBE));
 constexpr gfx::Color arrow_line = hex(0xC8C8C8);
 constexpr float scroll_arrow_half = 3.5F;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // A paint that goes from the outer edge of a tab bar in \a rect to the page.
 gfx::Paint to_page_paint(const gfx::Rect& rect, Border side,

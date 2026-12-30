@@ -5,6 +5,7 @@
 #include <libenlightenment16look/enlightenment16_look.hpp>
 #include <libenlightenment16look/private/enlightenment16_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

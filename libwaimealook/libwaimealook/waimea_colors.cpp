@@ -13,11 +13,6 @@ namespace waimealook::details {
 
 namespace gfx = ngui::gfx;
 
-gfx::Color mix(const gfx::Color& from, const gfx::Color& to, float part) {
-  return {std::lerp(from.r, to.r, part), std::lerp(from.g, to.g, part),
-          std::lerp(from.b, to.b, part), from.a};
-}
-
 bool is_light(const gfx::Color& color) {
   constexpr float middle = 0.5F;
   return (0.3F * color.r) + (0.59F * color.g) + (0.11F * color.b) > middle;

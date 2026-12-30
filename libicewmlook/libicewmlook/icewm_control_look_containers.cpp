@@ -6,6 +6,7 @@
 #include <libicewmlook/private/icewm_control_look.hpp>
 #include <libicewmlook/private/icewm_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace icewmlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -47,21 +49,6 @@ constexpr float scroll_bar_size = 16;
 constexpr float scroll_arrow = 7;
 
 constexpr BorderFlags upper_sides = BorderFlags(Border::left) | Border::top;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // The handle of a scroll bar.
 void draw_thumb(gfx::Canvas& canvas, const gfx::Rect& rect,

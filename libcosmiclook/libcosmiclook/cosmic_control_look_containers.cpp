@@ -6,6 +6,7 @@
 #include <libcosmiclook/private/cosmic_control_look.hpp>
 #include <libcosmiclook/private/cosmic_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -26,6 +27,7 @@
 
 namespace cosmiclook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -45,21 +47,6 @@ constexpr Shade progress_rail{.light = hex(0x9E9E9E), .dark = hex(0x636363)};
 constexpr float bar_width = 12;
 constexpr float trough_thickness = 8;
 constexpr Shade trough_fill{.light = hex(0xCDCDCD), .dark = hex(0x242424)};
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // The last \a width pixels of a tab or the bar \a rect, at its page.
 gfx::Rect at_page(const gfx::Rect& rect, Border side, float width) {

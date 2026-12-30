@@ -5,6 +5,7 @@
 #include <libarclook/arc_look.hpp>
 #include <libarclook/private/arc_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

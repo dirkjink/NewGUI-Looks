@@ -5,6 +5,7 @@
 #include <libcosmiclook/cosmic_look.hpp>
 #include <libcosmiclook/private/cosmic_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

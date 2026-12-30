@@ -5,6 +5,7 @@
 #include <libos2warplook/os2_warp_look.hpp>
 #include <libos2warplook/private/os2_warp_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

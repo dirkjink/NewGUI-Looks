@@ -6,6 +6,7 @@
 #include <libelementarylook/private/elementary_control_look.hpp>
 #include <libelementarylook/private/elementary_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -28,6 +29,7 @@
 
 namespace elementarylook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -76,21 +78,6 @@ constexpr FaceShade wide_thumb{
     .first = {.light = hex(0x9A9A9A), .dark = hex(0xB0B0B0)},
     .from = {.light = hex(0x9A9A9A), .dark = hex(0xB0B0B0)},
     .to = {.light = hex(0x838383), .dark = hex(0xADADAD)}};
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // The surface of a tab in its part \a rect of the bar.
 gfx::Rect tab_in(const gfx::Rect& rect, Border side) {

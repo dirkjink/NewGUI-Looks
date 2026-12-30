@@ -6,6 +6,7 @@
 #include <libmistlook/private/mist_control_look.hpp>
 #include <libmistlook/private/mist_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace mistlook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -46,21 +48,6 @@ constexpr float scroll_bar_size = 15;
 constexpr float scroll_arrow = 7;
 
 constexpr BorderFlags upper_sides = BorderFlags(Border::left) | Border::top;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // A tab: a raised box that is open to its page, on whose line the others stand.
 void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,

@@ -7,6 +7,7 @@
 #include <libelementarylook/private/elementary_colors.hpp>
 #include <libelementarylook/private/elementary_control_look.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -19,6 +20,15 @@
 #include <optional>
 
 namespace elementarylook::details {
+
+using lookcommon::band_of;
+using lookcommon::draw_lines;
+using lookcommon::has_area;
+using lookcommon::inner_radii;
+using lookcommon::inset_sides;
+using lookcommon::radii_of;
+using lookcommon::shows_focus;
+using lookcommon::square_in;
 
 /// The width of the theme's borders and separators.
 inline constexpr float line_width = 1;
@@ -93,11 +103,6 @@ void draw_face(gfx::Canvas& canvas, const gfx::RRect& shape, const Face& face);
 /// \return \a length for that font, whole pixels.
 [[nodiscard]] float scaled(float length, const text::TextSystem& text);
 
-/// \param rect A rectangle.
-/// \return Whether there is anything to draw in \a rect: it is finite and not
-/// empty. Views hand over whatever their layout gave.
-[[nodiscard]] bool has_area(const gfx::Rect& rect);
-
 /// \param palette The palette drawn with.
 /// \return The accent color.
 [[nodiscard]] gfx::Color accent_of(const Palette& palette);
@@ -105,42 +110,6 @@ void draw_face(gfx::Canvas& canvas, const gfx::RRect& shape, const Face& face);
 /// \param rect A rectangle.
 /// \return \a rect rounded by half its smaller side.
 [[nodiscard]] gfx::RRect capsule_of(const gfx::Rect& rect);
-
-/// \param rect A rectangle.
-/// \param thickness How thick the band is, at most as \a rect.
-/// \param orientation The direction the band runs in.
-/// \return A band in the middle of \a rect, from end to end.
-[[nodiscard]] gfx::Rect band_of(const gfx::Rect& rect, float thickness,
-                                layout::Orientation orientation);
-
-/// \param rect A rectangle.
-/// \param side The side of the square, at most as \a rect has room for.
-/// \return A square in the middle of \a rect.
-[[nodiscard]] gfx::Rect square_in(const gfx::Rect& rect, float side);
-
-/// \param rect A rectangle.
-/// \param by How far to move the sides in \a borders inwards.
-/// \param borders The sides to move.
-/// \return The smaller rectangle.
-[[nodiscard]] gfx::Rect inset_sides(const gfx::Rect& rect, float by,
-                                    BorderFlags borders);
-
-/// \param radii The radii of a rounded rectangle.
-/// \param by How far inside it the wanted one lies.
-/// \return The radii there; a square corner stays square.
-[[nodiscard]] gfx::Radii inner_radii(const gfx::Radii& radii, float by);
-
-/// Draws a line on each side of \a rect in \a borders.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle; on return the area inside the lines.
-/// \param color The lines' color.
-/// \param borders The sides to draw.
-void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
-                BorderFlags borders);
-
-/// \param flags The state of a control.
-/// \return Whether it shows the keyboard focus.
-[[nodiscard]] bool shows_focus(ControlStateFlags flags);
 
 /// Draws a surface with the theme's border. Where a side is not in \a borders
 /// it continues in what lies beside it.
@@ -152,13 +121,6 @@ void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
 void draw_box(gfx::Canvas& canvas, const gfx::RRect& shape,
               const std::optional<Face>& face, const gfx::Color& line,
               BorderFlags borders = ngui::look::all_borders);
-
-/// The radii of a box: \a radius, but square at both ends of a side that is
-/// not in \a borders.
-/// \param radius The radius of the round corners.
-/// \param borders The sides with a border.
-/// \return The radii.
-[[nodiscard]] gfx::Radii radii_of(float radius, BorderFlags borders);
 
 /// Draws the ring of the keyboard focus around a shape.
 /// \param canvas The canvas to draw on.

@@ -4,46 +4,20 @@
 
 #pragma once
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 
-#include <cstdint>
-
 namespace oxygenlook::details {
 
-/// A color in Oxygen's light and dark variant.
-struct Shade {
-  ngui::gfx::Color light;  ///< In the light variant.
-  ngui::gfx::Color dark;   ///< In the dark variant.
-
-  /// \param palette The palette drawn with.
-  /// \return The color of the variant \a palette belongs to.
-  [[nodiscard]] ngui::gfx::Color for_palette(
-      const ngui::look::Palette& palette) const {
-    return palette.is_dark() ? dark : light;
-  }
-};
-
-/// \param rgb The color as 0xRRGGBB.
-/// \param alpha Its opacity, 0 to 1.
-/// \return The color.
-constexpr ngui::gfx::Color hex(std::uint32_t rgb, float alpha = 1.0F) {
-  return ngui::gfx::Color::from_rgba8(static_cast<std::uint8_t>(rgb >> 16U),
-                                      static_cast<std::uint8_t>(rgb >> 8U),
-                                      static_cast<std::uint8_t>(rgb), 255)
-      .with_alpha(alpha);
-}
+using lookcommon::hex;
+using lookcommon::over;
+using lookcommon::Shade;
 
 /// The theme's accent color unless the system has another one: blue, in the
 /// dark variant orange.
 inline constexpr Shade own_accent{.light = hex(0x43ACE8),
                                   .dark = hex(0xF79F52)};
-
-/// \param color A color, possibly translucent.
-/// \param under The opaque color below it.
-/// \return What one sees: an opaque color.
-[[nodiscard]] ngui::gfx::Color over(const ngui::gfx::Color& color,
-                                    const ngui::gfx::Color& under);
 
 /// How a color of the theme follows from the accent: factors on its lightness
 /// and its saturation (HSL).

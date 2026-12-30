@@ -7,6 +7,7 @@
 #include <libkde1look/private/kde1_colors.hpp>
 #include <libkde1look/private/kde1_control_look.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -15,10 +16,17 @@
 #include <libngui/text/text_system.hpp>
 
 #include <cstdint>
-#include <span>
-#include <string_view>
 
 namespace kde1look::details {
+
+using lookcommon::band_of;
+using lookcommon::box_in;
+using lookcommon::draw_lines;
+using lookcommon::draw_pattern;
+using lookcommon::fill;
+using lookcommon::has_area;
+using lookcommon::inset_sides;
+using lookcommon::shows_focus;
 
 /// The width of the lines.
 inline constexpr float line_width = 1;
@@ -75,21 +83,10 @@ void draw_etched(gfx::Canvas& canvas, gfx::Rect& rect, const Shades& shades,
 void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
                  const gfx::Color& color);
 
-/// Fills \a rect if there is anything of it.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle.
-/// \param color Its color.
-void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Color& color);
-
 /// \param length A length at the font size KDE was measured with.
 /// \param text The text system with the plain font in use.
 /// \return \a length for that font, whole pixels.
 [[nodiscard]] float scaled(float length, const text::TextSystem& text);
-
-/// \param rect A rectangle.
-/// \return Whether there is anything to draw in \a rect: it is finite and not
-/// empty. Views hand over whatever their layout gave.
-[[nodiscard]] bool has_area(const gfx::Rect& rect);
 
 /// \param palette The palette drawn with.
 /// \return The shades of windows and controls.
@@ -98,37 +95,6 @@ void fill(gfx::Canvas& canvas, const gfx::Rect& rect, const gfx::Color& color);
 /// \param palette The palette drawn with.
 /// \return The shades of menus and menu bars.
 [[nodiscard]] Shades menu_shades(const Palette& palette);
-
-/// \param rect A rectangle.
-/// \param thickness How thick the band is, at most as \a rect.
-/// \param orientation The direction the band runs in.
-/// \return A band in the middle of \a rect, from end to end.
-[[nodiscard]] gfx::Rect band_of(const gfx::Rect& rect, float thickness,
-                                layout::Orientation orientation);
-
-/// \param rect A rectangle.
-/// \param size The size of the box, at most as \a rect has room for.
-/// \return A box in the middle of \a rect, on whole pixels.
-[[nodiscard]] gfx::Rect box_in(const gfx::Rect& rect, gfx::Size size);
-
-/// \param rect A rectangle.
-/// \param by How far to move the sides in \a borders inwards.
-/// \param borders The sides to move.
-/// \return The smaller rectangle.
-[[nodiscard]] gfx::Rect inset_sides(const gfx::Rect& rect, float by,
-                                    BorderFlags borders);
-
-/// Draws a line on each side of \a rect in \a borders.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle; on return the area inside the lines.
-/// \param color The lines' color.
-/// \param borders The sides to draw.
-void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
-                BorderFlags borders = ngui::look::all_borders);
-
-/// \param flags The state of a control.
-/// \return Whether it shows the keyboard focus.
-[[nodiscard]] bool shows_focus(ControlStateFlags flags);
 
 /// Draws an arrow in the middle of \a rect, in steps of whole pixels. Where
 /// there is no middle it lies as in KDE: those to the right and downwards a
@@ -153,16 +119,6 @@ void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
 void draw_control_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                         ArrowDirection direction, const gfx::Color& color,
                         const Shades& shades, bool disabled, float depth);
-
-/// Draws a pattern of pixels, scaled to \a rect on whole pixels.
-/// \param canvas The canvas to draw on.
-/// \param rect Its place.
-/// \param rows The pattern, one string for each row, all of the same length.
-/// \param wanted The character of the pixels to draw.
-/// \param color Their color.
-void draw_pattern(gfx::Canvas& canvas, const gfx::Rect& rect,
-                  std::span<const std::string_view> rows, char wanted,
-                  const gfx::Color& color);
 
 /// Draws the check mark.
 /// \param canvas The canvas to draw on.

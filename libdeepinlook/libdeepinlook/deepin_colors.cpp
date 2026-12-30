@@ -18,14 +18,6 @@ namespace deepinlook::details {
 
 namespace gfx = ngui::gfx;
 
-gfx::Color over(const gfx::Color& color, const gfx::Color& under) {
-  const auto channel = [&color](float above, float below) {
-    return (above * color.a) + (below * (1 - color.a));
-  };
-  return {channel(color.r, under.r), channel(color.g, under.g),
-          channel(color.b, under.b), 1};
-}
-
 gfx::Color lightened(const gfx::Color& color, float by) {
   // in HSL, whose hue stays implicit: the channels keep their order and their
   // distances' proportions

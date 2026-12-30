@@ -5,6 +5,7 @@
 #include <libqtcurvelook/private/qtcurve_colors.hpp>
 #include <libqtcurvelook/qtcurve_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

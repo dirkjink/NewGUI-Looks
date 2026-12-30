@@ -6,6 +6,7 @@
 #include <libbreezelook/private/breeze_control_look.hpp>
 #include <libbreezelook/private/breeze_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -26,6 +27,7 @@
 
 namespace breezelook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -43,21 +45,6 @@ constexpr float thumb_thickness = 8;
 constexpr float thumb_end_inset = 4;
 constexpr Ink thumb_ink{0.3F};
 constexpr Tint thumb_marked{0.5F};
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // A strip \a thickness thick along \a side inside \a rect.
 gfx::Rect strip_along(const gfx::Rect& rect, Border side, float thickness) {

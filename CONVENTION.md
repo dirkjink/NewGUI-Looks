@@ -24,7 +24,8 @@ of the scripts and workflows, is a file of the template's repository.
 - [liblookcommon](liblookcommon/README.md) holds what the looks share. It
   deviates from two rules:
   [CMK-8](https://dirkjink.github.io/cmake-canonical/spec/cmake/#cmk-8), because
-  its libraries are for tests, always static and named after their part, and
+  its libraries are always static, so that each plugin stays a single file, and
+  those for tests are named after their part, and
   [TEST-8](https://dirkjink.github.io/cmake-canonical/spec/testing/#test-8),
   because the looks' fuzz targets replay their corpus with its
   `lookcommon::fuzz_main` in place of a `fuzz/regression_main.cpp` of their own.

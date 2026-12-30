@@ -6,6 +6,7 @@
 
 include(CMakeFindDependencyMacro)
 find_dependency(libngui 0.1 CONFIG)
+find_dependency(liblookcommon 0.1 CONFIG)
 
 include("${CMAKE_CURRENT_LIST_DIR}/libos2warplook-targets.cmake")
 check_required_components(libos2warplook)

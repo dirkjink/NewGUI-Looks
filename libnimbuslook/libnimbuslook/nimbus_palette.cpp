@@ -5,6 +5,7 @@
 #include <libnimbuslook/nimbus_look.hpp>
 #include <libnimbuslook/private/nimbus_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

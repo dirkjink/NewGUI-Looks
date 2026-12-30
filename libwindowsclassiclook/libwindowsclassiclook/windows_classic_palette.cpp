@@ -5,6 +5,7 @@
 #include <libwindowsclassiclook/private/windows_classic_colors.hpp>
 #include <libwindowsclassiclook/windows_classic_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

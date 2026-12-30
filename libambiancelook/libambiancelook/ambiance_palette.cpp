@@ -5,6 +5,7 @@
 #include <libambiancelook/ambiance_look.hpp>
 #include <libambiancelook/private/ambiance_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

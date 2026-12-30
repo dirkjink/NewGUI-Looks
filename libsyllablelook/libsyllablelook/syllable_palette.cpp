@@ -5,6 +5,7 @@
 #include <libsyllablelook/private/syllable_colors.hpp>
 #include <libsyllablelook/syllable_look.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

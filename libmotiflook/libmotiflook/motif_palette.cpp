@@ -5,6 +5,7 @@
 #include <libmotiflook/motif_look.hpp>
 #include <libmotiflook/private/motif_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 

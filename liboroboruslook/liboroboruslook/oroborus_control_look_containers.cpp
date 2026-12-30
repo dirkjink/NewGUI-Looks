@@ -6,6 +6,7 @@
 #include <liboroboruslook/private/oroborus_control_look.hpp>
 #include <liboroboruslook/private/oroborus_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace oroboruslook::details {
 
+using lookcommon::page_side;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -39,21 +41,6 @@ constexpr float scroll_bar_size = 15;
 
 // --- Tabs: how round their corners are ---
 constexpr float tab_radius = 6;
-
-// The side of a tab at which its page lies.
-Border page_side(Border side) {
-  switch (side) {
-    case Border::top:
-      return Border::bottom;
-    case Border::bottom:
-      return Border::top;
-    case Border::left:
-      return Border::right;
-    case Border::right:
-      return Border::left;
-  }
-  return Border::bottom;
-}
 
 // The corners of a tab away from its page.
 Corners tab_corners(Border side) {

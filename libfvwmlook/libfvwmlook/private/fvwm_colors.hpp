@@ -4,19 +4,12 @@
 
 #pragma once
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
-
-#include <cstdint>
 
 namespace fvwmlook::details {
 
-/// \param rgb The color as 0xRRGGBB.
-/// \return The color, opaque.
-constexpr ngui::gfx::Color hex(std::uint32_t rgb) {
-  return ngui::gfx::Color::from_rgba8(static_cast<std::uint8_t>(rgb >> 16U),
-                                      static_cast<std::uint8_t>(rgb >> 8U),
-                                      static_cast<std::uint8_t>(rgb), 255);
-}
+using lookcommon::hex;
 
 /// The color of the active window's frame unless the system has an accent
 /// color.

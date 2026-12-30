@@ -5,6 +5,7 @@
 #include <liboceandreamlook/ocean_dream_look.hpp>
 #include <liboceandreamlook/private/ocean_dream_colors.hpp>
 
+#include <liblookcommon/colors.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/look/palette.hpp>
 
