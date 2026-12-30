@@ -72,6 +72,7 @@ plugins to load.
 | [Sawfish](docs/sawfish-look.md) | `sawfish` | `libsawfishlook` | the look of the window manager Sawfish 1.3 in its theme microGUI, measured in Debian 3.1: silver title bars, buttons and handles that get darker downwards, a blue field behind the title that ends in arcs, and round dark buttons with yellow signs, light and dark, with any accent color | Linux and BSD with the window manager Sawfish instead of a desktop |
 | [Openbox](docs/openbox-look.md) | `openbox` | `libopenboxlook` | the look of the window manager Openbox 3.2 in its theme TheBear, measured in Debian 3.1: blue title bars that get darker downwards with white signs and a shadowed title, light gray raised controls and menus, blue for what is chosen or on, light and dark, with any accent color | Linux and BSD with the window manager Openbox instead of a desktop |
 | [Oroborus](docs/oroborus-look.md) | `oroborus` | `liboroboruslook` | the look of the window manager Oroborus 2.0 in its theme pillage, measured in Debian 3.1: silver title bars, buttons and handles, a blue field with round ends behind the title, round buttons that turn blue when pressed, the same for what is chosen or on, light and dark, with any accent color | Linux and BSD with the window manager Oroborus instead of a desktop |
+| [Esco](docs/esco-look.md) | `esco` | `libescolook` | the theme Esco of the window manager Metacity 2.8, measured in Debian 3.1: a frame in the accent with a light and a dark edge, a title on a white tab with a slanted side, buttons that rise under the mouse, the same tabs and gradients in the controls, light and dark, with any accent color | Linux and BSD with GNOME 2, whose window manager Metacity is |
 
 The looks are original code written from measurements of the themes. They contain
 no part of the themes and toolkits, most of which are under the GPL, the LGPL or
@@ -179,6 +180,7 @@ NewGUI-Looks/
 ├── libsawfishlook/           # the look Sawfish: library and plugin
 ├── libopenboxlook/         # the look Openbox: library and plugin
 ├── liboroboruslook/          # the look Oroborus: library and plugin
+├── libescolook/              # the look Esco: library and plugin
 ├── libelementarylook/        # the elementary look: library and plugin
 ├── libyarulook/              # the Yaru look: library and plugin
 └── build/                    # everything a build creates; ignored

@@ -24,7 +24,7 @@ several looks at once.
 
 | Limit of NewGUI | What it leads to | Looks whose page names it |
 | --- | --- | --- |
-| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences), [Window Maker](windowmaker-look.md#differences), [Fluxbox](fluxbox-look.md#differences), [Enlightenment 0.16](enlightenment16-look.md#differences), [AfterStep](afterstep-look.md#differences), [Sawfish](sawfish-look.md#differences), [Openbox](openbox-look.md#differences), [Oroborus](oroborus-look.md#differences) |
+| A look gets the state only, no course of time | changes of state are immediate; Materia shows the veil its wave ends in, elementary's progress bar has no moving shine, Oxygen's glow does not fade | [Adwaita](adwaita-look.md#differences), [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Breeze](breeze-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [COSMIC](cosmic-look.md#differences), [Deepin](deepin-look.md#differences), [elementary](elementary-look.md#differences), [Enlightenment](enlightenment-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [UKUI](ukui-look.md#differences), [Yaru](yaru-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences), [IceWM](icewm-look.md#differences), [Window Maker](windowmaker-look.md#differences), [Fluxbox](fluxbox-look.md#differences), [Enlightenment 0.16](enlightenment16-look.md#differences), [AfterStep](afterstep-look.md#differences), [Sawfish](sawfish-look.md#differences), [Openbox](openbox-look.md#differences), [Oroborus](oroborus-look.md#differences), [Esco](esco-look.md#differences) |
 | The look is not told whether an item of a menu is a radio item | radio items have a check mark or its box | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Athena](athena-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Deepin](deepin-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Menta](menta-look.md#differences), [Motif](motif-look.md#differences), [Numix](numix-look.md#differences), [Oxygen](oxygen-look.md#differences), [Windows Classic](windows-classic-look.md#differences), [OS/2 Warp](os2-warp-look.md#differences), [OPEN LOOK](open-look-look.md#differences), [RISC OS](risc-os-look.md#differences), [Workbench](workbench-look.md#differences), [GEM](gem-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Plastik](plastik-look.md#differences), [Keramik](keramik-look.md#differences), [Plan 9](plan9-look.md#differences), [Bluecurve](bluecurve-look.md#differences), [SerenityOS](serenityos-look.md#differences), [Nimbus](nimbus-look.md#differences), [Industrial](industrial-look.md#differences), [Xfce](xfce-look.md#differences), [Raleigh](raleigh-look.md#differences), [QtCurve](qtcurve-look.md#differences), [KDE 2](kde2-look.md#differences), [Human](human-look.md#differences), [Crux](crux-look.md#differences), [KDE 1](kde1-look.md#differences), [Mist](mist-look.md#differences), [ThinIce](thinice-look.md#differences) |
 | No color for tool bars | tool bars have the window's color, not the theme's gradient, dark surface or color of the menu bar | [Ambiance](ambiance-look.md#differences), [Arc](arc-look.md#differences), [Clearlooks](clearlooks-look.md#differences), [Greybird](greybird-look.md#differences), [Menta](menta-look.md#differences), [Mint-Y](mint-look.md#differences), [Metal](metal-look.md#differences), [Fusion](fusion-look.md#differences), [Nimbus](nimbus-look.md#differences) |
 | The place of a scroll bar stays when there is nothing to scroll | an empty lane without a trough, where the theme hides the bar | [Arc](arc-look.md#differences), [elementary](elementary-look.md#differences), [Greybird](greybird-look.md#differences), [Materia](materia-look.md#differences), [Numix](numix-look.md#differences); [COSMIC](cosmic-look.md#differences) has the empty lane too, without a reason |
@@ -172,6 +172,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Sawfish](sawfish-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
 | [Openbox](openbox-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
 | [Oroborus](oroborus-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
+| [Esco](esco-look.md#differences) | no text fields | a white box in a line, with a red one when invalid | no model |
 
 ## Spinners {#spinners}
 
@@ -217,6 +218,7 @@ too, but only Materia's page gives NewGUI as the reason; see [tabs](#tabs).
 | [Sawfish](sawfish-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
 | [Openbox](openbox-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
 | [Oroborus](oroborus-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
+| [Esco](esco-look.md#differences) | no spinners | two buttons with arrows above each other | no model |
 
 ## Drop-downs {#drop-downs}
 
@@ -245,6 +247,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Sawfish](sawfish-look.md#differences) | no drop-downs | a button with an arrow, of which only the part with the arrow is lit from below | no model |
 | [Openbox](openbox-look.md#differences) | no drop-downs | a button with an arrow, of which only the part with the arrow turns blue | no model |
 | [Oroborus](oroborus-look.md#differences) | no drop-downs | a button with an arrow, of which only the part with the arrow turns blue | no model |
+| [Esco](esco-look.md#differences) | no drop-downs | a button with an arrow on a part like a title bar, which alone shows that it is pressed | no model |
 
 ## Check boxes, radio buttons and switches {#toggles}
 
@@ -329,6 +332,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Sawfish](sawfish-look.md#differences) | no check boxes, radio buttons and switches | dark with a yellow sign when on, like the buttons of a window; a slider with two places | no model |
 | [Openbox](openbox-look.md#differences) | no check boxes, radio buttons and switches | blue with the signs of the buttons of a window when on; a slider with two places | no model |
 | [Oroborus](oroborus-look.md#differences) | no check boxes, radio buttons and switches | blue with a white sign when on; a round button in a field like that behind the title | no model |
+| [Esco](esco-look.md#differences) | no check boxes, radio buttons and switches | blue with a white sign when on; a handle like a button in a blue field | no model |
 
 ## Sliders and progress bars {#sliders}
 
@@ -405,6 +409,8 @@ The color and the place of the text are [shared limits](#shared).
 | [Openbox](openbox-look.md#differences) | – | bars in the cells of a list have a pale tone of the color of progress bars | NewGUI |
 | [Oroborus](oroborus-look.md#differences) | no sliders and progress bars | a groove with a round button of a window, a field like that behind the title | no model |
 | [Oroborus](oroborus-look.md#differences) | – | bars in the cells of a list have a pale tone of the color of progress bars | NewGUI |
+| [Esco](esco-look.md#differences) | no sliders and progress bars | a groove with a handle like the frame of a window, a bar like its title bar | no model |
+| [Esco](esco-look.md#differences) | – | bars in the cells of a list have a pale tone of the accent | NewGUI |
 
 ## Focus in general {#focus}
 
@@ -463,6 +469,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Sawfish](sawfish-look.md#differences) | nothing shows the focus | a line inside the other one | no model |
 | [Openbox](openbox-look.md#differences) | nothing shows the focus | a line inside the other one | no model |
 | [Oroborus](oroborus-look.md#differences) | nothing shows the focus | a line inside the other one | no model |
+| [Esco](esco-look.md#differences) | nothing shows the focus | a line inside the other one | no model |
 
 ## Lists, trees and scroll bars {#lists}
 
@@ -567,6 +574,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Sawfish](sawfish-look.md#differences) | no lists and no scroll bars | rows chosen in the blue of the title, a gray lane with a silver handle | no model |
 | [Openbox](openbox-look.md#differences) | no lists and no scroll bars | rows chosen as an item of a menu, a gray lane with a raised handle | no model |
 | [Oroborus](oroborus-look.md#differences) | no lists and no scroll bars | rows chosen in the blue of the title, a light gray lane with a silver handle | no model |
+| [Esco](esco-look.md#differences) | no lists and no scroll bars | rows chosen in the gradient of a title bar, a gray lane with a handle like the frame of a window | no model |
 
 ## Tabs {#tabs}
 
@@ -600,6 +608,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Sawfish](sawfish-look.md#differences) | no tabs | the chosen one like the title, the others of silver | no model |
 | [Openbox](openbox-look.md#differences) | no tabs | the chosen one like the title bar of the active window, the others like the other ones | no model |
 | [Oroborus](oroborus-look.md#differences) | no tabs | the chosen one like the title, the others of silver, with round corners | no model |
+| [Esco](esco-look.md#differences) | no tabs | like the one behind the title: the left corner cut off, the chosen one white | no model |
 
 ## Groups and separators {#groups}
 
@@ -646,6 +655,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Sawfish](sawfish-look.md#differences) | no groups | a gray line | no model |
 | [Openbox](openbox-look.md#differences) | no groups | a gray line | no model |
 | [Oroborus](oroborus-look.md#differences) | no groups | a gray line | no model |
+| [Esco](esco-look.md#differences) | no groups | a gray line | no model |
 
 ## Menus and menu bars {#menus}
 
@@ -716,6 +726,7 @@ The color and the place of the text are [shared limits](#shared).
 | [Openbox](openbox-look.md#differences) | menus can have a title, in blue | none | NewGUI |
 | [Openbox](openbox-look.md#differences) | the signs of the buttons of a window before some commands | a cross before what is on | choice |
 | [Oroborus](oroborus-look.md#differences) | no menus | flat, the chosen item in the blue of the title, a cross as the mark | no model |
+| [Esco](esco-look.md#differences) | no menus of its own | the color of windows, the chosen item in the gradient of a title bar | no model |
 
 ## Title bars and windows {#windows}
 
@@ -836,6 +847,12 @@ The color and the place of the text are [shared limits](#shared).
 | [Oroborus](oroborus-look.md#differences) | a window that cannot be resized keeps all buttons | the one that maximizes is missing | choice |
 | [Oroborus](oroborus-look.md#differences) | the round buttons are images | circles and gradients | choice |
 | [Oroborus](oroborus-look.md#differences) | a maximized window | looks like the others | not measured |
+| [Esco](esco-look.md#differences) | a button that opens the menu of the window | none | NewGUI |
+| [Esco](esco-look.md#differences) | the icon of the program before the title | none | NewGUI |
+| [Esco](esco-look.md#differences) | a title that is too long loses its beginning, and its tab the slope | it ends in an ellipsis, the slope stays | choice |
+| [Esco](esco-look.md#differences) | a window that cannot be resized has a gap instead of the button that maximizes | the other button moves up | choice |
+| [Esco](esco-look.md#differences) | dialogs have a thinner frame and a gray title | the frame of the other windows | choice |
+| [Esco](esco-look.md#differences) | maximized windows have no frame at the sides and another sign | they look like the others | NewGUI |
 
 ## Colors and fonts {#colors}
 
@@ -978,6 +995,9 @@ The color and the place of the text are [shared limits](#shared).
 | [Oroborus](oroborus-look.md#differences) | the blue is fixed | it follows the accent | choice |
 | [Oroborus](oroborus-look.md#differences) | no colors of links | blue, violet once visited | no model |
 | [Oroborus](oroborus-look.md#differences) | other themes | only pillage is drawn | not measured |
+| [Esco](esco-look.md#differences) | the title of a dark window without the focus can hardly be read | it is lighter | choice |
+| [Esco](esco-look.md#differences) | no colors of links | blue, violet once visited | no model |
+| [Esco](esco-look.md#differences) | other versions of the theme | only that of Metacity 2.8.8 is drawn | not measured |
 
 The rows marked "as the theme" are no differences: the pages list them
 because one could take them for some.
