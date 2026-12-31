@@ -29,7 +29,7 @@ inline constexpr std::string_view arc_look_id = "arc";
 
 /// Makes the look Arc: the controls, menus, lists and window frames of
 /// the theme Arc 20221218, light and dark. It is drawn from measured
-/// sizes and colors (docs/arc-look.md) and contains no part of the theme
+/// sizes and colors (docs/looks/arc-look.md) and contains no part of the theme
 /// itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBARCLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>

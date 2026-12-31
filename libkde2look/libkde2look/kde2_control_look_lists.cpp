@@ -21,7 +21,7 @@
 #include <string_view>
 
 // The look KDE 2's menus and lists. All sizes and colors:
-// docs/kde2-look.md.
+// docs/looks/kde2-look.md.
 
 namespace kde2look::details {
 

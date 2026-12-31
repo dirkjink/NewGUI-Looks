@@ -8,4 +8,4 @@ light and shade, light and dark, with any accent color.
 **Typical operating system:** Linux with GNOME 2, which came with it as one of its themes.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Mist](../docs/mist-look.md).
+[The look Mist](../docs/looks/mist-look.md).

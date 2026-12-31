@@ -8,4 +8,4 @@ a narrow bar below the window that resizes it, light and dark, with any accent c
 **Typical operating system:** Linux and BSD with the window manager Fluxbox instead of a desktop.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Fluxbox](../docs/fluxbox-look.md).
+[The look Fluxbox](../docs/looks/fluxbox-look.md).

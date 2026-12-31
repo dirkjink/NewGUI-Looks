@@ -41,7 +41,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/os2-warp-look.md, "Window frame".
+// All sizes and colors: docs/looks/os2-warp-look.md, "Window frame".
 // The frame around the window at its sides, and above and below; the same
 // around a window that cannot be resized
 constexpr float frame_width = 4;

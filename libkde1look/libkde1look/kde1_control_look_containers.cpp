@@ -21,7 +21,7 @@
 #include <string_view>
 
 // The look KDE 1's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/kde1-look.md.
+// bars. All sizes and colors: docs/looks/kde1-look.md.
 
 namespace kde1look::details {
 

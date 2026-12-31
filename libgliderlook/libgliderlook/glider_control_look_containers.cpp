@@ -20,7 +20,7 @@
 #include <optional>
 
 // The look Glider's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/glider-look.md.
+// bars. All sizes and colors: docs/looks/glider-look.md.
 
 namespace gliderlook::details {
 

@@ -8,4 +8,4 @@ signs, light and dark, with any accent color.
 **Typical operating system:** Linux and BSD with the window manager IceWM instead of a desktop.
 
 More about it, such as what was measured and where it differs from the original:
-[The look IceWM](../docs/icewm-look.md).
+[The look IceWM](../docs/looks/icewm-look.md).

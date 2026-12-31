@@ -22,7 +22,7 @@
 
 namespace smokeylook::details {
 
-/// The window frame of the look Smokey (docs/smokey-look.md,
+/// The window frame of the look Smokey (docs/looks/smokey-look.md,
 /// "Window frame"): a thin border, a title bar in smoky blue with slanted
 /// streaks of light, and at the right the buttons of round glass that minimize,
 /// maximize and close.

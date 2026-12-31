@@ -40,7 +40,7 @@ inline constexpr float corner_radius = 8;
 inline constexpr float ring_width = 2;
 inline constexpr float focus_inset = 3;
 
-// Colors several controls share (docs/deepin-look.md)
+// Colors several controls share (docs/looks/deepin-look.md)
 inline constexpr Shade disabled_text{.light = hex(0x959595),
                                      .dark = hex(0x7C7C7C)};
 /// The lines around lists and between the parts of a page.

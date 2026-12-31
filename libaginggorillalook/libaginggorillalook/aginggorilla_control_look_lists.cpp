@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look AgingGorilla's menus and lists. All sizes and colors:
-// docs/aginggorilla-look.md.
+// docs/looks/aginggorilla-look.md.
 
 namespace aginggorillalook::details {
 

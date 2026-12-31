@@ -8,4 +8,4 @@ light and dark, with any accent color for what is chosen.
 **Typical operating system:** Linux and BSD with GNOME 2.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Ocean Dream](../docs/ocean-dream-look.md).
+[The look Ocean Dream](../docs/looks/ocean-dream-look.md).

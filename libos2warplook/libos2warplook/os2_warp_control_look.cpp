@@ -37,7 +37,7 @@
 
 // The controls of the look OS/2 Warp: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/os2-warp-look.md.
+// docs/looks/os2-warp-look.md.
 
 namespace os2warplook::details {
 

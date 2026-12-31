@@ -33,7 +33,8 @@
 #include <string>
 
 // The controls of the look Materia: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/materia-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/materia-look.md.
 
 namespace materialook::details {
 

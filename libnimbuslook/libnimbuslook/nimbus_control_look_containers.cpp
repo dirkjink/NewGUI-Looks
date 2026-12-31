@@ -26,7 +26,7 @@
 #include <utility>
 
 // The look Nimbus's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/nimbus-look.md.
+// bars. All sizes and colors: docs/looks/nimbus-look.md.
 
 namespace nimbuslook::details {
 

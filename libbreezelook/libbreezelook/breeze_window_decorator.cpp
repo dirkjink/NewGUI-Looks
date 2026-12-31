@@ -37,7 +37,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/breeze-look.md, "Window frame".
+// All sizes and colors: docs/looks/breeze-look.md, "Window frame".
 // The theme draws no line around a window: its shadow sets it off.
 constexpr float title_bar_height = 28;
 constexpr Shadow active_shadow{

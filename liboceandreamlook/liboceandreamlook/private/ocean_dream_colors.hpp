@@ -37,7 +37,8 @@ struct Face {
   bool sunken = false;       ///< Whether the edges are the other way around.
 };
 
-/// The colors of windows and controls (docs/ocean-dream-look.md, "Colors").
+/// The colors of windows and controls (docs/looks/ocean-dream-look.md,
+/// "Colors").
 struct Theme {
   bool dark = false;              ///< Whether windows are dark.
   ngui::gfx::Color accent{};      ///< What takes the place of #water.

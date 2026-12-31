@@ -8,4 +8,4 @@ and dark, with any accent color.
 Raspberry Pi.
 
 More about it, such as what was measured and where it differs from the original:
-[The look RISC OS](../docs/risc-os-look.md).
+[The look RISC OS](../docs/looks/risc-os-look.md).

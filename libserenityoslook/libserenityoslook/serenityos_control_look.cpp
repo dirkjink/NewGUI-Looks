@@ -35,7 +35,7 @@
 
 // The controls of the look SerenityOS: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/serenityos-look.md.
+// docs/looks/serenityos-look.md.
 
 namespace serenityoslook::details {
 

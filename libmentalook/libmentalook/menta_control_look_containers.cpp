@@ -25,7 +25,7 @@
 #include <optional>
 
 // The look Menta's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/menta-look.md.
+// bars. All sizes and colors: docs/looks/menta-look.md.
 
 namespace mentalook::details {
 

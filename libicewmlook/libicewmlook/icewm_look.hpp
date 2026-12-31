@@ -29,7 +29,7 @@ inline constexpr std::string_view icewm_look_id = "icewm";
 
 /// Makes the look IceWM: the controls and the window frame of the window
 /// manager IceWM in its theme icedesert, the default one in Debian 3.1. It is
-/// drawn from sizes and colors measured there (docs/icewm-look.md), and
+/// drawn from sizes and colors measured there (docs/looks/icewm-look.md), and
 /// contains no
 /// part of them.
 /// \return The look; without state, so that it can be shared between windows.

@@ -10,7 +10,7 @@
 #include <cmath>
 
 // The rules by which the colors follow from each other. They fit what was
-// measured with other base colors, too: docs/nimbus-look.md, "Colors".
+// measured with other base colors, too: docs/looks/nimbus-look.md, "Colors".
 
 namespace nimbuslook::details {
 

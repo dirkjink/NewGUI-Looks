@@ -70,7 +70,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with Waimea in Debian 3.1, and those of windows
-// (docs/waimea-look.md, "Colors").
+// (docs/looks/waimea-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xDFDFDF);
 constexpr Rgba8 line = black;
 constexpr Rgba8 gray = rgb(0x666666);

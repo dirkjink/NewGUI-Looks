@@ -19,7 +19,7 @@
 #include <optional>
 
 // The look Numix's menus and lists. All sizes and colors:
-// docs/numix-look.md.
+// docs/looks/numix-look.md.
 
 namespace numixlook::details {
 

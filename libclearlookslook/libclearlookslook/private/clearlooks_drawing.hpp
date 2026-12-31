@@ -37,7 +37,7 @@ inline constexpr float line_width = 1;
 /// The radius of the corners of buttons, fields and tabs.
 inline constexpr float corner_radius = 3;
 
-// Colors several controls share (docs/clearlooks-look.md)
+// Colors several controls share (docs/looks/clearlooks-look.md)
 /// The lines around pages, groups, lists and menus.
 inline constexpr gfx::Color page_line = hex(0xA29E9B);
 inline constexpr gfx::Color disabled_text = hex(0xA9A5A2);

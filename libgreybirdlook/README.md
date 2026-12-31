@@ -7,4 +7,4 @@ and as a plugin with the ID `greybird`: the look of the Xfce desktop in Xubuntu
 **Typical operating system:** Xubuntu.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Greybird](../docs/greybird-look.md).
+[The look Greybird](../docs/looks/greybird-look.md).

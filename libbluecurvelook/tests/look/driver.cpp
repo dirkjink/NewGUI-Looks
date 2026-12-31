@@ -66,8 +66,8 @@ test::Image drawn(float width, float height, const Drawing& draw,
 constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
-// The colors measured with GTK 2.4 in Fedora Core 3 (docs/bluecurve-look.md,
-// "Colors" and "Tones").
+// The colors measured with GTK 2.4 in Fedora Core 3
+// (docs/looks/bluecurve-look.md, "Colors" and "Tones").
 constexpr Rgba8 paper = rgb(0xE6E6E6);
 constexpr Rgba8 hovered = rgb(0xF5F5F5);
 constexpr Rgba8 pressed = rgb(0xCCCCCC);

@@ -36,7 +36,7 @@
 
 // The controls of the look KDE 1: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/kde1-look.md.
+// docs/looks/kde1-look.md.
 
 namespace kde1look::details {
 

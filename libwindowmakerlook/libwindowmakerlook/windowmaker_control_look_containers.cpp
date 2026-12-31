@@ -24,7 +24,7 @@
 #include <string_view>
 
 // The look Window Maker's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/windowmaker-look.md.
+// bars. All sizes and colors: docs/looks/windowmaker-look.md.
 
 namespace windowmakerlook::details {
 

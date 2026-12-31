@@ -21,7 +21,7 @@
 #include <optional>
 
 // The Breeze look's menus and lists. All sizes and colors:
-// docs/breeze-look.md.
+// docs/looks/breeze-look.md.
 
 namespace breezelook::details {
 

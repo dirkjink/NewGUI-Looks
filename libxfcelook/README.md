@@ -8,4 +8,4 @@ with any accent color.
 **Typical operating system:** Linux with Xfce 4.0.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Xfce](../docs/xfce-look.md).
+[The look Xfce](../docs/looks/xfce-look.md).

@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Xfce's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/xfce-look.md.
+// bars. All sizes and colors: docs/looks/xfce-look.md.
 
 namespace xfcelook::details {
 

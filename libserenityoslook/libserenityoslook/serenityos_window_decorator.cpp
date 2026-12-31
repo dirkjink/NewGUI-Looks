@@ -42,7 +42,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/serenityos-look.md, "Window frame".
+// All sizes and colors: docs/looks/serenityos-look.md, "Window frame".
 // The frame around the window, whose edge is two lines
 constexpr float frame_width = 4;
 // The title bar, that of a floating window, and the line below it

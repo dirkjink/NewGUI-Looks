@@ -29,8 +29,8 @@ inline constexpr std::string_view materia_look_id = "materia";
 
 /// Makes the look Materia: the controls, menus, lists and window frames of
 /// the theme Materia 20221218, light and dark. It is drawn from measured
-/// sizes and colors (docs/materia-look.md) and contains no part of the theme
-/// itself.
+/// sizes and colors (docs/looks/materia-look.md) and contains no part of the
+/// theme itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBMATERIALOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

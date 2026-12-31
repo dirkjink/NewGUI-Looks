@@ -68,8 +68,8 @@ test::Image drawn(float width, float height, const Drawing& draw,
 constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
-// The colors measured with the theme Mist in Debian 3.1 (docs/mist-look.md,
-// "Colors" and "Shades").
+// The colors measured with the theme Mist in Debian 3.1
+// (docs/looks/mist-look.md, "Colors" and "Shades").
 constexpr Rgba8 paper = rgb(0xEAEAEA);
 constexpr Rgba8 line = rgb(0xA4A4A4);
 constexpr Rgba8 pressed = rgb(0xCDCDCD);
@@ -79,7 +79,7 @@ constexpr Rgba8 gray = rgb(0x888888);
 constexpr Rgba8 chosen = rgb(0x4A5E7D);
 
 // The names of the measured colors in the patterns of picture(). Those with
-// more than one row are the original's own pixels (docs/mist-look.md,
+// more than one row are the original's own pixels (docs/looks/mist-look.md,
 // "Measuring again").
 constexpr std::array<std::pair<char, Rgba8>, 13> names{{{'#', black},
                                                         {'W', white},

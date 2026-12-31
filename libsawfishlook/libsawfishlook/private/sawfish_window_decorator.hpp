@@ -22,7 +22,7 @@
 
 namespace sawfishlook::details {
 
-/// The window frame of the look Sawfish (docs/sawfish-look.md, "Window
+/// The window frame of the look Sawfish (docs/looks/sawfish-look.md, "Window
 /// frame"): two dark lines around the window, silver between them and the
 /// content, and a title bar whose color ends in arcs behind the title. At its
 /// right end are round buttons that minimize, maximize and close.

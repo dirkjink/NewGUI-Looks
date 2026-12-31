@@ -62,7 +62,7 @@ updates:
   # The container the Adwaita look is measured in
   # (libadwaitalook/tools/measure/Dockerfile): the digest of its base image. A newer
   # Fedora brings another libadwaita, whose values the look does not have yet:
-  # that step is taken by hand (docs/adwaita-look.md).
+  # that step is taken by hand (docs/looks/adwaita-look.md).
   - package-ecosystem: docker
     directory: /libadwaitalook/tools/measure
     schedule:
@@ -74,7 +74,8 @@ updates:
   # The container the Breeze and Oxygen looks are measured in
   # (libbreezelook/tools/measure/Dockerfile): the digest of its base image. A newer
   # Fedora brings other versions, whose values the looks do not have yet:
-  # that step is taken by hand (docs/breeze-look.md, docs/oxygen-look.md).
+  # that step is taken by hand (docs/looks/breeze-look.md,
+  # docs/looks/oxygen-look.md).
   - package-ecosystem: docker
     directory: /libbreezelook/tools/measure
     schedule:
@@ -86,7 +87,7 @@ updates:
   # The container the Mint-Y look is measured in
   # (libmintlook/tools/measure/Dockerfile): the digest of its base image. A newer
   # Fedora brings another Mint-Y, whose values the look does not have yet:
-  # that step is taken by hand (docs/mint-look.md).
+  # that step is taken by hand (docs/looks/mint-look.md).
   - package-ecosystem: docker
     directory: /libmintlook/tools/measure
     schedule:
@@ -98,7 +99,7 @@ updates:
   # The container the elementary look is measured in
   # (libelementarylook/tools/measure/Dockerfile): the digest of its base image. A newer
   # Fedora brings another GTK, whose values the look does not have yet:
-  # that step is taken by hand (docs/elementary-look.md).
+  # that step is taken by hand (docs/looks/elementary-look.md).
   - package-ecosystem: docker
     directory: /libelementarylook/tools/measure
     schedule:
@@ -110,8 +111,8 @@ updates:
   # The container the COSMIC look is measured in
   # (libcosmiclook/tools/measure/Dockerfile): the digest of its base image. A
   # newer Fedora brings another COSMIC, whose values the look does not have yet:
-  # that step is taken by hand (docs/cosmic-look.md), and with it the versions in
-  # the Cargo.toml and Cargo.lock beside it.
+  # that step is taken by hand (docs/looks/cosmic-look.md), and with it the
+  # versions in the Cargo.toml and Cargo.lock beside it.
   - package-ecosystem: docker
     directory: /libcosmiclook/tools/measure
     schedule:
@@ -123,7 +124,7 @@ updates:
   # The container the look Greybird is measured in
   # (libgreybirdlook/tools/measure/Dockerfile): the digest of its base image. A newer
   # Fedora brings another GTK, whose values the look does not have yet:
-  # that step is taken by hand (docs/greybird-look.md).
+  # that step is taken by hand (docs/looks/greybird-look.md).
   - package-ecosystem: docker
     directory: /libgreybirdlook/tools/measure
     schedule:
@@ -136,7 +137,7 @@ updates:
   # The container the look Deepin is measured in
   # (libdeepinlook/tools/measure/Dockerfile): the digest of its base image.
   # The version of Deepin's toolkit is that of the day in the Dockerfile, which
-  # is changed by hand (docs/deepin-look.md).
+  # is changed by hand (docs/looks/deepin-look.md).
   - package-ecosystem: docker
     directory: /libdeepinlook/tools/measure
     schedule:
@@ -149,7 +150,7 @@ updates:
   # The container the look UKUI is measured in
   # (libukuilook/tools/measure/Dockerfile): the digest of its base image.
   # The versions of UKUI's packages are those of the day in the Dockerfile,
-  # which is changed by hand (docs/ukui-look.md).
+  # which is changed by hand (docs/looks/ukui-look.md).
   - package-ecosystem: docker
     directory: /libukuilook/tools/measure
     schedule:
@@ -164,7 +165,7 @@ updates:
   # The container the looks after themes of GTK 3 are measured in
   # (libmentalook/tools/gtk3/Dockerfile): the digest of its base image. The versions of the
   # themes are those of the day in the Dockerfile, which is changed by hand
-  # (docs/menta-look.md).
+  # (docs/looks/menta-look.md).
   - package-ecosystem: docker
     directory: /libmentalook/tools/gtk3
     schedule:
@@ -179,7 +180,7 @@ updates:
   # The container the look Enlightenment is measured in
   # (libenlightenmentlook/tools/measure/Dockerfile): the digest of its base
   # image. The version of Enlightenment is that of the day in the Dockerfile,
-  # which is changed by hand (docs/enlightenment-look.md).
+  # which is changed by hand (docs/looks/enlightenment-look.md).
   - package-ecosystem: docker
     directory: /libenlightenmentlook/tools/measure
     schedule:
@@ -194,7 +195,7 @@ updates:
   # The container the look Motif is measured in
   # (libmotiflook/tools/measure/Dockerfile): the digest of its base
   # image. The version of Motif is that of the day in the Dockerfile,
-  # which is changed by hand (docs/motif-look.md).
+  # which is changed by hand (docs/looks/motif-look.md).
   - package-ecosystem: docker
     directory: /libmotiflook/tools/measure
     schedule:
@@ -209,7 +210,7 @@ updates:
   # The container the look NeXTSTEP is measured in
   # (libnextsteplook/tools/measure/Dockerfile): the digest of its base image.
   # The versions of GNUstep and Window Maker are those of the day in the
-  # Dockerfile, which is changed by hand (docs/nextstep-look.md).
+  # Dockerfile, which is changed by hand (docs/looks/nextstep-look.md).
   - package-ecosystem: docker
     directory: /libnextsteplook/tools/measure
     schedule:
@@ -224,7 +225,7 @@ updates:
   # The container the look Athena is measured in
   # (libathenalook/tools/measure/Dockerfile): the digest of its base image.
   # The versions of the widgets and of twm are those of the day in the
-  # Dockerfile, which is changed by hand (docs/athena-look.md).
+  # Dockerfile, which is changed by hand (docs/looks/athena-look.md).
   - package-ecosystem: docker
     directory: /libathenalook/tools/measure
     schedule:
@@ -238,7 +239,7 @@ updates:
 
   # The container the look fvwm is measured in
   # (libfvwmlook/tools/measure/Dockerfile): the digest of its base image.
-  # The version of OpenBSD is changed by hand (docs/fvwm-look.md).
+  # The version of OpenBSD is changed by hand (docs/looks/fvwm-look.md).
   - package-ecosystem: docker
     directory: /libfvwmlook/tools/measure
     schedule:
@@ -252,7 +253,7 @@ updates:
 
   # The container the look ctwm is measured in
   # (libctwmlook/tools/measure/Dockerfile): the digest of its base image.
-  # The version of NetBSD is changed by hand (docs/ctwm-look.md).
+  # The version of NetBSD is changed by hand (docs/looks/ctwm-look.md).
   - package-ecosystem: docker
     directory: /libctwmlook/tools/measure
     schedule:
@@ -267,7 +268,7 @@ updates:
   # The container the look Windows Classic is measured in
   # (libwindowsclassiclook/tools/measure/Dockerfile): the digest of its base
   # image. The day of the packages is changed by hand
-  # (docs/windows-classic-look.md).
+  # (docs/looks/windows-classic-look.md).
   - package-ecosystem: docker
     directory: /libwindowsclassiclook/tools/measure
     schedule:
@@ -282,7 +283,7 @@ updates:
   # The container the look OS/2 Warp is measured in
   # (libos2warplook/tools/measure/Dockerfile): the digest of its base
   # image. The day of the packages and the compiler are changed by hand
-  # (docs/os2-warp-look.md).
+  # (docs/looks/os2-warp-look.md).
   - package-ecosystem: docker
     directory: /libos2warplook/tools/measure
     schedule:
@@ -297,7 +298,7 @@ updates:
   # The container the look OPEN LOOK is measured in
   # (libopenlooklook/tools/measure/Dockerfile): the digest of its base
   # image. The day of the packages and XView are changed by hand
-  # (docs/open-look-look.md).
+  # (docs/looks/open-look-look.md).
   - package-ecosystem: docker
     directory: /libopenlooklook/tools/measure
     schedule:
@@ -310,7 +311,7 @@ updates:
   # The container the look RISC OS is measured in
   # (libriscoslook/tools/measure/Dockerfile): the digest of its base image.
   # The day of the packages, the emulator and RISC OS are changed by hand
-  # (docs/risc-os-look.md).
+  # (docs/looks/risc-os-look.md).
   - package-ecosystem: docker
     directory: /libriscoslook/tools/measure
     schedule:
@@ -323,7 +324,7 @@ updates:
   # The container the look Workbench is measured in
   # (libworkbenchlook/tools/measure/Dockerfile): the digest of its base image.
   # The day of the packages and the build of AROS are changed by hand
-  # (docs/workbench-look.md).
+  # (docs/looks/workbench-look.md).
   - package-ecosystem: docker
     directory: /libworkbenchlook/tools/measure
     schedule:
@@ -336,7 +337,7 @@ updates:
   # The container the look GEM is measured in
   # (libgemlook/tools/measure/Dockerfile): the digest of its base image. The day
   # of the packages and the version of EmuTOS are changed by hand
-  # (docs/gem-look.md).
+  # (docs/looks/gem-look.md).
   - package-ecosystem: docker
     directory: /libgemlook/tools/measure
     schedule:
@@ -348,7 +349,7 @@ updates:
 
   # The container the look Metal is measured in
   # (libmetallook/tools/measure/Dockerfile): the digest of its base image. The
-  # day of the packages is changed by hand (docs/metal-look.md).
+  # day of the packages is changed by hand (docs/looks/metal-look.md).
   - package-ecosystem: docker
     directory: /libmetallook/tools/measure
     schedule:
@@ -360,7 +361,7 @@ updates:
 
   # The container the look Fusion is measured in
   # (libfusionlook/tools/measure/Dockerfile): the digest of its base image. The
-  # day of the packages is changed by hand (docs/fusion-look.md).
+  # day of the packages is changed by hand (docs/looks/fusion-look.md).
   - package-ecosystem: docker
     directory: /libfusionlook/tools/measure
     schedule:
@@ -372,7 +373,7 @@ updates:
 
   # The container the look Plastik is measured in
   # (libplastiklook/tools/measure/Dockerfile): the digest of its base image, an
-  # old Debian whose packages no longer change (docs/plastik-look.md).
+  # old Debian whose packages no longer change (docs/looks/plastik-look.md).
   - package-ecosystem: docker
     directory: /libplastiklook/tools/measure
     schedule:
@@ -384,7 +385,7 @@ updates:
 
   # The container the look Keramik is measured in
   # (libkeramiklook/tools/measure/Dockerfile): the digest of its base image, an
-  # old Debian whose packages no longer change (docs/keramik-look.md).
+  # old Debian whose packages no longer change (docs/looks/keramik-look.md).
   - package-ecosystem: docker
     directory: /libkeramiklook/tools/measure
     schedule:
@@ -397,7 +398,7 @@ updates:
   # The container the look Plan 9 is measured in
   # (libplan9look/tools/measure/Dockerfile): the digest of its base image. The
   # day of the packages and the image of 9front are changed by hand
-  # (docs/plan9-look.md).
+  # (docs/looks/plan9-look.md).
   - package-ecosystem: docker
     directory: /libplan9look/tools/measure
     schedule:

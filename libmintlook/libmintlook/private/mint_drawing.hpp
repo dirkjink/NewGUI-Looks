@@ -37,7 +37,7 @@ inline constexpr float line_width = 1;
 /// The radius of the corners of buttons and fields.
 inline constexpr float corner_radius = 3;
 
-// Colors several controls share (docs/mint-look.md)
+// Colors several controls share (docs/looks/mint-look.md)
 inline constexpr Shade border_shade{.light = hex(0xC7C7C7),
                                     .dark = hex(0x292929)};
 inline constexpr Shade arrow_shade{.light = hex(0x303030),

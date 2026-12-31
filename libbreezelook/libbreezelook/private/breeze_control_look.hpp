@@ -47,10 +47,10 @@ using ngui::look::WindowDecorator;
 /// The Breeze look (create_breeze_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/breeze-look.md. Sizes belong to the theme's font of 10 pt and scale
-/// with NewGUI's plain font; lines, radii and bars keep theirs. What themes
-/// have in common is in its base class. Like every look it is const and without
-/// state after construction.
+/// docs/looks/breeze-look.md. Sizes belong to the theme's font of 10 pt and
+/// scale with NewGUI's plain font; lines, radii and bars keep theirs. What
+/// themes have in common is in its base class. Like every look it is const and
+/// without state after construction.
 class BreezeControlLook final : public ThemedControlLook {
  public:
   BreezeControlLook();

@@ -36,7 +36,8 @@
 #include <string_view>
 
 // The controls of the look Openbox: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/openbox-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/openbox-look.md.
 
 namespace openboxlook::details {
 

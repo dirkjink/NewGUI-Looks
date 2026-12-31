@@ -35,7 +35,7 @@
 #include <string>
 
 // The controls of the look Metal: labels, buttons, check boxes, text fields,
-// sliders and switches. All sizes and colors: docs/metal-look.md.
+// sliders and switches. All sizes and colors: docs/looks/metal-look.md.
 
 namespace metallook::details {
 

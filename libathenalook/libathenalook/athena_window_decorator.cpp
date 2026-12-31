@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/athena-look.md, "Window frame".
+// All sizes and colors: docs/looks/athena-look.md, "Window frame".
 // The frame around the window, and the line between the title and the content
 constexpr float frame_width = 2;
 // The title: a line of its font and four pixels

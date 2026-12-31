@@ -25,7 +25,7 @@
 #include <optional>
 
 // The look Ambiance's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/ambiance-look.md.
+// bars. All sizes and colors: docs/looks/ambiance-look.md.
 
 namespace ambiancelook::details {
 

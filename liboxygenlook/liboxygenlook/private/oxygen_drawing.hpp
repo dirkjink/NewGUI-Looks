@@ -42,7 +42,7 @@ inline constexpr float slab_room = 3;
 /// and the line of light.
 inline constexpr float slab_inset = slab_room + line_width;
 
-// Colors several controls share (docs/oxygen-look.md)
+// Colors several controls share (docs/looks/oxygen-look.md)
 inline constexpr Shade disabled_text{.light = hex(0x908C8B),
                                      .dark = hex(0x6D6460)};
 inline constexpr Shade disabled_label{.light = hex(0x969390),

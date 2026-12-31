@@ -30,7 +30,8 @@ inline constexpr std::string_view windows_classic_look_id = "windows-classic";
 /// Makes the look Windows Classic: the controls, menus, lists and window frames
 /// Windows had from Windows 95 to Windows 2000, in the colors of the latter. It
 /// is drawn from sizes and colors measured in Wine
-/// (docs/windows-classic-look.md) and contains no part of Windows or Wine.
+/// (docs/looks/windows-classic-look.md) and contains no part of Windows or
+/// Wine.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBWINDOWSCLASSICLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

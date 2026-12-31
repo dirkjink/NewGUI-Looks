@@ -8,4 +8,4 @@ dark, with any accent color.
 a theme to install on any Linux.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Arc](../docs/arc-look.md).
+[The look Arc](../docs/looks/arc-look.md).

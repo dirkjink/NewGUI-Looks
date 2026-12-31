@@ -19,7 +19,7 @@
 #include <optional>
 
 // The look Enlightenment's menus and lists. All sizes and colors:
-// docs/enlightenment-look.md.
+// docs/looks/enlightenment-look.md.
 
 namespace enlightenmentlook::details {
 

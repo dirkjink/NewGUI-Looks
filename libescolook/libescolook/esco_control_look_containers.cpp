@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Esco's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/esco-look.md.
+// bars. All sizes and colors: docs/looks/esco-look.md.
 
 namespace escolook::details {
 

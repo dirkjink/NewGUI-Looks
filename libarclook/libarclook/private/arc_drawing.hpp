@@ -36,7 +36,7 @@ inline constexpr float line_width = 1;
 /// The radius of the corners of buttons, fields and tabs.
 inline constexpr float corner_radius = 3;
 
-// Colors several controls share (docs/arc-look.md)
+// Colors several controls share (docs/looks/arc-look.md)
 inline constexpr Shade border_shade{.light = hex(0xCFD6E6),
                                     .dark = hex(0x2B2E39)};
 inline constexpr Shade disabled_line{.light = hex(0xE0E5ED),

@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look Nimbus's menus and lists. All sizes and colors:
-// docs/nimbus-look.md.
+// docs/looks/nimbus-look.md.
 
 namespace nimbuslook::details {
 

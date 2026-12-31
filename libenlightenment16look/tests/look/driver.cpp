@@ -71,7 +71,7 @@ test::Image drawn(float width, float height, const Drawing& draw,
 constexpr Rgba8 white = rgb(0xFFFFFF);
 
 // The colors measured with Enlightenment in Debian 3.1
-// (docs/enlightenment16-look.md, "Colors").
+// (docs/looks/enlightenment16-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xF4F3F2);
 constexpr Rgba8 ink = rgb(0x464646);
 constexpr Rgba8 gray = rgb(0x9C9B9A);

@@ -33,7 +33,7 @@
 #include <string>
 
 // The controls of the look Arc: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/arc-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/arc-look.md.
 
 namespace arclook::details {
 

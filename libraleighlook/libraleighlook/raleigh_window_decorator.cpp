@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/raleigh-look.md, "Window frame".
+// All sizes and colors: docs/looks/raleigh-look.md, "Window frame".
 // The frame around the window: a black line, a light one inside it above and at
 // the left, a dark one below and at the right, and the color of windows
 constexpr float frame_width = 4;

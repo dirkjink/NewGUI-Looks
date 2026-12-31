@@ -22,7 +22,8 @@ namespace {
 using details::hex;
 using details::Theme;
 
-// The roles that take a color of the theme (docs/plan9-look.md, "Colors").
+// The roles that take a color of the theme (docs/looks/plan9-look.md,
+// "Colors").
 void set_theme(Palette& palette, const Theme& theme) {
   using enum ColorRole;
   for (const ColorRole role : {panel_background, control_background}) {

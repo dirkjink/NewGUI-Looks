@@ -20,10 +20,10 @@
 
 namespace aftersteplook::details {
 
-/// The window frame of the look AfterStep (docs/afterstep-look.md, "Window
-/// frame"): a black line around the window, a title bar with the title and the
-/// buttons that maximize, minimize and close at its right end, and a narrow bar
-/// below the content, which resizes the window.
+/// The window frame of the look AfterStep (docs/looks/afterstep-look.md,
+/// "Window frame"): a black line around the window, a title bar with the title
+/// and the buttons that maximize, minimize and close at its right end, and a
+/// narrow bar below the content, which resizes the window.
 ///
 /// A button the window's flags take away is left out, and the others move up. A
 /// window that cannot be resized has the bar below too. Windows without a title

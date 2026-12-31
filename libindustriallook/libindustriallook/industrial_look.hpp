@@ -29,8 +29,8 @@ inline constexpr std::string_view industrial_look_id = "industrial";
 
 /// Makes the look Industrial: the controls of Ximian's theme for GTK and the
 /// window frames of the theme for its window manager. It is drawn from sizes
-/// and colors measured in Debian 3.1 (docs/industrial-look.md), and contains
-/// no part of it.
+/// and colors measured in Debian 3.1 (docs/looks/industrial-look.md), and
+/// contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBINDUSTRIALLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

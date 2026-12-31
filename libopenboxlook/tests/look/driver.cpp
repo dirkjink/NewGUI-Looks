@@ -70,7 +70,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with Openbox in Debian 3.1, and that of windows
-// (docs/openbox-look.md, "Colors").
+// (docs/looks/openbox-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xE6E6E6);
 constexpr Rgba8 line = rgb(0x222222);
 constexpr Rgba8 gray = rgb(0x737573);

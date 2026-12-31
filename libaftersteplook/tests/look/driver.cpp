@@ -71,7 +71,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with AfterStep in Debian 3.1, and that of windows
-// (docs/afterstep-look.md, "Colors").
+// (docs/looks/afterstep-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xD9DDE1);
 constexpr Rgba8 night = rgb(0x262D33);
 constexpr Rgba8 gray = rgb(0x868E96);

@@ -22,7 +22,7 @@ namespace {
 
 using details::hex;
 
-// A role and its colors (docs/plastik-look.md, "Colors").
+// A role and its colors (docs/looks/plastik-look.md, "Colors").
 struct Role {
   ColorRole which;
   gfx::Color light;

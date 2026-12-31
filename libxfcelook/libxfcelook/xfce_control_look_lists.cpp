@@ -21,7 +21,7 @@
 #include <string_view>
 
 // The look Xfce's menus and lists. All sizes and colors:
-// docs/xfce-look.md.
+// docs/looks/xfce-look.md.
 
 namespace xfcelook::details {
 

@@ -23,7 +23,7 @@ namespace {
 using details::hex;
 using details::Shade;
 
-// A role and its color (docs/materia-look.md, "Colors").
+// A role and its color (docs/looks/materia-look.md, "Colors").
 struct Role {
   ColorRole which;
   Shade color;

@@ -29,8 +29,8 @@ inline constexpr std::string_view kde2_look_id = "kde2";
 
 /// Makes the look KDE 2: the controls of KDE 2 in its default style and the
 /// window frame its window manager KWin draws by default. It is drawn from
-/// sizes and colors measured in Debian 3.0 (docs/kde2-look.md), and contains no
-/// part of KDE or Qt.
+/// sizes and colors measured in Debian 3.0 (docs/looks/kde2-look.md), and
+/// contains no part of KDE or Qt.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBKDE2LOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_kde2_look();

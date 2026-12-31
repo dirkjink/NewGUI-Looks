@@ -20,7 +20,7 @@
 #include <string_view>
 
 // The look ThinIce's menus and lists. All sizes and colors:
-// docs/thinice-look.md.
+// docs/looks/thinice-look.md.
 
 namespace thinicelook::details {
 

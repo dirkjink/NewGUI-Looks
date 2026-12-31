@@ -37,7 +37,7 @@ inline constexpr float corner_radius = 6;
 /// The ring of a text field with the keyboard focus, at the inside of its edge.
 inline constexpr float focus_inset = 2;
 
-// Colors several controls share (docs/ukui-look.md)
+// Colors several controls share (docs/looks/ukui-look.md)
 inline constexpr Shade disabled_text{.light = hex(0x969696),
                                      .dark = hex(0x767676)};
 /// The lines around lists and between the parts of a page.

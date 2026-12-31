@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/metal-look.md, "Window frame".
+// All sizes and colors: docs/looks/metal-look.md, "Window frame".
 // The frame: a line, a dark one, a light one, and a line. The two in its middle
 // begin and end at some distance from the corners.
 constexpr float frame_width = 4;

@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look SerenityOS's menus and lists. All sizes and colors:
-// docs/serenityos-look.md.
+// docs/looks/serenityos-look.md.
 
 namespace serenityoslook::details {
 

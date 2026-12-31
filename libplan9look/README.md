@@ -8,4 +8,4 @@ editor Acme, light and dark, with any accent color for the window frames.
 **Typical operating system:** Plan 9 from Bell Labs and its successor 9front.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Plan 9](../docs/plan9-look.md).
+[The look Plan 9](../docs/looks/plan9-look.md).

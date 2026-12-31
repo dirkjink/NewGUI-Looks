@@ -8,4 +8,4 @@ and dark, with any accent color.
 it.
 
 More about it, such as what was measured and where it differs from the original:
-[The look OS/2 Warp](../docs/os2-warp-look.md).
+[The look OS/2 Warp](../docs/looks/os2-warp-look.md).

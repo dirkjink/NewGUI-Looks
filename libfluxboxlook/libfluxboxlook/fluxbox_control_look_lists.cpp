@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look Fluxbox's menus and lists. All sizes and colors:
-// docs/fluxbox-look.md.
+// docs/looks/fluxbox-look.md.
 
 namespace fluxboxlook::details {
 

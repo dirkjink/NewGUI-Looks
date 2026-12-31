@@ -33,7 +33,8 @@
 #include <string>
 
 // The controls of the look Deepin: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/deepin-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/deepin-look.md.
 
 namespace deepinlook::details {
 

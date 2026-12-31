@@ -34,7 +34,7 @@
 #include <string>
 
 // The controls of the look Motif: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/motif-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/motif-look.md.
 
 namespace motiflook::details {
 

@@ -42,7 +42,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/risc-os-look.md, "Window frame".
+// All sizes and colors: docs/looks/risc-os-look.md, "Window frame".
 // The black line around the window and between the parts of its frame
 constexpr float frame_line = line_width;
 // The title bar and its buttons, with one of the lines

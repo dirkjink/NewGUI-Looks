@@ -35,8 +35,8 @@ gfx::Color over(const gfx::Color& color, const gfx::Color& under) {
 
 Shades shades_of(const gfx::Color& color) {
   // Straight lines through the factors measured for the five colors of CDE's
-  // default palette (docs/motif-look.md): how far the light is from the color
-  // to white, what is left of the color in the shade and when pressed.
+  // default palette (docs/looks/motif-look.md): how far the light is from the
+  // color to white, what is left of the color in the shade and when pressed.
   const float brightness = brightness_of(color);
   const float light = 0.498F + (0.103F * brightness);
   const float dark = 0.385F + (0.217F * brightness);

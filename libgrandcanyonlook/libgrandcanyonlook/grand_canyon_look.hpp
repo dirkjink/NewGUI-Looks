@@ -29,8 +29,8 @@ inline constexpr std::string_view grand_canyon_look_id = "grand-canyon";
 
 /// Makes the look Grand Canyon: controls, menus and window frames of GNOME's
 /// theme Grand Canyon in Debian 3.1. It is drawn from sizes and colors
-/// measured there (docs/grand-canyon-look.md), and contains no part of the
-/// theme.
+/// measured there (docs/looks/grand-canyon-look.md), and contains no part of
+/// the theme.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBGRANDCANYONLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

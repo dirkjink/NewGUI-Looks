@@ -36,7 +36,7 @@
 
 // The controls of the look Syllable: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/syllable-look.md.
+// docs/looks/syllable-look.md.
 
 namespace syllablelook::details {
 

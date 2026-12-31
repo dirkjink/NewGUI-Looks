@@ -70,7 +70,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with Fluxbox in Debian 3.1, and that of windows
-// (docs/fluxbox-look.md, "Colors").
+// (docs/looks/fluxbox-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xDAD9DA);
 constexpr Rgba8 gray = rgb(0x949694);
 constexpr Rgba8 blue = rgb(0x849EC6);

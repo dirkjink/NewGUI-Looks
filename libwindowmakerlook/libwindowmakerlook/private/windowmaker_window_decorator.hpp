@@ -24,10 +24,10 @@ struct TitleColors {
   ngui::gfx::Color end{};
 };
 
-/// The window frame of the look Window Maker (docs/windowmaker-look.md, "Window
-/// frame"): a black line around the window, a title bar in the accent with the
-/// button that minimizes at its left end and the one that closes at its right
-/// one, and a bar below the content, which resizes the window.
+/// The window frame of the look Window Maker (docs/looks/windowmaker-look.md,
+/// "Window frame"): a black line around the window, a title bar in the accent
+/// with the button that minimizes at its left end and the one that closes at
+/// its right one, and a bar below the content, which resizes the window.
 ///
 /// A button the window's flags take away is left out, and the title bar takes
 /// its room. A window that cannot be resized has no bar below. Windows without

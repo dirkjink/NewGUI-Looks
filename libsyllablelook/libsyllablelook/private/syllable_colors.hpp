@@ -41,7 +41,7 @@ struct Face {
   ngui::gfx::Color inner_last{};   ///< The same below and at the right.
 };
 
-/// The colors of windows and controls (docs/syllable-look.md, "Colors").
+/// The colors of windows and controls (docs/looks/syllable-look.md, "Colors").
 struct Theme {
   bool dark = false;               ///< Whether windows are dark.
   ngui::gfx::Color paper{};        ///< Windows and controls.

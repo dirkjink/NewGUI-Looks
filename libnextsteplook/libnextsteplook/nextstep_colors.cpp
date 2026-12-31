@@ -33,9 +33,9 @@ gfx::Color over(const gfx::Color& color, const gfx::Color& under) {
 }
 
 Shades shades_of(const gfx::Color& color) {
-  // Two colors were measured (docs/nextstep-look.md): the light gray has white
-  // and half of itself, black has lighter grays on both sides. Other colors
-  // lie between them, by their brightness.
+  // Two colors were measured (docs/looks/nextstep-look.md): the light gray has
+  // white and half of itself, black has lighter grays on both sides. Other
+  // colors lie between them, by their brightness.
   constexpr float gray = 2.0F / 3;
   const float part = std::min(brightness_of(color) / gray, 1.0F);
   constexpr float light_on_black = 0.714F;

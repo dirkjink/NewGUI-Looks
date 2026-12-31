@@ -30,7 +30,7 @@ inline constexpr std::string_view openbox_look_id = "openbox";
 /// Makes the look Openbox: the menus and the window frame of the window manager
 /// Openbox in its theme TheBear, the one it starts with in Debian 3.1, and
 /// controls made from the same parts. It is drawn from sizes and colors
-/// measured there (docs/openbox-look.md), and contains no part of them.
+/// measured there (docs/looks/openbox-look.md), and contains no part of them.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBOPENBOXLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

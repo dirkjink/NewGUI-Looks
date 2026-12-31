@@ -18,7 +18,7 @@
 #include <cstdint>
 
 // The look Athena's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/athena-look.md.
+// bars. All sizes and colors: docs/looks/athena-look.md.
 
 namespace athenalook::details {
 

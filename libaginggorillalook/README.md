@@ -11,4 +11,4 @@ of the gold.
 Metacity is.
 
 More about it, such as what was measured and where it differs from the original:
-[The look AgingGorilla](../docs/aginggorilla-look.md).
+[The look AgingGorilla](../docs/looks/aginggorilla-look.md).

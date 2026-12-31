@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: MIT
 
 # Enlightenment and the toolkit it is made with, as Ubuntu 26.04 has them, to
-# measure the look with run.sh (docs/enlightenment-look.md, "Measuring again").
+# measure the look with run.sh (docs/looks/enlightenment-look.md, "Measuring
+# again").
 FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # The packages of a fixed day

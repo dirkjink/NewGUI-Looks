@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 # GTK 4 with the stylesheet of elementary OS in a fixed version of Fedora, to
-# measure the theme with measure.py (docs/elementary-look.md, "Measuring
+# measure the theme with measure.py (docs/looks/elementary-look.md, "Measuring
 # again"). No distribution but elementary OS has the stylesheet as a package, so
 # it is built from a fixed commit of its repository.
 # From Docker Hub: Dependabot may not ask Fedora's own registry.

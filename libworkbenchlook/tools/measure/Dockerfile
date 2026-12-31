@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 # AROS, the free rebuild of AmigaOS 3.1, in the emulator FS-UAE, to measure the
-# look with run.sh (docs/workbench-look.md, "Measuring again").
+# look with run.sh (docs/looks/workbench-look.md, "Measuring again").
 FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # The packages of a fixed day

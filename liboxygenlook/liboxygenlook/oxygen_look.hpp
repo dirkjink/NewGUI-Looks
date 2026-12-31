@@ -29,8 +29,8 @@ inline constexpr std::string_view oxygen_look_id = "oxygen";
 
 /// Makes the look Oxygen: the controls, menus, lists and window frames of
 /// KDE's Oxygen 6.7, light and dark. It is drawn from measured
-/// sizes and colors (docs/oxygen-look.md) and contains no part of the theme
-/// itself.
+/// sizes and colors (docs/looks/oxygen-look.md) and contains no part of the
+/// theme itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBOXYGENLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

@@ -29,7 +29,7 @@ inline constexpr ngui::gfx::Color own_accent = hex(0x43ACE8);
 [[nodiscard]] ngui::gfx::Color shade(const ngui::gfx::Color& color,
                                      float factor);
 
-/// The factors of the shades (docs/qtcurve-look.md, "Shades").
+/// The factors of the shades (docs/looks/qtcurve-look.md, "Shades").
 namespace factor {
 inline constexpr float line = 0.748F;  ///< Lines around what they shade.
 inline constexpr float thumb_line =

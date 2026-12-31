@@ -43,7 +43,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/oroborus-look.md, "Window frame".
+// All sizes and colors: docs/looks/oroborus-look.md, "Window frame".
 // The frame at the left, at the right and below: a dark line, three rows of
 // silver and a line around the content. Above it is the title bar, with these
 // two lines

@@ -68,7 +68,7 @@ test::Image drawn(float width, float height, const Drawing& draw,
 constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
-// The colors measured with GTK 2.12 in Ubuntu 8.04 (docs/human-look.md,
+// The colors measured with GTK 2.12 in Ubuntu 8.04 (docs/looks/human-look.md,
 // "Colors" and "Tones").
 constexpr Rgba8 paper = rgb(0xEFEBE7);
 constexpr Rgba8 ink = rgb(0x101010);

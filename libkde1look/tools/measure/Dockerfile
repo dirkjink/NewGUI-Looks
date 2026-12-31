@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: MIT
 
 # KDE 1.1 of Red Hat Linux 6.2 on an X server without a screen, and the compiler
-# of that time, to measure the look with run.sh (docs/kde1-look.md, "Measuring
-# again"). The packages come from Red Hat's archive, which does not change any
-# more; SHA256 has the checksum of each.
+# of that time, to measure the look with run.sh (docs/looks/kde1-look.md,
+# "Measuring again"). The packages come from Red Hat's archive, which does not
+# change any more; SHA256 has the checksum of each.
 FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS packages
 
 COPY SHA256 /

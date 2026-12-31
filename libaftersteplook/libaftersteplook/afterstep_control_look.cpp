@@ -36,7 +36,8 @@
 #include <string_view>
 
 // The controls of the look AfterStep: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/afterstep-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/afterstep-look.md.
 
 namespace aftersteplook::details {
 

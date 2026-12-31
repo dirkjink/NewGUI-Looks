@@ -43,7 +43,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/kde2-look.md, "Window frame".
+// All sizes and colors: docs/looks/kde2-look.md, "Window frame".
 // The frame at the sides, and above a window without a title bar: a black line,
 // a light one, the color of windows and a dark line around the content
 constexpr float frame_width = 4;

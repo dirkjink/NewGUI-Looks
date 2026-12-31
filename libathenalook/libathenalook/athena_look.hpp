@@ -31,7 +31,7 @@ inline constexpr std::string_view athena_look_id = "athena";
 
 /// Makes the look Athena: the controls, menus and lists of the Athena widgets,
 /// X11's own, black on white, and the window frames of the window manager twm.
-/// It is drawn from measured sizes and colors (docs/athena-look.md) and
+/// It is drawn from measured sizes and colors (docs/looks/athena-look.md) and
 /// contains no part of either.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBATHENALOOK_EXPORT

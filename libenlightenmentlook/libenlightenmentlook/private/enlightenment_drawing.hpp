@@ -41,7 +41,7 @@ inline constexpr float bracket_line_small = 2;
 /// The line at the bottom of a text field with the keyboard focus.
 inline constexpr float field_line = 3;
 
-// Colors several controls share (docs/enlightenment-look.md)
+// Colors several controls share (docs/looks/enlightenment-look.md)
 inline constexpr Shade disabled_text{.light = hex(0xB8B8B8),
                                      .dark = hex(0x505050)};
 /// Lines between the parts of a page.

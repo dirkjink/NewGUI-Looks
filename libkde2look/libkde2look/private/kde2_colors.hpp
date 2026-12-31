@@ -32,7 +32,7 @@ using lookcommon::mix;
 [[nodiscard]] bool is_light(const ngui::gfx::Color& color);
 
 /// What everything is drawn in: the color of windows and shades of it
-/// (docs/kde2-look.md, "Shades"), fields, text and the accent.
+/// (docs/looks/kde2-look.md, "Shades"), fields, text and the accent.
 struct Theme {
   bool dark = false;               ///< Whether windows are dark.
   ngui::gfx::Color paper{};        ///< Windows and controls.

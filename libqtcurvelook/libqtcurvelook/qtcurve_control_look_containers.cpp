@@ -23,7 +23,7 @@
 #include <optional>
 
 // The look QtCurve's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/qtcurve-look.md.
+// bars. All sizes and colors: docs/looks/qtcurve-look.md.
 
 namespace qtcurvelook::details {
 

@@ -68,8 +68,8 @@ test::Image drawn(float width, float height, const Drawing& draw,
 constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
-// The colors measured with GTK 2.6 in Debian 3.1 (docs/industrial-look.md,
-// "Colors" and "Tones").
+// The colors measured with GTK 2.6 in Debian 3.1
+// (docs/looks/industrial-look.md, "Colors" and "Tones").
 constexpr Rgba8 paper = rgb(0xF6F6F6);
 constexpr Rgba8 pressed = rgb(0xD9D9D9);
 constexpr Rgba8 off = rgb(0xD9D9D9);

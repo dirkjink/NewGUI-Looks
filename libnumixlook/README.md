@@ -8,4 +8,4 @@ and dark, with any accent color.
 Frost; otherwise a theme to install on any Linux.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Numix](../docs/numix-look.md).
+[The look Numix](../docs/looks/numix-look.md).

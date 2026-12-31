@@ -41,7 +41,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/gem-look.md, "Window frame".
+// All sizes and colors: docs/looks/gem-look.md, "Window frame".
 // The black line around the window and below the title bar
 constexpr float frame_line = line_width;
 // The title bar with the line below it, and one of its buttons with the double

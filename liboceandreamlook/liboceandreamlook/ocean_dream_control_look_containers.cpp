@@ -21,7 +21,7 @@
 #include <optional>
 
 // The look Ocean Dream's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/ocean-dream-look.md.
+// bars. All sizes and colors: docs/looks/ocean-dream-look.md.
 
 namespace oceandreamlook::details {
 

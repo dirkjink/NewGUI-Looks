@@ -29,7 +29,7 @@ inline constexpr std::string_view ocean_dream_look_id = "ocean-dream";
 
 /// Makes the look Ocean Dream: controls, menus and window frames of GNOME's
 /// theme Ocean Dream in Debian 3.1. It is drawn from sizes and colors measured
-/// there (docs/ocean-dream-look.md), and contains no part of the theme.
+/// there (docs/looks/ocean-dream-look.md), and contains no part of the theme.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBOCEANDREAMLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

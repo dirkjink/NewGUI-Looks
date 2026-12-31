@@ -44,7 +44,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/ocean-dream-look.md, "Window frame".
+// All sizes and colors: docs/looks/ocean-dream-look.md, "Window frame".
 // The border at the sides and below, and above a window without a title bar: a
 // line, a light one, the color of the frame, a dark line and another one next
 // to the content

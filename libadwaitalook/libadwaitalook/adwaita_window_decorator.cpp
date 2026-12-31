@@ -37,7 +37,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/adwaita-look.md, "Window frame".
+// All sizes and colors: docs/looks/adwaita-look.md, "Window frame".
 constexpr float outline_width = 1;
 constexpr Shade outline{.light = hex(0x000000, 0.05F), .dark = hex(0x3C3C40)};
 constexpr Shade inactive_outline{.light = hex(0x000000, 0.05F),

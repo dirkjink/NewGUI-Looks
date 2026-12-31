@@ -22,7 +22,7 @@
 
 namespace waimealook::details {
 
-/// The window frame of the look Waimea (docs/waimea-look.md, "Window
+/// The window frame of the look Waimea (docs/looks/waimea-look.md, "Window
 /// frame"): a line around the window and between its parts, a title bar with a
 /// gradient, whose button at the left minimizes, and whose two at the right
 /// maximize and close, and an edge below the content with a grip at each end.

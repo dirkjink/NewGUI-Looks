@@ -72,7 +72,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with Grand Canyon in Debian 3.1
-// (docs/grand-canyon-look.md, "Colors").
+// (docs/looks/grand-canyon-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xEEEEE0);
 constexpr Rgba8 sand_line = rgb(0xB0AB8F);
 constexpr Rgba8 sand_last = rgb(0xBAB598);

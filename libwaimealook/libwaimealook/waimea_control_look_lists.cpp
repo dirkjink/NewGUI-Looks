@@ -17,7 +17,7 @@
 #include <optional>
 
 // The look Waimea's menus and lists. All sizes and colors:
-// docs/waimea-look.md.
+// docs/looks/waimea-look.md.
 
 namespace waimealook::details {
 

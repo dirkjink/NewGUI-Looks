@@ -37,8 +37,8 @@ inline constexpr float focus_distance = 2;
 /// The room that line needs on every side.
 inline constexpr float focus_room = focus_distance + line_width;
 
-// Colors several controls share (docs/cosmic-look.md). The translucent ones lie
-// on the window or on a card.
+// Colors several controls share (docs/looks/cosmic-look.md). The translucent
+// ones lie on the window or on a card.
 inline constexpr Shade divider_shade{.light = hex(0xB0B0B0),
                                      .dark = hex(0x444444)};
 /// The border of menus and text fields.

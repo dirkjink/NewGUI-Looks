@@ -46,10 +46,10 @@ using ngui::look::WindowDecorator;
 /// The Adwaita look (create_adwaita_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/adwaita-look.md. Sizes belong to the theme's font of 11 pt and scale
-/// with NewGUI's plain font; lines, radii and bars keep theirs. What themes
-/// have in common is in its base class. Like every look it is const and without
-/// state after construction.
+/// docs/looks/adwaita-look.md. Sizes belong to the theme's font of 11 pt and
+/// scale with NewGUI's plain font; lines, radii and bars keep theirs. What
+/// themes have in common is in its base class. Like every look it is const and
+/// without state after construction.
 class AdwaitaControlLook final : public ThemedControlLook {
  public:
   AdwaitaControlLook();

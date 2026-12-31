@@ -4,7 +4,7 @@
 
 # What the look fvwm is measured with: QEMU and the files of OpenBSD, whose
 # own fvwm is no package of any Linux. run.sh installs them into a virtual
-# machine. See docs/fvwm-look.md, "Measuring again".
+# machine. See docs/looks/fvwm-look.md, "Measuring again".
 FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # The packages of a fixed day

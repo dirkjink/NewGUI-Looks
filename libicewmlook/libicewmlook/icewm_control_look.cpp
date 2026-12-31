@@ -35,7 +35,7 @@
 #include <string_view>
 
 // The controls of the look IceWM: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/icewm-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/icewm-look.md.
 
 namespace icewmlook::details {
 

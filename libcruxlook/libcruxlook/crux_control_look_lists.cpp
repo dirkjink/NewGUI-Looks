@@ -21,7 +21,7 @@
 #include <cstdint>
 
 // The look Crux's menus and lists. All sizes and colors:
-// docs/crux-look.md.
+// docs/looks/crux-look.md.
 
 namespace cruxlook::details {
 

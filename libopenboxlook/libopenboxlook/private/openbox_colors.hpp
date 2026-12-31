@@ -19,7 +19,7 @@ using lookcommon::mix;
 [[nodiscard]] ngui::gfx::Color shade(const ngui::gfx::Color& color,
                                      float factor);
 
-/// The colors of windows and controls (docs/openbox-look.md, "Colors").
+/// The colors of windows and controls (docs/looks/openbox-look.md, "Colors").
 struct Theme {
   bool dark = false;          ///< Whether windows are dark.
   ngui::gfx::Color paper{};   ///< Windows.

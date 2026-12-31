@@ -29,7 +29,7 @@ inline constexpr std::string_view metal_look_id = "metal";
 
 /// Makes the look Metal: the controls, menus, lists and window frames of
 /// Java's own look with its theme Ocean. It is drawn from sizes measured in
-/// OpenJDK (docs/metal-look.md) and contains no part of it.
+/// OpenJDK (docs/looks/metal-look.md) and contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBMETALLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_metal_look();

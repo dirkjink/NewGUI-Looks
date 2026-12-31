@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look Plan 9's menus and lists. All sizes and colors:
-// docs/plan9-look.md.
+// docs/looks/plan9-look.md.
 
 namespace plan9look::details {
 

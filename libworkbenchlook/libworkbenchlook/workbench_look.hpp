@@ -29,8 +29,8 @@ inline constexpr std::string_view workbench_look_id = "workbench";
 
 /// Makes the look Workbench: the controls, menus, lists and window frames of
 /// the Amiga's desktop since AmigaOS 2. It is drawn from sizes and colors
-/// measured in its free rebuild AROS (docs/workbench-look.md) and contains no
-/// part of either.
+/// measured in its free rebuild AROS (docs/looks/workbench-look.md) and
+/// contains no part of either.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBWORKBENCHLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

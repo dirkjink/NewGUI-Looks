@@ -20,7 +20,7 @@
 #include <string_view>
 
 // The look Mist's menus and lists. All sizes and colors:
-// docs/mist-look.md.
+// docs/looks/mist-look.md.
 
 namespace mistlook::details {
 

@@ -21,7 +21,7 @@
 #include <cstdint>
 
 // The look Metal's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/metal-look.md.
+// bars. All sizes and colors: docs/looks/metal-look.md.
 
 namespace metallook::details {
 

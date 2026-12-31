@@ -45,7 +45,7 @@ gfx::Color over(const gfx::Color& color, const gfx::Color& under) {
 
 Shades shades_of(const gfx::Color& color) {
   // The Window Manager has fixed grays. These rules give the measured ones for
-  // DDDDDD and go on from there to darker surfaces (docs/risc-os-look.md,
+  // DDDDDD and go on from there to darker surfaces (docs/looks/risc-os-look.md,
   // "Surfaces").
   constexpr float dark = 0.54F;
   constexpr float groove = 0.692F;

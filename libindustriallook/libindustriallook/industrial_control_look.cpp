@@ -35,7 +35,8 @@
 #include <string>
 
 // The controls of the look Industrial: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/industrial-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/industrial-look.md.
 
 namespace industriallook::details {
 

@@ -29,7 +29,7 @@ inline constexpr std::string_view cosmic_look_id = "cosmic";
 
 /// Makes the COSMIC look: the controls, menus, lists and window frames of
 /// COSMIC, light and dark. It is drawn from sizes and colors measured with
-/// COSMIC 1.11 (docs/cosmic-look.md) and contains no part of its toolkit.
+/// COSMIC 1.11 (docs/looks/cosmic-look.md) and contains no part of its toolkit.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBCOSMICLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

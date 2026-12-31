@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 # GTK 4 and libadwaita in a fixed version of Fedora, to measure the theme with
-# measure.py (docs/adwaita-look.md, "Measuring again").
+# measure.py (docs/looks/adwaita-look.md, "Measuring again").
 # From Docker Hub: Dependabot may not ask Fedora's own registry.
 FROM docker.io/library/fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5
 

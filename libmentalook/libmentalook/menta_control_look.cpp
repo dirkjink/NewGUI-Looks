@@ -33,7 +33,7 @@
 #include <string>
 
 // The controls of the look Menta: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/menta-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/menta-look.md.
 
 namespace mentalook::details {
 

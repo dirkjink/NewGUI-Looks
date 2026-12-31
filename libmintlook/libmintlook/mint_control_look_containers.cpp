@@ -23,7 +23,7 @@
 #include <optional>
 
 // The Mint look's tabs, frames, separators, scroll bars and progress bars.
-// All sizes and colors: docs/mint-look.md.
+// All sizes and colors: docs/looks/mint-look.md.
 
 namespace mintlook::details {
 

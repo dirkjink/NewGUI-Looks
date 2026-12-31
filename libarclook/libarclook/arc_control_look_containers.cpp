@@ -23,7 +23,7 @@
 #include <optional>
 
 // The look Arc's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/arc-look.md.
+// bars. All sizes and colors: docs/looks/arc-look.md.
 
 namespace arclook::details {
 

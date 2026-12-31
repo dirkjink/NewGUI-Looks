@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/enlightenment16-look.md, "Window frame".
+// All sizes and colors: docs/looks/enlightenment16-look.md, "Window frame".
 // A line goes around the window, another one lies below the title bar and above
 // the bar at the bottom
 constexpr float frame_width = line_width;

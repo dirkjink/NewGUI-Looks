@@ -20,7 +20,7 @@
 #include <string_view>
 
 // The look IceWM's menus and lists. All sizes and colors:
-// docs/icewm-look.md.
+// docs/looks/icewm-look.md.
 
 namespace icewmlook::details {
 

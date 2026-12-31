@@ -19,7 +19,7 @@
 #include <cmath>
 
 // The look OS/2 Warp's menus and lists. All sizes and colors:
-// docs/os2-warp-look.md.
+// docs/looks/os2-warp-look.md.
 
 namespace os2warplook::details {
 

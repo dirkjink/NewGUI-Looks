@@ -21,7 +21,7 @@
 #include <optional>
 
 // The look Fusion's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/fusion-look.md.
+// bars. All sizes and colors: docs/looks/fusion-look.md.
 
 namespace fusionlook::details {
 

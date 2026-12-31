@@ -64,7 +64,7 @@ constexpr Rgba8 black = rgb(0x000000);
 constexpr Rgba8 pressed_gray = rgb(0x777777);
 
 // The colors measured in 9front: with its own scheme and with rio -b, and those
-// the look derives for the dark one (docs/plan9-look.md, "Colors").
+// the look derives for the dark one (docs/looks/plan9-look.md, "Colors").
 struct Variant {
   bool dark = false;
   Rgba8 paper{};

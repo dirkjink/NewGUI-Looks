@@ -41,7 +41,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/workbench-look.md, "Window frame".
+// All sizes and colors: docs/looks/workbench-look.md, "Window frame".
 // The frame: an edge outside, the color, and an edge inside
 constexpr float border_width = 4;
 // The title bar and its buttons, with both of their lines

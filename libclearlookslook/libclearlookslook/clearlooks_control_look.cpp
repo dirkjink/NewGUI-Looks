@@ -34,7 +34,8 @@
 #include <string>
 
 // The controls of the look Clearlooks: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/clearlooks-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/clearlooks-look.md.
 
 namespace clearlookslook::details {
 

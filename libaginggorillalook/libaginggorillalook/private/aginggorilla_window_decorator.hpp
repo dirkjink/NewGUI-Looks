@@ -22,7 +22,7 @@
 
 namespace aginggorillalook::details {
 
-/// The window frame of the look AgingGorilla (docs/aginggorilla-look.md,
+/// The window frame of the look AgingGorilla (docs/looks/aginggorilla-look.md,
 /// "Window frame"): a border in black and gray, a black bar with striped slate
 /// behind the title, and at the right the round golden buttons that minimize,
 /// maximize and close, which hang down from it.

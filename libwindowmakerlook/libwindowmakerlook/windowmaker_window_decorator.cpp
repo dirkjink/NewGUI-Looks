@@ -43,7 +43,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/windowmaker-look.md, "Window frame".
+// All sizes and colors: docs/looks/windowmaker-look.md, "Window frame".
 // A black line goes around the window, another one lies below the title bar and
 // between it and its buttons
 constexpr float frame_width = line_width;

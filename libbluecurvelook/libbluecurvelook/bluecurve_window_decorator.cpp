@@ -48,7 +48,7 @@ gfx::Color times(const gfx::Color& color, float factor) {
           std::min(color.b * factor, 1.0F), color.a};
 }
 
-// All sizes and colors: docs/bluecurve-look.md, "Window frame".
+// All sizes and colors: docs/looks/bluecurve-look.md, "Window frame".
 // The frame around the window: a black line, and the window's color inside it
 constexpr float frame_width = 5;
 constexpr float frame_radius = 5;

@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look Plastik's menus and lists. All sizes and colors:
-// docs/plastik-look.md.
+// docs/looks/plastik-look.md.
 
 namespace plastiklook::details {
 

@@ -29,8 +29,8 @@ inline constexpr std::string_view xfce_look_id = "xfce";
 
 /// Makes the look Xfce: the controls of the theme for GTK and the window frame
 /// of the window manager that Xfce 4.0 came with. It is drawn from sizes and
-/// colors measured in Debian 3.1 (docs/xfce-look.md), and contains no part of
-/// Xfce.
+/// colors measured in Debian 3.1 (docs/looks/xfce-look.md), and contains no
+/// part of Xfce.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBXFCELOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_xfce_look();

@@ -30,7 +30,7 @@ inline constexpr std::string_view serenityos_look_id = "serenityos";
 /// Makes the look SerenityOS: the controls, menus, lists and window frames
 /// of the operating system SerenityOS, in the colors of its schemes "Default"
 /// and "Dark". It is drawn from sizes and colors measured in it
-/// (docs/serenityos-look.md) and contains no part of SerenityOS.
+/// (docs/looks/serenityos-look.md) and contains no part of SerenityOS.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBSERENITYOSLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

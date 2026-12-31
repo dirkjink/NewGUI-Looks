@@ -20,8 +20,8 @@ using ngui::look::Palette;
 Palette kde1_palette(bool dark, const std::optional<gfx::Color>& accent) {
   using details::hex;
   using enum ColorRole;
-  // docs/kde1-look.md, "Colors": the light ones are KDE's own, the dark ones
-  // the look's. The navy would hardly stand out from a dark window.
+  // docs/looks/kde1-look.md, "Colors": the light ones are KDE's own, the dark
+  // ones the look's. The navy would hardly stand out from a dark window.
   const gfx::Color own = dark ? hex(0x3050B0) : hex(0x000080);
   const bool given = accent.has_value() && accent->is_valid();
   const gfx::Color chosen = given ? *accent : own;

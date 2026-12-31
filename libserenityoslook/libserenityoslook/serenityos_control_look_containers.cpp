@@ -22,7 +22,7 @@
 #include <optional>
 
 // The look SerenityOS's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/serenityos-look.md.
+// bars. All sizes and colors: docs/looks/serenityos-look.md.
 
 namespace serenityoslook::details {
 

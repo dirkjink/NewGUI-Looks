@@ -18,8 +18,8 @@
 
 namespace cruxlook::details {
 
-/// The window frame of the look Crux (docs/crux-look.md, "Window frame"): a
-/// black line, a title bar whose left part has the accent, breaks into little
+/// The window frame of the look Crux (docs/looks/crux-look.md, "Window frame"):
+/// a black line, a title bar whose left part has the accent, breaks into little
 /// squares behind the title and goes on in metal, and at its right end the
 /// buttons, light boxes with a sign.
 ///

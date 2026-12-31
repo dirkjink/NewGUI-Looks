@@ -30,7 +30,7 @@ inline constexpr std::string_view afterstep_look_id = "afterstep";
 /// Makes the look AfterStep: the menus and the window frame of the window
 /// manager AfterStep in the look it starts with in Debian 3.1, and controls
 /// made from the same parts. It is drawn from sizes and colors measured there
-/// (docs/afterstep-look.md), and contains no part of them.
+/// (docs/looks/afterstep-look.md), and contains no part of them.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBAFTERSTEPLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

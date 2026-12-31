@@ -19,7 +19,7 @@
 #include <optional>
 
 // The look Syllable's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/syllable-look.md.
+// bars. All sizes and colors: docs/looks/syllable-look.md.
 
 namespace syllablelook::details {
 

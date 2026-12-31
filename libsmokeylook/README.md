@@ -9,4 +9,4 @@ dark, with any accent color instead of the blue.
 **Typical operating system:** Linux and BSD with GNOME 2.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Smokey](../docs/smokey-look.md).
+[The look Smokey](../docs/looks/smokey-look.md).

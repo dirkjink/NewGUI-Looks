@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/sawfish-look.md, "Window frame".
+// All sizes and colors: docs/looks/sawfish-look.md, "Window frame".
 // The frame at the left, at the right and below: two dark lines, three rows of
 // silver and a line around the content. Above it is the title bar, with the
 // two lines and that around the content

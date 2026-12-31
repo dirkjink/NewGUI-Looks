@@ -8,4 +8,4 @@ light and dark, with any accent color.
 **Typical operating system:** Linux with KDE 2, such as Debian 3.0.
 
 More about it, such as what was measured and where it differs from the original:
-[The look KDE 2](../docs/kde2-look.md).
+[The look KDE 2](../docs/looks/kde2-look.md).

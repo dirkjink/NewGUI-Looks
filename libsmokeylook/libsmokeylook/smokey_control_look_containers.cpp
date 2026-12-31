@@ -20,7 +20,7 @@
 #include <cstdint>
 
 // The look Smokey's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/smokey-look.md.
+// bars. All sizes and colors: docs/looks/smokey-look.md.
 
 namespace smokeylook::details {
 

@@ -20,7 +20,7 @@
 #include <cstdint>
 
 // The look Plastik's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/plastik-look.md.
+// bars. All sizes and colors: docs/looks/plastik-look.md.
 
 namespace plastiklook::details {
 

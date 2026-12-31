@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/mist-look.md, "Window frame".
+// All sizes and colors: docs/looks/mist-look.md, "Window frame".
 // The frame around the window: a black line above and at the sides, the title
 // between two such lines, and below the content a bar between two more
 constexpr float side_width = 1;

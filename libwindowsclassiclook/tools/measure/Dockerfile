@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 # The controls and window frames of Windows in its classic style, as Wine draws
-# them, to measure the look with run.sh (docs/windows-classic-look.md,
+# them, to measure the look with run.sh (docs/looks/windows-classic-look.md,
 # "Measuring again").
 FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 

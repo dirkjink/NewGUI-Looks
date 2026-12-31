@@ -13,7 +13,7 @@ using lookcommon::hex;
 using lookcommon::is_light;
 using lookcommon::mix;
 
-/// The colors of windows and controls (docs/esco-look.md, "Colors").
+/// The colors of windows and controls (docs/looks/esco-look.md, "Colors").
 struct Theme {
   bool dark = false;         ///< Whether windows are dark.
   ngui::gfx::Color paper{};  ///< Windows.

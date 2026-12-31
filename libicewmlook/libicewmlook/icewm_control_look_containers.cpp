@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look IceWM's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/icewm-look.md.
+// bars. All sizes and colors: docs/looks/icewm-look.md.
 
 namespace icewmlook::details {
 

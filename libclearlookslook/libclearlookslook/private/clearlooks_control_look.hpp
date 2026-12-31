@@ -47,7 +47,7 @@ using ngui::look::WindowDecorator;
 /// The look Clearlooks (create_clearlooks_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/clearlooks-look.md. Sizes belong to the font of 10 pt they were
+/// docs/looks/clearlooks-look.md. Sizes belong to the font of 10 pt they were
 /// measured with and scale with NewGUI's plain font; lines, radii and bars keep
 /// theirs. What themes have in common is in its base class. Like every look it
 /// is const and without state after construction.

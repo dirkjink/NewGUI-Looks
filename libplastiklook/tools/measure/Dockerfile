@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: MIT
 
 # KDE 3.5 with its style Plastik on an X server without a screen, to measure the
-# look with run.sh (docs/plastik-look.md, "Measuring again"). The archive the
-# packages come from does not change any more.
+# look with run.sh (docs/looks/plastik-look.md, "Measuring again"). The archive
+# the packages come from does not change any more.
 FROM docker.io/debian/eol:lenny@sha256:c3ccfeb011d015021c84da0a502d9328dc17bdc1ca16ee503bac98a537305691
 
 RUN apt-get update \

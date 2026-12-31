@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Raleigh's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/raleigh-look.md.
+// bars. All sizes and colors: docs/looks/raleigh-look.md.
 
 namespace raleighlook::details {
 

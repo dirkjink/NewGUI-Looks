@@ -29,8 +29,8 @@ inline constexpr std::string_view breeze_look_id = "breeze";
 
 /// Makes the Breeze look: the controls, menus, lists and window frames of the
 /// KDE Plasma desktop (Breeze 6.7), light and dark. It is drawn from
-/// measured sizes and colors (docs/breeze-look.md) and contains no part of
-/// the theme itself.
+/// measured sizes and colors (docs/looks/breeze-look.md) and contains no part
+/// of the theme itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBBREEZELOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

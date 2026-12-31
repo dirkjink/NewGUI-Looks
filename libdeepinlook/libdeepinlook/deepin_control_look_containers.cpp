@@ -23,7 +23,7 @@
 #include <cstdint>
 
 // The look Deepin's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/deepin-look.md.
+// bars. All sizes and colors: docs/looks/deepin-look.md.
 
 namespace deepinlook::details {
 

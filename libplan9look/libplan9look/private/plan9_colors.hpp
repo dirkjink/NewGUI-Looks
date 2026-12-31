@@ -12,7 +12,7 @@ namespace plan9look::details {
 using lookcommon::hex;
 
 /// The colors of a scheme that are the same with every accent color
-/// (docs/plan9-look.md, "Colors").
+/// (docs/looks/plan9-look.md, "Colors").
 struct Theme {
   ngui::gfx::Color paper{};       ///< Windows and controls.
   ngui::gfx::Color ink{};         ///< Lines and text.

@@ -25,7 +25,7 @@
 #include <optional>
 
 // The look Greybird's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/greybird-look.md.
+// bars. All sizes and colors: docs/looks/greybird-look.md.
 
 namespace greybirdlook::details {
 

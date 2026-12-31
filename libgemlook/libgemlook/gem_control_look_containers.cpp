@@ -18,7 +18,7 @@
 #include <cstdint>
 
 // The look GEM's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/gem-look.md.
+// bars. All sizes and colors: docs/looks/gem-look.md.
 
 namespace gemlook::details {
 

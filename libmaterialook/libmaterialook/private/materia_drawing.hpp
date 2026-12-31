@@ -37,7 +37,7 @@ inline constexpr float line_width = 1;
 inline constexpr float corner_radius = 4;
 
 // The theme mixes its grays from black, in the dark variant from white. The
-// opacities several controls share (docs/materia-look.md):
+// opacities several controls share (docs/looks/materia-look.md):
 inline constexpr float divider_opacity = 0.12F;   ///< Lines, empty bars.
 inline constexpr float hover_opacity = 0.08F;     ///< Under the mouse.
 inline constexpr float wave_opacity = 0.12F;      ///< More when pressed.

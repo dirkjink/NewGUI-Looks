@@ -28,8 +28,8 @@ namespace fusionlook {
 inline constexpr std::string_view fusion_look_id = "fusion";
 
 /// Makes the look Fusion: the controls, menus, lists and window frames of
-/// Qt's own style. It is drawn from sizes measured in Qt (docs/fusion-look.md)
-/// and contains no part of it.
+/// Qt's own style. It is drawn from sizes measured in Qt
+/// (docs/looks/fusion-look.md) and contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBFUSIONLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

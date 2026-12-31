@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/windows-classic-look.md, "Window frame".
+// All sizes and colors: docs/looks/windows-classic-look.md, "Window frame".
 // The frame around the window, whose edge is two lines, and the same around a
 // window that cannot be resized
 constexpr float frame_width = 4;

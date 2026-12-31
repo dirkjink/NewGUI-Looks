@@ -17,7 +17,7 @@ using lookcommon::shade;
 /// \return Whether text on it has to be black.
 [[nodiscard]] bool is_light(const ngui::gfx::Color& color);
 
-/// What is drawn on a surface: shades of its color (docs/raleigh-look.md,
+/// What is drawn on a surface: shades of its color (docs/looks/raleigh-look.md,
 /// "Shades").
 struct Surface {
   ngui::gfx::Color face{};   ///< Its own color.

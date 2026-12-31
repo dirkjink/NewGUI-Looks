@@ -3,8 +3,9 @@
 # SPDX-License-Identifier: MIT
 
 # XView, the toolkit of OPEN LOOK, and its window manager olwm, as Debian had
-# them, to measure the look with run.sh (docs/open-look-look.md, "Measuring
-# again"). XView runs with 32 bits only: build with --platform linux/386.
+# them, to measure the look with run.sh (docs/looks/open-look-look.md,
+# "Measuring again"). XView runs with 32 bits only: build with --platform
+# linux/386.
 FROM docker.io/library/debian:bullseye-slim@sha256:e5b6442dd2e9684cf5e87d8338b5968f3b348636fc0be6d7850a381e3731a2bd
 
 # The packages of a fixed day; their signatures are checked, but not whether

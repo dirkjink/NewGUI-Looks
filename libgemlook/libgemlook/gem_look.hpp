@@ -29,7 +29,7 @@ inline constexpr std::string_view gem_look_id = "gem";
 
 /// Makes the look GEM: the controls, menus, lists and window frames of
 /// GEM on the Atari ST. It is drawn from sizes measured in EmuTOS, the free
-/// rebuild of Atari's system (docs/gem-look.md), and contains no part of
+/// rebuild of Atari's system (docs/looks/gem-look.md), and contains no part of
 /// either.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBGEMLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>

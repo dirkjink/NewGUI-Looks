@@ -30,7 +30,7 @@ inline constexpr std::string_view plan9_look_id = "plan9";
 /// Makes the look Plan 9: the frames and menus of the window system rio, the
 /// colors of the editor Acme and the controls of the libraries libpanel and
 /// libcontrol. It is drawn from sizes measured in 9front, today's Plan 9
-/// (docs/plan9-look.md), and contains no part of it.
+/// (docs/looks/plan9-look.md), and contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBPLAN9LOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_plan9_look();

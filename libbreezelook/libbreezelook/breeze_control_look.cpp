@@ -38,7 +38,7 @@
 // The controls of the Breeze look: labels, buttons, check boxes, text fields,
 // sliders and switches. Menus and lists are in breeze_control_look_lists.cpp,
 // tabs, frames and bars in breeze_control_look_containers.cpp. All sizes and
-// colors: docs/breeze-look.md.
+// colors: docs/looks/breeze-look.md.
 
 namespace breezelook::details {
 

@@ -38,7 +38,7 @@ inline constexpr float line_width = 1;
 /// The radius of the corners of buttons, fields and tabs.
 inline constexpr float corner_radius = 3;
 
-// Colors several controls share (docs/greybird-look.md)
+// Colors several controls share (docs/looks/greybird-look.md)
 inline constexpr Shade border_shade{.light = hex(0x828282),
                                     .dark = hex(0x1D1F1F)};
 inline constexpr Shade disabled_text{.light = hex(0x858585),

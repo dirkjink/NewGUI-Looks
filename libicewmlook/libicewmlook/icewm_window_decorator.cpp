@@ -41,7 +41,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/icewm-look.md, "Window frame".
+// All sizes and colors: docs/looks/icewm-look.md, "Window frame".
 // The frame around the window has the lines of a button; that of windows with
 // the frame of a dialog is narrower
 constexpr float frame_width = 4;

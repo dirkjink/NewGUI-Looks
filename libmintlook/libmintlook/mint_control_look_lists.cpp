@@ -21,7 +21,7 @@
 #include <optional>
 
 // The Mint look's menus and lists. All sizes and colors:
-// docs/mint-look.md.
+// docs/looks/mint-look.md.
 
 namespace mintlook::details {
 

@@ -29,8 +29,8 @@ inline constexpr std::string_view raleigh_look_id = "raleigh";
 
 /// Makes the look Raleigh: the controls of GTK 2 without any theme and the
 /// window frame of the default theme of the window manager Metacity. It is
-/// drawn from sizes and colors measured in Debian 3.1 (docs/raleigh-look.md),
-/// and contains no part of GTK or Metacity.
+/// drawn from sizes and colors measured in Debian 3.1
+/// (docs/looks/raleigh-look.md), and contains no part of GTK or Metacity.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBRALEIGHLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

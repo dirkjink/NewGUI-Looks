@@ -20,7 +20,7 @@
 #include <optional>
 
 // The look Ambiance's menus and lists. All sizes and colors:
-// docs/ambiance-look.md.
+// docs/looks/ambiance-look.md.
 
 namespace ambiancelook::details {
 

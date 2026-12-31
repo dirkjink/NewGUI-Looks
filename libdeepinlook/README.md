@@ -7,4 +7,4 @@ light and dark, with any accent color.
 **Typical operating system:** deepin.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Deepin](../docs/deepin-look.md).
+[The look Deepin](../docs/looks/deepin-look.md).

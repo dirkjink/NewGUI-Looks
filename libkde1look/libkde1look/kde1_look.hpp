@@ -29,8 +29,8 @@ inline constexpr std::string_view kde1_look_id = "kde1";
 
 /// Makes the look KDE 1: the controls of KDE 1 in its default style and the
 /// window frame its window manager kwm draws by default. It is drawn from sizes
-/// and colors measured in Red Hat Linux 6.2 (docs/kde1-look.md), and contains
-/// no part of KDE or Qt.
+/// and colors measured in Red Hat Linux 6.2 (docs/looks/kde1-look.md), and
+/// contains no part of KDE or Qt.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBKDE1LOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_kde1_look();

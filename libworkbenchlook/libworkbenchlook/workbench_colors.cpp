@@ -42,7 +42,7 @@ gfx::Color over(const gfx::Color& color, const gfx::Color& under) {
 Shades shades_of(const gfx::Color& color) {
   // Workbench has four colors, and mixes them with every other pixel. These
   // rules give the measured ones for AAAAAA and go on from there to darker
-  // surfaces (docs/workbench-look.md, "Surfaces").
+  // surfaces (docs/looks/workbench-look.md, "Surfaces").
   constexpr float half = 0.5F;
   constexpr float disabled = 0.6F;
   const gfx::Color text = text_on(color);

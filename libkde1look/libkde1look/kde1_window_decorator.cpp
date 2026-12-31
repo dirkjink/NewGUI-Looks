@@ -41,7 +41,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/kde1-look.md, "Window frame".
+// All sizes and colors: docs/looks/kde1-look.md, "Window frame".
 // The frame around the window, and what lies above the content with a title bar
 constexpr float frame_width = 4;
 constexpr float title_height = 24;

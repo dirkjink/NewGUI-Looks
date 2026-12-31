@@ -39,7 +39,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/nextstep-look.md, "Window frame".
+// All sizes and colors: docs/looks/nextstep-look.md, "Window frame".
 constexpr float title_height = 25;
 // with the black lines above and below it
 constexpr float title_bar_height = title_height + (2 * line_width);

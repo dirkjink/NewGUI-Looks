@@ -8,4 +8,4 @@ Enlightenment desktop (0.27), light and dark, with any accent color.
 on any Linux.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Enlightenment](../docs/enlightenment-look.md).
+[The look Enlightenment](../docs/looks/enlightenment-look.md).

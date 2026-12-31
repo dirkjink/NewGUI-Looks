@@ -19,9 +19,9 @@
 
 namespace qtcurvelook::details {
 
-/// The window frame of the look QtCurve (docs/qtcurve-look.md, "Window frame"):
-/// a frame in one color, the accent or without the focus the window's, with
-/// round corners and a title bar that gets lighter towards its upper edge.
+/// The window frame of the look QtCurve (docs/looks/qtcurve-look.md, "Window
+/// frame"): a frame in one color, the accent or without the focus the window's,
+/// with round corners and a title bar that gets lighter towards its upper edge.
 ///
 /// At the right end stand the buttons that minimize, maximize and close, disks
 /// with a sign. Each is there only if it does something, in floating windows

@@ -70,16 +70,16 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with Window Maker in Debian 3.1
-// (docs/windowmaker-look.md, "Colors" and "Shades").
+// (docs/looks/windowmaker-look.md, "Colors" and "Shades").
 constexpr Rgba8 paper = rgb(0xAEAAAE);
 constexpr Rgba8 dark_edge = rgb(0x515551);
 constexpr Rgba8 groove = rgb(0x808080);
 constexpr Rgba8 dark_light = rgb(0x6E6C6E);
 
 // The names of the measured colors in the patterns of picture(). Those with
-// more than one row are the original's own pixels (docs/windowmaker-look.md,
-// "Measuring again"); its pattern of every other pixel is the color between
-// the two, 'g'.
+// more than one row are the original's own pixels
+// (docs/looks/windowmaker-look.md, "Measuring again"); its pattern of every
+// other pixel is the color between the two, 'g'.
 constexpr std::array<std::pair<char, Rgba8>, 7> names{{{'#', black},
                                                        {'W', white},
                                                        {'p', paper},

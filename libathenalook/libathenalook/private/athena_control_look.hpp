@@ -48,10 +48,10 @@ using ngui::look::WindowDecorator;
 /// The look Athena (create_athena_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/athena-look.md. Buttons and fields are as high as a line of NewGUI's
-/// plain font and some pixels, signs scale with it; lines and bars keep their
-/// size. What themes have in common is in its base class. Like every look it is
-/// const and without state after construction.
+/// docs/looks/athena-look.md. Buttons and fields are as high as a line of
+/// NewGUI's plain font and some pixels, signs scale with it; lines and bars
+/// keep their size. What themes have in common is in its base class. Like every
+/// look it is const and without state after construction.
 class AthenaControlLook final : public ThemedControlLook {
  public:
   /// The look Athena itself.

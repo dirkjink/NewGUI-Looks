@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/open-look-look.md, "Window frame".
+// All sizes and colors: docs/looks/open-look-look.md, "Window frame".
 constexpr float frame_width = 5;
 // The black line around it, with the focus and without
 constexpr float active_line = 3;

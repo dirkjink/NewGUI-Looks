@@ -19,10 +19,10 @@
 
 namespace fluxboxlook::details {
 
-/// The window frame of the look Fluxbox (docs/fluxbox-look.md, "Window frame"):
-/// a black line around the window, a title bar with the title in its middle and
-/// the buttons that minimize, maximize and close at its right end, and a narrow
-/// bar below the content, which resizes the window.
+/// The window frame of the look Fluxbox (docs/looks/fluxbox-look.md, "Window
+/// frame"): a black line around the window, a title bar with the title in its
+/// middle and the buttons that minimize, maximize and close at its right end,
+/// and a narrow bar below the content, which resizes the window.
 ///
 /// A button the window's flags take away is left out, and the others move up. A
 /// window that cannot be resized has no bar below. Windows without a title bar

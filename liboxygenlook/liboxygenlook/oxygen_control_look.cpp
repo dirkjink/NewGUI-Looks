@@ -35,7 +35,8 @@
 #include <utility>
 
 // The controls of the look Oxygen: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/oxygen-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/oxygen-look.md.
 
 namespace oxygenlook::details {
 

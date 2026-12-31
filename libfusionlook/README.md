@@ -9,4 +9,4 @@ dark, with any accent color.
 this look on every system.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Fusion](../docs/fusion-look.md).
+[The look Fusion](../docs/looks/fusion-look.md).

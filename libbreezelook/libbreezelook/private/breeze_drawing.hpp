@@ -40,7 +40,7 @@ inline constexpr float corner_radius = 5;
 /// How thick the grooves of sliders and progress bars are.
 inline constexpr float groove_thickness = 6;
 
-// Colors several controls share (docs/breeze-look.md)
+// Colors several controls share (docs/looks/breeze-look.md)
 inline constexpr Ink border_shade{0.2F};
 inline constexpr Ink arrow_shade{0.85F};
 inline constexpr Tint hover_tint{0.2F};

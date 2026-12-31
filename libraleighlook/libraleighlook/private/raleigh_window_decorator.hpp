@@ -17,10 +17,11 @@
 
 namespace raleighlook::details {
 
-/// The window frame of the look Raleigh (docs/raleigh-look.md, "Window frame"):
-/// the default theme of the window manager Metacity: a border in the color of
-/// windows inside a black line, and a title bar with the title in the middle of
-/// a striped box in the accent and, at its right end, the signs of the buttons.
+/// The window frame of the look Raleigh (docs/looks/raleigh-look.md, "Window
+/// frame"): the default theme of the window manager Metacity: a border in the
+/// color of windows inside a black line, and a title bar with the title in the
+/// middle of a striped box in the accent and, at its right end, the signs of
+/// the buttons.
 ///
 /// A button the window's flags take away is left out and the others move up.
 /// Windows without a title bar (bordered, modal) get the border alone, windows

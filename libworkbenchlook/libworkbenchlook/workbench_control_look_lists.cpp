@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look Workbench's menus and lists. All sizes and colors:
-// docs/workbench-look.md.
+// docs/looks/workbench-look.md.
 
 namespace workbenchlook::details {
 

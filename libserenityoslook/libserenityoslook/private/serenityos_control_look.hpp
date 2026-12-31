@@ -46,9 +46,9 @@ using ngui::look::WindowDecorator;
 /// The look SerenityOS (create_serenityos_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/serenityos-look.md. Sizes belong to the font they were measured with
-/// and scale with NewGUI's plain font; lines and bars keep theirs. What themes
-/// have in common is in its base class; disabled labels are drawn twice,
+/// docs/looks/serenityos-look.md. Sizes belong to the font they were measured
+/// with and scale with NewGUI's plain font; lines and bars keep theirs. What
+/// themes have in common is in its base class; disabled labels are drawn twice,
 /// embossed. Like every look it is const and without state after construction.
 class SerenityOsControlLook final : public ThemedControlLook {
  public:

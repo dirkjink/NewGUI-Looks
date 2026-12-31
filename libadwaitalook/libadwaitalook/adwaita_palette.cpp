@@ -23,7 +23,7 @@ namespace {
 using details::hex;
 using details::Shade;
 
-// A role and its color (docs/adwaita-look.md, "Palette"). Colors the
+// A role and its color (docs/looks/adwaita-look.md, "Palette"). Colors the
 // theme gives as translucent are what one sees on the window's background,
 // since NewGUI's drawing code takes the palette's colors as opaque.
 struct Role {

@@ -42,7 +42,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/fvwm-look.md, "Window frame".
+// All sizes and colors: docs/looks/fvwm-look.md, "Window frame".
 // The frame around the window: a dark line, then a raised part
 constexpr float frame_width = 7;
 constexpr float gap = 1;

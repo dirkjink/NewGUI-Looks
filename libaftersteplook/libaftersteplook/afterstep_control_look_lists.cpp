@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look AfterStep's menus and lists. All sizes and colors:
-// docs/afterstep-look.md.
+// docs/looks/afterstep-look.md.
 
 namespace aftersteplook::details {
 

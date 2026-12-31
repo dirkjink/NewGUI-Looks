@@ -35,7 +35,7 @@
 #include <string_view>
 
 // The controls of the look Mist: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/mist-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/mist-look.md.
 
 namespace mistlook::details {
 

@@ -29,8 +29,8 @@ inline constexpr std::string_view mint_look_id = "mint";
 
 /// Makes the Mint look: the controls, menus, lists and window frames of the
 /// Cinnamon desktop of Linux Mint (theme Mint-Y 2.2), light and dark. It is
-/// drawn from measured sizes and colors (docs/mint-look.md) and contains no
-/// part of the theme itself.
+/// drawn from measured sizes and colors (docs/looks/mint-look.md) and contains
+/// no part of the theme itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBMINTLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_mint_look();

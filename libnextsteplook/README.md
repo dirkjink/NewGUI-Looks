@@ -8,4 +8,4 @@ progress bars.
 **Typical operating system:** NeXTSTEP and its successor OPENSTEP.
 
 More about it, such as what was measured and where it differs from the original:
-[The look NeXTSTEP](../docs/nextstep-look.md).
+[The look NeXTSTEP](../docs/looks/nextstep-look.md).

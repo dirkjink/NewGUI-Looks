@@ -41,7 +41,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/clearlooks-look.md, "Window frame".
+// All sizes and colors: docs/looks/clearlooks-look.md, "Window frame".
 // Without the line around the window, which lies outside the frame's rectangle
 constexpr float title_bar_height = 25;
 constexpr float window_radius = 5;

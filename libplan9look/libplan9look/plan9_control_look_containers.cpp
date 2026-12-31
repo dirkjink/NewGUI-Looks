@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Plan 9's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/plan9-look.md.
+// bars. All sizes and colors: docs/looks/plan9-look.md.
 
 namespace plan9look::details {
 

@@ -7,8 +7,8 @@
 # image "os2-warp-measure" (Dockerfile), all at once, each in a machine of its
 # own without a network.
 # Usage: run.sh <disk> <directory for the results>: the disk of an installed OS/2
-# (docs/os2-warp-look.md, "Measuring again"), which is only read; the directory
-# gets the pictures. Prints the pixels of the edges and signs in them
+# (docs/looks/os2-warp-look.md, "Measuring again"), which is only read; the
+# directory gets the pictures. Prints the pixels of the edges and signs in them
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)

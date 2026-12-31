@@ -37,7 +37,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/motif-look.md, "Window frame".
+// All sizes and colors: docs/looks/motif-look.md, "Window frame".
 // The frame around the window: two lines at its outer edge and one at its inner
 constexpr float frame_width = 7;
 // The part of the frame above the content with the title: a line of the font

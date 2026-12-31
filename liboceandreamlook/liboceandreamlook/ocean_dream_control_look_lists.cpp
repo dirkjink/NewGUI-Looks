@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look Ocean Dream's menus and lists. All sizes and colors:
-// docs/ocean-dream-look.md.
+// docs/looks/ocean-dream-look.md.
 
 namespace oceandreamlook::details {
 

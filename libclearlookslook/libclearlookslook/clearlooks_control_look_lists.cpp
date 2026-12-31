@@ -21,7 +21,7 @@
 #include <optional>
 
 // The look Clearlooks's menus and lists. All sizes and colors:
-// docs/clearlooks-look.md.
+// docs/looks/clearlooks-look.md.
 
 namespace clearlookslook::details {
 

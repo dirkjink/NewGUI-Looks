@@ -41,7 +41,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/esco-look.md, "Window frame".
+// All sizes and colors: docs/looks/esco-look.md, "Window frame".
 // The frame at the sides, below and above a window without a title bar: a line,
 // one in the color of windows, a light one, the accent and the line around the
 // content, or the other way round with a dark one

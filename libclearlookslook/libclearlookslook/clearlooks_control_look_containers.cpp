@@ -25,7 +25,7 @@
 #include <optional>
 
 // The look Clearlooks's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/clearlooks-look.md.
+// bars. All sizes and colors: docs/looks/clearlooks-look.md.
 
 namespace clearlookslook::details {
 

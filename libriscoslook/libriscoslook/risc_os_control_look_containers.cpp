@@ -23,7 +23,7 @@
 #include <cstdint>
 
 // The look RISC OS's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/risc-os-look.md.
+// bars. All sizes and colors: docs/looks/risc-os-look.md.
 
 namespace riscoslook::details {
 

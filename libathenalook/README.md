@@ -8,4 +8,4 @@ any accent color for the title bars.
 **Typical operating system:** classic X11 on any Unix, such as the BSDs.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Athena](../docs/athena-look.md).
+[The look Athena](../docs/looks/athena-look.md).

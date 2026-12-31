@@ -36,7 +36,7 @@
 // The controls of the Adwaita look: labels, buttons, check boxes, text fields,
 // sliders and switches. Menus and lists are in adwaita_control_look_lists.cpp,
 // tabs, frames and bars in adwaita_control_look_containers.cpp. All sizes and
-// colors: docs/adwaita-look.md.
+// colors: docs/looks/adwaita-look.md.
 
 namespace adwaitalook::details {
 

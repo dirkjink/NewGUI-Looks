@@ -8,4 +8,4 @@ free system Syllable, light and dark, with any accent color instead of the blue.
 **Typical operating system:** Syllable Desktop, the successor of AtheOS.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Syllable](../docs/syllable-look.md).
+[The look Syllable](../docs/looks/syllable-look.md).

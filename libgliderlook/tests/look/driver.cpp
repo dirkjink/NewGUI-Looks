@@ -74,7 +74,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with Glider in Debian 3.1
-// (docs/glider-look.md, "Colors").
+// (docs/looks/glider-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xEAE8E3);
 constexpr Rgba8 steel = rgb(0x7590AE);
 constexpr Rgba8 gray = rgb(0x565248);

@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Mist's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/mist-look.md.
+// bars. All sizes and colors: docs/looks/mist-look.md.
 
 namespace mistlook::details {
 

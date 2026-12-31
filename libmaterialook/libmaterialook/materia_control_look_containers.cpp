@@ -22,7 +22,7 @@
 #include <optional>
 
 // The look Materia's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/materia-look.md.
+// bars. All sizes and colors: docs/looks/materia-look.md.
 
 namespace materialook::details {
 

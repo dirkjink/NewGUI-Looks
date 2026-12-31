@@ -47,10 +47,10 @@ using ngui::look::WindowDecorator;
 /// The Mint look (create_mint_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/mint-look.md. Sizes belong to the theme's font of 10 pt and scale with
-/// NewGUI's plain font; lines, radii and bars keep theirs. What themes have in
-/// common is in its base class. Like every look it is const and without state
-/// after construction.
+/// docs/looks/mint-look.md. Sizes belong to the theme's font of 10 pt and scale
+/// with NewGUI's plain font; lines, radii and bars keep theirs. What themes
+/// have in common is in its base class. Like every look it is const and without
+/// state after construction.
 class MintControlLook final : public ThemedControlLook {
  public:
   MintControlLook();

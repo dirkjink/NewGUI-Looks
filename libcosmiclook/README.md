@@ -7,4 +7,4 @@ and as a plugin with the ID `cosmic`: the look of System76's COSMIC desktop
 **Typical operating system:** Pop!_OS, since 24.04.
 
 More about it, such as what was measured and where it differs from the original:
-[The COSMIC look](../docs/cosmic-look.md).
+[The COSMIC look](../docs/looks/cosmic-look.md).

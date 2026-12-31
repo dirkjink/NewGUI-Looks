@@ -38,7 +38,7 @@ inline constexpr float line_width = 1;
 /// The radius of the corners of buttons, fields and tabs.
 inline constexpr float corner_radius = 4;
 
-// Colors several controls share (docs/ambiance-look.md)
+// Colors several controls share (docs/looks/ambiance-look.md)
 /// The lines around pages, groups, lists and menus.
 inline constexpr gfx::Color page_line = hex(0xC9C6C3);
 inline constexpr gfx::Color disabled_text = hex(0x95918C);

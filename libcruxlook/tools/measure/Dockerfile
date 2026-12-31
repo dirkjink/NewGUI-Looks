@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 # GTK 2.6 and Metacity of Debian 3.1 with the theme Crux on an X server without a
-# screen, to measure the look with run.sh (docs/crux-look.md, "Measuring
+# screen, to measure the look with run.sh (docs/looks/crux-look.md, "Measuring
 # again"). The packages come from Debian's archive, which does not change any
 # more; SHA256 has the checksum of each.
 FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS packages

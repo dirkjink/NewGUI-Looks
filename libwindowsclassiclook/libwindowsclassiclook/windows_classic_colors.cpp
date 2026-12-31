@@ -34,7 +34,8 @@ gfx::Color over(const gfx::Color& color, const gfx::Color& under) {
 Shades shades_of(const gfx::Color& color) {
   // Windows has a color of its own for every edge. These rules give the
   // measured ones for its surface, D4D0C8, and go on from there to the darker
-  // surfaces it had no scheme for (docs/windows-classic-look.md, "Surfaces").
+  // surfaces it had no scheme for (docs/looks/windows-classic-look.md,
+  // "Surfaces").
   const float mean = mean_of(color);
   constexpr float dark = 0.6174F;
   constexpr float darkest = 0.3087F;

@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look Windows Classic's menus and lists. All sizes and colors:
-// docs/windows-classic-look.md.
+// docs/looks/windows-classic-look.md.
 
 namespace windowsclassiclook::details {
 

@@ -8,4 +8,4 @@ with any accent color.
 **Typical operating system:** SerenityOS.
 
 More about it, such as what was measured and where it differs from the original:
-[The look SerenityOS](../docs/serenityos-look.md).
+[The look SerenityOS](../docs/looks/serenityos-look.md).

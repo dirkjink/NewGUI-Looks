@@ -21,7 +21,7 @@
 #include <cmath>
 
 // The look Metal's menus and lists. All sizes and colors:
-// docs/metal-look.md.
+// docs/looks/metal-look.md.
 
 namespace metallook::details {
 

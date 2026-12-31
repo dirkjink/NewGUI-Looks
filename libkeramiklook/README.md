@@ -8,4 +8,4 @@ and dark, with any accent color.
 **Typical operating system:** Linux and the BSDs with KDE 3.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Keramik](../docs/keramik-look.md).
+[The look Keramik](../docs/looks/keramik-look.md).

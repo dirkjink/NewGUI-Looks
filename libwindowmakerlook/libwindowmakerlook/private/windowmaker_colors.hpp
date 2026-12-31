@@ -26,7 +26,7 @@ using lookcommon::mix;
 [[nodiscard]] ngui::gfx::Color shade(const ngui::gfx::Color& color,
                                      float factor);
 
-/// What everything is drawn in (docs/windowmaker-look.md, "Colors").
+/// What everything is drawn in (docs/looks/windowmaker-look.md, "Colors").
 struct Theme {
   bool dark = false;               ///< Whether windows are dark.
   ngui::gfx::Color paper{};        ///< Windows and controls.

@@ -19,11 +19,11 @@
 
 namespace openboxlook::details {
 
-/// The window frame of the look Openbox (docs/openbox-look.md, "Window frame"):
-/// a line around the window, a title bar with the title in its middle and the
-/// buttons that minimize, maximize and close at its right end, and a narrow
-/// handle below the content, whose ends resize the window and whose middle
-/// moves it.
+/// The window frame of the look Openbox (docs/looks/openbox-look.md, "Window
+/// frame"): a line around the window, a title bar with the title in its middle
+/// and the buttons that minimize, maximize and close at its right end, and a
+/// narrow handle below the content, whose ends resize the window and whose
+/// middle moves it.
 ///
 /// A button the window's flags take away is left out, and the others move up. A
 /// window that cannot be resized has a handle without ends. Windows without a

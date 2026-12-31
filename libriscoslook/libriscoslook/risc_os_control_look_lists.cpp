@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look RISC OS's menus and lists. All sizes and colors:
-// docs/risc-os-look.md.
+// docs/looks/risc-os-look.md.
 
 namespace riscoslook::details {
 

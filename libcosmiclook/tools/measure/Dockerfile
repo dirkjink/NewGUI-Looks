@@ -5,7 +5,7 @@
 # libcosmic, the toolkit of the COSMIC desktop, in the revision the programs of
 # COSMIC 1.11.0 are built with, to measure the theme with the program beside
 # this file, and COSMIC's compositor with a program, to measure the frames of
-# windows (docs/cosmic-look.md, "Measuring again"). sway loses its file
+# windows (docs/looks/cosmic-look.md, "Measuring again"). sway loses its file
 # capability, which a container without that privilege refuses to run.
 # From Docker Hub: Dependabot may not ask Fedora's own registry.
 FROM docker.io/library/fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5

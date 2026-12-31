@@ -8,4 +8,4 @@ and sunk soft gray surfaces with a glow, light and dark, any accent.
 Kubuntu, openSUSE and Fedora KDE.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Oxygen](../docs/oxygen-look.md).
+[The look Oxygen](../docs/looks/oxygen-look.md).

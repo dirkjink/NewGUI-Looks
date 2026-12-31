@@ -23,7 +23,7 @@
 #include <optional>
 
 // The look Numix's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/numix-look.md.
+// bars. All sizes and colors: docs/looks/numix-look.md.
 
 namespace numixlook::details {
 

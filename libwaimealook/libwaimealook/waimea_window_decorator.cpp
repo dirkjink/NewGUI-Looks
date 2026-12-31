@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/waimea-look.md, "Window frame".
+// All sizes and colors: docs/looks/waimea-look.md, "Window frame".
 // A line goes around the window and between its parts: the title bar, the
 // content, and the edge below it
 constexpr float title_height = 19;

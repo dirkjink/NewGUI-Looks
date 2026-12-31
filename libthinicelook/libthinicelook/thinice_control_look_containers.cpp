@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look ThinIce's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/thinice-look.md.
+// bars. All sizes and colors: docs/looks/thinice-look.md.
 
 namespace thinicelook::details {
 

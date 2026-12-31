@@ -9,4 +9,4 @@ and dark, with any accent color for the active window. The controls come from
 **Typical operating system:** OpenBSD.
 
 More about it, such as what was measured and where it differs from the original:
-[The look fvwm](../docs/fvwm-look.md).
+[The look fvwm](../docs/looks/fvwm-look.md).

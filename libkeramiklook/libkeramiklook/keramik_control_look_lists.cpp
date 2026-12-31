@@ -21,7 +21,7 @@
 #include <cmath>
 
 // The look Keramik's menus and lists. All sizes and colors:
-// docs/keramik-look.md.
+// docs/looks/keramik-look.md.
 
 namespace keramiklook::details {
 

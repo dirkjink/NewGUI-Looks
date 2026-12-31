@@ -11,4 +11,4 @@ with any accent color.
 instead of a desktop.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Waimea](../docs/waimea-look.md).
+[The look Waimea](../docs/looks/waimea-look.md).

@@ -70,8 +70,8 @@ test::Image drawn(float width, float height, const Drawing& draw,
 constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
-// The colors measured with Smokey Blue in Debian 3.1 (docs/smokey-look.md,
-// "Colors").
+// The colors measured with Smokey Blue in Debian 3.1
+// (docs/looks/smokey-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xE5E5E5);
 constexpr Rgba8 stripe = rgb(0xDBDCE0);
 constexpr Rgba8 line = rgb(0x98989B);

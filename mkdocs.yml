@@ -60,68 +60,68 @@ nav:
   # (.github/scripts/nav-pages.py).
   - Start:
       - Overview: index.md
-      - The Yaru look: yaru-look.md
-      - The Adwaita look: adwaita-look.md
-      - The Breeze look: breeze-look.md
-      - The Mint-Y look: mint-look.md
-      - The elementary look: elementary-look.md
-      - The COSMIC look: cosmic-look.md
-      - The look Greybird: greybird-look.md
-      - The look Deepin: deepin-look.md
-      - The look UKUI: ukui-look.md
-      - The look Menta: menta-look.md
-      - The look Enlightenment: enlightenment-look.md
-      - The look Arc: arc-look.md
-      - The look Materia: materia-look.md
-      - The look Numix: numix-look.md
-      - The look Ambiance: ambiance-look.md
-      - The look Clearlooks: clearlooks-look.md
-      - The look Oxygen: oxygen-look.md
-      - The look Motif: motif-look.md
-      - The look NeXTSTEP: nextstep-look.md
-      - The look Athena: athena-look.md
-      - The look fvwm: fvwm-look.md
-      - The look ctwm: ctwm-look.md
-      - The look Windows Classic: windows-classic-look.md
-      - The look OS/2 Warp: os2-warp-look.md
-      - The look OPEN LOOK: open-look-look.md
-      - The look RISC OS: risc-os-look.md
-      - The look Workbench: workbench-look.md
-      - The look GEM: gem-look.md
-      - The look Metal: metal-look.md
-      - The look Fusion: fusion-look.md
-      - The look Plastik: plastik-look.md
-      - The look Keramik: keramik-look.md
-      - The look Plan 9: plan9-look.md
-      - The look Bluecurve: bluecurve-look.md
-      - The look SerenityOS: serenityos-look.md
-      - The look Nimbus: nimbus-look.md
-      - The look Industrial: industrial-look.md
-      - The look Xfce: xfce-look.md
-      - The look Raleigh: raleigh-look.md
-      - The look QtCurve: qtcurve-look.md
-      - The look KDE 2: kde2-look.md
-      - The look Human: human-look.md
-      - The look Crux: crux-look.md
-      - The look KDE 1: kde1-look.md
-      - The look Mist: mist-look.md
-      - The look ThinIce: thinice-look.md
-      - The look IceWM: icewm-look.md
-      - The look Window Maker: windowmaker-look.md
-      - The look Fluxbox: fluxbox-look.md
-      - The look Enlightenment 0.16: enlightenment16-look.md
-      - The look AfterStep: afterstep-look.md
-      - The look Sawfish: sawfish-look.md
-      - The look Openbox: openbox-look.md
-      - The look Oroborus: oroborus-look.md
-      - The look Waimea: waimea-look.md
-      - The look Esco: esco-look.md
-      - The look Ocean Dream: ocean-dream-look.md
-      - The look AgingGorilla: aginggorilla-look.md
-      - The look Smokey: smokey-look.md
-      - The look Grand Canyon: grand-canyon-look.md
-      - The look Glider: glider-look.md
-      - The look Syllable: syllable-look.md
+      - The Yaru look: looks/yaru-look.md
+      - The Adwaita look: looks/adwaita-look.md
+      - The Breeze look: looks/breeze-look.md
+      - The Mint-Y look: looks/mint-look.md
+      - The elementary look: looks/elementary-look.md
+      - The COSMIC look: looks/cosmic-look.md
+      - The look Greybird: looks/greybird-look.md
+      - The look Deepin: looks/deepin-look.md
+      - The look UKUI: looks/ukui-look.md
+      - The look Menta: looks/menta-look.md
+      - The look Enlightenment: looks/enlightenment-look.md
+      - The look Arc: looks/arc-look.md
+      - The look Materia: looks/materia-look.md
+      - The look Numix: looks/numix-look.md
+      - The look Ambiance: looks/ambiance-look.md
+      - The look Clearlooks: looks/clearlooks-look.md
+      - The look Oxygen: looks/oxygen-look.md
+      - The look Motif: looks/motif-look.md
+      - The look NeXTSTEP: looks/nextstep-look.md
+      - The look Athena: looks/athena-look.md
+      - The look fvwm: looks/fvwm-look.md
+      - The look ctwm: looks/ctwm-look.md
+      - The look Windows Classic: looks/windows-classic-look.md
+      - The look OS/2 Warp: looks/os2-warp-look.md
+      - The look OPEN LOOK: looks/open-look-look.md
+      - The look RISC OS: looks/risc-os-look.md
+      - The look Workbench: looks/workbench-look.md
+      - The look GEM: looks/gem-look.md
+      - The look Metal: looks/metal-look.md
+      - The look Fusion: looks/fusion-look.md
+      - The look Plastik: looks/plastik-look.md
+      - The look Keramik: looks/keramik-look.md
+      - The look Plan 9: looks/plan9-look.md
+      - The look Bluecurve: looks/bluecurve-look.md
+      - The look SerenityOS: looks/serenityos-look.md
+      - The look Nimbus: looks/nimbus-look.md
+      - The look Industrial: looks/industrial-look.md
+      - The look Xfce: looks/xfce-look.md
+      - The look Raleigh: looks/raleigh-look.md
+      - The look QtCurve: looks/qtcurve-look.md
+      - The look KDE 2: looks/kde2-look.md
+      - The look Human: looks/human-look.md
+      - The look Crux: looks/crux-look.md
+      - The look KDE 1: looks/kde1-look.md
+      - The look Mist: looks/mist-look.md
+      - The look ThinIce: looks/thinice-look.md
+      - The look IceWM: looks/icewm-look.md
+      - The look Window Maker: looks/windowmaker-look.md
+      - The look Fluxbox: looks/fluxbox-look.md
+      - The look Enlightenment 0.16: looks/enlightenment16-look.md
+      - The look AfterStep: looks/afterstep-look.md
+      - The look Sawfish: looks/sawfish-look.md
+      - The look Openbox: looks/openbox-look.md
+      - The look Oroborus: looks/oroborus-look.md
+      - The look Waimea: looks/waimea-look.md
+      - The look Esco: looks/esco-look.md
+      - The look Ocean Dream: looks/ocean-dream-look.md
+      - The look AgingGorilla: looks/aginggorilla-look.md
+      - The look Smokey: looks/smokey-look.md
+      - The look Grand Canyon: looks/grand-canyon-look.md
+      - The look Glider: looks/glider-look.md
+      - The look Syllable: looks/syllable-look.md
       - Differences from the themes: differences.md
       - Redundant code in the look packages: look-redundancy.md
       - Project size: project-size.md

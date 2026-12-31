@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look NeXTSTEP's menus and lists. All sizes and colors:
-// docs/nextstep-look.md.
+// docs/looks/nextstep-look.md.
 
 namespace nextsteplook::details {
 

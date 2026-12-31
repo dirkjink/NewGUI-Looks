@@ -20,10 +20,10 @@
 namespace enlightenment16look::details {
 
 /// The window frame of the look Enlightenment 0.16
-/// (docs/enlightenment16-look.md, "Window frame"): a line around the window
-/// with round corners, a title bar with the title at its left and the round
-/// buttons that minimize, maximize and close at its right end, and a narrow bar
-/// below the content, which resizes the window.
+/// (docs/looks/enlightenment16-look.md, "Window frame"): a line around the
+/// window with round corners, a title bar with the title at its left and the
+/// round buttons that minimize, maximize and close at its right end, and a
+/// narrow bar below the content, which resizes the window.
 ///
 /// A button the window's flags take away is left out, and the others move up. A
 /// window that cannot be resized has the bar below too. Windows without a title

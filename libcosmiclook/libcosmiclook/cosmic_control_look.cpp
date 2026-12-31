@@ -35,7 +35,8 @@
 #include <string_view>
 
 // The controls of the COSMIC look: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/cosmic-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/cosmic-look.md.
 
 namespace cosmiclook::details {
 

@@ -35,7 +35,7 @@
 #include <utility>
 
 // The controls of the look QtCurve: labels, buttons, check boxes, text fields,
-// sliders and switches. All sizes and colors: docs/qtcurve-look.md.
+// sliders and switches. All sizes and colors: docs/looks/qtcurve-look.md.
 
 namespace qtcurvelook::details {
 

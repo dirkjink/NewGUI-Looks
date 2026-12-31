@@ -21,7 +21,7 @@
 #include <string_view>
 
 // The look Raleigh's menus and lists. All sizes and colors:
-// docs/raleigh-look.md.
+// docs/looks/raleigh-look.md.
 
 namespace raleighlook::details {
 
