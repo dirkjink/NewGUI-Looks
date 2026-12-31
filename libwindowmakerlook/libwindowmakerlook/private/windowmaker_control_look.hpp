@@ -181,9 +181,6 @@ class WindowMakerControlLook final : public ThemedControlLook {
   void draw_list_latch(DrawContext& context, gfx::Rect rect,
                        const gfx::Color& base, bool expanded,
                        ControlStateFlags flags, ListKind kind) const override;
-  void draw_menu_bar_item_background(DrawContext& context, gfx::Rect& rect,
-                                     const gfx::Color& base,
-                                     ControlStateFlags flags) const override;
   [[nodiscard]] bool has_stepper() const override;
   void draw_stepper_button(DrawContext& context, gfx::Rect& rect,
                            const gfx::Color& base, ControlStateFlags flags,

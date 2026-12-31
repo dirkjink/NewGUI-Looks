@@ -39,10 +39,14 @@
 namespace openlooklook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::filled_part;
+using lookcommon::has_edge;
 using lookcommon::hash_marks_at_edges;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::is_sunken;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -75,16 +79,6 @@ constexpr gfx::Size switch_area{32, 15};
 // --- Text fields: a line below the text ---
 constexpr float field_size = 22;
 constexpr float text_side_inset = 3;
-
-bool is_sunken(ControlStateFlags flags) {
-  return is_on(flags) || is_pressed(flags);
-}
-
-// Whether a button has an edge: a flat one only when there is something to say.
-bool has_edge(ControlStateFlags flags) {
-  return !flags.has(ControlState::flat) || is_sunken(flags) ||
-         (flags.has(ControlState::hover) && !flags.has(ControlState::disabled));
-}
 
 // The color of an arrow on a control.
 gfx::Color sign_color(const Palette& palette, ControlStateFlags flags) {
@@ -127,13 +121,7 @@ void draw_button_focus(DrawContext& context, const gfx::Rect& rect,
              flags);
 }
 
-// The square of a check box or radio button in \a rect.
-gfx::Rect begin_mark(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// The box or disk in the square of begin_mark().
+// The box or disk in the square of mark_square().
 gfx::Rect mark_in(const gfx::Rect& square) {
   const float side = std::round(square.width() * mark_shape / mark_size);
   return box_in(square, {side, side});
@@ -150,19 +138,6 @@ gfx::Color mark_color(const Palette& palette, ControlStateFlags flags) {
 void draw_groove(gfx::Canvas& canvas, const gfx::Rect& rect,
                  const Shades& shades, const gfx::Color& color) {
   draw_capsule(canvas, rect, shades, Edge::sunken, color);
-}
-
-// The part of \a bar before \a scale, from the left or from below.
-gfx::Rect filled_part(const gfx::Rect& bar, float scale,
-                      layout::Orientation orientation) {
-  const float part = std::isfinite(scale) ? std::clamp(scale, 0.0F, 1.0F) : 0;
-  gfx::Rect filled = bar;
-  if (orientation == layout::Orientation::horizontal) {
-    filled.x1 = bar.x0 + std::round(bar.width() * part);
-  } else {
-    filled.y0 = bar.y1 - std::round(bar.height() * part);
-  }
-  return filled;
 }
 
 // The color that fills sliders and switches.
@@ -368,7 +343,7 @@ void OpenLookControlLook::draw_check_box(DrawContext& context, gfx::Rect& rect,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   const gfx::Rect box = mark_in(rect);
   if (!has_area(box)) {
     return;
@@ -400,7 +375,7 @@ void OpenLookControlLook::draw_radio_button(DrawContext& context,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   const gfx::Rect disk = mark_in(rect);
   if (!has_area(disk)) {
     return;
@@ -422,12 +397,6 @@ void OpenLookControlLook::draw_radio_button(DrawContext& context,
 }
 
 // --- Text fields ---
-
-std::optional<gfx::Color> OpenLookControlLook::text_control_background(
-    const Palette& palette, const gfx::Color& /*panel*/,
-    ControlStateFlags /*flags*/) const {
-  return palette.get(ColorRole::document_background);
-}
 
 void OpenLookControlLook::draw_text_control_border(DrawContext& context,
                                                    gfx::Rect& rect,
@@ -487,11 +456,6 @@ std::optional<gfx::Color> OpenLookControlLook::text_selection_background(
 }
 
 // --- Sliders ---
-
-gfx::Color OpenLookControlLook::slider_bar_color(
-    const Palette& palette, const gfx::Color& /*base*/) const {
-  return palette.get(ColorRole::panel_background);
-}
 
 void OpenLookControlLook::draw_slider_bar(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,

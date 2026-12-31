@@ -24,8 +24,10 @@ namespace qtcurvelook::details {
 using lookcommon::band_of;
 using lookcommon::box_in;
 using lookcommon::fill;
+using lookcommon::fill_round;
 using lookcommon::has_area;
 using lookcommon::inset_sides;
+using lookcommon::radii_of;
 using lookcommon::shows_focus;
 
 /// The width of the lines.
@@ -45,20 +47,6 @@ inline constexpr float corner_radius = 5;
 /// \return The paint of its gradient.
 [[nodiscard]] gfx::Paint face_paint(const gfx::Rect& rect, const Face& face,
                                     Border side = Border::top);
-
-/// \param borders The sides with a line.
-/// \param radius How round the corners are.
-/// \return The radii: a corner is round if both of its sides have a line.
-[[nodiscard]] gfx::Radii radii_of(BorderFlags borders,
-                                  float radius = corner_radius);
-
-/// Fills a box with round corners if there is anything of it.
-/// \param canvas The canvas to draw on.
-/// \param rect The box.
-/// \param radii The radii of its corners.
-/// \param paint Its color or gradient.
-void fill_round(gfx::Canvas& canvas, const gfx::Rect& rect,
-                const gfx::Radii& radii, const gfx::Paint& paint);
 
 /// Draws a box with its lines.
 /// \param canvas The canvas to draw on.

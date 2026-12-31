@@ -10,6 +10,7 @@
 namespace windowmakerlook::details {
 
 using lookcommon::hex;
+using lookcommon::is_light;
 using lookcommon::mix;
 
 /// Makes a color lighter or darker: the edges of a title bar are such shades.
@@ -24,10 +25,6 @@ using lookcommon::mix;
 /// \return The shade, as opaque as \a color.
 [[nodiscard]] ngui::gfx::Color shade(const ngui::gfx::Color& color,
                                      float factor);
-
-/// \param color An opaque color.
-/// \return Whether text on it has to be black.
-[[nodiscard]] bool is_light(const ngui::gfx::Color& color);
 
 /// What everything is drawn in (docs/windowmaker-look.md, "Colors").
 struct Theme {

@@ -47,10 +47,6 @@ class EmptyLook : public ThemedControlLook {
       ngui::look::DrawContext& /*context*/, ngui::gfx::Rect& /*rect*/,
       const ngui::gfx::Color& /*base*/, ngui::look::ControlStateFlags /*flags*/,
       ngui::layout::Orientation /*orientation*/) const override {}
-  void draw_menu_bar_background(
-      ngui::look::DrawContext& /*context*/, ngui::gfx::Rect& /*rect*/,
-      const ngui::gfx::Color& /*base*/, ngui::look::ControlStateFlags /*flags*/,
-      ngui::look::BorderFlags /*borders*/) const override {}
   void draw_menu_background(
       ngui::look::DrawContext& /*context*/, ngui::gfx::Rect& /*rect*/,
       const ngui::gfx::Color& /*base*/, ngui::look::ControlStateFlags /*flags*/,
@@ -85,11 +81,6 @@ class EmptyLook : public ThemedControlLook {
                         ngui::look::ArrowDirection /*direction*/,
                         ngui::look::ControlStateFlags /*flags*/,
                         float /*tint*/) const override {}
-  [[nodiscard]] ngui::gfx::Color slider_bar_color(
-      const ngui::look::Palette& /*palette*/,
-      const ngui::gfx::Color& /*base*/) const override {
-    return {};
-  }
   void draw_slider_hash_marks(
       ngui::look::DrawContext& /*context*/, ngui::gfx::Rect& /*rect*/,
       const ngui::gfx::Color& /*base*/, std::int32_t /*count*/,
@@ -149,14 +140,6 @@ class EmptyLook : public ThemedControlLook {
                       ngui::look::BorderFlags /*borders*/,
                       ngui::BorderStyle /*border_style*/,
                       ngui::look::Border /*side*/) const override {}
-  void draw_scroll_bar_button(ngui::look::DrawContext& /*context*/,
-                              ngui::gfx::Rect /*rect*/,
-                              const ngui::gfx::Color& /*base*/,
-                              const ngui::gfx::Color& /*text*/,
-                              ngui::look::ControlStateFlags /*flags*/,
-                              ngui::look::ArrowDirection /*direction*/,
-                              ngui::layout::Orientation /*orientation*/,
-                              bool /*down*/) const override {}
   void draw_scroll_bar_thumb(
       ngui::look::DrawContext& /*context*/, ngui::gfx::Rect& /*rect*/,
       const ngui::gfx::Color& /*base*/, ngui::look::ControlStateFlags /*flags*/,

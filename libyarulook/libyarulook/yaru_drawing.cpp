@@ -11,7 +11,6 @@
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
-#include <libngui/gfx/rrect.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
@@ -49,12 +48,6 @@ gfx::Color accent_of(const Palette& palette) {
 gfx::Color focus_color(const Palette& palette) {
   return focus_tone.of(accent_of(palette), palette.is_dark())
       .with_alpha(focus_opacity);
-}
-
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
 }
 
 void draw_triangle(gfx::Canvas& canvas, const gfx::Rect& rect,

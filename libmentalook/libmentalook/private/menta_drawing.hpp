@@ -23,7 +23,9 @@
 namespace mentalook::details {
 
 using lookcommon::band_of;
+using lookcommon::capsule_of;
 using lookcommon::draw_lines;
+using lookcommon::falling_paint;
 using lookcommon::has_area;
 using lookcommon::inner_radii;
 using lookcommon::inset_sides;
@@ -82,14 +84,6 @@ struct Line {
   return {.first = from, .from = from, .to = to};
 }
 
-/// \param rect The area the gradient is for.
-/// \param from The color at its top.
-/// \param to The color at its bottom.
-/// \return A paint that goes from one to the other.
-[[nodiscard]] gfx::Paint falling_paint(const gfx::Rect& rect,
-                                       const gfx::Color& from,
-                                       const gfx::Color& to);
-
 /// Draws a surface.
 /// \param canvas The canvas to draw on.
 /// \param shape The surface's outline.
@@ -104,10 +98,6 @@ void draw_face(gfx::Canvas& canvas, const gfx::RRect& shape, const Face& face);
 /// \param palette The palette drawn with.
 /// \return The accent color.
 [[nodiscard]] gfx::Color accent_of(const Palette& palette);
-
-/// \param rect A rectangle.
-/// \return \a rect rounded by half its smaller side.
-[[nodiscard]] gfx::RRect capsule_of(const gfx::Rect& rect);
 
 /// Draws a surface with the theme's border. Where a side is not in \a borders
 /// it continues in what lies beside it.

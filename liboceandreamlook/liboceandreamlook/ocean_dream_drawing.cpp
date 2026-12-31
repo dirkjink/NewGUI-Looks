@@ -112,8 +112,6 @@ constexpr auto closed_rows = std::to_array<std::string_view>(
 
 }  // namespace
 
-namespace {}  // namespace
-
 void draw_sign(gfx::Canvas& canvas, const gfx::Rect& rect,
                std::span<const std::string_view> rows, const gfx::Color& color,
                float scale) {

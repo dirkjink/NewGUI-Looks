@@ -59,12 +59,6 @@ gfx::Color accent_of(const Palette& palette) {
   return palette.get(ngui::look::ColorRole::control_highlight);
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 void draw_box(gfx::Canvas& canvas, const gfx::RRect& shape,
               const std::optional<gfx::Color>& fill, const gfx::Color& line,
               BorderFlags borders) {

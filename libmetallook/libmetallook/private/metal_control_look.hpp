@@ -83,8 +83,6 @@ class MetalControlLook final : public ThemedControlLook {
   void draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
                         const gfx::Color& base, ArrowDirection direction,
                         ControlStateFlags flags, float tint) const override;
-  [[nodiscard]] gfx::Color slider_bar_color(
-      const Palette& palette, const gfx::Color& base) const override;
   using ThemedControlLook::draw_slider_bar;
   void draw_slider_bar(DrawContext& context, gfx::Rect rect,
                        const gfx::Color& base, gfx::Color left_fill_color,
@@ -190,9 +188,6 @@ class MetalControlLook final : public ThemedControlLook {
                            const gfx::Color& base, ControlStateFlags flags,
                            BorderFlags borders) const override;
 
-  [[nodiscard]] std::optional<gfx::Color> text_control_background(
-      const Palette& palette, const gfx::Color& panel,
-      ControlStateFlags flags) const override;
   [[nodiscard]] text::FontRole button_font_role() const override;
   [[nodiscard]] text::FontRole group_label_font_role() const override;
   [[nodiscard]] gfx::Color column_title_text_color(

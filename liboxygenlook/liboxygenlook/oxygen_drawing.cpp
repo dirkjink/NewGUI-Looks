@@ -128,12 +128,6 @@ gfx::Color accent_of(const Palette& palette) {
   return palette.get(ngui::look::ColorRole::status_bar);
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 Slab SlabShade::for_palette(const Palette& palette) const {
   return {.face = {.from = from.for_palette(palette),
                    .to = to.for_palette(palette),

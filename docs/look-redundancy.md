@@ -253,6 +253,14 @@ own measures. Arrows with a shape of their own, such as those of Bluecurve or
 QtCurve, stay in their looks. This saved about 1,400 lines of code, tests
 included.
 
+The small functions that many looks had word for word came next. `colors.hpp`
+now lightens, darkens and compares colors, and `drawing.hpp` places grooves,
+marks and capsules, knows when a flat button shows its surface, and draws edges
+and dashes. Six small functions that many looks overrode in the same way are now
+the defaults of `ThemedControlLook`. Where a function differed in the last pixel
+of a tiny rectangle or in the last bit of a color, the look keeps its own. This
+saved about 1,950 lines of code, tests included.
+
 | Step | Contents | Saving (lines of code) | Risk |
 | --- | --- | ---: | --- |
 | 1 | create the package, fuzz driver and `regression_main` | about 30,000 | low, no production code |

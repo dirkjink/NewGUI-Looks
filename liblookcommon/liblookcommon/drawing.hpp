@@ -101,6 +101,49 @@ namespace lookcommon {
 /// \return The opposite side.
 [[nodiscard]] ngui::look::Border page_side(ngui::look::Border side);
 
+/// The largest square in the middle of a rectangle, on whole pixels: the place
+/// of a check mark.
+/// \param rect A rectangle.
+/// \return The square.
+[[nodiscard]] ngui::gfx::Rect mark_square(const ngui::gfx::Rect& rect);
+
+/// The groove of a slider in the middle of its bar.
+/// \param rect The bar; a groove that is thicker reaches beyond it.
+/// \param orientation The direction of the slider.
+/// \param thickness How thick the groove is.
+/// \return The groove, on whole pixels.
+[[nodiscard]] ngui::gfx::Rect groove_of(const ngui::gfx::Rect& rect,
+                                        ngui::layout::Orientation orientation,
+                                        float thickness);
+
+/// The filled part of a slider's or a progress bar's groove.
+/// \param bar The groove.
+/// \param scale How much of it is filled, from 0 to 1; less, more and what is
+/// not a number is drawn as the nearest of them or as 0.
+/// \param orientation Its direction: from the left or from below.
+/// \return The part, on whole pixels.
+[[nodiscard]] ngui::gfx::Rect filled_part(
+    const ngui::gfx::Rect& bar, float scale,
+    ngui::layout::Orientation orientation);
+
+/// A rectangle whose short sides are half circles.
+/// \param rect A rectangle.
+/// \return The shape.
+[[nodiscard]] ngui::gfx::RRect capsule_of(const ngui::gfx::Rect& rect);
+
+/// The radii of a button that is joined to another one: square at both ends of
+/// a side without a border.
+/// \param radii The radii of the free button.
+/// \param borders The sides with a border.
+/// \return The radii.
+[[nodiscard]] ngui::gfx::Radii joined_radii(const ngui::gfx::Radii& radii,
+                                            ngui::look::BorderFlags borders);
+
+/// Whether a list stands in a sidebar.
+/// \param kind The kind of list.
+/// \return Whether it does.
+[[nodiscard]] bool is_sidebar(ngui::look::ListKind kind);
+
 /// Whether a control is on, also in part.
 /// \param flags The state of a control.
 /// \return Whether it is.
@@ -115,6 +158,28 @@ namespace lookcommon {
 /// \param flags The state of a control.
 /// \return Whether it does; never for a disabled one.
 [[nodiscard]] bool shows_focus(ngui::look::ControlStateFlags flags);
+
+/// Whether the mouse is over a control.
+/// \param flags The state of a control.
+/// \return Whether it is; never for a disabled one.
+[[nodiscard]] bool is_hot(ngui::look::ControlStateFlags flags);
+
+/// Whether a button looks pressed in.
+/// \param flags The state of a button.
+/// \return Whether it is on, also in part, or held down.
+[[nodiscard]] bool is_sunken(ngui::look::ControlStateFlags flags);
+
+/// Whether a button shows its surface: a flat one only if it is on or if the
+/// mouse or the focus is at it.
+/// \param flags The state of a button.
+/// \return Whether it does.
+[[nodiscard]] bool has_surface(ngui::look::ControlStateFlags flags);
+
+/// Whether a button shows its edge: as has_surface(), but the focus alone does
+/// not count.
+/// \param flags The state of a button.
+/// \return Whether it does.
+[[nodiscard]] bool has_edge(ngui::look::ControlStateFlags flags);
 
 /// The height of a line of text.
 /// \param text The text system with the plain font in use.
@@ -162,6 +227,49 @@ void draw_lines(ngui::gfx::Canvas& canvas, ngui::gfx::Rect& rect,
                 const ngui::gfx::Color& color,
                 ngui::look::BorderFlags borders = ngui::look::all_borders,
                 float width = 1);
+
+/// Draws two lines around a rectangle that give it a raised or a sunken edge.
+/// The lower one is under the upper one.
+/// \param canvas The canvas to draw on.
+/// \param rect The rectangle.
+/// \param upper The color of the line above and to the left.
+/// \param lower The color of the line below and to the right.
+/// \param borders The sides to draw.
+void draw_edge(ngui::gfx::Canvas& canvas, const ngui::gfx::Rect& rect,
+               const ngui::gfx::Color& upper, const ngui::gfx::Color& lower,
+               ngui::look::BorderFlags borders = ngui::look::all_borders);
+
+/// Fills a rounded rectangle if there is anything of it.
+/// \param canvas The canvas to draw on.
+/// \param rect The rectangle.
+/// \param radii Its radii.
+/// \param paint What with.
+void fill_round(ngui::gfx::Canvas& canvas, const ngui::gfx::Rect& rect,
+                const ngui::gfx::Radii& radii, const ngui::gfx::Paint& paint);
+
+/// A paint that changes its color from above to below.
+/// \param rect The rectangle to fill with it.
+/// \param from The color above.
+/// \param to The color below.
+/// \return A gradient, or one color if both are the same.
+[[nodiscard]] ngui::gfx::Paint falling_paint(const ngui::gfx::Rect& rect,
+                                             const ngui::gfx::Color& from,
+                                             const ngui::gfx::Color& to);
+
+/// The dashes of a line.
+struct Dashes {
+  float length = 1;  ///< How long a dash is.
+  float period = 2;  ///< From one dash to the next.
+};
+
+/// Draws a line of dashes around a rectangle, 1 wide: the focus of GTK+. Each
+/// side starts with a dash; a side of more than 4096 has a plain line.
+/// \param canvas The canvas to draw on.
+/// \param rect The place of the line.
+/// \param color Its color.
+/// \param dashes Its dashes.
+void draw_dashed(ngui::gfx::Canvas& canvas, const ngui::gfx::Rect& rect,
+                 const ngui::gfx::Color& color, const Dashes& dashes);
 
 /// Draws a pattern of pixels, scaled to a rectangle on whole pixels.
 /// \param canvas The canvas to draw on.

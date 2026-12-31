@@ -40,10 +40,12 @@
 namespace windowsclassiclook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::has_edge;
 using lookcommon::hash_marks_at_edges;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::is_sunken;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -80,16 +82,6 @@ constexpr gfx::Size switch_area{34, 16};
 constexpr float field_size = 21;
 constexpr float text_side_inset = 5;
 
-bool is_sunken(ControlStateFlags flags) {
-  return is_on(flags) || is_pressed(flags);
-}
-
-// Whether a button has an edge: a flat one only when there is something to say.
-bool has_edge(ControlStateFlags flags) {
-  return !flags.has(ControlState::flat) || is_sunken(flags) ||
-         (flags.has(ControlState::hover) && !flags.has(ControlState::disabled));
-}
-
 gfx::Color text_color_of(const Palette& palette) {
   return palette.get(ColorRole::control_text);
 }
@@ -98,8 +90,8 @@ gfx::Color text_color_of(const Palette& palette) {
 void draw_focus(DrawContext& context, const gfx::Rect& rect,
                 ControlStateFlags flags) {
   if (shows_focus(flags)) {
-    draw_dotted(context.canvas, rect,
-                context.palette.get(ColorRole::keyboard_navigation));
+    draw_dotted_sides(context.canvas, rect,
+                      context.palette.get(ColorRole::keyboard_navigation));
   }
 }
 
@@ -569,11 +561,6 @@ std::optional<gfx::Color> WindowsClassicControlLook::text_selection_background(
 }
 
 // --- Sliders ---
-
-gfx::Color WindowsClassicControlLook::slider_bar_color(
-    const Palette& palette, const gfx::Color& /*base*/) const {
-  return palette.get(ColorRole::panel_background);
-}
 
 void WindowsClassicControlLook::draw_slider_bar(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,

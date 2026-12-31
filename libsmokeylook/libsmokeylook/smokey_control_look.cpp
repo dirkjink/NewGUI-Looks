@@ -39,10 +39,13 @@
 namespace smokeylook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::groove_of;
+using lookcommon::has_surface;
 using lookcommon::hash_marks_beside_groove;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -76,16 +79,6 @@ constexpr gfx::Size switch_area{36, 16};
 
 // --- Text fields ---
 constexpr float text_side_inset = 4;
-
-// Whether a button shows its border: a flat one only when there is something to
-// say.
-bool has_surface(ControlStateFlags flags) {
-  if (flags.has(ControlState::flat) && flags.has(ControlState::disabled)) {
-    return is_on(flags);
-  }
-  return !flags.has(ControlState::flat) || is_on(flags) || is_pressed(flags) ||
-         flags.has(ControlState::hover) || shows_focus(flags);
-}
 
 // The surface of a button; the original shows none that is disabled as on.
 Face surface_of(const Palette& palette, ControlStateFlags flags) {
@@ -151,23 +144,6 @@ void draw_drop_down(DrawContext& context, const gfx::Rect& rect,
   draw_double_arrow(context.canvas,
                     {rect.x1 - width, rect.y0, rect.x1, rect.y1},
                     ink_on(context.palette, flags), scale_of(context.text));
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect mark_square(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// The lane of a slider whose bar is \a rect: NewGUI gives one of another
-// thickness.
-gfx::Rect lane_of(const gfx::Rect& rect, layout::Orientation orientation) {
-  const bool level = orientation == layout::Orientation::horizontal;
-  const float missing =
-      std::max(0.0F, slider_lane - (level ? rect.height() : rect.width()));
-  return band_of(
-      level ? rect.inset_by_copy(0, -missing) : rect.inset_by_copy(-missing, 0),
-      slider_lane, orientation);
 }
 
 // --- Lists and scroll bars ---
@@ -512,7 +488,7 @@ void SmokeyControlLook::draw_slider_bar(
   if (!has_area(rect)) {
     return;
   }
-  const gfx::Rect bar = lane_of(rect, orientation);
+  const gfx::Rect bar = groove_of(rect, orientation, slider_lane);
   // without a color of the application it is the lane of the original
   const Theme theme = theme_of(context.palette);
   const Face lane = lane_face(

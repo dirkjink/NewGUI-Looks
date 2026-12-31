@@ -247,9 +247,4 @@ void HumanControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
              scaled(list_arrow, context.text));
 }
 
-gfx::Color HumanControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
-}
-
 }  // namespace humanlook::details

@@ -55,9 +55,6 @@ class OxygenControlLook final : public ThemedControlLook {
   OxygenControlLook();
 
   [[nodiscard]] LookInfo info() const override;
-  void draw_menu_bar_background(DrawContext& context, gfx::Rect& rect,
-                                const gfx::Color& base, ControlStateFlags flags,
-                                BorderFlags borders) const override;
   void draw_menu_background(DrawContext& context, gfx::Rect& rect,
                             const gfx::Color& base, ControlStateFlags flags,
                             BorderFlags borders) const override;
@@ -181,8 +178,6 @@ class OxygenControlLook final : public ThemedControlLook {
   void draw_menu_item_mark(DrawContext& context, const gfx::Rect& margin,
                            const gfx::Color& color,
                            ControlStateFlags flags) const override;
-  [[nodiscard]] std::optional<gfx::Color> text_selection_background(
-      const Palette& palette, ControlStateFlags flags) const override;
   [[nodiscard]] std::optional<gfx::Color> list_background(
       const Palette& palette, ListKind kind) const override;
   [[nodiscard]] gfx::Color list_item_text_color(const Palette& palette,
@@ -203,8 +198,6 @@ class OxygenControlLook final : public ThemedControlLook {
   [[nodiscard]] std::optional<gfx::Color> text_control_background(
       const Palette& palette, const gfx::Color& panel,
       ControlStateFlags flags) const override;
-  [[nodiscard]] gfx::Color column_title_text_color(
-      const Palette& palette) const override;
 
  private:
   [[nodiscard]] LabelStyle label_style(

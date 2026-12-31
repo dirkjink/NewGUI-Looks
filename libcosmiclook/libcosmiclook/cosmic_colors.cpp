@@ -6,33 +6,11 @@
 
 #include <libngui/gfx/color.hpp>
 
-#include <algorithm>
 #include <cmath>
 
 namespace cosmiclook::details {
 
 namespace gfx = ngui::gfx;
-
-namespace {
-
-// Relative luminance (WCAG 2).
-float luminance(const gfx::Color& color) {
-  const auto linear = [](float channel) {
-    return channel <= 0.04045F ? channel / 12.92F
-                               : std::pow((channel + 0.055F) / 1.055F, 2.4F);
-  };
-  return (0.2126F * linear(color.r)) + (0.7152F * linear(color.g)) +
-         (0.0722F * linear(color.b));
-}
-
-}  // namespace
-
-float contrast(const gfx::Color& one, const gfx::Color& other) {
-  constexpr float flare = 0.05F;
-  const float first = luminance(one) + flare;
-  const float second = luminance(other) + flare;
-  return std::max(first, second) / std::min(first, second);
-}
 
 gfx::Color readable_accent(const gfx::Color& accent, bool dark) {
   // where the theme gives up an accent, and what it makes of it then, was

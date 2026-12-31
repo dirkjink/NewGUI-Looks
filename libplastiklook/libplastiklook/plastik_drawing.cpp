@@ -7,14 +7,12 @@
 #include <libplastiklook/private/plastik_colors.hpp>
 #include <libplastiklook/private/plastik_control_look.hpp>
 
-#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
 #include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
-#include <libngui/gfx/rrect.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -70,29 +68,12 @@ void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
   rect = inner;
 }
 
-gfx::Radii radii_of(BorderFlags borders, float radius) {
-  const auto corner = [&](Border one, Border other) {
-    return borders.has(one) && borders.has(other) ? radius : 0;
-  };
-  return {.tl = corner(Border::top, Border::left),
-          .tr = corner(Border::top, Border::right),
-          .br = corner(Border::bottom, Border::right),
-          .bl = corner(Border::bottom, Border::left)};
-}
-
-void fill_round(gfx::Canvas& canvas, const gfx::Rect& rect,
-                const gfx::Radii& radii, const gfx::Paint& paint) {
-  if (has_area(rect)) {
-    canvas.fill_rrect({.rect = rect, .radii = radii}, paint);
-  }
-}
-
 void draw_box(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& line,
               const gfx::Paint& inside, BorderFlags borders, float radius) {
-  fill_round(canvas, rect, radii_of(borders, radius), {.color = line});
+  fill_round(canvas, rect, radii_of(radius, borders), {.color = line});
   rect = inset_sides(rect, line_width, borders);
   fill_round(canvas, rect,
-             radii_of(borders, std::max(0.0F, radius - line_width)), inside);
+             radii_of(std::max(0.0F, radius - line_width), borders), inside);
 }
 
 void draw_bevel(gfx::Canvas& canvas, const gfx::Rect& rect, const Bevel& bevel,
@@ -116,7 +97,7 @@ void draw_bevel(gfx::Canvas& canvas, const gfx::Rect& rect, const Bevel& bevel,
                        {.offset = 1, .color = times(bevel.end, factor)}}},
             .count = 2}};
   };
-  fill_round(canvas, rect, radii_of(borders, radius), paint(1));
+  fill_round(canvas, rect, radii_of(radius, borders), paint(1));
   // the corners stay round
   const gfx::Rect between =
       inset_sides(rect, line_width, BorderFlags(side_start) | side_end);
@@ -157,7 +138,7 @@ void draw_bevel(gfx::Canvas& canvas, const gfx::Rect& rect, const Bevel& bevel,
 void draw_surface(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& line,
                   const Bevel& bevel, BorderFlags borders, Border side,
                   float radius) {
-  fill_round(canvas, rect, radii_of(borders, radius), {.color = line});
+  fill_round(canvas, rect, radii_of(radius, borders), {.color = line});
   rect = inset_sides(rect, line_width, borders);
   draw_bevel(canvas, rect, bevel, borders, side,
              std::max(0.0F, radius - line_width));
@@ -187,11 +168,6 @@ void draw_inner_lines(gfx::Canvas& canvas, gfx::Rect& rect,
     side(Border::right, {inner.x1, inner.y0, rect.x1, inner.y1}, below);
   }
   rect = inner;
-}
-
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color) {
-  lookcommon::draw_dotted_sides(canvas, rect, color);
 }
 
 void draw_dot(gfx::Canvas& canvas, const gfx::Point& at,

@@ -280,11 +280,6 @@ void draw_dots(gfx::Canvas& canvas, const Theme& theme, const gfx::Rect& rect,
   }
 }
 
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color) {
-  lookcommon::draw_dotted_sides(canvas, rect, color);
-}
-
 void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                 ArrowDirection direction, const gfx::Color& color, float side) {
   if (!has_area(rect)) {

@@ -192,12 +192,6 @@ class MotifControlLook final : public ThemedControlLook {
                            const gfx::Color& base, ControlStateFlags flags,
                            BorderFlags borders) const override;
 
-  [[nodiscard]] std::optional<gfx::Color> text_control_background(
-      const Palette& palette, const gfx::Color& panel,
-      ControlStateFlags flags) const override;
-  [[nodiscard]] gfx::Color column_title_text_color(
-      const Palette& palette) const override;
-
  private:
   [[nodiscard]] LabelStyle label_style(
       const Palette& palette, const gfx::Color& base, ControlStateFlags flags,

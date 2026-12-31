@@ -13,11 +13,6 @@ namespace waimealook::details {
 
 namespace gfx = ngui::gfx;
 
-bool is_light(const gfx::Color& color) {
-  constexpr float middle = 0.5F;
-  return (0.3F * color.r) + (0.59F * color.g) + (0.11F * color.b) > middle;
-}
-
 gfx::Color text_on(const gfx::Color& accent) {
   return is_light(accent) ? hex(0x000000) : hex(0xFFFFFF);
 }

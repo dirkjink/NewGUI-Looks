@@ -39,10 +39,12 @@
 namespace fusionlook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::filled_part;
 using lookcommon::hash_marks_beside_thumb;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -160,25 +162,6 @@ void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
       scaled(menu_sign_depth, context.text));
 }
 
-// The square of a check box or radio button in \a rect.
-gfx::Rect begin_mark(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// The part of \a bar before \a scale, from the left or from below.
-gfx::Rect filled_part(const gfx::Rect& bar, float scale,
-                      layout::Orientation orientation) {
-  const float part = std::isfinite(scale) ? std::clamp(scale, 0.0F, 1.0F) : 0;
-  gfx::Rect filled = bar;
-  if (orientation == layout::Orientation::horizontal) {
-    filled.x1 = bar.x0 + std::round(bar.width() * part);
-  } else {
-    filled.y0 = bar.y1 - std::round(bar.height() * part);
-  }
-  return filled;
-}
-
 // How much darker the first row inside a check box or text field is.
 constexpr float inner_shade = 0.07F;
 
@@ -220,7 +203,7 @@ void draw_knob(gfx::Canvas& canvas, gfx::Rect rect, const Theme& theme,
                ControlStateFlags flags) {
   constexpr float shadow = 0.06F;
   const gfx::Rect below = rect.offset_by_copy(line_width, line_width);
-  fill_round(canvas, below, radii_of(ngui::look::all_borders),
+  fill_round(canvas, below, radii_of(corner_radius, ngui::look::all_borders),
              {.color = hex(0x000000, shadow)});
   const gfx::Color line = shows_focus(flags) ? theme.focus : theme.line;
   draw_surface(canvas, rect, line, face_paint(rect, light_face(theme)));
@@ -426,7 +409,7 @@ void FusionControlLook::draw_check_box(DrawContext& context, gfx::Rect& rect,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   if (!has_area(rect)) {
     return;
   }
@@ -466,7 +449,7 @@ void FusionControlLook::draw_radio_button(DrawContext& context, gfx::Rect& rect,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   if (!has_area(rect)) {
     return;
   }
@@ -554,11 +537,6 @@ std::optional<gfx::Color> FusionControlLook::text_selection_background(
 }
 
 // --- Sliders ---
-
-gfx::Color FusionControlLook::slider_bar_color(
-    const Palette& palette, const gfx::Color& /*base*/) const {
-  return palette.get(ColorRole::panel_background);
-}
 
 void FusionControlLook::draw_slider_bar(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,

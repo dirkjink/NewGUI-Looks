@@ -83,8 +83,6 @@ class FusionControlLook final : public ThemedControlLook {
   void draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
                         const gfx::Color& base, ArrowDirection direction,
                         ControlStateFlags flags, float tint) const override;
-  [[nodiscard]] gfx::Color slider_bar_color(
-      const Palette& palette, const gfx::Color& base) const override;
   using ThemedControlLook::draw_slider_bar;
   void draw_slider_bar(DrawContext& context, gfx::Rect rect,
                        const gfx::Color& base, gfx::Color left_fill_color,

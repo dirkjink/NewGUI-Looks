@@ -40,10 +40,14 @@
 namespace bluecurvelook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::groove_of;
+using lookcommon::has_surface;
 using lookcommon::hash_marks_beside_groove;
 using lookcommon::HashMarks;
+using lookcommon::is_hot;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -83,17 +87,6 @@ constexpr float text_side_inset = 4;
 // The last tone of the gradient in what is chosen.
 constexpr float chosen_end = 1.2F;
 
-bool is_hot(ControlStateFlags flags) {
-  return flags.has(ControlState::hover) && !flags.has(ControlState::disabled);
-}
-
-// Whether a button shows its border: a flat one only when there is something to
-// say.
-bool has_surface(ControlStateFlags flags) {
-  return !flags.has(ControlState::flat) || is_on(flags) || is_pressed(flags) ||
-         is_hot(flags) || shows_focus(flags);
-}
-
 // The surface of a button.
 gfx::Color face_of(const Theme& theme, ControlStateFlags flags) {
   if (flags.has(ControlState::disabled)) {
@@ -119,9 +112,9 @@ void draw_button(DrawContext& context, gfx::Rect& rect, ControlStateFlags flags,
     }
     if (shows_focus(flags)) {
       // inside the edges, with a pixel between them
-      draw_dotted(context.canvas,
-                  inset_sides(rect, control_inset - line_width, borders),
-                  theme.line);
+      draw_dotted_sides(context.canvas,
+                        inset_sides(rect, control_inset - line_width, borders),
+                        theme.line);
     }
   }
   rect = inset_sides(rect, control_inset, borders);
@@ -167,23 +160,6 @@ void draw_drop_down(DrawContext& context, const gfx::Rect& rect,
        gfx::Rect{bar_left, below, bar_left + drop_down_bar.w,
                  below + drop_down_bar.h},
        theme.trough);
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect mark_square(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// The groove of a slider whose bar is \a rect: NewGUI gives one of another
-// thickness.
-gfx::Rect groove_of(const gfx::Rect& rect, layout::Orientation orientation) {
-  const bool level = orientation == layout::Orientation::horizontal;
-  const float missing =
-      std::max(0.0F, slider_groove - (level ? rect.height() : rect.width()));
-  return band_of(
-      level ? rect.inset_by_copy(0, -missing) : rect.inset_by_copy(-missing, 0),
-      slider_groove, orientation);
 }
 
 // What is sunk: a slider's groove or a text field. Its upper edge is darker.
@@ -543,7 +519,7 @@ void BluecurveControlLook::draw_slider_bar(
   if (!has_area(rect)) {
     return;
   }
-  const gfx::Rect bar = groove_of(rect, orientation);
+  const gfx::Rect bar = groove_of(rect, orientation, slider_groove);
   const Theme theme = theme_of(context.palette);
   draw_sunk(
       context.canvas, bar, theme.soft, right_fill_color,
@@ -581,8 +557,8 @@ void BluecurveControlLook::draw_slider_thumb(
   draw_lines(canvas, inside, theme.light,
              BorderFlags(Border::left) | Border::top);
   if (shows_focus(flags)) {
-    draw_dotted(canvas, inside.inset_by_copy(line_width, line_width),
-                theme.line);
+    draw_dotted_sides(canvas, inside.inset_by_copy(line_width, line_width),
+                      theme.line);
   }
   draw_grip(canvas, rect, theme, orientation, thumb_grips);
 }
@@ -637,10 +613,10 @@ void BluecurveControlLook::draw_switch(DrawContext& context, gfx::Rect& rect,
   face.set(ControlState::activated, false);
   draw_raised(context.canvas, thumb, theme, face_of(theme, face));
   if (shows_focus(flags)) {
-    draw_dotted(context.canvas,
-                thumb.inset_by_copy(control_inset - line_width,
-                                    control_inset - line_width),
-                theme.line);
+    draw_dotted_sides(context.canvas,
+                      thumb.inset_by_copy(control_inset - line_width,
+                                          control_inset - line_width),
+                      theme.line);
   }
 }
 

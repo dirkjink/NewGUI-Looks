@@ -6,6 +6,7 @@
 #include <libclearlookslook/private/clearlooks_control_look.hpp>
 #include <libclearlookslook/private/clearlooks_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace clearlookslook::details {
 
+using lookcommon::is_sidebar;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -53,10 +55,6 @@ constexpr Face title_row{
     .step = Step{.above = hex(0xF2F1F0), .below = hex(0xEDECEB)}};
 constexpr gfx::Color column_line = hex(0xC4C2BF);
 constexpr gfx::Color title_bottom = hex(0xA9A5A2);
-
-bool is_sidebar(ListKind kind) {
-  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
-}
 
 }  // namespace
 
@@ -232,11 +230,6 @@ void ClearlooksControlLook::draw_sort_indicator(DrawContext& context,
       ascending ? ArrowDirection::up : ArrowDirection::down,
       primary ? context.palette.get(ColorRole::list_item_text) : disabled_text,
       scaled(2 * arrow_half, context.text) / 2);
-}
-
-gfx::Color ClearlooksControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
 }
 
 }  // namespace clearlookslook::details

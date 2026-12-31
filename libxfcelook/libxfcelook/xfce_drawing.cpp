@@ -7,7 +7,6 @@
 #include <libxfcelook/private/xfce_colors.hpp>
 #include <libxfcelook/private/xfce_control_look.hpp>
 
-#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -96,23 +95,6 @@ void draw_outline(gfx::Canvas& canvas, const gfx::Rect& rect,
 
 }  // namespace
 
-void draw_edge(gfx::Canvas& canvas, const gfx::Rect& rect,
-               const gfx::Color& upper, const gfx::Color& lower,
-               BorderFlags borders) {
-  if (has_area(rect)) {
-    gfx::Rect line = rect;
-    draw_lines(canvas, line, lower, borders & ~upper_sides);
-    line = rect;
-    if (borders.has(Border::right)) {
-      line.x1 -= line_width;
-    }
-    if (borders.has(Border::bottom)) {
-      line.y1 -= line_width;
-    }
-    draw_lines(canvas, line, upper, borders & upper_sides);
-  }
-}
-
 void draw_gradient(gfx::Canvas& canvas, const gfx::Rect& area,
                    const gfx::Rect& whole, const Surface& surface, Fall fall) {
   if (!has_area(area) || !has_area(whole)) {
@@ -182,11 +164,6 @@ void draw_field_frame(gfx::Canvas& canvas, const gfx::Rect& rect,
     draw_lines(canvas, edge, surface.mid, borders & upper_sides);
   }
   draw_outline(canvas, rect, surface.dark, surface.mid, borders);
-}
-
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color) {
-  lookcommon::draw_dotted_sides(canvas, rect, color);
 }
 
 void draw_grip(gfx::Canvas& canvas, const gfx::Rect& rect,

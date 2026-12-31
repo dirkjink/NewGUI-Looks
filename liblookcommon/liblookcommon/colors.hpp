@@ -53,4 +53,51 @@ constexpr ngui::gfx::Color hex(std::uint32_t rgb, float alpha = 1.0F) {
 [[nodiscard]] ngui::gfx::Color mix(const ngui::gfx::Color& from,
                                    const ngui::gfx::Color& to, float part);
 
+/// How bright a color looks on a screen, as WCAG 2 computes it.
+/// \param color An opaque color.
+/// \return Its relative luminance, from 0 for black to 1 for white.
+[[nodiscard]] float luminance(const ngui::gfx::Color& color);
+
+/// How well a color can be told from another one, as WCAG 2 computes it.
+/// \param one An opaque color.
+/// \param other Another one, in any order.
+/// \return Their contrast ratio, from 1 to 21.
+[[nodiscard]] float contrast(const ngui::gfx::Color& one,
+                             const ngui::gfx::Color& other);
+
+/// Whether a color is light, so that text on it has to be dark.
+/// \param color A color.
+/// \param middle The brightness from which on it is light.
+/// \return Whether it is.
+[[nodiscard]] bool is_light(const ngui::gfx::Color& color, float middle = 0.5F);
+
+/// Lightens or darkens a color as GTK+ 2 does.
+/// \param color A color.
+/// \param factor The factor on its lightness and its saturation.
+/// \return The color with the same hue, as opaque as \a color.
+[[nodiscard]] ngui::gfx::Color shade(const ngui::gfx::Color& color,
+                                     float factor);
+
+/// How a color differs from the one it is derived from.
+struct Tone {
+  float lightness;   ///< The factor on the lightness.
+  float saturation;  ///< The factor on the saturation.
+};
+
+/// A color derived from another one.
+/// \param color A color.
+/// \param tone How it differs.
+/// \param lightest The most lightness it may have.
+/// \return The color with the same hue, as opaque as \a color.
+[[nodiscard]] ngui::gfx::Color toned(const ngui::gfx::Color& color, Tone tone,
+                                     float lightest = 1);
+
+/// A lighter or darker color with the same hue and saturation.
+/// \param color A color.
+/// \param lightness The factor on the lightness.
+/// \param lightest The most lightness it may have.
+/// \return The color, as opaque as \a color.
+[[nodiscard]] ngui::gfx::Color toned(const ngui::gfx::Color& color,
+                                     float lightness, float lightest = 1);
+
 }  // namespace lookcommon

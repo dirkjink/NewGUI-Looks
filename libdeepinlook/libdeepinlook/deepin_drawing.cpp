@@ -68,12 +68,6 @@ gfx::Color faded_text(const Palette& palette) {
   return on_disabled.for_palette(palette);
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 Face FaceShade::for_palette(const Palette& palette) const {
   return {.from = from.for_palette(palette), .to = to.for_palette(palette)};
 }

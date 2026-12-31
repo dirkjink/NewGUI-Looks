@@ -95,15 +95,6 @@ void NimbusControlLook::draw_menu_item_background(
   }
 }
 
-void NimbusControlLook::draw_menu_bar_item_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags flags) const {
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, rect,
-         context.palette.get(ColorRole::menu_selected_background));
-  }
-}
-
 Insets NimbusControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),

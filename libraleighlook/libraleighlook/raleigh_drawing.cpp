@@ -7,7 +7,6 @@
 #include <libraleighlook/private/raleigh_colors.hpp>
 #include <libraleighlook/private/raleigh_control_look.hpp>
 
-#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -54,23 +53,6 @@ namespace {
 constexpr BorderFlags upper_sides = BorderFlags(Border::left) | Border::top;
 
 }  // namespace
-
-void draw_edge(gfx::Canvas& canvas, const gfx::Rect& rect,
-               const gfx::Color& upper, const gfx::Color& lower,
-               BorderFlags borders) {
-  if (has_area(rect)) {
-    gfx::Rect line = rect;
-    draw_lines(canvas, line, lower, borders & ~upper_sides);
-    line = rect;
-    if (borders.has(Border::right)) {
-      line.x1 -= line_width;
-    }
-    if (borders.has(Border::bottom)) {
-      line.y1 -= line_width;
-    }
-    draw_lines(canvas, line, upper, borders & upper_sides);
-  }
-}
 
 void draw_raised_edge(gfx::Canvas& canvas, const gfx::Rect& rect,
                       const Surface& surface, BorderFlags borders) {
@@ -119,11 +101,6 @@ void draw_box(gfx::Canvas& canvas, const gfx::Rect& rect,
       break;
     }
   }
-}
-
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color) {
-  lookcommon::draw_dotted_sides(canvas, rect, color);
 }
 
 void draw_groove(gfx::Canvas& canvas, const gfx::Rect& rect,

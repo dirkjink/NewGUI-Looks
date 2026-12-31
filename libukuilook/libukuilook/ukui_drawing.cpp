@@ -72,12 +72,6 @@ gfx::Color sign_on(const Palette& palette, const gfx::Color& surface,
   return over(text_on(accent_of(palette)).with_alpha(opacity), surface);
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 void draw_face(gfx::Canvas& canvas, const gfx::RRect& shape,
                const gfx::Color& color) {
   if (has_area(shape.rect)) {

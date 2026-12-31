@@ -40,10 +40,12 @@
 namespace keramiklook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::filled_part;
 using lookcommon::hash_marks_beside_thumb;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -128,7 +130,7 @@ void draw_default_frame(gfx::Canvas& canvas, const gfx::Rect& rect,
   constexpr float white_at = 0.88F;
   constexpr Tone white{.color = 0.68F, .white = 0.4F};
   fill_round(
-      canvas, rect, radii_of(borders, radius),
+      canvas, rect, radii_of(radius, borders),
       {.gradient = gfx::LinearGradient{
            .p0 = {rect.x0, rect.y0},
            .p1 = {rect.x0, rect.y1},
@@ -167,8 +169,8 @@ void draw_button(DrawContext& context, gfx::Rect& rect, ControlStateFlags flags,
   }
   rect = inset_sides(body, line_width, borders);
   if (shows_focus(flags)) {
-    draw_dotted(context.canvas, inset_sides(body, focus_inset, borders),
-                theme_of(context.palette).text);
+    draw_dotted_sides(context.canvas, inset_sides(body, focus_inset, borders),
+                      theme_of(context.palette).text);
   }
 }
 
@@ -222,25 +224,6 @@ void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
   draw_stem_arrow(canvas,
                   {sign.x0, sign.y0 + (bar_room * unit), sign.x1, sign.y1},
                   ArrowDirection::down, color, unit);
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect begin_mark(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// The part of \a bar before \a scale, from the left or from below.
-gfx::Rect filled_part(const gfx::Rect& bar, float scale,
-                      layout::Orientation orientation) {
-  const float part = std::isfinite(scale) ? std::clamp(scale, 0.0F, 1.0F) : 0;
-  gfx::Rect filled = bar;
-  if (orientation == layout::Orientation::horizontal) {
-    filled.x1 = bar.x0 + std::round(bar.width() * part);
-  } else {
-    filled.y0 = bar.y1 - std::round(bar.height() * part);
-  }
-  return filled;
 }
 
 // Draws a groove or thumb in \a rect with the room for its shadow.
@@ -445,7 +428,7 @@ void KeramikControlLook::do_draw_menu_field_frame(
     if (shows_focus(flags)) {
       gfx::Rect label = body.inset_by_copy(focus_inset, focus_inset);
       label.x1 = body.x1 - scaled(menu_sign_width, context.text) - line_width;
-      draw_dotted(context.canvas, label, theme_of(context.palette).text);
+      draw_dotted_sides(context.canvas, label, theme_of(context.palette).text);
     }
   }
   rect = inset_sides(body, line_width, borders);
@@ -475,7 +458,7 @@ void KeramikControlLook::draw_check_box(DrawContext& context, gfx::Rect& rect,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   if (!has_area(rect)) {
     return;
   }
@@ -506,7 +489,7 @@ void KeramikControlLook::draw_check_box(DrawContext& context, gfx::Rect& rect,
     draw_check(canvas, {rect.x0, rect.y0}, unit, color);
   }
   if (shows_focus(flags)) {
-    draw_dotted(canvas, body_of(rect), theme.text);
+    draw_dotted_sides(canvas, body_of(rect), theme.text);
   }
 }
 
@@ -517,7 +500,7 @@ void KeramikControlLook::draw_radio_button(DrawContext& context,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   if (!has_area(rect)) {
     return;
   }
@@ -544,7 +527,7 @@ void KeramikControlLook::draw_radio_button(DrawContext& context,
     draw_disk(gap, mark_color(context, flags));
   }
   if (shows_focus(flags)) {
-    draw_dotted(canvas, body, theme.text);
+    draw_dotted_sides(canvas, body, theme.text);
   }
 }
 
@@ -608,8 +591,8 @@ void KeramikControlLook::draw_spinner_button(DrawContext& context,
     at += line_width;
   }
   if (shows_focus(flags)) {
-    draw_dotted(context.canvas, box.inset_by_copy(line_width, line_width),
-                theme.text);
+    draw_dotted_sides(context.canvas, box.inset_by_copy(line_width, line_width),
+                      theme.text);
   }
   rect = box;
 }
@@ -656,7 +639,8 @@ void KeramikControlLook::draw_slider_bar(
     }
   }
   if (shows_focus(flags)) {
-    draw_dotted(context.canvas, body_of(track), theme_of(context.palette).text);
+    draw_dotted_sides(context.canvas, body_of(track),
+                      theme_of(context.palette).text);
   }
 }
 
@@ -714,9 +698,9 @@ void KeramikControlLook::draw_switch(DrawContext& context, gfx::Rect& rect,
     draw_slider_part(context, knob, theme.button, button_shine, flags, along,
                      false);
     if (shows_focus(flags)) {
-      draw_dotted(context.canvas,
-                  body_of(knob).inset_by_copy(focus_inset, focus_inset),
-                  theme.text);
+      draw_dotted_sides(context.canvas,
+                        body_of(knob).inset_by_copy(focus_inset, focus_inset),
+                        theme.text);
     }
   }
 }

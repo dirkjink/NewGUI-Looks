@@ -82,29 +82,12 @@ gfx::Paint face_paint(const gfx::Rect& rect, const Face& face, Border side) {
                                   .count = 2}};
 }
 
-gfx::Radii radii_of(BorderFlags borders, float radius) {
-  const auto corner = [&](Border one, Border other) {
-    return borders.has(one) && borders.has(other) ? radius : 0;
-  };
-  return {.tl = corner(Border::top, Border::left),
-          .tr = corner(Border::top, Border::right),
-          .br = corner(Border::bottom, Border::right),
-          .bl = corner(Border::bottom, Border::left)};
-}
-
-void fill_round(gfx::Canvas& canvas, const gfx::Rect& rect,
-                const gfx::Radii& radii, const gfx::Paint& paint) {
-  if (has_area(rect)) {
-    canvas.fill_rrect({.rect = rect, .radii = radii}, paint);
-  }
-}
-
 void draw_box(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& line,
               const gfx::Paint& inside, BorderFlags borders, float radius) {
-  fill_round(canvas, rect, radii_of(borders, radius), {.color = line});
+  fill_round(canvas, rect, radii_of(radius, borders), {.color = line});
   rect = inset_sides(rect, line_width, borders);
   fill_round(canvas, rect,
-             radii_of(borders, std::max(0.0F, radius - line_width)), inside);
+             radii_of(std::max(0.0F, radius - line_width), borders), inside);
 }
 
 void draw_ring(gfx::Canvas& canvas, const gfx::Rect& rect,
@@ -114,9 +97,9 @@ void draw_ring(gfx::Canvas& canvas, const gfx::Rect& rect,
     return;
   }
   canvas.fill_ring(
-      {.rect = rect, .radii = radii_of(borders, radius)},
+      {.rect = rect, .radii = radii_of(radius, borders)},
       {.rect = inner,
-       .radii = radii_of(borders, std::max(0.0F, radius - line_width))},
+       .radii = radii_of(std::max(0.0F, radius - line_width), borders)},
       {.color = color});
 }
 
@@ -124,7 +107,7 @@ void draw_focus_box(gfx::Canvas& canvas, const gfx::Rect& rect,
                     const Theme& theme) {
   constexpr float line = 0.37F;
   constexpr float tint = 0.11F;
-  const gfx::Radii radii = radii_of(ngui::look::all_borders);
+  const gfx::Radii radii = radii_of(corner_radius, ngui::look::all_borders);
   fill_round(canvas, rect, radii, {.color = theme.accent.with_alpha(tint)});
   draw_ring(canvas, rect, theme.focus.with_alpha(line), ngui::look::all_borders,
             corner_radius);

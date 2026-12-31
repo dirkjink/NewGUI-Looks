@@ -10,8 +10,6 @@
 #include <liblookcommon/arrows.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/linear_gradient.hpp>
-#include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
@@ -62,31 +60,12 @@ gfx::Color accent_of(const Palette& palette) {
   return palette.get(ngui::look::ColorRole::control_highlight);
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 Face FaceShade::for_palette(const Palette& palette) const {
   return {.first = first.for_palette(palette),
           .from = from.for_palette(palette),
           .to = to.for_palette(palette),
           .edge = edge.has_value() ? std::optional(edge->for_palette(palette))
                                    : std::nullopt};
-}
-
-gfx::Paint falling_paint(const gfx::Rect& rect, const gfx::Color& from,
-                         const gfx::Color& to) {
-  if (from == to) {
-    return {.color = from};
-  }
-  return {
-      .gradient = gfx::LinearGradient{
-          .p0 = {rect.x0, rect.y0},
-          .p1 = {rect.x0, rect.y1},
-          .stops = {{{.offset = 0, .color = from}, {.offset = 1, .color = to}}},
-          .count = 2}};
 }
 
 void draw_face(gfx::Canvas& canvas, const gfx::RRect& shape, const Face& face) {

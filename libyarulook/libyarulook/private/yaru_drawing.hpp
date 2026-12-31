@@ -19,6 +19,7 @@
 namespace yarulook::details {
 
 using lookcommon::band_of;
+using lookcommon::capsule_of;
 using lookcommon::draw_lines;
 using lookcommon::has_area;
 using lookcommon::inner_radii;
@@ -53,10 +54,6 @@ inline constexpr Shade trough{.light = hex(0xE3E3E3), .dark = hex(0x202020)};
 /// \param palette The palette drawn with.
 /// \return The color of the focus ring, translucent.
 [[nodiscard]] gfx::Color focus_color(const Palette& palette);
-
-/// \param rect A rectangle.
-/// \return \a rect rounded by half its smaller side.
-[[nodiscard]] gfx::RRect capsule_of(const gfx::Rect& rect);
 
 /// Draws the solid triangle of Yaru's arrow icons in the middle of \a rect.
 /// \param canvas The canvas to draw on.

@@ -40,10 +40,14 @@
 namespace industriallook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::groove_of;
+using lookcommon::has_surface;
 using lookcommon::hash_marks_beside_groove;
 using lookcommon::HashMarks;
+using lookcommon::is_hot;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -77,17 +81,6 @@ constexpr gfx::Size switch_area{40, 15};
 
 // --- Text fields ---
 constexpr float text_side_inset = 4;
-
-bool is_hot(ControlStateFlags flags) {
-  return flags.has(ControlState::hover) && !flags.has(ControlState::disabled);
-}
-
-// Whether a button shows its border: a flat one only when there is something to
-// say.
-bool has_surface(ControlStateFlags flags) {
-  return !flags.has(ControlState::flat) || is_on(flags) || is_pressed(flags) ||
-         is_hot(flags) || shows_focus(flags);
-}
 
 // The surface of a button.
 gfx::Color face_of(const Theme& theme, ControlStateFlags flags) {
@@ -134,9 +127,9 @@ void draw_button(DrawContext& context, gfx::Rect& rect, ControlStateFlags flags,
   if (has_area(rect) && has_surface(flags)) {
     draw_surface(context, rect, flags, borders, true);
     if (shows_focus(flags)) {
-      draw_dotted(context.canvas,
-                  inset_sides(rect, control_inset - line_width, borders),
-                  theme_of(context.palette).ink);
+      draw_dotted_sides(context.canvas,
+                        inset_sides(rect, control_inset - line_width, borders),
+                        theme_of(context.palette).ink);
     }
   }
   rect = inset_sides(rect, control_inset, borders);
@@ -181,23 +174,6 @@ void draw_drop_down(DrawContext& context, const gfx::Rect& rect,
   const float below = top + drop_down_gap;
   draw_stepped_arrow(canvas, {left, below, left + side, below + height},
                      ArrowDirection::down, color, side);
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect mark_square(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// The groove of a slider whose bar is \a rect: NewGUI gives one of another
-// thickness.
-gfx::Rect groove_of(const gfx::Rect& rect, layout::Orientation orientation) {
-  const bool level = orientation == layout::Orientation::horizontal;
-  const float missing =
-      std::max(0.0F, slider_groove - (level ? rect.height() : rect.width()));
-  return band_of(
-      level ? rect.inset_by_copy(0, -missing) : rect.inset_by_copy(-missing, 0),
-      slider_groove, orientation);
 }
 
 // --- Lists and scroll bars ---
@@ -361,8 +337,8 @@ void IndustrialControlLook::do_draw_menu_field_frame(
     draw_surface(context, rect, flags, borders, false);
     if (shows_focus(flags)) {
       // beside the line: the bar covers the rest
-      draw_dotted(context.canvas, inset_sides(rect, line_width, borders),
-                  theme_of(context.palette).ink);
+      draw_dotted_sides(context.canvas, inset_sides(rect, line_width, borders),
+                        theme_of(context.palette).ink);
     }
   }
   rect = inset_sides(rect, field_inset, borders);
@@ -455,7 +431,7 @@ void IndustrialControlLook::draw_check_box(DrawContext& context,
     }
   }
   if (shows_focus(flags)) {
-    draw_dotted(canvas, inside, theme.ink);
+    draw_dotted_sides(canvas, inside, theme.ink);
   }
   if (is_on(flags)) {
     draw_check(canvas, rect, colors.sign);
@@ -586,7 +562,7 @@ void IndustrialControlLook::draw_slider_bar(
   if (!has_area(rect)) {
     return;
   }
-  const gfx::Rect bar = groove_of(rect, orientation);
+  const gfx::Rect bar = groove_of(rect, orientation, slider_groove);
   const Theme theme = theme_of(context.palette);
   const gfx::Color line =
       tone(theme.paper,
@@ -624,8 +600,9 @@ void IndustrialControlLook::draw_slider_thumb(
   const gfx::Color line = tone(face, off ? part::off_line : part);
   draw_box(context.canvas, rect, face, line);
   if (shows_focus(flags)) {
-    draw_dotted(context.canvas,
-                rect.inset_by_copy(2 * line_width, 2 * line_width), theme.ink);
+    draw_dotted_sides(context.canvas,
+                      rect.inset_by_copy(2 * line_width, 2 * line_width),
+                      theme.ink);
   }
   draw_grip(context.canvas, rect, line,
             tone(face, hot ? part::hover_dot : part::dot), orientation);
@@ -681,10 +658,10 @@ void IndustrialControlLook::draw_switch(DrawContext& context, gfx::Rect& rect,
   const gfx::Color face = face_of(theme, state);
   draw_box(context.canvas, thumb, face, tone(face, line_part_of(state)));
   if (shows_focus(flags)) {
-    draw_dotted(context.canvas,
-                thumb.inset_by_copy(control_inset - line_width,
-                                    control_inset - line_width),
-                theme.ink);
+    draw_dotted_sides(context.canvas,
+                      thumb.inset_by_copy(control_inset - line_width,
+                                          control_inset - line_width),
+                      theme.ink);
   }
 }
 

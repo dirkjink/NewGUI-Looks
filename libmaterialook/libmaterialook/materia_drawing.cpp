@@ -98,12 +98,6 @@ gfx::Color accent_of(const Palette& palette) {
   return palette.get(ngui::look::ColorRole::status_bar);
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 gfx::Color faded(const Palette& palette, const gfx::Color& color,
                  float opacity) {
   return over(color.with_alpha(opacity),

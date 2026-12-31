@@ -41,6 +41,7 @@ using lookcommon::hash_marks_beside_groove;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -148,12 +149,6 @@ void draw_drop_down(DrawContext& context, const gfx::Rect& rect,
     draw_arrow(context.canvas, {end - side, rect.y0, end, rect.y1},
                ArrowDirection::down, color, side);
   }
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect mark_square(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
 }
 
 // The groove of a slider whose bar is \a rect: NewGUI gives one that is

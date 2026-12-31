@@ -38,10 +38,13 @@
 namespace cruxlook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::has_surface;
 using lookcommon::hash_marks_beside_groove;
 using lookcommon::HashMarks;
+using lookcommon::is_hot;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -88,17 +91,6 @@ constexpr Plate on_plate{
     .light = 0x83, .second = 0xBB, .from = 0xC4, .to = 0x90, .shade = 0xF4};
 constexpr Plate off_plate{
     .light = 0xCE, .second = 0xCE, .from = 0xCE, .to = 0xCE, .shade = 0xCE};
-
-bool is_hot(ControlStateFlags flags) {
-  return flags.has(ControlState::hover) && !flags.has(ControlState::disabled);
-}
-
-// Whether a button shows its border: a flat one only when there is something to
-// say.
-bool has_surface(ControlStateFlags flags) {
-  return !flags.has(ControlState::flat) || is_on(flags) || is_pressed(flags) ||
-         is_hot(flags) || shows_focus(flags);
-}
 
 // The metal of a button.
 const Plate& plate_of(ControlStateFlags flags) {
@@ -183,12 +175,6 @@ void draw_drop_down(DrawContext& context, const gfx::Rect& rect,
   const float below = top + drop_down_gap;
   draw_arrow(canvas, {left, below, left + side, below + height},
              ArrowDirection::down, color, side);
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect mark_square(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
 }
 
 // The tube of a slider whose bar is \a rect: NewGUI gives one of another

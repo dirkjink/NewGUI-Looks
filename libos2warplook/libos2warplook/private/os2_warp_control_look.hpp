@@ -83,8 +83,6 @@ class Os2WarpControlLook final : public ThemedControlLook {
   void draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
                         const gfx::Color& base, ArrowDirection direction,
                         ControlStateFlags flags, float tint) const override;
-  [[nodiscard]] gfx::Color slider_bar_color(
-      const Palette& palette, const gfx::Color& base) const override;
   void draw_slider_bar(DrawContext& context, gfx::Rect rect,
                        const gfx::Color& base, gfx::Color left_fill_color,
                        gfx::Color right_fill_color, float slider_scale,
@@ -183,18 +181,12 @@ class Os2WarpControlLook final : public ThemedControlLook {
   void draw_list_latch(DrawContext& context, gfx::Rect rect,
                        const gfx::Color& base, bool expanded,
                        ControlStateFlags flags, ListKind kind) const override;
-  void draw_menu_bar_item_background(DrawContext& context, gfx::Rect& rect,
-                                     const gfx::Color& base,
-                                     ControlStateFlags flags) const override;
   [[nodiscard]] std::optional<Insets> spinner_button_insets(
       const text::TextSystem& text) const override;
   void draw_spinner_button(DrawContext& context, gfx::Rect& rect,
                            const gfx::Color& base, ControlStateFlags flags,
                            BorderFlags borders) const override;
 
-  [[nodiscard]] std::optional<gfx::Color> text_control_background(
-      const Palette& palette, const gfx::Color& panel,
-      ControlStateFlags flags) const override;
   [[nodiscard]] gfx::Color column_title_text_color(
       const Palette& palette) const override;
 

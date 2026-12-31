@@ -123,7 +123,7 @@ void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,
     borders = borders | side_far;
   }
   const gfx::Color& color = chosen ? theme.panel : theme.button;
-  fill_round(canvas, box, radii_of(borders),
+  fill_round(canvas, box, radii_of(corner_radius, borders),
              {.color = times(color, chosen ? chosen_side : line)});
   if (chosen) {
     fill(canvas,
@@ -134,7 +134,7 @@ void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,
   box = inset_sides(box, line_width, borders);
   draw_shine(canvas, box, {.color = color},
              chosen ? chosen_tab_shine : tab_shine, side,
-             radii_of(borders, corner_radius - line_width));
+             radii_of(corner_radius - line_width, borders));
   if (chosen) {
     // it is darker at its sides
     float at = 0;
@@ -149,11 +149,11 @@ void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,
     }
   }
   if (shows_focus(flags)) {
-    draw_dotted(canvas,
-                space.rect({tab_focus_inset, tab_focus_inset,
-                            space.length() - tab_focus_inset,
-                            space.depth() - tab_focus_inset}),
-                theme.text);
+    draw_dotted_sides(canvas,
+                      space.rect({tab_focus_inset, tab_focus_inset,
+                                  space.length() - tab_focus_inset,
+                                  space.depth() - tab_focus_inset}),
+                      theme.text);
   }
 }
 

@@ -87,9 +87,9 @@ void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,
   fill(canvas, inset_sides(tab, line_width, open), face);
   draw_page_edge(canvas, tab, surface_of(face), open);
   if (shows_focus(flags)) {
-    draw_dotted(canvas,
-                inset_sides(rect, control_inset, ngui::look::all_borders),
-                theme.ink);
+    draw_dotted_sides(canvas,
+                      inset_sides(rect, control_inset, ngui::look::all_borders),
+                      theme.ink);
   }
 }
 

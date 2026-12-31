@@ -212,9 +212,4 @@ void Kde1ControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
              scaled(sort_arrow, context.text));
 }
 
-gfx::Color Kde1ControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
-}
-
 }  // namespace kde1look::details

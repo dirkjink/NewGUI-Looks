@@ -8,6 +8,7 @@
 #include <libnumixlook/private/numix_control_look.hpp>
 
 #include <liblookcommon/arrows.hpp>
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -26,6 +27,8 @@
 
 namespace numixlook::details {
 
+using lookcommon::Dashes;
+using lookcommon::draw_dashed;
 using lookcommon::draw_rounded_arrow;
 namespace {
 
@@ -51,40 +54,13 @@ constexpr Shade mark_disabled{.light = hex(0xAAAAAA), .dark = hex(0x3D3D3D)};
 constexpr Shade sign_disabled{.light = hex(0xCACACA), .dark = hex(0x8B8B8B)};
 
 // The dashes of the focus
-constexpr float dash_length = 2;
-constexpr float dash_period = 3;
+constexpr Dashes dashes{.length = 2, .period = 3};
 // a longer line has none: they would be too many to draw
-constexpr float longest_dashed = 4096;
 
 // The height of an arrow for its base, and the width of the line that rounds
 // its corners
 constexpr float arrow_height = 0.6F;
 constexpr float arrow_rounding = 1.2F;
-
-// A dashed line of a pixel in \a line, which is as wide or as high.
-void draw_dashes(gfx::Canvas& canvas, const gfx::Rect& line,
-                 const gfx::Paint& paint) {
-  const bool horizontal = line.width() > line.height();
-  const float from = horizontal ? line.x0 : line.y0;
-  const float to = horizontal ? line.x1 : line.y1;
-  if (!has_area(line)) {
-    return;
-  }
-  if (to - from > longest_dashed) {
-    canvas.fill_rect(line, paint);
-    return;
-  }
-  const int count = static_cast<int>(std::ceil((to - from) / dash_period));
-  for (int i = 0; i < count; i++) {
-    const float start = from + (static_cast<float>(i) * dash_period);
-    const float end = std::min(start + dash_length, to);
-    const gfx::Rect dash = horizontal ? gfx::Rect{start, line.y0, end, line.y1}
-                                      : gfx::Rect{line.x0, start, line.x1, end};
-    if (has_area(dash)) {
-      canvas.fill_rect(dash, paint);
-    }
-  }
-}
 
 }  // namespace
 
@@ -95,12 +71,6 @@ float scaled(float length, const text::TextSystem& text) {
 
 gfx::Color accent_of(const Palette& palette) {
   return palette.get(ngui::look::ColorRole::status_bar);
-}
-
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
 }
 
 gfx::Color faded(const Palette& palette, const gfx::Color& color,
@@ -127,18 +97,7 @@ void draw_box(gfx::Canvas& canvas, const gfx::RRect& shape,
 
 void draw_focus_line(gfx::Canvas& canvas, const gfx::Rect& rect,
                      const gfx::Color& color) {
-  if (!has_area(rect) ||
-      !has_area(rect.inset_by_copy(line_width, line_width))) {
-    return;
-  }
-  const gfx::Paint paint{.color = color.with_alpha(focus_opacity)};
-  draw_dashes(canvas, {rect.x0, rect.y0, rect.x1, rect.y0 + line_width}, paint);
-  draw_dashes(canvas, {rect.x0, rect.y1 - line_width, rect.x1, rect.y1}, paint);
-  // the sides between them, so that no pixel is drawn twice
-  const float top = rect.y0 + line_width;
-  const float bottom = rect.y1 - line_width;
-  draw_dashes(canvas, {rect.x0, top, rect.x0 + line_width, bottom}, paint);
-  draw_dashes(canvas, {rect.x1 - line_width, top, rect.x1, bottom}, paint);
+  draw_dashed(canvas, rect, color.with_alpha(focus_opacity), dashes);
 }
 
 void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,

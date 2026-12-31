@@ -129,11 +129,11 @@ void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,
     draw_surface(canvas, box, theme.line, button_bevel(theme), borders);
   }
   if (shows_focus(flags)) {
-    draw_dotted(canvas,
-                space.rect({tab_focus_inset, tab_focus_inset,
-                            space.length() - tab_focus_inset,
-                            space.depth() - tab_focus_inset}),
-                theme.text);
+    draw_dotted_sides(canvas,
+                      space.rect({tab_focus_inset, tab_focus_inset,
+                                  space.length() - tab_focus_inset,
+                                  space.depth() - tab_focus_inset}),
+                      theme.text);
   }
 }
 

@@ -6,6 +6,7 @@
 #include <libambiancelook/private/ambiance_control_look.hpp>
 #include <libambiancelook/private/ambiance_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -23,6 +24,7 @@
 
 namespace ambiancelook::details {
 
+using lookcommon::is_sidebar;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -59,10 +61,6 @@ constexpr Face title_row{.first = hex(0xFFFFFF),
                          .last = hex(0xFFFFFF)};
 constexpr gfx::Color column_line = hex(0xE5E3E1);
 constexpr gfx::Color title_bottom = hex(0xDCD9D7);
-
-bool is_sidebar(ListKind kind) {
-  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
-}
 
 }  // namespace
 
@@ -239,11 +237,6 @@ void AmbianceControlLook::draw_sort_indicator(DrawContext& context,
       ascending ? ArrowDirection::up : ArrowDirection::down,
       primary ? context.palette.get(ColorRole::list_item_text) : disabled_text,
       scaled(2 * arrow_half, context.text) / 2);
-}
-
-gfx::Color AmbianceControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
 }
 
 }  // namespace ambiancelook::details

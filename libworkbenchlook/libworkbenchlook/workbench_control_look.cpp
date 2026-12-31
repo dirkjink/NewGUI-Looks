@@ -39,10 +39,14 @@
 namespace workbenchlook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::filled_part;
+using lookcommon::has_edge;
 using lookcommon::hash_marks_beside_thumb;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::is_sunken;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -73,16 +77,6 @@ constexpr gfx::Size switch_area{30, 14};
 // --- Text fields ---
 constexpr float field_size = 20;
 constexpr float text_side_inset = 4;
-
-bool is_sunken(ControlStateFlags flags) {
-  return is_on(flags) || is_pressed(flags);
-}
-
-// Whether a button has an edge: a flat one only when there is something to say.
-bool has_edge(ControlStateFlags flags) {
-  return !flags.has(ControlState::flat) || is_sunken(flags) ||
-         (flags.has(ControlState::hover) && !flags.has(ControlState::disabled));
-}
 
 // The colors a control is drawn with.
 Shades control_shades(const Palette& palette, ControlStateFlags flags) {
@@ -145,30 +139,11 @@ void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
                     ArrowDirection::down, color, depth);
 }
 
-// The square of a check box or radio button in \a rect.
-gfx::Rect begin_mark(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// A square in the middle of that of begin_mark(), which is \a size in
+// A square in the middle of that of mark_square(), which is \a size in
 // Workbench.
 gfx::Rect part_of_mark(const gfx::Rect& square, float size) {
   const float side = std::round(square.width() * size / mark_size);
   return box_in(square, {side, side});
-}
-
-// The part of \a bar before \a scale, from the left or from below.
-gfx::Rect filled_part(const gfx::Rect& bar, float scale,
-                      layout::Orientation orientation) {
-  const float part = std::isfinite(scale) ? std::clamp(scale, 0.0F, 1.0F) : 0;
-  gfx::Rect filled = bar;
-  if (orientation == layout::Orientation::horizontal) {
-    filled.x1 = bar.x0 + std::round(bar.width() * part);
-  } else {
-    filled.y0 = bar.y1 - std::round(bar.height() * part);
-  }
-  return filled;
 }
 
 // The color that fills switches and the spot of a radio button.
@@ -376,7 +351,7 @@ void WorkbenchControlLook::draw_check_box(DrawContext& context, gfx::Rect& rect,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   if (!has_area(rect)) {
     return;
   }
@@ -409,7 +384,7 @@ void WorkbenchControlLook::draw_radio_button(DrawContext& context,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   if (!has_area(rect)) {
     return;
   }
@@ -428,12 +403,6 @@ void WorkbenchControlLook::draw_radio_button(DrawContext& context,
 }
 
 // --- Text fields ---
-
-std::optional<gfx::Color> WorkbenchControlLook::text_control_background(
-    const Palette& palette, const gfx::Color& /*panel*/,
-    ControlStateFlags /*flags*/) const {
-  return palette.get(ColorRole::document_background);
-}
 
 void WorkbenchControlLook::draw_text_control_border(DrawContext& context,
                                                     gfx::Rect& rect,
@@ -487,11 +456,6 @@ std::optional<gfx::Color> WorkbenchControlLook::text_selection_background(
 }
 
 // --- Sliders ---
-
-gfx::Color WorkbenchControlLook::slider_bar_color(
-    const Palette& palette, const gfx::Color& /*base*/) const {
-  return palette.get(ColorRole::panel_background);
-}
 
 void WorkbenchControlLook::draw_slider_bar(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,

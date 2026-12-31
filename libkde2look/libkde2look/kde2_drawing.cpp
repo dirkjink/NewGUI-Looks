@@ -51,23 +51,6 @@ Theme theme_of(const Palette& palette) {
                     palette.get(ColorRole::list_selected_background));
 }
 
-void draw_edge(gfx::Canvas& canvas, const gfx::Rect& rect,
-               const gfx::Color& upper, const gfx::Color& lower,
-               BorderFlags borders) {
-  if (has_area(rect)) {
-    gfx::Rect line = rect;
-    draw_lines(canvas, line, lower, borders & ~upper_sides);
-    line = rect;
-    if (borders.has(Border::right)) {
-      line.x1 -= line_width;
-    }
-    if (borders.has(Border::bottom)) {
-      line.y1 -= line_width;
-    }
-    draw_lines(canvas, line, upper, borders & upper_sides);
-  }
-}
-
 float gradient_length(float room) {
   if (room <= short_gradient) {
     return short_gradient;

@@ -248,7 +248,7 @@ void FusionWindowDecorator::draw_button(DrawContext& context,
   if (is_pressed(button)) {
     const gfx::Color color = context.palette.get(
         is_focus() ? ColorRole::window_tab : ColorRole::window_inactive_tab);
-    fill_round(canvas, cell, radii_of(ngui::look::all_borders),
+    fill_round(canvas, cell, radii_of(corner_radius, ngui::look::all_borders),
                {.color = times(color, pressed)});
   }
   draw_ring(canvas, cell, bar_line(context.palette), ngui::look::all_borders,

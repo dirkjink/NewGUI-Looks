@@ -27,11 +27,6 @@ gfx::Color shade(const gfx::Color& color, float factor) {
   return {tone(color.r), tone(color.g), tone(color.b), color.a};
 }
 
-bool is_light(const gfx::Color& color) {
-  constexpr float middle = 0.5F;
-  return (0.3F * color.r) + (0.59F * color.g) + (0.11F * color.b) > middle;
-}
-
 Theme make_theme(const gfx::Color& paper) {
   constexpr float half = 0.5F;
   if (is_light(paper)) {

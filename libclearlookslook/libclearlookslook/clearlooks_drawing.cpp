@@ -118,12 +118,6 @@ Face selection_face(const gfx::Color& accent) {
   return falling_face(from.of(accent), to.of(accent));
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 gfx::Paint face_paint(const gfx::Rect& rect, const Face& face, Border side) {
   if (!face.step.has_value() && face.from == face.to) {
     return {.color = face.from};

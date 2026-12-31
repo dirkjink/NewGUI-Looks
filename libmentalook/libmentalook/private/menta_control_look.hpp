@@ -181,8 +181,6 @@ class MentaControlLook final : public ThemedControlLook {
   void draw_menu_item_mark(DrawContext& context, const gfx::Rect& margin,
                            const gfx::Color& color,
                            ControlStateFlags flags) const override;
-  [[nodiscard]] std::optional<gfx::Color> text_selection_background(
-      const Palette& palette, ControlStateFlags flags) const override;
   [[nodiscard]] std::optional<gfx::Color> list_background(
       const Palette& palette, ListKind kind) const override;
   [[nodiscard]] gfx::Color list_item_text_color(const Palette& palette,

@@ -185,10 +185,10 @@ void Os2WarpControlLook::draw_active_tab(
     constexpr float focus_inset = 3;
     constexpr float along = tab_slant + edge_width;
     const bool level = side == Border::top || side == Border::bottom;
-    draw_dotted(context.canvas,
-                rect.inset_by_copy(level ? along : focus_inset,
-                                   level ? focus_inset : along),
-                context.palette.get(ColorRole::keyboard_navigation));
+    draw_dotted_sides(context.canvas,
+                      rect.inset_by_copy(level ? along : focus_inset,
+                                         level ? focus_inset : along),
+                      context.palette.get(ColorRole::keyboard_navigation));
   }
 }
 

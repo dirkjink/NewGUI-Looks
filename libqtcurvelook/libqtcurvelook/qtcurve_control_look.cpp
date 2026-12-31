@@ -40,6 +40,7 @@
 namespace qtcurvelook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::filled_part;
 using lookcommon::hash_marks_beside_thumb;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
@@ -158,7 +159,7 @@ void draw_field(DrawContext& context, gfx::Rect& rect, ControlStateFlags flags,
   const gfx::Color color =
       invalid ? context.palette.get(ColorRole::failure) : theme.accent;
   const auto draw = [&](const gfx::Color& tone, float radius) {
-    fill_round(context.canvas, rect, radii_of(borders, radius),
+    fill_round(context.canvas, rect, radii_of(radius, borders),
                {.color = tone});
   };
   draw(invalid ? color : shade(color, factor::line), corner_radius);
@@ -203,19 +204,6 @@ gfx::Rect begin_mark(const gfx::Rect& rect) {
   const gfx::Rect room = box_in(rect, {side, side});
   const float outside = std::round(around * side / check_box_size);
   return room.inset_by_copy(outside, outside);
-}
-
-// The part of \a bar before \a scale, from the left or from below.
-gfx::Rect filled_part(const gfx::Rect& bar, float scale,
-                      layout::Orientation orientation) {
-  const float part = std::isfinite(scale) ? std::clamp(scale, 0.0F, 1.0F) : 0;
-  gfx::Rect filled = bar;
-  if (orientation == layout::Orientation::horizontal) {
-    filled.x1 = bar.x0 + std::round(bar.width() * part);
-  } else {
-    filled.y0 = bar.y1 - std::round(bar.height() * part);
-  }
-  return filled;
 }
 
 // The groove in which a thumb moves, darker above or at the left.
@@ -596,11 +584,6 @@ std::optional<gfx::Color> QtCurveControlLook::text_selection_background(
 }
 
 // --- Sliders ---
-
-gfx::Color QtCurveControlLook::slider_bar_color(
-    const Palette& palette, const gfx::Color& /*base*/) const {
-  return palette.get(ColorRole::panel_background);
-}
 
 void QtCurveControlLook::draw_slider_bar(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,

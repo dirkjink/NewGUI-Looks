@@ -12,11 +12,8 @@
 namespace aginggorillalook::details {
 
 using lookcommon::hex;
+using lookcommon::is_light;
 using lookcommon::mix;
-
-/// \param color An opaque color.
-/// \return Whether text on it has to be black.
-[[nodiscard]] bool is_light(const ngui::gfx::Color& color);
 
 /// The colors of windows and controls (docs/aginggorilla-look.md, "Colors").
 struct Theme {

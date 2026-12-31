@@ -6,6 +6,7 @@
 #include <libadwaitalook/private/adwaita_control_look.hpp>
 #include <libadwaitalook/private/adwaita_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace adwaitalook::details {
 
+using lookcommon::is_sidebar;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -56,24 +58,9 @@ constexpr Ink latch_shade{0.80F};
 constexpr Ink sort_shade{0.40F};
 constexpr Ink secondary_sort_shade{0.20F};
 
-bool is_sidebar(ListKind kind) {
-  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
-}
-
 }  // namespace
 
 // --- Menus ---
-
-void AdwaitaControlLook::draw_menu_bar_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, BorderFlags /*borders*/) const {
-  // a menu bar has the window's color, not that of the menus it opens; the
-  // line below it is widgets::MenuBar's
-  if (has_area(rect)) {
-    context.canvas.fill_rect(
-        rect, {.color = context.palette.get(ColorRole::panel_background)});
-  }
-}
 
 void AdwaitaControlLook::draw_menu_background(DrawContext& context,
                                               gfx::Rect& rect,

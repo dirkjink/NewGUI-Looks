@@ -6,6 +6,7 @@
 
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/linear_gradient.hpp>
 #include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -32,6 +33,7 @@ using ngui::look::Border;
 using ngui::look::BorderFlags;
 using ngui::look::ControlState;
 using ngui::look::ControlStateFlags;
+using ngui::look::ListKind;
 
 bool has_area(const gfx::Rect& rect) {
   return rect.is_finite() && !rect.is_empty();
@@ -147,6 +149,51 @@ Border page_side(Border side) {
   return Border::bottom;
 }
 
+gfx::Rect mark_square(const gfx::Rect& rect) {
+  const float side = std::min(rect.width(), rect.height());
+  return box_in(rect, {side, side});
+}
+
+gfx::Rect groove_of(const gfx::Rect& rect, layout::Orientation orientation,
+                    float thickness) {
+  const bool level = orientation == layout::Orientation::horizontal;
+  const float missing =
+      std::max(0.0F, thickness - (level ? rect.height() : rect.width()));
+  return band_of(
+      level ? rect.inset_by_copy(0, -missing) : rect.inset_by_copy(-missing, 0),
+      thickness, orientation);
+}
+
+gfx::Rect filled_part(const gfx::Rect& bar, float scale,
+                      layout::Orientation orientation) {
+  const float part = std::isfinite(scale) ? std::clamp(scale, 0.0F, 1.0F) : 0;
+  gfx::Rect filled = bar;
+  if (orientation == layout::Orientation::horizontal) {
+    filled.x1 = bar.x0 + std::round(bar.width() * part);
+  } else {
+    filled.y0 = bar.y1 - std::round(bar.height() * part);
+  }
+  return filled;
+}
+
+gfx::RRect capsule_of(const gfx::Rect& rect) {
+  const float radius =
+      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
+  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
+}
+
+gfx::Radii joined_radii(const gfx::Radii& radii, BorderFlags borders) {
+  const gfx::Radii joined = radii_of(1, borders);
+  return {.tl = radii.tl * joined.tl,
+          .tr = radii.tr * joined.tr,
+          .br = radii.br * joined.br,
+          .bl = radii.bl * joined.bl};
+}
+
+bool is_sidebar(ListKind kind) {
+  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
+}
+
 bool is_on(ControlStateFlags flags) {
   return flags.has_any(ControlState::activated |
                        ControlState::partially_activated);
@@ -158,6 +205,22 @@ bool is_pressed(ControlStateFlags flags) {
 
 bool shows_focus(ControlStateFlags flags) {
   return flags.has(ControlState::focused) && !flags.has(ControlState::disabled);
+}
+
+bool is_hot(ControlStateFlags flags) {
+  return flags.has(ControlState::hover) && !flags.has(ControlState::disabled);
+}
+
+bool is_sunken(ControlStateFlags flags) {
+  return is_on(flags) || is_pressed(flags);
+}
+
+bool has_surface(ControlStateFlags flags) {
+  return has_edge(flags) || shows_focus(flags);
+}
+
+bool has_edge(ControlStateFlags flags) {
+  return !flags.has(ControlState::flat) || is_sunken(flags) || is_hot(flags);
 }
 
 float line_height(const text::TextSystem& text) {
@@ -259,6 +322,87 @@ void draw_pattern(gfx::Canvas& canvas, const gfx::Rect& rect,
       from = cells.find(wanted, to);
     }
   }
+}
+
+void draw_edge(gfx::Canvas& canvas, const gfx::Rect& rect,
+               const gfx::Color& upper, const gfx::Color& lower,
+               BorderFlags borders) {
+  if (!has_area(rect)) {
+    return;
+  }
+  constexpr BorderFlags upper_sides = BorderFlags(Border::left) | Border::top;
+  gfx::Rect line = rect;
+  draw_lines(canvas, line, lower, borders & ~upper_sides);
+  line = rect;
+  if (borders.has(Border::right)) {
+    line.x1 -= 1;
+  }
+  if (borders.has(Border::bottom)) {
+    line.y1 -= 1;
+  }
+  draw_lines(canvas, line, upper, borders & upper_sides);
+}
+
+void fill_round(gfx::Canvas& canvas, const gfx::Rect& rect,
+                const gfx::Radii& radii, const gfx::Paint& paint) {
+  if (has_area(rect)) {
+    canvas.fill_rrect({.rect = rect, .radii = radii}, paint);
+  }
+}
+
+gfx::Paint falling_paint(const gfx::Rect& rect, const gfx::Color& from,
+                         const gfx::Color& to) {
+  if (from == to) {
+    return {.color = from};
+  }
+  return {
+      .gradient = gfx::LinearGradient{
+          .p0 = {rect.x0, rect.y0},
+          .p1 = {rect.x0, rect.y1},
+          .stops = {{{.offset = 0, .color = from}, {.offset = 1, .color = to}}},
+          .count = 2}};
+}
+
+namespace {
+
+// A line of dashes from end to end.
+void draw_dashed_line(gfx::Canvas& canvas, const gfx::Rect& line,
+                      const gfx::Color& color, const Dashes& dashes) {
+  constexpr float longest = 4096;
+  const bool horizontal = line.width() > line.height();
+  const float from = horizontal ? line.x0 : line.y0;
+  const float to = horizontal ? line.x1 : line.y1;
+  if (!has_area(line)) {
+    return;
+  }
+  if (to - from > longest) {
+    canvas.fill_rect(line, {.color = color});
+    return;
+  }
+  const int count = static_cast<int>(std::ceil((to - from) / dashes.period));
+  for (int i = 0; i < count; i++) {
+    const float start = from + (static_cast<float>(i) * dashes.period);
+    const float end = std::min(start + dashes.length, to);
+    fill(canvas,
+         horizontal ? gfx::Rect{start, line.y0, end, line.y1}
+                    : gfx::Rect{line.x0, start, line.x1, end},
+         color);
+  }
+}
+
+}  // namespace
+
+void draw_dashed(gfx::Canvas& canvas, const gfx::Rect& rect,
+                 const gfx::Color& color, const Dashes& dashes) {
+  if (!has_area(rect) || !has_area(rect.inset_by_copy(1, 1))) {
+    return;
+  }
+  const float top = rect.y0 + 1;
+  const float bottom = rect.y1 - 1;
+  draw_dashed_line(canvas, {rect.x0, rect.y0, rect.x1, top}, color, dashes);
+  draw_dashed_line(canvas, {rect.x0, bottom, rect.x1, rect.y1}, color, dashes);
+  draw_dashed_line(canvas, {rect.x0, top, rect.x0 + 1, bottom}, color, dashes);
+  draw_dashed_line(canvas, {rect.x1 - 1, top, rect.x1, bottom}, color, dashes);
 }
 
 gfx::Rect pattern_in(const gfx::Rect& rect,

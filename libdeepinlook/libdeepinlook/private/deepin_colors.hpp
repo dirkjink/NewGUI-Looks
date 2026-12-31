@@ -12,6 +12,7 @@
 
 namespace deepinlook::details {
 
+using lookcommon::contrast;
 using lookcommon::hex;
 using lookcommon::over;
 using lookcommon::Shade;
@@ -39,12 +40,6 @@ struct Tone {
     return lightened(accent, palette.is_dark() ? dark : light);
   }
 };
-
-/// \param one An opaque color.
-/// \param other Another one.
-/// \return Their contrast as WCAG 2 defines it, 1 to 21.
-[[nodiscard]] float contrast(const ngui::gfx::Color& one,
-                             const ngui::gfx::Color& other);
 
 /// \param accent An accent color.
 /// \return The color of text on it: the theme's white, but dark on an accent

@@ -147,8 +147,9 @@ void WindowsClassicControlLook::draw_active_tab(
   draw_tab(context.canvas, rect, side, shades);
   if (shows_focus(flags)) {
     constexpr float focus_inset = 3;
-    draw_dotted(context.canvas, rect.inset_by_copy(focus_inset, focus_inset),
-                context.palette.get(ColorRole::keyboard_navigation));
+    draw_dotted_sides(context.canvas,
+                      rect.inset_by_copy(focus_inset, focus_inset),
+                      context.palette.get(ColorRole::keyboard_navigation));
   }
 }
 

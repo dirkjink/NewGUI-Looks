@@ -8,7 +8,6 @@
 #include <libserenityoslook/private/serenityos_control_look.hpp>
 
 #include <liblookcommon/arrows.hpp>
-#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/point.hpp>
@@ -119,11 +118,6 @@ void draw_etched(gfx::Canvas& canvas, gfx::Rect& rect, const Shades& shades,
                  BorderFlags borders) {
   draw_edge(canvas, rect, shades, Edge::thin_sunken, borders);
   draw_edge(canvas, rect, shades, Edge::thin_raised, borders);
-}
-
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color) {
-  lookcommon::draw_dotted_sides(canvas, rect, color);
 }
 
 void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,

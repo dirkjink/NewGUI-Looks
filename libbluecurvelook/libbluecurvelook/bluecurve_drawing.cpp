@@ -101,11 +101,6 @@ void draw_colored(gfx::Canvas& canvas, gfx::Rect rect, const gfx::Color& color,
   fill(canvas, rect, gradient(rect, shade(color, first), shade(color, last)));
 }
 
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color) {
-  lookcommon::draw_dotted_sides(canvas, rect, color);
-}
-
 void draw_grip(gfx::Canvas& canvas, const gfx::Rect& rect, const Theme& theme,
                layout::Orientation orientation, int most) {
   if (!has_area(rect)) {

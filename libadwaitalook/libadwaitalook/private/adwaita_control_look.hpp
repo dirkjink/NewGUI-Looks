@@ -55,9 +55,6 @@ class AdwaitaControlLook final : public ThemedControlLook {
   AdwaitaControlLook();
 
   [[nodiscard]] LookInfo info() const override;
-  void draw_menu_bar_background(DrawContext& context, gfx::Rect& rect,
-                                const gfx::Color& base, ControlStateFlags flags,
-                                BorderFlags borders) const override;
   void draw_menu_background(DrawContext& context, gfx::Rect& rect,
                             const gfx::Color& base, ControlStateFlags flags,
                             BorderFlags borders) const override;
@@ -139,11 +136,6 @@ class AdwaitaControlLook final : public ThemedControlLook {
                       const gfx::Color& base, ControlStateFlags flags,
                       BorderFlags borders, BorderStyle border_style,
                       Border side) const override;
-  void draw_scroll_bar_button(DrawContext& context, gfx::Rect rect,
-                              const gfx::Color& base, const gfx::Color& text,
-                              ControlStateFlags flags, ArrowDirection direction,
-                              layout::Orientation orientation,
-                              bool down) const override;
   void draw_scroll_bar_thumb(DrawContext& context, gfx::Rect& rect,
                              const gfx::Color& base, ControlStateFlags flags,
                              layout::Orientation orientation,

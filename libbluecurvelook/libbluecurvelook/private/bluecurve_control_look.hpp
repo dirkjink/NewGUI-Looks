@@ -192,8 +192,6 @@ class BluecurveControlLook final : public ThemedControlLook {
   [[nodiscard]] std::optional<gfx::Color> text_control_background(
       const Palette& palette, const gfx::Color& panel,
       ControlStateFlags flags) const override;
-  [[nodiscard]] gfx::Color column_title_text_color(
-      const Palette& palette) const override;
 
  private:
   [[nodiscard]] LabelStyle label_style(

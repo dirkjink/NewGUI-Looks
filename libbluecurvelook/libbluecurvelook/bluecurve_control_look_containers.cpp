@@ -59,9 +59,9 @@ void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,
                 theme, theme.pressed, false, open);
   }
   if (shows_focus(flags)) {
-    draw_dotted(context.canvas,
-                inset_sides(rect, control_inset, ngui::look::all_borders),
-                theme.line);
+    draw_dotted_sides(context.canvas,
+                      inset_sides(rect, control_inset, ngui::look::all_borders),
+                      theme.line);
   }
 }
 

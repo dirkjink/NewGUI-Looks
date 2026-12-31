@@ -22,6 +22,8 @@ namespace xfcelook::details {
 
 using lookcommon::band_of;
 using lookcommon::box_in;
+using lookcommon::draw_dotted_sides;
+using lookcommon::draw_edge;
 using lookcommon::draw_lines;
 using lookcommon::draw_pattern;
 using lookcommon::draw_stepped_arrow;
@@ -95,24 +97,6 @@ void draw_box(gfx::Canvas& canvas, const gfx::Rect& rect,
 /// \param borders The sides to draw.
 void draw_field_frame(gfx::Canvas& canvas, const gfx::Rect& rect,
                       const Surface& surface, BorderFlags borders);
-
-/// Draws a line on each side of \a rect in \a borders: in one color above and
-/// at the left, in another below and at the right.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle.
-/// \param upper The color above and at the left.
-/// \param lower The color below and at the right, which the corners get.
-/// \param borders The sides to draw.
-void draw_edge(gfx::Canvas& canvas, const gfx::Rect& rect,
-               const gfx::Color& upper, const gfx::Color& lower,
-               BorderFlags borders = ngui::look::all_borders);
-
-/// Draws a line of dots: the focus.
-/// \param canvas The canvas to draw on.
-/// \param rect The place of the line.
-/// \param color Its color.
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color);
 
 /// Draws the grip of what one can take with the mouse, in the middle of
 /// \a rect: five dark lines, each with a light one behind it.

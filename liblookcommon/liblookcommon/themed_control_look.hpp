@@ -277,6 +277,51 @@ class ThemedControlLook : public ngui::look::ControlLook {
   /// \return ColorRole::panel_background.
   [[nodiscard]] std::optional<ngui::gfx::Color> tab_background(
       const ngui::look::Palette& palette) const override;
+  /// The menu bar has the color of the window.
+  /// \param context What to draw with.
+  /// \param rect The bar.
+  void draw_menu_bar_background(
+      ngui::look::DrawContext& context, ngui::gfx::Rect& rect,
+      const ngui::gfx::Color& /*base*/, ngui::look::ControlStateFlags /*flags*/,
+      ngui::look::BorderFlags /*borders*/) const override;
+  /// An open menu's title is on the color of selected menu items.
+  /// \param context What to draw with.
+  /// \param rect The title.
+  /// \param flags Its state; only an activated one has a background.
+  void draw_menu_bar_item_background(
+      ngui::look::DrawContext& context, ngui::gfx::Rect& rect,
+      const ngui::gfx::Color& /*base*/,
+      ngui::look::ControlStateFlags flags) const override;
+  /// An arrow on the ground of the scroll bar.
+  /// \param context What to draw with.
+  /// \param rect The button.
+  /// \param base The color of the panel.
+  /// \param flags Its state.
+  /// \param direction Where its arrow points.
+  /// \param orientation The direction of the scroll bar.
+  void draw_scroll_bar_button(
+      ngui::look::DrawContext& context, ngui::gfx::Rect rect,
+      const ngui::gfx::Color& base, const ngui::gfx::Color& /*text*/,
+      ngui::look::ControlStateFlags flags, ngui::look::ArrowDirection direction,
+      ngui::layout::Orientation orientation, bool /*down*/) const override;
+  /// A slider's groove has the color of the window.
+  /// \param palette The palette.
+  /// \return ColorRole::panel_background.
+  [[nodiscard]] ngui::gfx::Color slider_bar_color(
+      const ngui::look::Palette& palette,
+      const ngui::gfx::Color& /*base*/) const override;
+  /// Selected text is on the accent.
+  /// \param palette The palette.
+  /// \return ColorRole::status_bar.
+  [[nodiscard]] std::optional<ngui::gfx::Color> text_selection_background(
+      const ngui::look::Palette& palette,
+      ngui::look::ControlStateFlags /*flags*/) const override;
+  /// Text fields have the color of documents, also disabled ones.
+  /// \param palette The palette.
+  /// \return ColorRole::document_background.
+  [[nodiscard]] std::optional<ngui::gfx::Color> text_control_background(
+      const ngui::look::Palette& palette, const ngui::gfx::Color& /*panel*/,
+      ngui::look::ControlStateFlags /*flags*/) const override;
   /// The titles of groups are not bold.
   /// \return FontRole::plain.
   [[nodiscard]] ngui::text::FontRole group_label_font_role() const override;

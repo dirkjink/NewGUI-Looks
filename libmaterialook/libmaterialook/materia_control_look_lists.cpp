@@ -6,6 +6,7 @@
 #include <libmaterialook/private/materia_control_look.hpp>
 #include <libmaterialook/private/materia_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace materialook::details {
 
+using lookcommon::is_sidebar;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -45,10 +47,6 @@ constexpr float row_hover_opacity = 0.04F;
 // The theme's lines between and below the titles of columns, and the titles.
 gfx::Color title_color(const Palette& palette, float opacity) {
   return over(ink(palette, opacity), palette.get(ColorRole::list_background));
-}
-
-bool is_sidebar(ListKind kind) {
-  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
 }
 
 // The surface of what is under the mouse or open.

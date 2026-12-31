@@ -21,6 +21,7 @@ namespace industriallook::details {
 
 using lookcommon::band_of;
 using lookcommon::box_in;
+using lookcommon::draw_dotted_sides;
 using lookcommon::draw_lines;
 using lookcommon::draw_stepped_arrow;
 using lookcommon::fill;
@@ -99,13 +100,6 @@ void draw_shade(gfx::Canvas& canvas, const gfx::Rect& rect,
 /// \param face The color of its surface.
 void draw_sunk_shade(gfx::Canvas& canvas, const gfx::Rect& rect,
                      const gfx::Color& face);
-
-/// Draws a line of dots: the focus.
-/// \param canvas The canvas to draw on.
-/// \param rect The place of the line.
-/// \param color Its color.
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color);
 
 /// Draws the dots of what one can take with the mouse, in the middle of
 /// \a rect: three rows, the middle one between the others.

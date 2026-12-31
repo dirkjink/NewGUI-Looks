@@ -116,7 +116,7 @@ void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,
   const auto layer = [&](float inset, float end, const gfx::Paint& paint) {
     fill_round(canvas,
                space.rect({inset, top + inset, space.length() - inset, end}),
-               radii_of(borders, corner_radius - inset), paint);
+               radii_of(corner_radius - inset, borders), paint);
   };
   float inset = 0;
   if (glowing) {
@@ -419,7 +419,7 @@ void QtCurveControlLook::draw_scroll_view_frame(
     draw_ring(canvas, rect, shade(theme.accent, factor::line), borders);
   }
   const gfx::Rect inside = inset_sides(line, line_width, borders);
-  fill_round(canvas, line, radii_of(borders, corner_radius - line_width),
+  fill_round(canvas, line, radii_of(corner_radius - line_width, borders),
              {.color = over(theme.line().with_alpha(pale), theme.base)});
   fill(canvas, inside, theme.panel);
   rect = inside;

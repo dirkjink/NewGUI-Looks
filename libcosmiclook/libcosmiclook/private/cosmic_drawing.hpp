@@ -19,6 +19,7 @@
 namespace cosmiclook::details {
 
 using lookcommon::band_of;
+using lookcommon::capsule_of;
 using lookcommon::draw_lines;
 using lookcommon::has_area;
 using lookcommon::inner_radii;
@@ -86,10 +87,6 @@ inline constexpr float disabled_opacity = 0.5F;
 /// \param palette The palette drawn with.
 /// \return The color of a mark on the accent.
 [[nodiscard]] gfx::Color mark_on_accent(const Palette& palette);
-
-/// \param rect A rectangle.
-/// \return \a rect rounded by half its smaller side.
-[[nodiscard]] gfx::RRect capsule_of(const gfx::Rect& rect);
 
 /// Draws a surface with a border. Where a side is not in \a borders it
 /// continues in what lies beside it.

@@ -197,9 +197,4 @@ void WindowsClassicControlLook::draw_sort_indicator(DrawContext& context,
                     scaled(sort_arrow, context.text));
 }
 
-gfx::Color WindowsClassicControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
-}
-
 }  // namespace windowsclassiclook::details

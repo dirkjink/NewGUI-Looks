@@ -93,15 +93,6 @@ void MistControlLook::draw_menu_item_background(DrawContext& context,
   }
 }
 
-void MistControlLook::draw_menu_bar_item_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags flags) const {
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, rect,
-         context.palette.get(ColorRole::menu_selected_background));
-  }
-}
-
 Insets MistControlLook::menu_item_margins(const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),
           .top = menu_item_room,
@@ -202,11 +193,6 @@ void MistControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
                      ascending ? ArrowDirection::down : ArrowDirection::up,
                      primary ? theme.ink : theme.gray,
                      scaled(list_arrow, context.text));
-}
-
-gfx::Color MistControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
 }
 
 }  // namespace mistlook::details

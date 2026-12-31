@@ -6,6 +6,7 @@
 #include <liboxygenlook/private/oxygen_control_look.hpp>
 #include <liboxygenlook/private/oxygen_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace oxygenlook::details {
 
+using lookcommon::is_sidebar;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -104,10 +106,6 @@ constexpr Shade grip_light{.light = hex(0xEAE9E8), .dark = hex(0x3B3836)};
 constexpr float grip_size = 1.6F;
 constexpr float grip_distance = 3;
 
-bool is_sidebar(ListKind kind) {
-  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
-}
-
 // Fills a row of a list.
 void draw_row(DrawContext& context, const gfx::Rect& row,
               const RowTints& tints) {
@@ -124,17 +122,6 @@ void draw_row(DrawContext& context, const gfx::Rect& row,
 }  // namespace
 
 // --- Menus ---
-
-void OxygenControlLook::draw_menu_bar_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, BorderFlags /*borders*/) const {
-  // a menu bar has the window's color; the line below it is
-  // widgets::MenuBar's
-  if (has_area(rect)) {
-    context.canvas.fill_rect(
-        rect, {.color = context.palette.get(ColorRole::panel_background)});
-  }
-}
 
 void OxygenControlLook::draw_menu_background(DrawContext& context,
                                              gfx::Rect& rect,
@@ -362,11 +349,6 @@ void OxygenControlLook::draw_sort_indicator(DrawContext& context,
                  primary ? context.palette.get(ColorRole::panel_text)
                          : disabled_text.for_palette(context.palette),
                  scaled(2 * arrow_half, context.text) / 2);
-}
-
-gfx::Color OxygenControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
 }
 
 }  // namespace oxygenlook::details

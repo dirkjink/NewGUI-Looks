@@ -39,10 +39,12 @@
 namespace gemlook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::filled_part;
 using lookcommon::hash_marks_beside_thumb;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -127,25 +129,6 @@ void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
       {std::max(rect.x0, rect.x1 - scaled(menu_sign_width, context.text)),
        rect.y0, rect.x1, rect.y1},
       ArrowDirection::down, color);
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect begin_mark(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// The part of \a bar before \a scale, from the left or from below.
-gfx::Rect filled_part(const gfx::Rect& bar, float scale,
-                      layout::Orientation orientation) {
-  const float part = std::isfinite(scale) ? std::clamp(scale, 0.0F, 1.0F) : 0;
-  gfx::Rect filled = bar;
-  if (orientation == layout::Orientation::horizontal) {
-    filled.x1 = bar.x0 + std::round(bar.width() * part);
-  } else {
-    filled.y0 = bar.y1 - std::round(bar.height() * part);
-  }
-  return filled;
 }
 
 // A box in which a thumb moves, with \a filling in it. A disabled one has no
@@ -366,7 +349,7 @@ void GemControlLook::draw_check_box(DrawContext& context, gfx::Rect& rect,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   if (!has_area(rect)) {
     return;
   }
@@ -400,7 +383,7 @@ void GemControlLook::draw_radio_button(DrawContext& context, gfx::Rect& rect,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   if (!has_area(rect)) {
     return;
   }
@@ -425,12 +408,6 @@ void GemControlLook::draw_radio_button(DrawContext& context, gfx::Rect& rect,
 }
 
 // --- Text fields ---
-
-std::optional<gfx::Color> GemControlLook::text_control_background(
-    const Palette& palette, const gfx::Color& /*panel*/,
-    ControlStateFlags /*flags*/) const {
-  return palette.get(ColorRole::document_background);
-}
 
 void GemControlLook::draw_text_control_border(DrawContext& context,
                                               gfx::Rect& rect,

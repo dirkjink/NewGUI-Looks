@@ -84,15 +84,6 @@ void Os2WarpControlLook::draw_menu_item_background(
   }
 }
 
-void Os2WarpControlLook::draw_menu_bar_item_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags flags) const {
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, rect,
-         context.palette.get(ColorRole::menu_selected_background));
-  }
-}
-
 Insets Os2WarpControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   // the item is its font's line and the margins, and a pixel to the next item

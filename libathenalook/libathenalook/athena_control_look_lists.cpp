@@ -70,15 +70,6 @@ void AthenaControlLook::draw_menu_item_background(
   }
 }
 
-void AthenaControlLook::draw_menu_bar_item_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags flags) const {
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, rect,
-         context.palette.get(ColorRole::menu_selected_background));
-  }
-}
-
 Insets AthenaControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   const float room = std::round(line_height(text) * menu_item_room);
@@ -158,11 +149,6 @@ void AthenaControlLook::draw_sort_indicator(DrawContext& context,
              primary ? context.palette.get(ColorRole::panel_text)
                      : inks_of(context.palette).gray,
              scaled(list_arrow, context.text));
-}
-
-gfx::Color AthenaControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
 }
 
 }  // namespace athenalook::details

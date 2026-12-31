@@ -11,15 +11,7 @@ namespace industriallook::details {
 
 using lookcommon::hex;
 using lookcommon::mix;
-
-/// Makes a color lighter or darker, and stronger or paler with it: the colors
-/// of the window frame are such tones of the accent.
-/// \param color The color.
-/// \param factor What its lightness and its saturation are multiplied by; both
-/// end at 1.
-/// \return The tone, as opaque as \a color.
-[[nodiscard]] ngui::gfx::Color shade(const ngui::gfx::Color& color,
-                                     float factor);
+using lookcommon::shade;
 
 /// \param color An opaque color.
 /// \return Whether text on it has to be black.

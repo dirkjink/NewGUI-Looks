@@ -262,16 +262,6 @@ void MintControlLook::draw_scroll_bar_background(
   }
 }
 
-void MintControlLook::draw_scroll_bar_button(
-    DrawContext& context, gfx::Rect rect, const gfx::Color& base,
-    const gfx::Color& /*text*/, ControlStateFlags flags,
-    ArrowDirection direction, layout::Orientation orientation,
-    bool /*down*/) const {
-  // only for callers that ask for one: the theme's bars have no buttons
-  draw_scroll_bar_background(context, rect, base, flags, orientation);
-  draw_arrow_shape(context, rect, base, direction, flags, ngui::look::no_tint);
-}
-
 void MintControlLook::draw_scroll_bar_thumb(DrawContext& context,
                                             gfx::Rect& rect,
                                             const gfx::Color& /*base*/,

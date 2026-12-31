@@ -21,6 +21,7 @@
 namespace ukuilook::details {
 
 using lookcommon::band_of;
+using lookcommon::capsule_of;
 using lookcommon::draw_lines;
 using lookcommon::has_area;
 using lookcommon::inner_radii;
@@ -69,10 +70,6 @@ void draw_face(gfx::Canvas& canvas, const gfx::RRect& shape,
 /// \return The color of text and signs on \a surface.
 [[nodiscard]] gfx::Color sign_on(const Palette& palette,
                                  const gfx::Color& surface, bool disabled);
-
-/// \param rect A rectangle.
-/// \return \a rect rounded by half its smaller side.
-[[nodiscard]] gfx::RRect capsule_of(const gfx::Rect& rect);
 
 /// Draws a surface with the ring of the keyboard focus at the inside of its
 /// edge.

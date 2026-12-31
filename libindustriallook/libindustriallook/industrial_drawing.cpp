@@ -7,7 +7,6 @@
 #include <libindustriallook/private/industrial_colors.hpp>
 #include <libindustriallook/private/industrial_control_look.hpp>
 
-#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -228,11 +227,6 @@ void draw_sunk_shade(gfx::Canvas& canvas, const gfx::Rect& rect,
   inside.x1 -= line_width;
   inside.y1 -= line_width;
   draw_lines(canvas, inside, tone(face, second), upper);
-}
-
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color) {
-  lookcommon::draw_dotted_sides(canvas, rect, color);
 }
 
 void draw_grip(gfx::Canvas& canvas, const gfx::Rect& rect,

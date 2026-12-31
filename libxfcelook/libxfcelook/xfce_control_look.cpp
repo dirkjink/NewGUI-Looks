@@ -40,10 +40,14 @@
 namespace xfcelook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::groove_of;
+using lookcommon::has_surface;
 using lookcommon::hash_marks_beside_groove;
 using lookcommon::HashMarks;
+using lookcommon::is_hot;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -82,17 +86,6 @@ constexpr float stepper_arrow = 5;
 // --- Text fields ---
 constexpr float text_side_inset = 4;
 
-bool is_hot(ControlStateFlags flags) {
-  return flags.has(ControlState::hover) && !flags.has(ControlState::disabled);
-}
-
-// Whether a button shows its border: a flat one only when there is something to
-// say.
-bool has_surface(ControlStateFlags flags) {
-  return !flags.has(ControlState::flat) || is_on(flags) || is_pressed(flags) ||
-         is_hot(flags) || shows_focus(flags);
-}
-
 // How a button is drawn: its color, and whether it is sunk.
 struct ButtonLook {
   gfx::Color face{};
@@ -126,9 +119,9 @@ void draw_button(DrawContext& context, gfx::Rect& rect, ControlStateFlags flags,
   if (has_area(rect) && has_surface(flags)) {
     draw_surface(context, rect, flags, borders);
     if (shows_focus(flags)) {
-      draw_dotted(context.canvas,
-                  inset_sides(rect, control_inset - line_width, borders),
-                  sign_color_of(theme_of(context.palette), flags));
+      draw_dotted_sides(context.canvas,
+                        inset_sides(rect, control_inset - line_width, borders),
+                        sign_color_of(theme_of(context.palette), flags));
     }
   }
   rect = inset_sides(rect, control_inset, borders);
@@ -180,23 +173,6 @@ void draw_drop_down(DrawContext& context, const gfx::Rect& rect,
   const float below = top + drop_down_gap;
   draw_sign(context, {left, below, left + side, below + height},
             ArrowDirection::down, color, disabled, side);
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect mark_square(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// The groove of a slider whose bar is \a rect: NewGUI gives one of another
-// thickness.
-gfx::Rect groove_of(const gfx::Rect& rect, layout::Orientation orientation) {
-  const bool level = orientation == layout::Orientation::horizontal;
-  const float missing =
-      std::max(0.0F, slider_groove - (level ? rect.height() : rect.width()));
-  return band_of(
-      level ? rect.inset_by_copy(0, -missing) : rect.inset_by_copy(-missing, 0),
-      slider_groove, orientation);
 }
 
 // --- Lists and scroll bars ---
@@ -367,8 +343,8 @@ void XfceControlLook::do_draw_menu_field_frame(
     draw_surface(context, rect, still(flags), borders);
     if (shows_focus(flags)) {
       // beside the line: the bar covers the rest
-      draw_dotted(context.canvas, inset_sides(rect, line_width, borders),
-                  theme_of(context.palette).ink);
+      draw_dotted_sides(context.canvas, inset_sides(rect, line_width, borders),
+                        theme_of(context.palette).ink);
     }
   }
   rect = inset_sides(rect, field_inset, borders);
@@ -456,7 +432,8 @@ void XfceControlLook::draw_check_box(DrawContext& context, gfx::Rect& rect,
   edge = rect;
   draw_lines(canvas, edge, colors.dark, upper);
   if (shows_focus(flags)) {
-    draw_dotted(canvas, rect.inset_by_copy(line_width, line_width), theme.ink);
+    draw_dotted_sides(canvas, rect.inset_by_copy(line_width, line_width),
+                      theme.ink);
   }
   // the engine shows one between on and off like one that is off
   if (flags.has(ControlState::activated)) {
@@ -556,7 +533,7 @@ void XfceControlLook::draw_slider_bar(
   if (!has_area(rect)) {
     return;
   }
-  const gfx::Rect bar = groove_of(rect, orientation);
+  const gfx::Rect bar = groove_of(rect, orientation, slider_groove);
   const Theme theme = theme_of(context.palette);
   // a disabled one is paler; a color of the application stays
   const bool pale = flags.has(ControlState::disabled) &&
@@ -595,8 +572,8 @@ void XfceControlLook::draw_slider_thumb(DrawContext& context, gfx::Rect& rect,
   draw_box(context.canvas, rect, surface);
   if (shows_focus(flags)) {
     constexpr float inset = 3;
-    draw_dotted(context.canvas, rect.inset_by_copy(inset, inset),
-                hot ? theme.chosen_text : theme.ink);
+    draw_dotted_sides(context.canvas, rect.inset_by_copy(inset, inset),
+                      hot ? theme.chosen_text : theme.ink);
   }
   constexpr float grip = 5;
   draw_grip(context.canvas, rect, surface, grip, orientation);
@@ -649,8 +626,8 @@ void XfceControlLook::draw_switch(DrawContext& context, gfx::Rect& rect,
            surface_of(hot && !on ? theme.chosen : theme.paper));
   if (shows_focus(flags)) {
     constexpr float inset = 3;
-    draw_dotted(context.canvas, thumb.inset_by_copy(inset, inset),
-                hot && !on ? theme.chosen_text : theme.ink);
+    draw_dotted_sides(context.canvas, thumb.inset_by_copy(inset, inset),
+                      hot && !on ? theme.chosen_text : theme.ink);
   }
 }
 

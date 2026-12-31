@@ -22,6 +22,7 @@ namespace windowsclassiclook::details {
 
 using lookcommon::band_of;
 using lookcommon::box_in;
+using lookcommon::draw_dotted_sides;
 using lookcommon::draw_lines;
 using lookcommon::draw_tipped_arrow;
 using lookcommon::fill;
@@ -73,13 +74,6 @@ void draw_surface(gfx::Canvas& canvas, gfx::Rect& rect, const Shades& shades,
 /// \param borders The sides to draw.
 void draw_etched(gfx::Canvas& canvas, gfx::Rect& rect, const Shades& shades,
                  BorderFlags borders = ngui::look::all_borders);
-
-/// Draws a line of dots along the inside of \a rect: the focus.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle.
-/// \param color The color of the dots.
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color);
 
 /// \param length A length at the font size Windows was measured with.
 /// \param text The text system with the plain font in use.
