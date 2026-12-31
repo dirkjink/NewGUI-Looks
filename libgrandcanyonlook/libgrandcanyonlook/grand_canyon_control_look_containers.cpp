@@ -16,13 +16,11 @@
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 #include <utility>
 
 // The look Grand Canyon's tabs, frames, separators, scroll bars and progress
@@ -31,7 +29,6 @@
 namespace grandcanyonlook::details {
 
 using lookcommon::page_side;
-using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
 namespace {
@@ -44,7 +41,6 @@ constexpr float tab_step = 2;
 
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 20;
-constexpr float scroll_bar_size = 16;
 
 // The surface of a tab gets lost in the color of its page.
 void draw_mist(gfx::Canvas& canvas, const gfx::Rect& tab, const Theme& theme,
@@ -187,11 +183,6 @@ void GrandCanyonControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, field_inset, borders);
 }
 
-std::optional<gfx::Color> GrandCanyonControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void GrandCanyonControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -283,15 +274,6 @@ void GrandCanyonControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float GrandCanyonControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool GrandCanyonControlLook::has_scroll_bar_arrows() const { return true; }
-
 void GrandCanyonControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -312,20 +294,6 @@ void GrandCanyonControlLook::draw_scroll_bar_border(
                   ? rect.inset_by_copy(line_width, button)
                   : rect.inset_by_copy(button, line_width),
               false);
-}
-
-void GrandCanyonControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void GrandCanyonControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the whole bar
 }
 
 void GrandCanyonControlLook::draw_scroll_bar_button(

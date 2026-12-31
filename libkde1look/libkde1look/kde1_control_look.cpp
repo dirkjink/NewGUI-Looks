@@ -10,17 +10,15 @@
 #include <libkde1look/private/kde1_window_decorator.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -43,6 +41,7 @@ namespace kde1look::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -83,15 +82,6 @@ constexpr gfx::Size switch_area{34, 16};
 // --- Text fields ---
 constexpr float field_size = 22;
 constexpr float text_side_inset = 4;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 bool is_sunken(ControlStateFlags flags) {
   return is_on(flags) || is_pressed(flags);
@@ -229,9 +219,23 @@ void draw_pointed_thumb(DrawContext& context, const gfx::Rect& rect,
   }
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 2;
+constexpr float title_height = 21;
+constexpr float bar_width = 16;
+
 }  // namespace
 
-Kde1ControlLook::Kde1ControlLook() : base_(ngui::look::create_flat_look()) {}
+Kde1ControlLook::Kde1ControlLook()
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = button_arrow_room,
+                         .mark_size = mark_size,
+                         .switch_size = switch_area,
+                         .slider_thumb = slider_thumb,
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = bar_width,
+                         .title_height = title_height}) {}
 
 LookInfo Kde1ControlLook::info() const {
   // KDE takes the font of the desktop's settings.
@@ -256,97 +260,19 @@ std::optional<Palette> Kde1ControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment Kde1ControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float Kde1ControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float Kde1ControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// Draws a label by \a draw, which gets the distance from its place, its flags
-// and its color. Disabled it is embossed: once in the light, once in gray.
-template <typename Draw>
-void draw_with_emboss(const Palette& palette, ControlStateFlags flags,
-                      const gfx::Color* text_color, bool emboss,
-                      const Draw& draw) {
+LabelStyle Kde1ControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool has_icon) const {
   if (!flags.has(ControlState::disabled)) {
-    draw(0.0F, flags, text_color);
-    return;
+    return {.color = text_color};
   }
   const Shades shades = panel_shades(palette);
-  const ControlStateFlags enabled =
-      flags & ~ControlStateFlags(ControlState::disabled);
-  if (emboss) {
-    draw(line_width, enabled, &shades.emboss);
-  }
-  draw(0.0F, enabled, &shades.disabled);
-}
-
-gfx::Rect moved(const gfx::Rect& rect, float by) {
-  return {rect.x0 + by, rect.y0 + by, rect.x1 + by, rect.y1 + by};
-}
-
-}  // namespace
-
-void Kde1ControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 gfx::Rect rect, const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const gfx::Color* text_color) const {
-  draw_with_emboss(
-      context.palette, flags, text_color, true,
-      [&](float by, ControlStateFlags state, const gfx::Color* color) {
-        base_->draw_label(context, label, moved(rect, by), base, state, color);
-      });
-}
-
-void Kde1ControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 gfx::Rect rect, const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const layout::Alignment& alignment,
-                                 const gfx::Color* text_color) const {
-  draw_with_emboss(
-      context.palette, flags, text_color, true,
-      [&](float by, ControlStateFlags state, const gfx::Color* color) {
-        base_->draw_label(context, label, moved(rect, by), base, state,
-                          alignment, color);
-      });
-}
-
-void Kde1ControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const gfx::Point& where,
-                                 const gfx::Color* text_color) const {
-  draw_with_emboss(
-      context.palette, flags, text_color, true,
-      [&](float by, ControlStateFlags state, const gfx::Color* color) {
-        base_->draw_label(context, label, base, state,
-                          gfx::Point{where.x + by, where.y + by}, color);
-      });
-}
-
-void Kde1ControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 gfx::ImageHandle icon, gfx::Rect rect,
-                                 const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const layout::Alignment& alignment,
-                                 const gfx::Color* text_color) const {
+  LabelStyle style{.color = shades.disabled};
   // an icon would be there twice
-  draw_with_emboss(
-      context.palette, flags, text_color, icon == gfx::ImageHandle{},
-      [&](float by, ControlStateFlags state, const gfx::Color* color) {
-        base_->draw_label(context, label, icon, moved(rect, by), base, state,
-                          alignment, color);
-      });
+  if (!has_icon) {
+    style.below = shades.emboss;
+  }
+  return style;
 }
 
 // --- Sizes ---
@@ -366,21 +292,7 @@ Insets Kde1ControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(edge_width);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets Kde1ControlLook::background_insets(const text::TextSystem& text,
-                                          BackgroundType background_type,
-                                          ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(button_arrow_room, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> Kde1ControlLook::control_height(
@@ -416,39 +328,10 @@ Insets Kde1ControlLook::text_control_insets(
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets Kde1ControlLook::mark_focus_insets(const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
-text::FontRole Kde1ControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 std::optional<Insets> Kde1ControlLook::spinner_button_insets(
     const text::TextSystem& /*text*/) const {
   return Insets{
       .left = 0, .top = edge_width, .right = edge_width, .bottom = edge_width};
-}
-
-std::optional<gfx::Size> Kde1ControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  const float along = scaled(slider_thumb.w, text);
-  const float across = scaled(slider_thumb.h, text);
-  return orientation == layout::Orientation::horizontal
-             ? gfx::Size{along, across}
-             : gfx::Size{across, along};
-}
-
-gfx::Size Kde1ControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
 }
 
 // --- Buttons and drop-downs ---

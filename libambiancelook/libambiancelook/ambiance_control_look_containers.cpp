@@ -58,7 +58,6 @@ constexpr Tint progress_line{
     .own = hex(0xC25529), .tone = {.lightness = 0.758F, .saturation = 0.766F}};
 
 // --- Scroll bars ---
-constexpr float bar_width = 12;
 // the thumb at the bar's outer edge, narrow until the mouse is over it
 constexpr float thumb_narrow = 5;
 constexpr float thumb_wide = 10;
@@ -263,13 +262,6 @@ void AmbianceControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float AmbianceControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool AmbianceControlLook::has_scroll_bar_arrows() const { return false; }
 
 void AmbianceControlLook::draw_scroll_bar_border(
@@ -280,20 +272,6 @@ void AmbianceControlLook::draw_scroll_bar_border(
     context.canvas.fill_rect(
         rect, {.color = context.palette.get(ColorRole::panel_background)});
   }
-}
-
-void AmbianceControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void AmbianceControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew it
 }
 
 void AmbianceControlLook::draw_scroll_bar_button(

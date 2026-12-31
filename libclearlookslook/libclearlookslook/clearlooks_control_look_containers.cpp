@@ -83,7 +83,6 @@ constexpr gfx::Color stripe_shade{0, 0, 0, 0.055F};
 constexpr float widest_striped = 8192;
 
 // --- Scroll bars ---
-constexpr float bar_width = 16;
 constexpr float bar_button_radius = 3;
 constexpr gfx::Color trough = hex(0xD5D3D1);
 constexpr gfx::Color trough_line = hex(0xA29E9B);
@@ -365,15 +364,6 @@ void ClearlooksControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float ClearlooksControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
-bool ClearlooksControlLook::has_scroll_bar_arrows() const { return true; }
-
 void ClearlooksControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags /*flags*/, layout::Orientation orientation) const {
@@ -386,20 +376,6 @@ void ClearlooksControlLook::draw_scroll_bar_border(
                                 : BorderFlags(Border::left) | Border::right;
   draw_box(context.canvas, {.rect = rect, .radii = {}}, plain_face(trough),
            plain_line(trough_line), sides);
-}
-
-void ClearlooksControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void ClearlooksControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the trough
 }
 
 void ClearlooksControlLook::draw_scroll_bar_button(

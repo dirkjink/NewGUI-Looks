@@ -10,17 +10,15 @@
 #include <libsyllablelook/syllable_look.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -43,6 +41,7 @@ namespace syllablelook::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -75,15 +74,6 @@ constexpr gfx::Size switch_area{36, 16};
 // --- Text fields: their two lines ---
 constexpr float text_frame_inset = 2;
 constexpr float text_side_inset = 4;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // Whether a button shows its border: a flat one only when there is something to
 // say.
@@ -187,10 +177,22 @@ gfx::Rect lane_of(const gfx::Rect& rect, layout::Orientation orientation) {
       slider_lane, orientation);
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 4;
+constexpr float title_height = 20;
+
 }  // namespace
 
 SyllableControlLook::SyllableControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = drop_down_width,
+                         .mark_size = mark_size,
+                         .switch_size = switch_area,
+                         .slider_thumb = slider_thumb,
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = scroll_bar_size,
+                         .title_height = title_height}) {}
 
 LookInfo SyllableControlLook::info() const {
   // the font is the desktop's
@@ -215,102 +217,26 @@ std::optional<Palette> SyllableControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment SyllableControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float SyllableControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float SyllableControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// Draws a label with \a draw(flags, color, offset): on a button it has the
-// color of all text, elsewhere the one it was given. A disabled one has a white
-// copy in its place and moves a pixel up and to the left, unless it stands in a
-// menu or \a has_icon. That
-// of a button that is held or on moves with it.
-template <typename Draw>
-void draw_colored(const Palette& palette, const gfx::Color& base,
-                  ControlStateFlags flags, const gfx::Color* text_color,
-                  const Draw& draw, bool has_icon = false) {
+LabelStyle SyllableControlLook::label_style(
+    const Palette& palette, const gfx::Color& base, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool has_icon) const {
   const bool disabled = flags.has(ControlState::disabled);
   const bool on_button = base == palette.get(ColorRole::control_background) &&
                          flags.has(ControlState::is_control);
   const float by = on_button && is_sunken(flags) ? line_width : 0;
-  gfx::Color ink = text_color_of(theme_of(palette), flags);
-  if (text_color != nullptr && !disabled && !on_button) {
-    ink = *text_color;
+  if (text_color.has_value() && !disabled && !on_button) {
+    return {.color = text_color, .offset = by};
   }
-  const ControlStateFlags shown =
-      flags & ~ControlStateFlags(ControlState::disabled);
+  LabelStyle style{.color = text_color_of(theme_of(palette), flags),
+                   .offset = by};
+  // an icon would be there twice
   if (disabled && !has_icon &&
       base != palette.get(ColorRole::menu_background) &&
       is_light(palette.get(ColorRole::panel_background))) {
-    draw(shown, &white, by);
-    draw(shown, &ink, by - line_width);
-    return;
+    style.offset = by - line_width;
+    style.below = white;
   }
-  draw(shown, &ink, by);
-}
-
-}  // namespace
-
-void SyllableControlLook::draw_label(DrawContext& context,
-                                     std::string_view label, gfx::Rect rect,
-                                     const gfx::Color& base,
-                                     ControlStateFlags flags,
-                                     const gfx::Color* text_color) const {
-  draw_colored(context.palette, base, flags, text_color,
-               [&](ControlStateFlags state, const gfx::Color* color, float by) {
-                 base_->draw_label(context, label, rect.offset_by_copy(by, by),
-                                   base, state, color);
-               });
-}
-
-void SyllableControlLook::draw_label(DrawContext& context,
-                                     std::string_view label, gfx::Rect rect,
-                                     const gfx::Color& base,
-                                     ControlStateFlags flags,
-                                     const layout::Alignment& alignment,
-                                     const gfx::Color* text_color) const {
-  draw_colored(context.palette, base, flags, text_color,
-               [&](ControlStateFlags state, const gfx::Color* color, float by) {
-                 base_->draw_label(context, label, rect.offset_by_copy(by, by),
-                                   base, state, alignment, color);
-               });
-}
-
-void SyllableControlLook::draw_label(DrawContext& context,
-                                     std::string_view label,
-                                     const gfx::Color& base,
-                                     ControlStateFlags flags,
-                                     const gfx::Point& where,
-                                     const gfx::Color* text_color) const {
-  draw_colored(context.palette, base, flags, text_color,
-               [&](ControlStateFlags state, const gfx::Color* color, float by) {
-                 base_->draw_label(context, label, base, state,
-                                   {where.x + by, where.y + by}, color);
-               });
-}
-
-void SyllableControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::ImageHandle icon,
-    gfx::Rect rect, const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
-  draw_colored(
-      context.palette, base, flags, text_color,
-      [&](ControlStateFlags state, const gfx::Color* color, float by) {
-        base_->draw_label(context, label, icon, rect.offset_by_copy(by, by),
-                          base, state, alignment, color);
-      },
-      icon != 0);
+  return style;
 }
 
 // --- Sizes ---
@@ -332,21 +258,7 @@ Insets SyllableControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(field_inset);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets SyllableControlLook::background_insets(const text::TextSystem& text,
-                                              BackgroundType background_type,
-                                              ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(drop_down_width, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> SyllableControlLook::control_height(
@@ -380,37 +292,7 @@ Insets SyllableControlLook::text_control_insets(
           .bottom = text_frame_inset};
 }
 
-Insets SyllableControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
-text::FontRole SyllableControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 bool SyllableControlLook::has_stepper() const { return true; }
-
-std::optional<gfx::Size> SyllableControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  const gfx::Size size{scaled(slider_thumb.w, text),
-                       scaled(slider_thumb.h, text)};
-  return orientation == layout::Orientation::horizontal
-             ? size
-             : gfx::Size{size.h, size.w};
-}
-
-gfx::Size SyllableControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
-}
 
 // --- Buttons and drop-downs ---
 
@@ -704,34 +586,12 @@ void SyllableControlLook::draw_slider_bar(
   fill(context.canvas, before, left_fill_color);
 }
 
-void SyllableControlLook::draw_slider_bar(
-    DrawContext& context, gfx::Rect rect, const gfx::Color& base,
-    gfx::Color fill_color, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_bar(context, rect, base, fill_color, fill_color, 0, flags,
-                  orientation);
-}
-
 void SyllableControlLook::draw_slider_thumb(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation /*orientation*/) const {
   if (has_area(rect)) {
     draw_thumb(context, rect, flags);
   }
-}
-
-void SyllableControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // there is one kind of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void SyllableControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void SyllableControlLook::draw_slider_hash_marks(

@@ -18,7 +18,6 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
-#include <optional>
 #include <string_view>
 
 // The look KDE 1's tabs, frames, separators, scroll bars and progress
@@ -44,7 +43,6 @@ constexpr float group_inset = 3;
 constexpr float progress_height = 24;
 
 // --- Scroll bars ---
-constexpr float bar_width = 16;
 constexpr float arrow_depth = 4;
 
 // Whether the page of tabs at \a side has its light edge there.
@@ -197,11 +195,6 @@ void Kde1ControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, edge_width, borders);
 }
 
-std::optional<gfx::Color> Kde1ControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void Kde1ControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -274,35 +267,12 @@ void Kde1ControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float Kde1ControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
-bool Kde1ControlLook::has_scroll_bar_arrows() const { return true; }
-
 void Kde1ControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
   // the whole bar; the buttons and the thumb are drawn over it. KDE draws
   // every other pixel in the light, which looks like the mean of the two
   fill(context.canvas, rect, panel_shades(context.palette).groove);
-}
-
-void Kde1ControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void Kde1ControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove
 }
 
 void Kde1ControlLook::draw_scroll_bar_button(

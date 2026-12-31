@@ -47,7 +47,6 @@ constexpr float tab_focus_inset = 3;
 constexpr float bar_height = 19;
 
 // --- Scroll bars ---
-constexpr float scroll_bar_size = 15;
 constexpr gfx::Size scroll_sign{7, 7};
 
 // Turns what is drawn for a tab above its page to the side of \a bar at which
@@ -359,11 +358,6 @@ void NimbusControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, line_width, borders);
 }
 
-std::optional<gfx::Color> NimbusControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void NimbusControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -484,15 +478,6 @@ void NimbusControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float NimbusControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool NimbusControlLook::has_scroll_bar_arrows() const { return true; }
-
 void NimbusControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -535,20 +520,6 @@ void NimbusControlLook::draw_scroll_bar_border(
                    .second_at = dark_at,
                    .third_at = light_at},
                   near));
-}
-
-void NimbusControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void NimbusControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew it
 }
 
 void NimbusControlLook::draw_scroll_bar_button(

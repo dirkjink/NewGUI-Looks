@@ -20,7 +20,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The COSMIC look's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/cosmic-look.md.
@@ -44,7 +43,6 @@ constexpr float progress_height = 4;
 constexpr Shade progress_rail{.light = hex(0x9E9E9E), .dark = hex(0x636363)};
 
 // --- Scroll bars ---
-constexpr float bar_width = 12;
 constexpr float trough_thickness = 8;
 constexpr Shade trough_fill{.light = hex(0xCDCDCD), .dark = hex(0x242424)};
 
@@ -160,11 +158,6 @@ void CosmicControlLook::draw_tab_content_frame(DrawContext& /*context*/,
   rect = inset_sides(rect, line_width, borders);
 }
 
-std::optional<gfx::Color> CosmicControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void CosmicControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -247,13 +240,6 @@ void CosmicControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float CosmicControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool CosmicControlLook::has_scroll_bar_arrows() const { return false; }
 
 void CosmicControlLook::draw_scroll_bar_border(
@@ -272,20 +258,6 @@ void CosmicControlLook::draw_scroll_bar_border(
         capsule_of(trough),
         {.color = trough_fill.for_palette(context.palette)});
   }
-}
-
-void CosmicControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void CosmicControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the trough, whose ends only it knows
 }
 
 void CosmicControlLook::draw_scroll_bar_button(

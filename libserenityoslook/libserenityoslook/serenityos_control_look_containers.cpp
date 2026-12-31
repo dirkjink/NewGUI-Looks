@@ -47,7 +47,6 @@ constexpr float progress_height = 22;
 constexpr std::int32_t grip_squares = 12;
 
 // --- Scroll bars ---
-constexpr float bar_width = 16;
 constexpr float arrow_depth = 4;
 
 // A tab at \a side of its page: a light line at the left and above, two dark
@@ -319,35 +318,12 @@ void SerenityOsControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float SerenityOsControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
-bool SerenityOsControlLook::has_scroll_bar_arrows() const { return true; }
-
 void SerenityOsControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
   // the whole bar; the buttons and the thumb are drawn over it. SerenityOS
   // draws every other pixel in the light, which looks like the mean of the two
   fill(context.canvas, rect, button_shades(context.palette).groove);
-}
-
-void SerenityOsControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void SerenityOsControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove
 }
 
 void SerenityOsControlLook::draw_scroll_bar_button(

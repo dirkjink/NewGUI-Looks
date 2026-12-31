@@ -13,10 +13,8 @@
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
-#include <algorithm>
 #include <array>
 #include <cmath>
-#include <optional>
 #include <string_view>
 
 // The look Enlightenment 0.16's menus and lists. All sizes and colors:
@@ -53,8 +51,6 @@ constexpr auto mark_rows = std::to_array<std::string_view>(
      "###..###", "##....##"});
 
 // --- Lists ---
-constexpr float list_text_inset = 4;
-constexpr float title_height = 18;
 
 }  // namespace
 
@@ -99,27 +95,15 @@ void Enlightenment16ControlLook::draw_menu_bar_item_background(
   }
 }
 
-gfx::Color Enlightenment16ControlLook::menu_bar_item_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::menu_selected_item_text);
-}
-
 float Enlightenment16ControlLook::menu_corner_radius() const {
   return menu_radius;
-}
-
-Insets Enlightenment16ControlLook::menu_shadow_insets() const { return {}; }
-
-void Enlightenment16ControlLook::draw_menu_shadow(DrawContext& /*context*/,
-                                                  gfx::Rect /*menu*/) const {
-  // Enlightenment has none
 }
 
 Insets Enlightenment16ControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),
           .top = menu_item_room,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = menu_item_room};
 }
 
@@ -143,42 +127,7 @@ void Enlightenment16ControlLook::draw_menu_item_mark(
                    : color);
 }
 
-bool Enlightenment16ControlLook::highlights_menu_field_label() const {
-  return false;
-}
-
 // --- Lists ---
-
-bool Enlightenment16ControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> Enlightenment16ControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
-
-void Enlightenment16ControlLook::draw_list_row(DrawContext& context,
-                                               gfx::Rect row,
-                                               const gfx::Color& /*base*/,
-                                               ControlStateFlags flags,
-                                               ListKind /*kind*/) const {
-  // from side to side; the one under the mouse is not marked
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, row,
-         context.palette.get(ColorRole::list_selected_background));
-  }
-}
-
-float Enlightenment16ControlLook::list_row_text_inset(
-    const text::TextSystem& text, ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
 
 gfx::Color Enlightenment16ControlLook::list_item_text_color(
     const Palette& palette, ControlStateFlags flags, ListKind /*kind*/) const {
@@ -202,10 +151,6 @@ void Enlightenment16ControlLook::draw_list_latch(
 }
 
 // --- Column lists ---
-
-float Enlightenment16ControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void Enlightenment16ControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -244,19 +189,9 @@ void Enlightenment16ControlLook::draw_sort_indicator(DrawContext& context,
              primary ? theme.ink : theme.gray, scale_of(context.text));
 }
 
-bool Enlightenment16ControlLook::bold_sorted_column_title() const {
-  return false;
-}
-
-text::FontRole Enlightenment16ControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color Enlightenment16ControlLook::column_title_text_color(
     const Palette& palette) const {
   return theme_of(palette).ink;
 }
-
-bool Enlightenment16ControlLook::column_row_dividers() const { return false; }
 
 }  // namespace enlightenment16look::details

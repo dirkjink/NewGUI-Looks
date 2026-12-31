@@ -4,8 +4,8 @@
 
 #pragma once
 
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
@@ -26,6 +26,8 @@ namespace cosmiclook::details {
 namespace gfx = ngui::gfx;
 namespace layout = ngui::layout;
 namespace text = ngui::text;
+using lookcommon::LabelStyle;
+using lookcommon::ThemedControlLook;
 using ngui::BorderStyle;
 using ngui::HashMarkLocation;
 using ngui::look::ArrowDirection;
@@ -33,7 +35,6 @@ using ngui::look::BackgroundType;
 using ngui::look::Border;
 using ngui::look::BorderFlags;
 using ngui::look::ControlKind;
-using ngui::look::ControlLook;
 using ngui::look::ControlStateFlags;
 using ngui::look::DrawContext;
 using ngui::look::FrameType;
@@ -48,20 +49,14 @@ using ngui::look::WindowDecorator;
 ///
 /// It draws every control itself, from the sizes and colors in
 /// docs/cosmic-look.md. Sizes belong to the theme's font of 14 pixels and scale
-/// with NewGUI's plain font; lines, radii and bars keep theirs. Only the layout
-/// and the text of labels come from a base look, NewGUI's flat look (base_),
-/// which gets COSMIC's text colors. Like every look it is const
-/// and without state after construction.
-class CosmicControlLook final : public ControlLook {
+/// with NewGUI's plain font; lines, radii and bars keep theirs. What themes
+/// have in common is in its base class. Like every look it is const and without
+/// state after construction.
+class CosmicControlLook final : public ThemedControlLook {
  public:
   CosmicControlLook();
 
   [[nodiscard]] LookInfo info() const override;
-  [[nodiscard]] layout::Alignment default_label_alignment() const override;
-  [[nodiscard]] float default_label_spacing(
-      const text::TextSystem& text) const override;
-  [[nodiscard]] float default_item_spacing(
-      const text::TextSystem& text) const override;
   void draw_menu_bar_background(DrawContext& context, gfx::Rect& rect,
                                 const gfx::Color& base, ControlStateFlags flags,
                                 BorderFlags borders) const override;
@@ -81,13 +76,6 @@ class CosmicControlLook final : public ControlLook {
   void draw_radio_button(DrawContext& context, gfx::Rect& rect,
                          const gfx::Color& base,
                          ControlStateFlags flags) const override;
-  void draw_scroll_bar_background(
-      DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-      const gfx::Color& base, ControlStateFlags flags,
-      layout::Orientation orientation) const override;
-  void draw_scroll_bar_background(
-      DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-      ControlStateFlags flags, layout::Orientation orientation) const override;
   void draw_scroll_view_frame(DrawContext& context, gfx::Rect& rect,
                               gfx::Rect vertical_scroll_bar_frame,
                               gfx::Rect horizontal_scroll_bar_frame,
@@ -111,13 +99,6 @@ class CosmicControlLook final : public ControlLook {
   void draw_slider_thumb(DrawContext& context, gfx::Rect& rect,
                          const gfx::Color& base, ControlStateFlags flags,
                          layout::Orientation orientation) const override;
-  void draw_slider_triangle(DrawContext& context, gfx::Rect& rect,
-                            const gfx::Color& base, ControlStateFlags flags,
-                            layout::Orientation orientation) const override;
-  void draw_slider_triangle(DrawContext& context, gfx::Rect& rect,
-                            const gfx::Color& base, const gfx::Color& fill,
-                            ControlStateFlags flags,
-                            layout::Orientation orientation) const override;
   void draw_slider_hash_marks(DrawContext& context, gfx::Rect& rect,
                               const gfx::Color& base, std::int32_t count,
                               HashMarkLocation location,
@@ -149,20 +130,10 @@ class CosmicControlLook final : public ControlLook {
   void draw_text_control_border(DrawContext& context, gfx::Rect& rect,
                                 const gfx::Color& base, ControlStateFlags flags,
                                 BorderFlags borders) const override;
-  void draw_label(DrawContext& context, std::string_view label, gfx::Rect rect,
-                  const gfx::Color& base, ControlStateFlags flags,
-                  const gfx::Color* text_color) const override;
+  using ThemedControlLook::draw_label;
   void draw_label(DrawContext& context, std::string_view label, gfx::Rect rect,
                   const gfx::Color& base, ControlStateFlags flags,
                   const layout::Alignment& alignment,
-                  const gfx::Color* text_color) const override;
-  void draw_label(DrawContext& context, std::string_view label,
-                  const gfx::Color& base, ControlStateFlags flags,
-                  const gfx::Point& where,
-                  const gfx::Color* text_color) const override;
-  void draw_label(DrawContext& context, std::string_view label,
-                  gfx::ImageHandle icon, gfx::Rect rect, const gfx::Color& base,
-                  ControlStateFlags flags, const layout::Alignment& alignment,
                   const gfx::Color* text_color) const override;
   [[nodiscard]] Insets frame_insets(const text::TextSystem& text,
                                     FrameType frame_type,
@@ -186,9 +157,6 @@ class CosmicControlLook final : public ControlLook {
   void draw_scroll_bar_border(DrawContext& context, gfx::Rect rect,
                               const gfx::Color& base, ControlStateFlags flags,
                               layout::Orientation orientation) const override;
-  [[nodiscard]] float scroll_bar_width(
-      const text::TextSystem& text,
-      layout::Orientation orientation) const override;
   [[nodiscard]] std::unique_ptr<WindowDecorator> create_window_decorator(
       const text::TextSystem& text) const override;
   [[nodiscard]] std::optional<Palette> colors(
@@ -204,20 +172,16 @@ class CosmicControlLook final : public ControlLook {
   [[nodiscard]] std::optional<gfx::Size> slider_thumb_size(
       const text::TextSystem& text,
       layout::Orientation orientation) const override;
-  [[nodiscard]] gfx::Size switch_size(
-      const text::TextSystem& text) const override;
   void draw_switch(DrawContext& context, gfx::Rect& rect,
                    const gfx::Color& base,
                    ControlStateFlags flags) const override;
   [[nodiscard]] float menu_corner_radius() const override;
-  [[nodiscard]] bool list_rows_by_look() const override;
   void draw_list_row(DrawContext& context, gfx::Rect row,
                      const gfx::Color& base, ControlStateFlags flags,
                      ListKind kind) const override;
   [[nodiscard]] float list_row_height(float height) const override;
   [[nodiscard]] float list_row_text_inset(const text::TextSystem& text,
                                           ListKind kind) const override;
-  [[nodiscard]] float column_title_height(float height) const override;
   void draw_column_title_background(DrawContext& context, gfx::Rect rect,
                                     const gfx::Color& base,
                                     ControlStateFlags flags) const override;
@@ -227,7 +191,6 @@ class CosmicControlLook final : public ControlLook {
   void draw_sort_indicator(DrawContext& context, gfx::Rect rect,
                            const gfx::Color& base, bool ascending,
                            bool primary) const override;
-  [[nodiscard]] bool bold_sorted_column_title() const override;
   [[nodiscard]] Insets menu_item_margins(
       const text::TextSystem& text) const override;
   void draw_menu_item_mark(DrawContext& context, const gfx::Rect& margin,
@@ -236,7 +199,6 @@ class CosmicControlLook final : public ControlLook {
   [[nodiscard]] bool column_row_dividers() const override;
   [[nodiscard]] std::optional<gfx::Color> text_selection_background(
       const Palette& palette, ControlStateFlags flags) const override;
-  [[nodiscard]] bool highlights_menu_field_label() const override;
   [[nodiscard]] std::optional<gfx::Color> list_background(
       const Palette& palette, ListKind kind) const override;
   [[nodiscard]] gfx::Color list_item_text_color(const Palette& palette,
@@ -245,13 +207,9 @@ class CosmicControlLook final : public ControlLook {
   void draw_list_latch(DrawContext& context, gfx::Rect rect,
                        const gfx::Color& base, bool expanded,
                        ControlStateFlags flags, ListKind kind) const override;
-  [[nodiscard]] Insets mark_focus_insets(
-      const text::TextSystem& text) const override;
   void draw_menu_bar_item_background(DrawContext& context, gfx::Rect& rect,
                                      const gfx::Color& base,
                                      ControlStateFlags flags) const override;
-  [[nodiscard]] std::optional<gfx::Color> tab_background(
-      const Palette& palette) const override;
   [[nodiscard]] std::optional<Insets> spinner_button_insets(
       const text::TextSystem& text) const override;
   void draw_spinner_button(DrawContext& context, gfx::Rect& rect,
@@ -269,8 +227,13 @@ class CosmicControlLook final : public ControlLook {
                               const gfx::Color& base,
                               ControlStateFlags flags) const override;
   [[nodiscard]] text::FontRole column_title_font_role() const override;
+  [[nodiscard]] text::FontRole group_label_font_role() const override;
 
  private:
+  [[nodiscard]] LabelStyle label_style(
+      const Palette& palette, const gfx::Color& base, ControlStateFlags flags,
+      const std::optional<gfx::Color>& text_color,
+      bool has_icon) const override;
   void do_draw_button_frame(DrawContext& context, gfx::Rect& rect,
                             const std::optional<gfx::Radii>& radii,
                             const gfx::Color& base,
@@ -303,8 +266,6 @@ class CosmicControlLook final : public ControlLook {
                                            const gfx::Color& base,
                                            ControlStateFlags flags,
                                            BorderFlags borders) const override;
-
-  std::shared_ptr<const ControlLook> base_;
 };
 
 }  // namespace cosmiclook::details

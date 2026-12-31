@@ -45,8 +45,6 @@ constexpr FaceShade menu_face{
     .to = {.light = hex(0xFAFAFA), .dark = hex(0x333333)}};
 
 // --- Lists ---
-constexpr float list_text_inset = 6;
-constexpr float title_height = 24;
 constexpr Shade title_text{.light = hex(0x5B5B5B), .dark = hex(0xDADADA)};
 constexpr Shade title_line{.light = hex(0xCCCCCC), .dark = hex(0x292929)};
 
@@ -133,7 +131,7 @@ Insets ElementaryControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -153,13 +151,7 @@ void ElementaryControlLook::draw_menu_item_mark(DrawContext& context,
                      (flags & ControlStateFlags(ControlState::disabled)));
 }
 
-bool ElementaryControlLook::highlights_menu_field_label() const {
-  return false;
-}
-
 // --- Lists ---
-
-bool ElementaryControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> ElementaryControlLook::list_background(
     const Palette& /*palette*/, ListKind /*kind*/) const {
@@ -177,17 +169,6 @@ void ElementaryControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
     context.canvas.fill_rect(
         row,
         {.color = context.palette.get(ColorRole::list_selected_background)});
-  }
-}
-
-float ElementaryControlLook::list_row_text_inset(const text::TextSystem& text,
-                                                 ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -212,10 +193,6 @@ void ElementaryControlLook::draw_list_latch(
 }
 
 // --- Column lists ---
-
-float ElementaryControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void ElementaryControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -247,8 +224,6 @@ void ElementaryControlLook::draw_sort_indicator(DrawContext& context,
       scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool ElementaryControlLook::bold_sorted_column_title() const { return false; }
-
 text::FontRole ElementaryControlLook::column_title_font_role() const {
   return text::FontRole::bold;
 }
@@ -257,7 +232,5 @@ gfx::Color ElementaryControlLook::column_title_text_color(
     const Palette& palette) const {
   return title_text.for_palette(palette);
 }
-
-bool ElementaryControlLook::column_row_dividers() const { return false; }
 
 }  // namespace elementarylook::details

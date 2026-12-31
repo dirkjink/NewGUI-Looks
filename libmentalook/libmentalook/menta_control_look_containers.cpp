@@ -57,7 +57,6 @@ constexpr Tint progress_line{
     .own = hex(0x8AAF63), .tone = {.lightness = 0.799F, .saturation = 0.803F}};
 
 // --- Scroll bars ---
-constexpr float bar_width = 14;
 // the colors of the trough and the thumb go across the bar
 constexpr Face trough = falling_face(hex(0xD0D0D0), hex(0xE0E0E0));
 constexpr Face thumb = falling_face(hex(0xCACACA), hex(0xAAAAAA));
@@ -291,15 +290,6 @@ void MentaControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float MentaControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
-bool MentaControlLook::has_scroll_bar_arrows() const { return true; }
-
 void MentaControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -312,20 +302,6 @@ void MentaControlLook::draw_scroll_bar_border(
                 ? gfx::Paint{.color = context.palette.get(
                                  ColorRole::panel_background)}
                 : across_paint(rect, orientation, trough.from, trough.to));
-}
-
-void MentaControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void MentaControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the trough, whose ends only it knows
 }
 
 void MentaControlLook::draw_scroll_bar_button(

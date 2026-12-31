@@ -10,17 +10,15 @@
 #include <libukuilook/ukui_look.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -32,7 +30,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 
 // The controls of the look UKUI: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors: docs/ukui-look.md.
@@ -40,6 +37,7 @@
 namespace ukuilook::details {
 
 using lookcommon::is_on;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -88,15 +86,6 @@ constexpr Shade field_hover{.light = hex(0xDCDCDC), .dark = hex(0x545454)};
 constexpr Shade field_disabled{.light = hex(0xEEEEEE), .dark = hex(0x3C3C3C)};
 constexpr float text_side_inset = 6;
 constexpr float spinner_sign = 16;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // Whether the mouse holds a button. widgets::Button says only that it is on,
 // as one that stays on does: under the mouse it is taken as held.
@@ -284,9 +273,23 @@ gfx::Color field_color(const Palette& palette, ControlStateFlags flags) {
              : palette.get(ColorRole::control_background);
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 8;
+constexpr float title_height = 36;
+constexpr float bar_width = 16;
+
 }  // namespace
 
-UKUIControlLook::UKUIControlLook() : base_(ngui::look::create_flat_look()) {}
+UKUIControlLook::UKUIControlLook()
+    : ThemedControlLook({.scaled = scaled,
+                         .mark_size = mark_size,
+                         .mark_room = mark_room,
+                         .switch_size = switch_area,
+                         .switch_room = switch_room,
+                         .slider_thumb = {slider_thumb, slider_thumb},
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = bar_width,
+                         .title_height = title_height}) {}
 
 LookInfo UKUIControlLook::info() const {
   // The theme shows the font of the desktop's settings.
@@ -311,94 +314,20 @@ std::optional<Palette> UKUIControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment UKUIControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float UKUIControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float UKUIControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// How the base look draws a label: in the theme's color for its state instead
-// of the base's own.
-struct LabelStyle {
-  LabelStyle(const Palette& palette, ControlStateFlags given,
-             const gfx::Color* text_color)
-      : flags(given & ~ControlStateFlags(ControlState::disabled)) {
-    if (is_colored_button(given, text_color)) {
-      color = button_text(palette, given);
-    } else if (given.has(ControlState::disabled)) {
-      color = disabled_text.for_palette(palette);
-    } else if (text_color != nullptr) {
-      color = *text_color;
-    }
+LabelStyle UKUIControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
+  // check boxes give no color for their labels, buttons do; the label of a
+  // selected tab is no control's
+  if (flags.has(ControlState::default_button) ||
+      (text_color.has_value() && flags.has(ControlState::is_control) &&
+       (is_on(flags) || flags.has(ControlState::clicked)))) {
+    return {.color = button_text(palette, flags)};
   }
-
-  // Check boxes give no color for their labels, buttons do; the label of a
-  // selected tab is no control's.
-  static bool is_colored_button(ControlStateFlags flags,
-                                const gfx::Color* text_color) {
-    return flags.has(ControlState::default_button) ||
-           (text_color != nullptr && flags.has(ControlState::is_control) &&
-            (is_on(flags) || flags.has(ControlState::clicked)));
+  if (flags.has(ControlState::disabled)) {
+    return {.color = disabled_text.for_palette(palette)};
   }
-
-  [[nodiscard]] const gfx::Color* text_color() const {
-    return color.has_value() ? &*color : nullptr;
-  }
-
-  ControlStateFlags flags;
-  std::optional<gfx::Color> color;
-};
-
-}  // namespace
-
-void UKUIControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 gfx::Rect rect, const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags,
-                    style.text_color());
-}
-
-void UKUIControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 gfx::Rect rect, const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const layout::Alignment& alignment,
-                                 const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, alignment,
-                    style.text_color());
-}
-
-void UKUIControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const gfx::Point& where,
-                                 const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, base, style.flags, where,
-                    style.text_color());
-}
-
-void UKUIControlLook::draw_label(DrawContext& context, std::string_view label,
-                                 gfx::ImageHandle icon, gfx::Rect rect,
-                                 const gfx::Color& base,
-                                 ControlStateFlags flags,
-                                 const layout::Alignment& alignment,
-                                 const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, icon, rect, base, style.flags, alignment,
-                    style.text_color());
+  return {.color = text_color};
 }
 
 // --- Sizes ---
@@ -419,13 +348,13 @@ Insets UKUIControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::group:
       return even(corner_radius);
   }
-  return base_->frame_insets(text, frame_type, flags);
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 Insets UKUIControlLook::background_insets(const text::TextSystem& text,
                                           BackgroundType background_type,
                                           ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
+  Insets insets = flat_look().background_insets(text, background_type, flags);
   if (background_type == BackgroundType::button ||
       background_type == BackgroundType::button_with_pop_up) {
     insets.left = insets.right = scaled(button_side_inset, text);
@@ -468,22 +397,6 @@ Insets UKUIControlLook::text_control_insets(
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets UKUIControlLook::mark_focus_insets(const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(mark_room, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = mark_room, .top = room, .right = mark_room, .bottom = room};
-}
-
-text::FontRole UKUIControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 std::optional<gfx::Color> UKUIControlLook::group_background(
     const Palette& palette) const {
   // widgets::GroupBox puts the label above the surface, as the theme does
@@ -497,17 +410,6 @@ std::optional<Insets> UKUIControlLook::spinner_button_insets(
                 .top = focus_inset,
                 .right = focus_inset,
                 .bottom = focus_inset};
-}
-
-std::optional<gfx::Size> UKUIControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation /*orientation*/) const {
-  const float side = scaled(slider_thumb, text);
-  return gfx::Size{side, side};
-}
-
-gfx::Size UKUIControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text) + (2 * switch_room),
-          scaled(switch_area.h, text) + (2 * switch_room)};
 }
 
 // --- Buttons and drop-downs ---
@@ -775,20 +677,6 @@ void UKUIControlLook::draw_slider_thumb(
   context.canvas.fill_ellipse(
       square_in(rect, dot / slider_thumb * rect.width()),
       {.color = sign_on(palette, ring, disabled)});
-}
-
-void UKUIControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // the theme has one kind of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void UKUIControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void UKUIControlLook::draw_slider_hash_marks(

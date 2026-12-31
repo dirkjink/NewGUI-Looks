@@ -10,17 +10,15 @@
 #include <libriscoslook/risc_os_look.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -32,7 +30,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 
 // The controls of the look RISC OS: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
@@ -42,6 +39,7 @@ namespace riscoslook::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -78,15 +76,6 @@ constexpr gfx::Size switch_area{40, 20};
 // --- Text fields ---
 constexpr float field_size = 26;
 constexpr float text_side_inset = 4;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 bool is_sunken(ControlStateFlags flags) {
   return is_on(flags) || is_pressed(flags);
@@ -207,10 +196,22 @@ gfx::Color filling(const Palette& palette, ControlStateFlags flags) {
              : color;
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 5;
+constexpr float title_height = 20;
+constexpr float scroll_bar_size = 21;
+
 }  // namespace
 
 RiscOsControlLook::RiscOsControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = menu_button_size,
+                         .mark_size = mark_size,
+                         .switch_size = switch_area,
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = scroll_bar_size,
+                         .title_height = title_height}) {}
 
 LookInfo RiscOsControlLook::info() const {
   // Homerton, the font of RISC OS, belongs to it: the desktop's.
@@ -235,83 +236,13 @@ std::optional<Palette> RiscOsControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment RiscOsControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float RiscOsControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float RiscOsControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// The flags and the color to draw a label with. NewGUI would draw a disabled
-// one in a tone of its own; RISC OS has a gray for it.
-struct LabelStyle {
-  LabelStyle(const Palette& palette, ControlStateFlags state,
-             const gfx::Color* text_color)
-      : flags(state & ~ControlStateFlags(ControlState::disabled)) {
-    if (state.has(ControlState::disabled)) {
-      own = panel_shades(palette).disabled;
-    } else {
-      given = text_color;
-    }
+LabelStyle RiscOsControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
+  if (flags.has(ControlState::disabled)) {
+    return {.color = panel_shades(palette).disabled};
   }
-
-  // The color, or nullptr for NewGUI's.
-  [[nodiscard]] const gfx::Color* color() const {
-    return own.has_value() ? &*own : given;
-  }
-
-  ControlStateFlags flags;
-  std::optional<gfx::Color> own;
-  const gfx::Color* given = nullptr;
-};
-
-}  // namespace
-
-void RiscOsControlLook::draw_label(DrawContext& context, std::string_view label,
-                                   gfx::Rect rect, const gfx::Color& base,
-                                   ControlStateFlags flags,
-                                   const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, style.color());
-}
-
-void RiscOsControlLook::draw_label(DrawContext& context, std::string_view label,
-                                   gfx::Rect rect, const gfx::Color& base,
-                                   ControlStateFlags flags,
-                                   const layout::Alignment& alignment,
-                                   const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, alignment,
-                    style.color());
-}
-
-void RiscOsControlLook::draw_label(DrawContext& context, std::string_view label,
-                                   const gfx::Color& base,
-                                   ControlStateFlags flags,
-                                   const gfx::Point& where,
-                                   const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, base, style.flags, where, style.color());
-}
-
-void RiscOsControlLook::draw_label(DrawContext& context, std::string_view label,
-                                   gfx::ImageHandle icon, gfx::Rect rect,
-                                   const gfx::Color& base,
-                                   ControlStateFlags flags,
-                                   const layout::Alignment& alignment,
-                                   const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, icon, rect, base, style.flags, alignment,
-                    style.color());
+  return {.color = text_color};
 }
 
 // --- Sizes ---
@@ -332,21 +263,7 @@ Insets RiscOsControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(edge_width);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets RiscOsControlLook::background_insets(const text::TextSystem& text,
-                                            BackgroundType background_type,
-                                            ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(menu_button_size, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> RiscOsControlLook::control_height(
@@ -381,23 +298,6 @@ Insets RiscOsControlLook::text_control_insets(
   return {.left = side, .top = room, .right = side, .bottom = room};
 }
 
-Insets RiscOsControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
-text::FontRole RiscOsControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 std::optional<Insets> RiscOsControlLook::spinner_button_insets(
     const text::TextSystem& /*text*/) const {
   return Insets{.left = 0, .top = 0, .right = 0, .bottom = 0};
@@ -411,10 +311,6 @@ std::optional<gfx::Size> RiscOsControlLook::slider_thumb_size(
   return orientation == layout::Orientation::horizontal
              ? gfx::Size{slider_thumb, across}
              : gfx::Size{across, slider_thumb};
-}
-
-gfx::Size RiscOsControlLook::switch_size(const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
 }
 
 // --- Buttons and drop-downs ---
@@ -667,15 +563,6 @@ void RiscOsControlLook::draw_slider_bar(
                                            : left_fill_color);
   // around the bar, where RISC OS has the line of a field
   draw_focus(context, shaft.inset_by_copy(-line_width, -line_width), flags);
-}
-
-void RiscOsControlLook::draw_slider_bar(DrawContext& context, gfx::Rect rect,
-                                        const gfx::Color& base,
-                                        gfx::Color fill_color,
-                                        ControlStateFlags flags,
-                                        layout::Orientation orientation) const {
-  draw_slider_bar(context, rect, base, fill_color, fill_color, 0, flags,
-                  orientation);
 }
 
 void RiscOsControlLook::draw_slider_thumb(

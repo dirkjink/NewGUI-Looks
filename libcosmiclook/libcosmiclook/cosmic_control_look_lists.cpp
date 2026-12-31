@@ -39,7 +39,6 @@ constexpr Shade open_title{.light = hex(0xF6F6F6), .dark = hex(0x434343)};
 
 // --- Lists ---
 constexpr float row_height = 32;
-constexpr float title_height = 32;
 constexpr float list_text_inset = 16;
 constexpr float sidebar_row_inset = 8;
 constexpr float sidebar_row_gap = 1;  // above and below a row's surface
@@ -118,7 +117,7 @@ Insets CosmicControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -139,11 +138,7 @@ void CosmicControlLook::draw_menu_item_mark(DrawContext& context,
                       : accent_text(context.palette));
 }
 
-bool CosmicControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool CosmicControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> CosmicControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -191,7 +186,7 @@ float CosmicControlLook::list_row_text_inset(const text::TextSystem& text,
     case ListKind::sidebar_list:
       return sidebar_row_inset + scaled(list_text_inset, text);
     default:
-      return base_->list_row_text_inset(text, kind);
+      return flat_look().list_row_text_inset(text, kind);
   }
 }
 
@@ -219,10 +214,6 @@ void CosmicControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float CosmicControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void CosmicControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -254,8 +245,6 @@ void CosmicControlLook::draw_sort_indicator(DrawContext& context,
                      : disabled_text.for_palette(context.palette),
              scaled(2 * arrow_half, context.text) / 2);
 }
-
-bool CosmicControlLook::bold_sorted_column_title() const { return false; }
 
 text::FontRole CosmicControlLook::column_title_font_role() const {
   return text::FontRole::bold;

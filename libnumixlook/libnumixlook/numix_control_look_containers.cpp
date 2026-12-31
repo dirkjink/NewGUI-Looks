@@ -48,7 +48,6 @@ constexpr Shade progress_line{.light = hex(0xD3D3D3), .dark = hex(0x404040)};
 constexpr Shade separator{.light = hex(0xC8C8C8), .dark = hex(0x3D3D3D)};
 
 // --- Scroll bars ---
-constexpr float bar_width = 10;
 // the bar's first column is a line towards the content
 constexpr Shade trough_fill{.light = hex(0xD1D1D1), .dark = hex(0x3A3A3A)};
 constexpr float thumb_thickness = 7;
@@ -272,13 +271,6 @@ void NumixControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float NumixControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool NumixControlLook::has_scroll_bar_arrows() const { return false; }
 
 void NumixControlLook::draw_scroll_bar_border(
@@ -300,20 +292,6 @@ void NumixControlLook::draw_scroll_bar_border(
     context.canvas.fill_rect(trough,
                              {.color = trough_fill.for_palette(palette)});
   }
-}
-
-void NumixControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void NumixControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the trough, whose ends only it knows
 }
 
 void NumixControlLook::draw_scroll_bar_button(

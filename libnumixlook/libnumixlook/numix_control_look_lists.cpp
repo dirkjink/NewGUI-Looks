@@ -41,8 +41,6 @@ constexpr float menu_label_left = 26;
 constexpr gfx::Color open_title = hex(0x686868);
 
 // --- Lists ---
-constexpr float list_text_inset = 5;
-constexpr float title_height = 26;
 constexpr Shade title_text{.light = hex(0xAAAAAA), .dark = hex(0x888888)};
 constexpr Shade title_line{.light = hex(0xDEDEDE), .dark = hex(0x444444)};
 
@@ -96,8 +94,6 @@ void NumixControlLook::draw_menu_bar_item_background(
   }
 }
 
-float NumixControlLook::menu_corner_radius() const { return 0; }
-
 Insets NumixControlLook::menu_shadow_insets() const {
   const float reach = menu_shadow.reach();
   return {.left = reach,
@@ -128,7 +124,7 @@ Insets NumixControlLook::menu_item_margins(const text::TextSystem& text) const {
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -154,11 +150,7 @@ void NumixControlLook::draw_menu_item_mark(DrawContext& context,
             Sign::check, color);
 }
 
-bool NumixControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool NumixControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> NumixControlLook::list_background(
     const Palette& /*palette*/, ListKind /*kind*/) const {
@@ -174,17 +166,6 @@ void NumixControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
   // row under the mouse
   if (flags.has(ControlState::activated)) {
     draw_selection(context, row);
-  }
-}
-
-float NumixControlLook::list_row_text_inset(const text::TextSystem& text,
-                                            ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -211,10 +192,6 @@ void NumixControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float NumixControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void NumixControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -244,8 +221,6 @@ void NumixControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
       scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool NumixControlLook::bold_sorted_column_title() const { return false; }
-
 text::FontRole NumixControlLook::column_title_font_role() const {
   return text::FontRole::bold;
 }
@@ -254,7 +229,5 @@ gfx::Color NumixControlLook::column_title_text_color(
     const Palette& palette) const {
   return title_text.for_palette(palette);
 }
-
-bool NumixControlLook::column_row_dividers() const { return false; }
 
 }  // namespace numixlook::details

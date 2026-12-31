@@ -47,7 +47,6 @@ constexpr float group_inset = 3;
 constexpr float bar_height = 20;
 
 // --- Scroll bars ---
-constexpr float scroll_bar_size = 14;
 constexpr float scroll_arrow = 4;
 // how much of the line's color their lines and those of lists have
 constexpr float bar_line = 0.65F;
@@ -347,15 +346,6 @@ void FusionControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float FusionControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool FusionControlLook::has_scroll_bar_arrows() const { return true; }
-
 void FusionControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -382,20 +372,6 @@ void FusionControlLook::draw_scroll_bar_border(
   draw_lines(context.canvas, trough, times(color, far_shade), far);
   draw_lines(context.canvas, trough, faint_line(theme, bar_line), near);
   draw_lines(context.canvas, trough, times(color, near_shade), near);
-}
-
-void FusionControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void FusionControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew it
 }
 
 void FusionControlLook::draw_scroll_bar_button(

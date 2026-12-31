@@ -14,10 +14,8 @@
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
-#include <algorithm>
 #include <array>
 #include <cmath>
-#include <optional>
 #include <span>
 #include <string_view>
 
@@ -47,9 +45,7 @@ constexpr auto menu_mark_rows = std::to_array<std::string_view>(
      ".########.", "..######..", "...####...", "....##...."});
 
 // --- Lists ---
-constexpr float list_text_inset = 2;
 constexpr float list_arrow = 9;
-constexpr float title_height = 25;
 
 // The arrow of a row, that of a submenu
 constexpr float latch_arrow = 9;
@@ -109,24 +105,10 @@ void IceWMControlLook::draw_menu_bar_item_background(
   }
 }
 
-gfx::Color IceWMControlLook::menu_bar_item_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::menu_selected_item_text);
-}
-
-float IceWMControlLook::menu_corner_radius() const { return 0; }
-
-Insets IceWMControlLook::menu_shadow_insets() const { return {}; }
-
-void IceWMControlLook::draw_menu_shadow(DrawContext& /*context*/,
-                                        gfx::Rect /*menu*/) const {
-  // IceWM has none
-}
-
 Insets IceWMControlLook::menu_item_margins(const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),
           .top = menu_item_room,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = menu_item_room};
 }
 
@@ -151,39 +133,7 @@ void IceWMControlLook::draw_menu_item_mark(DrawContext& context,
                    : color);
 }
 
-bool IceWMControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool IceWMControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> IceWMControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
-
-void IceWMControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
-                                     const gfx::Color& /*base*/,
-                                     ControlStateFlags flags,
-                                     ListKind /*kind*/) const {
-  // from side to side; the one under the mouse is not marked
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, row,
-         context.palette.get(ColorRole::list_selected_background));
-  }
-}
-
-float IceWMControlLook::list_row_text_inset(const text::TextSystem& text,
-                                            ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
 
 gfx::Color IceWMControlLook::list_item_text_color(const Palette& palette,
                                                   ControlStateFlags flags,
@@ -209,10 +159,6 @@ void IceWMControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float IceWMControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void IceWMControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -251,17 +197,9 @@ void IceWMControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
              scaled(list_arrow, context.text));
 }
 
-bool IceWMControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole IceWMControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color IceWMControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::panel_text);
 }
-
-bool IceWMControlLook::column_row_dividers() const { return false; }
 
 }  // namespace icewmlook::details

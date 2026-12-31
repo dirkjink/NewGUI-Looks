@@ -39,7 +39,6 @@ constexpr float tab_focus_inset = 4;
 
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 18;
-constexpr float scroll_bar_size = 16;
 
 // Turns a tab above its page into one at another side.
 class TabPlace {
@@ -327,15 +326,6 @@ void SyllableControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float SyllableControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool SyllableControlLook::has_scroll_bar_arrows() const { return true; }
-
 void SyllableControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -359,20 +349,6 @@ void SyllableControlLook::draw_scroll_bar_border(
              upright ? rect.inset_by_copy(line_width, scroll_bar_size)
                      : rect.inset_by_copy(scroll_bar_size, line_width),
              theme, orientation);
-}
-
-void SyllableControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void SyllableControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the whole bar
 }
 
 void SyllableControlLook::draw_scroll_bar_button(

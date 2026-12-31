@@ -12,14 +12,12 @@
 #include <libngui/gfx/rect.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look Crux's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/crux-look.md.
@@ -27,7 +25,6 @@
 namespace cruxlook::details {
 
 using lookcommon::page_side;
-using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
 namespace {
@@ -46,7 +43,6 @@ constexpr float group_inset = 4;
 
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 20;
-constexpr float scroll_bar_size = 15;
 
 // The strip of \a rect that lies \a from to \a to pixels from its side \a side.
 gfx::Rect strip(const gfx::Rect& rect, Border side, float from, float to) {
@@ -340,11 +336,6 @@ void CruxControlLook::draw_tab_content_frame(DrawContext& context,
   draw_lines(context.canvas, edge, metal(theme, page_light), borders & upper);
 }
 
-std::optional<gfx::Color> CruxControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void CruxControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -448,15 +439,6 @@ void CruxControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float CruxControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool CruxControlLook::has_scroll_bar_arrows() const { return true; }
-
 void CruxControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -492,20 +474,6 @@ void CruxControlLook::draw_scroll_bar_border(
     return;
   }
   shade_ends(canvas, inside, button - (2 * line_width), upright);
-}
-
-void CruxControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void CruxControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove
 }
 
 void CruxControlLook::draw_scroll_bar_button(

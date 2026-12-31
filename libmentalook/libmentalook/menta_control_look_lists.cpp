@@ -42,11 +42,9 @@ constexpr Tint selection_to{
     .own = hex(0x92B76D), .tone = {.lightness = 0.851F, .saturation = 0.846F}};
 
 // --- Lists ---
-constexpr float list_text_inset = 4;
 constexpr Tint row_hover{.own = hex(0xE0F0CF),
                          .tone = {.lightness = 1.303F, .saturation = 1.306F}};
 constexpr gfx::Color sidebar_fill = hex(0xDADADA);
-constexpr float title_height = 22;
 constexpr Face title_row{
     .first = hex(0xE3E3E3), .from = hex(0xF9F9F9), .to = hex(0xEAEAEA)};
 constexpr gfx::Color title_line = hex(0xD4D4D4);
@@ -110,13 +108,6 @@ gfx::Color MentaControlLook::menu_bar_item_text_color(
   return palette.get(ColorRole::panel_text);
 }
 
-float MentaControlLook::menu_corner_radius() const { return 0; }
-
-Insets MentaControlLook::menu_shadow_insets() const {
-  // menus lie flat on what is below them
-  return {};
-}
-
 void MentaControlLook::draw_menu_shadow(DrawContext& /*context*/,
                                         gfx::Rect /*menu*/) const {}
 
@@ -131,7 +122,7 @@ Insets MentaControlLook::menu_item_margins(const text::TextSystem& text) const {
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -150,11 +141,7 @@ void MentaControlLook::draw_menu_item_mark(DrawContext& context,
             flags.has(ControlState::disabled) ? disabled_text : color);
 }
 
-bool MentaControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool MentaControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> MentaControlLook::list_background(
     const Palette& /*palette*/, ListKind kind) const {
@@ -185,17 +172,6 @@ void MentaControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
   }
 }
 
-float MentaControlLook::list_row_text_inset(const text::TextSystem& text,
-                                            ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
-
 gfx::Color MentaControlLook::list_item_text_color(const Palette& palette,
                                                   ControlStateFlags flags,
                                                   ListKind /*kind*/) const {
@@ -218,10 +194,6 @@ void MentaControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float MentaControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void MentaControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -250,17 +222,9 @@ void MentaControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
       scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool MentaControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole MentaControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color MentaControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::list_item_text);
 }
-
-bool MentaControlLook::column_row_dividers() const { return false; }
 
 }  // namespace mentalook::details

@@ -18,7 +18,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look Windows Classic's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/windows-classic-look.md.
@@ -45,7 +44,6 @@ constexpr float block_length = 8;
 constexpr float block_gap = 2;
 
 // --- Scroll bars ---
-constexpr float bar_width = 16;
 constexpr float arrow_depth = 4;
 
 // A tab at \a side of its page: a button's edge on three sides, whose two
@@ -181,11 +179,6 @@ void WindowsClassicControlLook::draw_tab_content_frame(
   rect = inset_sides(rect, edge_width, borders);
 }
 
-std::optional<gfx::Color> WindowsClassicControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void WindowsClassicControlLook::draw_border(DrawContext& context,
@@ -267,35 +260,12 @@ void WindowsClassicControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float WindowsClassicControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
-bool WindowsClassicControlLook::has_scroll_bar_arrows() const { return true; }
-
 void WindowsClassicControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
   // the whole bar; the buttons and the thumb are drawn over it. Windows draws
   // every other pixel in the light, which looks like the mean of the two
   fill(context.canvas, rect, panel_shades(context.palette).groove);
-}
-
-void WindowsClassicControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void WindowsClassicControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove
 }
 
 void WindowsClassicControlLook::draw_scroll_bar_button(

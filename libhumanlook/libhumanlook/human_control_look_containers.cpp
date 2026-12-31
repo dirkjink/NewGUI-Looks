@@ -12,14 +12,12 @@
 #include <libngui/gfx/rect.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look Human's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/human-look.md.
@@ -27,7 +25,6 @@
 namespace humanlook::details {
 
 using lookcommon::page_side;
-using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
 namespace {
@@ -45,7 +42,6 @@ constexpr float group_inset = 4;
 
 // --- Progress bars and scroll bars, with their lines ---
 constexpr float bar_height = 20;
-constexpr float scroll_bar_size = 15;
 constexpr float scroll_arrow = 7;
 constexpr float scroll_thumb_end = 5;
 
@@ -237,11 +233,6 @@ void HumanControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inside;
 }
 
-std::optional<gfx::Color> HumanControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void HumanControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -318,15 +309,6 @@ void HumanControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float HumanControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool HumanControlLook::has_scroll_bar_arrows() const { return true; }
-
 void HumanControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -356,20 +338,6 @@ void HumanControlLook::draw_scroll_bar_border(
                    ~ControlStateFlags(ControlState::hover),
                orientation, 0, scroll_thumb_end);
   }
-}
-
-void HumanControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void HumanControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove
 }
 
 void HumanControlLook::draw_scroll_bar_button(

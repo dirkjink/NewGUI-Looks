@@ -10,19 +10,17 @@
 #include <libbluecurvelook/private/bluecurve_window_decorator.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
 #include <libngui/gfx/paint.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -34,7 +32,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 
 // The controls of the look Bluecurve: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors: docs/bluecurve-look.md.
@@ -43,6 +40,7 @@ namespace bluecurvelook::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -77,18 +75,9 @@ constexpr gfx::Size switch_area{34, 15};
 
 // --- Text fields ---
 constexpr float text_side_inset = 4;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
 
 // The last tone of the gradient in what is chosen.
 constexpr float chosen_end = 1.2F;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 bool is_hot(ControlStateFlags flags) {
   return flags.has(ControlState::hover) && !flags.has(ControlState::disabled);
@@ -203,10 +192,23 @@ void draw_sunk(gfx::Canvas& canvas, gfx::Rect rect, const gfx::Color& line,
              borders & (BorderFlags(Border::left) | Border::top));
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 3;
+constexpr float title_height = 25;
+constexpr float scroll_bar_size = 15;
+
 }  // namespace
 
 BluecurveControlLook::BluecurveControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = drop_down_line,
+                         .mark_size = mark_size,
+                         .switch_size = switch_area,
+                         .slider_thumb = slider_thumb,
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = scroll_bar_size,
+                         .title_height = title_height}) {}
 
 LookInfo BluecurveControlLook::info() const {
   // the font is the desktop's, as in GTK
@@ -231,93 +233,19 @@ std::optional<Palette> BluecurveControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment BluecurveControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float BluecurveControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float BluecurveControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// Draws a label with \a draw(by, flags, color): once, or disabled twice, in
-// gray over a light one a pixel to the lower right.
-template <typename Draw>
-void draw_etched(const Palette& palette, ControlStateFlags flags,
-                 const gfx::Color* text_color, bool has_shadow,
-                 const Draw& draw) {
+LabelStyle BluecurveControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool has_icon) const {
   if (!flags.has(ControlState::disabled)) {
-    draw(0.0F, flags, text_color);
-    return;
+    return {.color = text_color};
   }
   const Theme theme = theme_of(palette);
-  const ControlStateFlags enabled =
-      flags & ~ControlStateFlags(ControlState::disabled);
-  if (has_shadow) {
-    draw(line_width, enabled, &theme.light);
-  }
-  draw(0.0F, enabled, &theme.gray);
-}
-
-}  // namespace
-
-void BluecurveControlLook::draw_label(DrawContext& context,
-                                      std::string_view label, gfx::Rect rect,
-                                      const gfx::Color& base,
-                                      ControlStateFlags flags,
-                                      const gfx::Color* text_color) const {
-  draw_etched(context.palette, flags, text_color, true,
-              [&](float by, ControlStateFlags state, const gfx::Color* color) {
-                base_->draw_label(context, label, rect.offset_by_copy(by, by),
-                                  base, state, color);
-              });
-}
-
-void BluecurveControlLook::draw_label(DrawContext& context,
-                                      std::string_view label, gfx::Rect rect,
-                                      const gfx::Color& base,
-                                      ControlStateFlags flags,
-                                      const layout::Alignment& alignment,
-                                      const gfx::Color* text_color) const {
-  draw_etched(context.palette, flags, text_color, true,
-              [&](float by, ControlStateFlags state, const gfx::Color* color) {
-                base_->draw_label(context, label, rect.offset_by_copy(by, by),
-                                  base, state, alignment, color);
-              });
-}
-
-void BluecurveControlLook::draw_label(DrawContext& context,
-                                      std::string_view label,
-                                      const gfx::Color& base,
-                                      ControlStateFlags flags,
-                                      const gfx::Point& where,
-                                      const gfx::Color* text_color) const {
-  draw_etched(context.palette, flags, text_color, true,
-              [&](float by, ControlStateFlags state, const gfx::Color* color) {
-                base_->draw_label(context, label, base, state,
-                                  gfx::Point{where.x + by, where.y + by},
-                                  color);
-              });
-}
-
-void BluecurveControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::ImageHandle icon,
-    gfx::Rect rect, const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
+  LabelStyle style{.color = theme.gray};
   // an icon would be there twice
-  draw_etched(context.palette, flags, text_color, icon == gfx::ImageHandle{},
-              [&](float by, ControlStateFlags state, const gfx::Color* color) {
-                base_->draw_label(context, label, icon,
-                                  rect.offset_by_copy(by, by), base, state,
-                                  alignment, color);
-              });
+  if (!has_icon) {
+    style.below = theme.light;
+  }
+  return style;
 }
 
 // --- Sizes ---
@@ -338,21 +266,7 @@ Insets BluecurveControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(line_width);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets BluecurveControlLook::background_insets(const text::TextSystem& text,
-                                               BackgroundType background_type,
-                                               ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(drop_down_line, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> BluecurveControlLook::control_height(
@@ -384,41 +298,10 @@ Insets BluecurveControlLook::text_control_insets(
       .left = side, .top = field_inset, .right = side, .bottom = field_inset};
 }
 
-Insets BluecurveControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
-text::FontRole BluecurveControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 std::optional<Insets> BluecurveControlLook::spinner_button_insets(
     const text::TextSystem& /*text*/) const {
   return Insets{
       .left = 0, .top = line_width, .right = line_width, .bottom = line_width};
-}
-
-std::optional<gfx::Size> BluecurveControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  const gfx::Size size{scaled(slider_thumb.w, text),
-                       scaled(slider_thumb.h, text)};
-  return orientation == layout::Orientation::horizontal
-             ? size
-             : gfx::Size{size.h, size.w};
-}
-
-gfx::Size BluecurveControlLook::switch_size(
-    const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
 }
 
 // --- Buttons and drop-downs ---
@@ -676,14 +559,6 @@ void BluecurveControlLook::draw_slider_bar(
   fill(context.canvas, before, left_fill_color);
 }
 
-void BluecurveControlLook::draw_slider_bar(
-    DrawContext& context, gfx::Rect rect, const gfx::Color& base,
-    gfx::Color fill_color, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_bar(context, rect, base, fill_color, fill_color, 0, flags,
-                  orientation);
-}
-
 void BluecurveControlLook::draw_slider_thumb(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -706,20 +581,6 @@ void BluecurveControlLook::draw_slider_thumb(
                 theme.line);
   }
   draw_grip(canvas, rect, theme, orientation, thumb_grips);
-}
-
-void BluecurveControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // there is one kind of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void BluecurveControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void BluecurveControlLook::draw_slider_hash_marks(

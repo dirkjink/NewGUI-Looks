@@ -48,7 +48,6 @@ constexpr Tone progress_to = both(0.903F);
 constexpr Tone progress_line = both(0.7F);
 
 // --- Scroll bars ---
-constexpr float bar_width = 16;
 // the bar's first column, towards the content, and the trough, whose gradient
 // goes across the bar
 constexpr Shade trough_edge{.light = hex(0xDBDBDB), .dark = hex(0x4A4E4F)};
@@ -283,13 +282,6 @@ void GreybirdControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float GreybirdControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool GreybirdControlLook::has_scroll_bar_arrows() const { return false; }
 
 void GreybirdControlLook::draw_scroll_bar_border(
@@ -313,20 +305,6 @@ void GreybirdControlLook::draw_scroll_bar_border(
         across_paint(trough, orientation, trough_from.for_palette(palette),
                      trough_to.for_palette(palette)));
   }
-}
-
-void GreybirdControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void GreybirdControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the trough, whose ends only it knows
 }
 
 void GreybirdControlLook::draw_scroll_bar_button(

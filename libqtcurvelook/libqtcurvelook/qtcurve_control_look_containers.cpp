@@ -42,7 +42,6 @@ constexpr float tab_gap = 2;
 constexpr float bar_height = 22;
 
 // --- Scroll bars ---
-constexpr float scroll_bar_size = 15;
 constexpr float scroll_groove = 5;
 
 // Turns what is drawn for a tab above its page to the side of \a bar at which
@@ -301,11 +300,6 @@ void QtCurveControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, 2 * line_width, borders);
 }
 
-std::optional<gfx::Color> QtCurveControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void QtCurveControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -433,15 +427,6 @@ void QtCurveControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float QtCurveControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool QtCurveControlLook::has_scroll_bar_arrows() const { return true; }
-
 void QtCurveControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -477,20 +462,6 @@ void QtCurveControlLook::draw_scroll_bar_border(
   draw_box(canvas, groove,
            {.face = face_of(theme.panel, 0.86F, 0.925F), .line = theme.line()},
            level ? Border::top : Border::left, ngui::look::all_borders, radius);
-}
-
-void QtCurveControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void QtCurveControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew it
 }
 
 void QtCurveControlLook::draw_scroll_bar_button(

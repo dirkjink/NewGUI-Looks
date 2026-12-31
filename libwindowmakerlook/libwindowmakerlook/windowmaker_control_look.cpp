@@ -10,17 +10,15 @@
 #include <libwindowmakerlook/windowmaker_look.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -43,6 +41,7 @@ namespace windowmakerlook::details {
 
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -80,15 +79,6 @@ constexpr float stepper_arrow = 5;
 
 // --- Text fields ---
 constexpr float text_side_inset = 4;
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // Whether a button shows its border: a flat one only when there is something to
 // say.
@@ -204,10 +194,23 @@ gfx::Rect groove_of(const gfx::Rect& rect, layout::Orientation orientation) {
       slider_groove, orientation);
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 2;
+constexpr float title_height = 20;
+constexpr float scroll_bar_size = 20;
+
 }  // namespace
 
 WindowMakerControlLook::WindowMakerControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = drop_down_width,
+                         .mark_size = mark_size,
+                         .switch_size = switch_area,
+                         .slider_thumb = slider_thumb,
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = scroll_bar_size,
+                         .title_height = title_height}) {}
 
 LookInfo WindowMakerControlLook::info() const {
   // the font is the desktop's
@@ -233,87 +236,16 @@ std::optional<Palette> WindowMakerControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment WindowMakerControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float WindowMakerControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float WindowMakerControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// Draws a label with \a draw(by, flags, color): that of a pressed button moves
-// with it, a disabled one is gray.
-template <typename Draw>
-void draw_moved(const Palette& palette, ControlStateFlags flags,
-                const gfx::Color* text_color, const Draw& draw) {
+LabelStyle WindowMakerControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
   if (!flags.has(ControlState::disabled)) {
-    // other labels have no color of their own
-    const bool moves = is_pressed(flags) && text_color != nullptr;
-    draw(moves ? line_width : 0.0F, flags, text_color);
-    return;
+    // that of a pressed button moves with it; other labels have no color of
+    // their own
+    const bool moves = is_pressed(flags) && text_color.has_value();
+    return {.color = text_color, .offset = moves ? line_width : 0};
   }
-  const gfx::Color gray = theme_of(palette).gray;
-  draw(0.0F, flags & ~ControlStateFlags(ControlState::disabled), &gray);
-}
-
-}  // namespace
-
-void WindowMakerControlLook::draw_label(DrawContext& context,
-                                        std::string_view label, gfx::Rect rect,
-                                        const gfx::Color& base,
-                                        ControlStateFlags flags,
-                                        const gfx::Color* text_color) const {
-  draw_moved(context.palette, flags, text_color,
-             [&](float by, ControlStateFlags state, const gfx::Color* color) {
-               base_->draw_label(context, label, rect.offset_by_copy(by, by),
-                                 base, state, color);
-             });
-}
-
-void WindowMakerControlLook::draw_label(DrawContext& context,
-                                        std::string_view label, gfx::Rect rect,
-                                        const gfx::Color& base,
-                                        ControlStateFlags flags,
-                                        const layout::Alignment& alignment,
-                                        const gfx::Color* text_color) const {
-  draw_moved(context.palette, flags, text_color,
-             [&](float by, ControlStateFlags state, const gfx::Color* color) {
-               base_->draw_label(context, label, rect.offset_by_copy(by, by),
-                                 base, state, alignment, color);
-             });
-}
-
-void WindowMakerControlLook::draw_label(DrawContext& context,
-                                        std::string_view label,
-                                        const gfx::Color& base,
-                                        ControlStateFlags flags,
-                                        const gfx::Point& where,
-                                        const gfx::Color* text_color) const {
-  draw_moved(context.palette, flags, text_color,
-             [&](float by, ControlStateFlags state, const gfx::Color* color) {
-               base_->draw_label(context, label, base, state,
-                                 gfx::Point{where.x + by, where.y + by}, color);
-             });
-}
-
-void WindowMakerControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::ImageHandle icon,
-    gfx::Rect rect, const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
-  draw_moved(context.palette, flags, text_color,
-             [&](float by, ControlStateFlags state, const gfx::Color* color) {
-               base_->draw_label(context, label, icon,
-                                 rect.offset_by_copy(by, by), base, state,
-                                 alignment, color);
-             });
+  return {.color = theme_of(palette).gray};
 }
 
 // --- Sizes ---
@@ -334,21 +266,7 @@ Insets WindowMakerControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::scroll_view:
       return even(field_inset);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets WindowMakerControlLook::background_insets(
-    const text::TextSystem& text, BackgroundType background_type,
-    ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(drop_down_width, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> WindowMakerControlLook::control_height(
@@ -380,38 +298,7 @@ Insets WindowMakerControlLook::text_control_insets(
       .left = side, .top = field_inset, .right = side, .bottom = field_inset};
 }
 
-Insets WindowMakerControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(0.0F, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = 0, .top = room, .right = 0, .bottom = room};
-}
-
-text::FontRole WindowMakerControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 bool WindowMakerControlLook::has_stepper() const { return true; }
-
-std::optional<gfx::Size> WindowMakerControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  const gfx::Size size{scaled(slider_thumb.w, text),
-                       scaled(slider_thumb.h, text)};
-  return orientation == layout::Orientation::horizontal
-             ? size
-             : gfx::Size{size.h, size.w};
-}
-
-gfx::Size WindowMakerControlLook::switch_size(
-    const text::TextSystem& text) const {
-  return {scaled(switch_area.w, text), scaled(switch_area.h, text)};
-}
 
 // --- Buttons and drop-downs ---
 
@@ -714,14 +601,6 @@ void WindowMakerControlLook::draw_slider_bar(
   fill(context.canvas, before, left_fill_color);
 }
 
-void WindowMakerControlLook::draw_slider_bar(
-    DrawContext& context, gfx::Rect rect, const gfx::Color& base,
-    gfx::Color fill_color, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_bar(context, rect, base, fill_color, fill_color, 0, flags,
-                  orientation);
-}
-
 void WindowMakerControlLook::draw_slider_thumb(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -729,20 +608,6 @@ void WindowMakerControlLook::draw_slider_thumb(
     return;
   }
   draw_thumb(context, rect, flags, orientation);
-}
-
-void WindowMakerControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // there is one kind of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void WindowMakerControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void WindowMakerControlLook::draw_slider_hash_marks(

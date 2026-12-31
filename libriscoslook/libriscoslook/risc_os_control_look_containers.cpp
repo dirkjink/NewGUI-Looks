@@ -21,7 +21,6 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look RISC OS's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/risc-os-look.md.
@@ -47,7 +46,6 @@ constexpr float bar_height = 8;
 constexpr float bar_margin = 4;
 
 // --- Scroll bars ---
-constexpr float scroll_bar_size = 21;
 constexpr float scroll_arrow_half = 5;
 // the edges of the bar beside the thumb
 constexpr float thumb_side = 3;
@@ -179,11 +177,6 @@ void RiscOsControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, edge_width, borders);
 }
 
-std::optional<gfx::Color> RiscOsControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void RiscOsControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -266,15 +259,6 @@ void RiscOsControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float RiscOsControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool RiscOsControlLook::has_scroll_bar_arrows() const { return true; }
-
 void RiscOsControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -321,20 +305,6 @@ void RiscOsControlLook::draw_scroll_bar_border(
     // everything is in view: the thumb is as long as the bar
     draw_thumb(context, between, orientation);
   }
-}
-
-void RiscOsControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void RiscOsControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the grooves
 }
 
 void RiscOsControlLook::draw_scroll_bar_button(

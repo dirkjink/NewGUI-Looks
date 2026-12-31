@@ -11,12 +11,9 @@
 #include <libngui/gfx/rect.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
-#include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <cstdint>
-#include <optional>
 
 // The look OPEN LOOK's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/open-look-look.md.
@@ -25,7 +22,6 @@ namespace openlooklook::details {
 
 using lookcommon::page_side;
 using lookcommon::strip_of;
-using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
 namespace {
@@ -42,7 +38,6 @@ constexpr float gauge_height = 11;
 constexpr float gauge_inset = 3;
 
 // --- Scroll bars ---
-constexpr float bar_width = 14;
 constexpr float cable_width = 3;
 constexpr float arrow_depth = 4;
 constexpr float arrow_tip = 2;
@@ -136,11 +131,6 @@ void OpenLookControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, edge_width, borders);
 }
 
-std::optional<gfx::Color> OpenLookControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void OpenLookControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -226,15 +216,6 @@ void OpenLookControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float OpenLookControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
-bool OpenLookControlLook::has_scroll_bar_arrows() const { return true; }
-
 void OpenLookControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags /*flags*/, layout::Orientation orientation) const {
@@ -249,20 +230,6 @@ void OpenLookControlLook::draw_scroll_bar_border(
   constexpr float half = 0.5F;
   fill(context.canvas, band_of(rect, cable_width, orientation),
        over(shades.dark.with_alpha(half), shades.surface));
-}
-
-void OpenLookControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void OpenLookControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the cable
 }
 
 void OpenLookControlLook::draw_scroll_bar_button(

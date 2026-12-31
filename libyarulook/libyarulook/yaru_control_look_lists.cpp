@@ -52,7 +52,6 @@ constexpr Shade sidebar_selection{.light = hex(0xEBEBEB),
 constexpr float row_hover_opacity = 0.05F;
 constexpr Shade title_line{.light = hex(0xD6D6D6), .dark = hex(0x515151)};
 constexpr Shade title_pressed{.light = hex(0xEBEBEB), .dark = hex(0x1B1B1B)};
-constexpr float title_height = 27;
 constexpr Shade latch_shade{.light = hex(0x4D4D4D), .dark = hex(0xBEBEBE)};
 constexpr float secondary_sort_opacity = 0.5F;
 
@@ -160,7 +159,7 @@ Insets YaruControlLook::menu_item_margins(const text::TextSystem& text) const {
   const float top = std::floor(room / 2);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -178,11 +177,7 @@ void YaruControlLook::draw_menu_item_mark(DrawContext& context,
                   color);
 }
 
-bool YaruControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool YaruControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> YaruControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -229,7 +224,7 @@ float YaruControlLook::list_row_text_inset(const text::TextSystem& text,
     case ListKind::sidebar_list:
       return scaled(sidebar_text_inset, text);
     default:
-      return base_->list_row_text_inset(text, kind);
+      return flat_look().list_row_text_inset(text, kind);
   }
 }
 
@@ -258,10 +253,6 @@ void YaruControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float YaruControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void YaruControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -304,7 +295,5 @@ void YaruControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
 }
 
 bool YaruControlLook::bold_sorted_column_title() const { return true; }
-
-bool YaruControlLook::column_row_dividers() const { return false; }
 
 }  // namespace yarulook::details

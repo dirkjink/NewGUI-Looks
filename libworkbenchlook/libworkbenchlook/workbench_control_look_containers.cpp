@@ -12,12 +12,10 @@
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
-#include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look Workbench's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/workbench-look.md.
@@ -42,7 +40,6 @@ constexpr float group_inset = 3;
 constexpr float bar_height = 14;
 
 // --- Scroll bars ---
-constexpr float scroll_bar_size = 18;
 constexpr float scroll_arrow_depth = 6;
 
 // A tab: a button, of which the chosen one is pressed.
@@ -133,11 +130,6 @@ void WorkbenchControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, ridge_width, borders);
 }
 
-std::optional<gfx::Color> WorkbenchControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void WorkbenchControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -223,15 +215,6 @@ void WorkbenchControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float WorkbenchControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return scroll_bar_size - 1;
-}
-
-bool WorkbenchControlLook::has_scroll_bar_arrows() const { return true; }
-
 void WorkbenchControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation orientation) const {
@@ -256,20 +239,6 @@ void WorkbenchControlLook::draw_scroll_bar_border(
     draw_thumb(context.canvas, trough,
                context.palette.get(ColorRole::scroll_bar_thumb));
   }
-}
-
-void WorkbenchControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void WorkbenchControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the trough
 }
 
 void WorkbenchControlLook::draw_scroll_bar_button(

@@ -53,8 +53,6 @@ constexpr Tint selection_line{
     .own = hex(0xAD512C), .tone = {.lightness = 0.7F, .saturation = 0.699F}};
 
 // --- Lists ---
-constexpr float list_text_inset = 4;
-constexpr float title_height = 30;
 constexpr Face title_row{.first = hex(0xFFFFFF),
                          .from = hex(0xFFFFFF),
                          .to = hex(0xFBFBFB),
@@ -122,8 +120,6 @@ gfx::Color AmbianceControlLook::menu_bar_item_text_color(
   return menu_bar_text;
 }
 
-float AmbianceControlLook::menu_corner_radius() const { return 0; }
-
 Insets AmbianceControlLook::menu_shadow_insets() const {
   const float reach = std::ceil(menu_shadow.reach());
   return {.left = reach,
@@ -149,7 +145,7 @@ Insets AmbianceControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -168,11 +164,7 @@ void AmbianceControlLook::draw_menu_item_mark(DrawContext& context,
             flags.has(ControlState::disabled) ? menu_disabled_text : color);
 }
 
-bool AmbianceControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool AmbianceControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> AmbianceControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -193,17 +185,6 @@ void AmbianceControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
   // from side to side, with or without the focus; the mouse changes nothing
   if (flags.has(ControlState::activated)) {
     context.canvas.fill_rect(row, {.color = accent_of(context.palette)});
-  }
-}
-
-float AmbianceControlLook::list_row_text_inset(const text::TextSystem& text,
-                                               ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -230,10 +211,6 @@ void AmbianceControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float AmbianceControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void AmbianceControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -264,17 +241,9 @@ void AmbianceControlLook::draw_sort_indicator(DrawContext& context,
       scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool AmbianceControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole AmbianceControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color AmbianceControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::panel_text);
 }
-
-bool AmbianceControlLook::column_row_dividers() const { return false; }
 
 }  // namespace ambiancelook::details

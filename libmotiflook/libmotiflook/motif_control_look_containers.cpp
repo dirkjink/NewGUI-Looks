@@ -13,14 +13,12 @@
 #include <libngui/gfx/rect.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 #include <span>
 
 // The look Motif's tabs, frames, separators, scroll bars and progress
@@ -30,7 +28,6 @@ namespace motiflook::details {
 
 using lookcommon::page_side;
 using lookcommon::strip_of;
-using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
 namespace {
@@ -46,7 +43,6 @@ constexpr float group_inset = 3;
 
 // --- Progress bars and scroll bars ---
 constexpr float progress_height = 15;
-constexpr float bar_width = 13;
 
 // The edge of a tab or a page at \a side: light falls from the upper left.
 gfx::Color edge_color(const Shades& shades, Border side) {
@@ -176,11 +172,6 @@ void MotifControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, tab_line, borders);
 }
 
-std::optional<gfx::Color> MotifControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void MotifControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -267,15 +258,6 @@ void MotifControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float MotifControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
-bool MotifControlLook::has_scroll_bar_arrows() const { return true; }
-
 void MotifControlLook::draw_scroll_bar_border(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, layout::Orientation /*orientation*/) const {
@@ -287,20 +269,6 @@ void MotifControlLook::draw_scroll_bar_border(
         context.canvas, rect, shades, Relief::sunken,
         flags.has(ControlState::disabled) ? shades.surface : shades.select);
   }
-}
-
-void MotifControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void MotifControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove
 }
 
 void MotifControlLook::draw_scroll_bar_button(

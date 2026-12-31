@@ -13,9 +13,7 @@
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
-#include <algorithm>
 #include <cmath>
-#include <optional>
 
 // The look Sawfish's menus and lists. All sizes and colors:
 // docs/sawfish-look.md.
@@ -37,8 +35,6 @@ constexpr float cross_cells = 5;
 constexpr float menu_label_left = 18;
 
 // --- Lists ---
-constexpr float list_text_inset = 4;
-constexpr float title_height = 18;
 
 }  // namespace
 
@@ -83,25 +79,11 @@ void SawfishControlLook::draw_menu_bar_item_background(
   }
 }
 
-gfx::Color SawfishControlLook::menu_bar_item_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::menu_selected_item_text);
-}
-
-float SawfishControlLook::menu_corner_radius() const { return 0; }
-
-Insets SawfishControlLook::menu_shadow_insets() const { return {}; }
-
-void SawfishControlLook::draw_menu_shadow(DrawContext& /*context*/,
-                                          gfx::Rect /*menu*/) const {
-  // the windows have none either
-}
-
 Insets SawfishControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),
           .top = menu_item_room,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = menu_item_room};
 }
 
@@ -126,17 +108,7 @@ void SawfishControlLook::draw_menu_item_mark(DrawContext& context,
              size / cross_cells);
 }
 
-bool SawfishControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool SawfishControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> SawfishControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
 
 void SawfishControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
                                        const gfx::Color& /*base*/,
@@ -149,17 +121,6 @@ void SawfishControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
         accent_face(context.palette.get(ColorRole::list_selected_background));
     face.raised = false;
     draw_face(context.canvas, row, face);
-  }
-}
-
-float SawfishControlLook::list_row_text_inset(const text::TextSystem& text,
-                                              ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -187,10 +148,6 @@ void SawfishControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float SawfishControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void SawfishControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -229,17 +186,9 @@ void SawfishControlLook::draw_sort_indicator(DrawContext& context,
              primary ? theme.ink : theme.gray, scale_of(context.text));
 }
 
-bool SawfishControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole SawfishControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color SawfishControlLook::column_title_text_color(
     const Palette& palette) const {
   return theme_of(palette).ink;
 }
-
-bool SawfishControlLook::column_row_dividers() const { return false; }
 
 }  // namespace sawfishlook::details

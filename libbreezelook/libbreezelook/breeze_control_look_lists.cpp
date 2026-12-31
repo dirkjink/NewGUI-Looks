@@ -41,11 +41,9 @@ constexpr float menu_mark_size = 16;
 constexpr float menu_label_left = 32;
 
 // --- Lists ---
-constexpr float list_text_inset = 6;
 constexpr float row_inset = 1;
 constexpr float selected_hover = 1.1F;
 constexpr Tint row_line{0.8F};
-constexpr float title_height = 30;
 
 bool is_sidebar(ListKind kind) {
   return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
@@ -139,7 +137,7 @@ Insets BreezeControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -159,11 +157,7 @@ void BreezeControlLook::draw_menu_item_mark(DrawContext& context,
                      (flags & ControlStateFlags(ControlState::disabled)));
 }
 
-bool BreezeControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool BreezeControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> BreezeControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -200,17 +194,6 @@ void BreezeControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
   }
 }
 
-float BreezeControlLook::list_row_text_inset(const text::TextSystem& text,
-                                             ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
-
 gfx::Color BreezeControlLook::list_item_text_color(const Palette& palette,
                                                    ControlStateFlags flags,
                                                    ListKind kind) const {
@@ -236,10 +219,6 @@ void BreezeControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float BreezeControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void BreezeControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -277,17 +256,9 @@ void BreezeControlLook::draw_sort_indicator(DrawContext& context,
              scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool BreezeControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole BreezeControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color BreezeControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::control_text);
 }
-
-bool BreezeControlLook::column_row_dividers() const { return false; }
 
 }  // namespace breezelook::details

@@ -61,7 +61,6 @@ constexpr Shade separator_line{.light = hex(0xB5B5B5), .dark = hex(0x151515)};
 constexpr Shade separator_shade{.light = hex(0xD5D5D5), .dark = hex(0x212121)};
 
 // --- Scroll bars ---
-constexpr float bar_width = 14;
 constexpr float trough_thickness = 8;
 constexpr float trough_end_inset = 3;
 constexpr Shade trough_fill{.light = hex(0xD2D2D2), .dark = hex(0x5C5C5C)};
@@ -243,11 +242,6 @@ void ElementaryControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, line_width, borders);
 }
 
-std::optional<gfx::Color> ElementaryControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void ElementaryControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -327,13 +321,6 @@ void ElementaryControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float ElementaryControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool ElementaryControlLook::has_scroll_bar_arrows() const { return false; }
 
 void ElementaryControlLook::draw_scroll_bar_border(
@@ -349,20 +336,6 @@ void ElementaryControlLook::draw_scroll_bar_border(
   if (!flags.has(ControlState::disabled)) {
     draw_trough(context, rect, orientation);
   }
-}
-
-void ElementaryControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void ElementaryControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the trough, whose ends only it knows
 }
 
 void ElementaryControlLook::draw_scroll_bar_button(

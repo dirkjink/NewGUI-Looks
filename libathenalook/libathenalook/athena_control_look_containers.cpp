@@ -11,13 +11,11 @@
 #include <libngui/gfx/rect.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <optional>
 
 // The look Athena's tabs, frames, separators, scroll bars and progress
 // bars. All sizes and colors: docs/athena-look.md.
@@ -26,7 +24,6 @@ namespace athenalook::details {
 
 using lookcommon::page_side;
 using lookcommon::strip_of;
-using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
 namespace {
@@ -39,7 +36,6 @@ constexpr float tab_gap = 2;
 constexpr float group_inset = 3;
 
 // --- Progress bars and scroll bars, with their border ---
-constexpr float bar_width = 16;
 // between the border of a bar and what fills it
 constexpr float bar_gap = 1;
 
@@ -136,11 +132,6 @@ void AthenaControlLook::draw_tab_content_frame(DrawContext& context,
   rect = inset_sides(rect, line_width, borders);
 }
 
-std::optional<gfx::Color> AthenaControlLook::tab_background(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_background);
-}
-
 // --- Frames and separators ---
 
 void AthenaControlLook::draw_border(DrawContext& context, gfx::Rect& rect,
@@ -220,13 +211,6 @@ void AthenaControlLook::draw_scroll_view_frame(
 
 // --- Scroll bars ---
 
-float AthenaControlLook::scroll_bar_width(
-    const text::TextSystem& /*text*/,
-    layout::Orientation /*orientation*/) const {
-  // Haiku's measure: one less than the pixels
-  return bar_width - 1;
-}
-
 bool AthenaControlLook::has_scroll_bar_arrows() const { return false; }
 
 void AthenaControlLook::draw_scroll_bar_border(
@@ -237,20 +221,6 @@ void AthenaControlLook::draw_scroll_bar_border(
     fill(context.canvas, rect, inks_of(context.palette).paper);
     draw_lines(context.canvas, rect, line_color(context.palette, flags));
   }
-}
-
-void AthenaControlLook::draw_scroll_bar_background(
-    DrawContext& context, gfx::Rect& rect1, gfx::Rect& rect2,
-    const gfx::Color& base, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_scroll_bar_background(context, rect1, base, flags, orientation);
-  draw_scroll_bar_background(context, rect2, base, flags, orientation);
-}
-
-void AthenaControlLook::draw_scroll_bar_background(
-    DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, layout::Orientation /*orientation*/) const {
-  // draw_scroll_bar_border() drew the groove
 }
 
 void AthenaControlLook::draw_scroll_bar_button(

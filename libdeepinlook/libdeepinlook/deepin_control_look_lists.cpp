@@ -47,8 +47,6 @@ constexpr Tone title_tone{.light = -0.1F, .dark = -0.1F};
 constexpr float title_inset = 6;
 
 // --- Lists ---
-constexpr float list_text_inset = 8;
-constexpr float title_height = 28;
 constexpr Shade title_fill{.light = hex(0xFFFFFF), .dark = hex(0x202020)};
 constexpr Shade title_line{.light = hex(0xE5E5E5), .dark = hex(0x333333)};
 constexpr float title_line_inset = 6;
@@ -143,7 +141,7 @@ Insets DeepinControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -164,11 +162,7 @@ void DeepinControlLook::draw_menu_item_mark(DrawContext& context,
                  : color);
 }
 
-bool DeepinControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool DeepinControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> DeepinControlLook::list_background(
     const Palette& /*palette*/, ListKind /*kind*/) const {
@@ -184,17 +178,6 @@ void DeepinControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
   if (has_area(row) && flags.has(ControlState::activated)) {
     draw_selection(context, row,
                    context.palette.get(ColorRole::list_selected_background));
-  }
-}
-
-float DeepinControlLook::list_row_text_inset(const text::TextSystem& text,
-                                             ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -221,10 +204,6 @@ void DeepinControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float DeepinControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void DeepinControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -259,9 +238,5 @@ void DeepinControlLook::draw_sort_indicator(DrawContext& context,
                      : disabled_text.for_palette(context.palette),
              scaled(2 * arrow_half, context.text) / 2);
 }
-
-bool DeepinControlLook::bold_sorted_column_title() const { return false; }
-
-bool DeepinControlLook::column_row_dividers() const { return false; }
 
 }  // namespace deepinlook::details

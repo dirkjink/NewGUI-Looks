@@ -52,7 +52,6 @@ constexpr Ink sidebar_selection{0.10F};
 constexpr Ink sidebar_hover{0.07F};
 constexpr Ink row_hover{0.04F};
 constexpr Ink title_pressed{0.07F};
-constexpr float title_height = 30;
 constexpr Ink latch_shade{0.80F};
 constexpr Ink sort_shade{0.40F};
 constexpr Ink secondary_sort_shade{0.20F};
@@ -158,7 +157,7 @@ Insets AdwaitaControlLook::menu_item_margins(
   const float top = std::floor(room / 2);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -175,11 +174,7 @@ void AdwaitaControlLook::draw_menu_item_mark(
                   color);
 }
 
-bool AdwaitaControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool AdwaitaControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> AdwaitaControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -228,7 +223,7 @@ float AdwaitaControlLook::list_row_text_inset(const text::TextSystem& text,
     case ListKind::sidebar_list:
       return scaled(sidebar_text_inset, text);
     default:
-      return base_->list_row_text_inset(text, kind);
+      return flat_look().list_row_text_inset(text, kind);
   }
 }
 
@@ -258,10 +253,6 @@ void AdwaitaControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float AdwaitaControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void AdwaitaControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -306,7 +297,5 @@ gfx::Color AdwaitaControlLook::column_title_text_color(
   constexpr Ink title_text{0.4F};
   return title_text.on(palette, ColorRole::list_background);
 }
-
-bool AdwaitaControlLook::column_row_dividers() const { return false; }
 
 }  // namespace adwaitalook::details

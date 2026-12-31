@@ -57,7 +57,6 @@ constexpr Hole title_hole{.top = 0.1F,
                           .bottom = 0};
 
 // --- Lists ---
-constexpr float list_text_inset = 6;
 constexpr float row_radius = 2.5F;
 // a selected row and one under the mouse: a gradient with a line around it
 struct RowTints {
@@ -95,7 +94,6 @@ constexpr RowTints row_hover{
     .line = {.own = {.light = hex(0xBBE1F7), .dark = hex(0x6B4D31)},
              .light = {.lightness = 1.452F, .saturation = 1.01F},
              .dark = {.lightness = 0.474F, .saturation = 0.408F}}};
-constexpr float title_height = 30;
 // below a column title: the last three rows, from above
 constexpr Shade title_light{.light = hex(0xE9E7E6), .dark = hex(0x383533)};
 constexpr Shade title_edge{.light = hex(0xD8D4D2), .dark = hex(0x353231)};
@@ -221,7 +219,7 @@ Insets OxygenControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -256,11 +254,7 @@ void OxygenControlLook::draw_menu_item_mark(DrawContext& context,
                 : color);
 }
 
-bool OxygenControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool OxygenControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> OxygenControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -283,17 +277,6 @@ void OxygenControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
     draw_row(context, row, hovered ? row_selected_hover : row_selected);
   } else if (hovered && !flags.has(ControlState::disabled)) {
     draw_row(context, row, row_hover);
-  }
-}
-
-float OxygenControlLook::list_row_text_inset(const text::TextSystem& text,
-                                             ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -323,10 +306,6 @@ void OxygenControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float OxygenControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void OxygenControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -385,17 +364,9 @@ void OxygenControlLook::draw_sort_indicator(DrawContext& context,
                  scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool OxygenControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole OxygenControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color OxygenControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::panel_text);
 }
-
-bool OxygenControlLook::column_row_dividers() const { return false; }
 
 }  // namespace oxygenlook::details

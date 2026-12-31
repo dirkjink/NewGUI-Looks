@@ -42,10 +42,8 @@ constexpr Shade menu_bar_fill{.light = hex(0xE8E8E8), .dark = hex(0x2B2B2B)};
 constexpr Shade menu_bar_open{.light = hex(0xD1D1D1), .dark = hex(0x404040)};
 
 // --- Lists ---
-constexpr float list_text_inset = 6;
 constexpr Shade row_hover{.light = hex(0xF8F8F8), .dark = hex(0x494949)};
 constexpr Shade sidebar_fill{.light = hex(0xFAFAFA), .dark = hex(0x3D3D3D)};
-constexpr float title_height = 29;
 constexpr Shade title_fill{.light = hex(0xF2F2F2), .dark = hex(0x353535)};
 constexpr Shade title_text{.light = hex(0x515151), .dark = hex(0xC0C0C0)};
 
@@ -136,7 +134,7 @@ Insets MintControlLook::menu_item_margins(const text::TextSystem& text) const {
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -156,11 +154,7 @@ void MintControlLook::draw_menu_item_mark(DrawContext& context,
                      (flags & ControlStateFlags(ControlState::disabled)));
 }
 
-bool MintControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool MintControlLook::list_rows_by_look() const { return true; }
 
 std::optional<gfx::Color> MintControlLook::list_background(
     const Palette& palette, ListKind kind) const {
@@ -183,17 +177,6 @@ void MintControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
   } else if (flags.has(ControlState::hover)) {
     context.canvas.fill_rect(row,
                              {.color = row_hover.for_palette(context.palette)});
-  }
-}
-
-float MintControlLook::list_row_text_inset(const text::TextSystem& text,
-                                           ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -220,10 +203,6 @@ void MintControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float MintControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void MintControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -254,8 +233,6 @@ void MintControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
       scaled(2 * arrow_half, context.text) / 2);
 }
 
-bool MintControlLook::bold_sorted_column_title() const { return false; }
-
 text::FontRole MintControlLook::column_title_font_role() const {
   return text::FontRole::bold;
 }
@@ -264,7 +241,5 @@ gfx::Color MintControlLook::column_title_text_color(
     const Palette& palette) const {
   return title_text.for_palette(palette);
 }
-
-bool MintControlLook::column_row_dividers() const { return false; }
 
 }  // namespace mintlook::details

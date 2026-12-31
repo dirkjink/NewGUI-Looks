@@ -15,7 +15,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <optional>
 
 // The look SerenityOS's menus and lists. All sizes and colors:
 // docs/serenityos-look.md.
@@ -37,12 +36,10 @@ constexpr float menu_box_size = 13;
 constexpr float menu_mark_size = 7;
 
 // --- Lists ---
-constexpr float list_text_inset = 4;
 // a selected row while its list has no focus, in both schemes
 constexpr gfx::Color inactive_selection = hex(0x606060);
 constexpr float latch_size = 9;
 constexpr float sort_arrow = 4;
-constexpr float title_height = 16;
 
 constexpr BorderFlags sides = BorderFlags(Border::left) | Border::right;
 
@@ -96,8 +93,6 @@ void SerenityOsControlLook::draw_menu_bar_item_background(
   }
 }
 
-float SerenityOsControlLook::menu_corner_radius() const { return 0; }
-
 Insets SerenityOsControlLook::menu_shadow_insets() const {
   // the same in dark colors, which have none: the look is not told
   return {.left = shadow_reach,
@@ -125,7 +120,7 @@ Insets SerenityOsControlLook::menu_item_margins(
   const float top = std::min(room, std::floor(room / 2) + line_width);
   return {.left = scaled(menu_label_left, text),
           .top = top,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = room - top};
 }
 
@@ -156,19 +151,7 @@ void SerenityOsControlLook::draw_menu_item_mark(DrawContext& context,
              disabled ? shades.dark : palette.get(ColorRole::control_mark));
 }
 
-bool SerenityOsControlLook::highlights_menu_field_label() const {
-  return false;
-}
-
 // --- Lists ---
-
-bool SerenityOsControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> SerenityOsControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
 
 void SerenityOsControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
                                           const gfx::Color& /*base*/,
@@ -180,17 +163,6 @@ void SerenityOsControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
          flags.has(ControlState::focused)
              ? context.palette.get(ColorRole::list_selected_background)
              : inactive_selection);
-  }
-}
-
-float SerenityOsControlLook::list_row_text_inset(const text::TextSystem& text,
-                                                 ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
   }
 }
 
@@ -232,10 +204,6 @@ void SerenityOsControlLook::draw_list_latch(
 }
 
 // --- Column lists ---
-
-float SerenityOsControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void SerenityOsControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -283,8 +251,6 @@ void SerenityOsControlLook::draw_sort_indicator(DrawContext& context,
              scaled(sort_arrow, context.text));
 }
 
-bool SerenityOsControlLook::bold_sorted_column_title() const { return false; }
-
 text::FontRole SerenityOsControlLook::column_title_font_role() const {
   return text::FontRole::bold;
 }
@@ -293,7 +259,5 @@ gfx::Color SerenityOsControlLook::column_title_text_color(
     const Palette& palette) const {
   return palette.get(ColorRole::panel_text);
 }
-
-bool SerenityOsControlLook::column_row_dividers() const { return false; }
 
 }  // namespace serenityoslook::details

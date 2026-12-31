@@ -13,9 +13,7 @@
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
-#include <algorithm>
 #include <cmath>
-#include <optional>
 
 // The look Glider's menus and lists. All sizes and colors:
 // docs/glider-look.md.
@@ -36,8 +34,6 @@ constexpr float menu_mark_size = 14;
 constexpr float menu_label_left = 24;
 
 // --- Lists ---
-constexpr float list_text_inset = 4;
-constexpr float title_height = 23;
 
 // The place of an item of a menu that is chosen, or of an open title.
 void draw_chosen(DrawContext& context, const gfx::Rect& rect) {
@@ -91,25 +87,11 @@ void GliderControlLook::draw_menu_bar_item_background(
   }
 }
 
-gfx::Color GliderControlLook::menu_bar_item_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::menu_selected_item_text);
-}
-
-float GliderControlLook::menu_corner_radius() const { return 0; }
-
-Insets GliderControlLook::menu_shadow_insets() const { return {}; }
-
-void GliderControlLook::draw_menu_shadow(DrawContext& /*context*/,
-                                         gfx::Rect /*menu*/) const {
-  // the windows have none either
-}
-
 Insets GliderControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),
           .top = menu_room_above,
-          .right = base_->menu_item_margins(text).right,
+          .right = flat_look().menu_item_margins(text).right,
           .bottom = menu_room_below};
 }
 
@@ -140,39 +122,7 @@ void GliderControlLook::draw_menu_item_mark(DrawContext& context,
             size / menu_mark_size);
 }
 
-bool GliderControlLook::highlights_menu_field_label() const { return false; }
-
 // --- Lists ---
-
-bool GliderControlLook::list_rows_by_look() const { return true; }
-
-std::optional<gfx::Color> GliderControlLook::list_background(
-    const Palette& palette, ListKind /*kind*/) const {
-  // the sidebars too, whose text has the color of the other lists'
-  return palette.get(ColorRole::list_background);
-}
-
-void GliderControlLook::draw_list_row(DrawContext& context, gfx::Rect row,
-                                      const gfx::Color& /*base*/,
-                                      ControlStateFlags flags,
-                                      ListKind /*kind*/) const {
-  // from side to side; the one under the mouse is not marked
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, row,
-         context.palette.get(ColorRole::list_selected_background));
-  }
-}
-
-float GliderControlLook::list_row_text_inset(const text::TextSystem& text,
-                                             ListKind kind) const {
-  switch (kind) {
-    case ListKind::list:
-    case ListKind::sidebar_list:
-      return scaled(list_text_inset, text);
-    default:
-      return base_->list_row_text_inset(text, kind);
-  }
-}
 
 gfx::Color GliderControlLook::list_item_text_color(const Palette& palette,
                                                    ControlStateFlags flags,
@@ -197,10 +147,6 @@ void GliderControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
 }
 
 // --- Column lists ---
-
-float GliderControlLook::column_title_height(float height) const {
-  return std::isfinite(height) ? std::max(height, title_height) : title_height;
-}
 
 void GliderControlLook::draw_column_title_background(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -235,17 +181,9 @@ void GliderControlLook::draw_sort_indicator(DrawContext& context,
              primary ? theme.ink : theme.gray, scale_of(context.text), 5);
 }
 
-bool GliderControlLook::bold_sorted_column_title() const { return false; }
-
-text::FontRole GliderControlLook::column_title_font_role() const {
-  return text::FontRole::plain;
-}
-
 gfx::Color GliderControlLook::column_title_text_color(
     const Palette& palette) const {
   return theme_of(palette).ink;
 }
-
-bool GliderControlLook::column_row_dividers() const { return false; }
 
 }  // namespace gliderlook::details

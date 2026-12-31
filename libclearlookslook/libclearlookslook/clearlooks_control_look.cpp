@@ -10,18 +10,16 @@
 #include <libclearlookslook/private/clearlooks_window_decorator.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/glyph_run.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
-#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/flat_look.hpp>
 #include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -33,7 +31,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <string_view>
 
 // The controls of the look Clearlooks: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors: docs/clearlooks-look.md.
@@ -41,6 +38,7 @@
 namespace clearlookslook::details {
 
 using lookcommon::is_on;
+using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -175,15 +173,6 @@ constexpr Line field_disabled_shade{
     .side = hex(0xEDECEB), .top = hex(0xE6E5E4), .bottom = hex(0xEDECEB)};
 constexpr float text_side_inset = 6;
 constexpr gfx::Color spinner_line = hex(0xA29E9B);
-// what widgets::TextView keeps above and below its line
-constexpr float text_view_inset = 1;
-
-// The height a text field's text view needs for one line.
-float text_view_height(const text::TextSystem& system) {
-  const text::FontHeight height = system.height(text::FontRole::plain);
-  return std::ceil(height.ascent + height.descent + height.leading + 1) +
-         (2 * text_view_inset);
-}
 
 // A control as the theme draws it; what is empty is not drawn.
 struct Box {
@@ -426,10 +415,23 @@ FieldLines field_lines_of(const Palette& palette, ControlStateFlags flags) {
   return {.line = plain_line(control_line), .shade = field_shade};
 }
 
+// --- Lists and scroll bars ---
+constexpr float list_text_inset = 4;
+constexpr float title_height = 24;
+constexpr float bar_width = 16;
+
 }  // namespace
 
 ClearlooksControlLook::ClearlooksControlLook()
-    : base_(ngui::look::create_flat_look()) {}
+    : ThemedControlLook({.scaled = scaled,
+                         .button_side_inset = button_side_inset,
+                         .drop_down_room = drop_down_room,
+                         .mark_size = mark_size,
+                         .mark_room = mark_room,
+                         .slider_thumb = slider_thumb,
+                         .list_text_inset = list_text_inset,
+                         .scroll_bar_width = bar_width,
+                         .title_height = title_height}) {}
 
 LookInfo ClearlooksControlLook::info() const {
   // The theme shows the font of the desktop's settings.
@@ -454,85 +456,13 @@ std::optional<Palette> ClearlooksControlLook::colors(
 
 // --- Labels ---
 
-layout::Alignment ClearlooksControlLook::default_label_alignment() const {
-  return base_->default_label_alignment();
-}
-
-float ClearlooksControlLook::default_label_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_label_spacing(text);
-}
-
-float ClearlooksControlLook::default_item_spacing(
-    const text::TextSystem& text) const {
-  return base_->default_item_spacing(text);
-}
-
-namespace {
-
-// How the base look draws a label: disabled in Clearlooks's gray instead of the
-// base's own.
-struct LabelStyle {
-  LabelStyle(const Palette& palette, ControlStateFlags given,
-             const gfx::Color* text_color)
-      : flags(given) {
-    if (given.has(ControlState::disabled)) {
-      color = label_color(palette, given);
-      flags = given & ~ControlStateFlags(ControlState::disabled);
-    } else if (text_color != nullptr) {
-      color = *text_color;
-    }
+LabelStyle ClearlooksControlLook::label_style(
+    const Palette& palette, const gfx::Color& /*base*/, ControlStateFlags flags,
+    const std::optional<gfx::Color>& text_color, bool /*has_icon*/) const {
+  if (flags.has(ControlState::disabled)) {
+    return {.color = label_color(palette, flags)};
   }
-
-  [[nodiscard]] const gfx::Color* text_color() const {
-    return color.has_value() ? &*color : nullptr;
-  }
-
-  ControlStateFlags flags;
-  std::optional<gfx::Color> color;
-};
-
-}  // namespace
-
-void ClearlooksControlLook::draw_label(DrawContext& context,
-                                       std::string_view label, gfx::Rect rect,
-                                       const gfx::Color& base,
-                                       ControlStateFlags flags,
-                                       const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags,
-                    style.text_color());
-}
-
-void ClearlooksControlLook::draw_label(DrawContext& context,
-                                       std::string_view label, gfx::Rect rect,
-                                       const gfx::Color& base,
-                                       ControlStateFlags flags,
-                                       const layout::Alignment& alignment,
-                                       const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, rect, base, style.flags, alignment,
-                    style.text_color());
-}
-
-void ClearlooksControlLook::draw_label(DrawContext& context,
-                                       std::string_view label,
-                                       const gfx::Color& base,
-                                       ControlStateFlags flags,
-                                       const gfx::Point& where,
-                                       const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, base, style.flags, where,
-                    style.text_color());
-}
-
-void ClearlooksControlLook::draw_label(
-    DrawContext& context, std::string_view label, gfx::ImageHandle icon,
-    gfx::Rect rect, const gfx::Color& base, ControlStateFlags flags,
-    const layout::Alignment& alignment, const gfx::Color* text_color) const {
-  const LabelStyle style(context.palette, flags, text_color);
-  base_->draw_label(context, label, icon, rect, base, style.flags, alignment,
-                    style.text_color());
+  return {.color = text_color};
 }
 
 // --- Sizes ---
@@ -556,21 +486,7 @@ Insets ClearlooksControlLook::frame_insets(const text::TextSystem& text,
     case FrameType::group:
       return even(line_width);
   }
-  return base_->frame_insets(text, frame_type, flags);
-}
-
-Insets ClearlooksControlLook::background_insets(const text::TextSystem& text,
-                                                BackgroundType background_type,
-                                                ControlStateFlags flags) const {
-  Insets insets = base_->background_insets(text, background_type, flags);
-  if (background_type == BackgroundType::button ||
-      background_type == BackgroundType::button_with_pop_up) {
-    insets.left = insets.right = scaled(button_side_inset, text);
-  }
-  if (background_type == BackgroundType::button_with_pop_up) {
-    insets.right = scaled(drop_down_room, text);
-  }
-  return insets;
+  return flat_look().frame_insets(text, frame_type, flags);
 }
 
 std::optional<float> ClearlooksControlLook::control_height(
@@ -609,38 +525,12 @@ Insets ClearlooksControlLook::text_control_insets(
           .bottom = std::max(field_insets.bottom, free - top)};
 }
 
-Insets ClearlooksControlLook::mark_focus_insets(
-    const text::TextSystem& text) const {
-  // widgets::CheckBox puts its box this far from its top but its label in the
-  // middle of its height, which is the font's and 7 pixels: the room centers
-  // the box beside the label
-  constexpr float label_room = 7;
-  const text::FontHeight font = text.height(text::FontRole::plain);
-  const float height = std::ceil(font.ascent + font.descent) + label_room;
-  const float room =
-      std::max(mark_room, std::floor((height - scaled(mark_size, text)) / 2));
-  return {.left = mark_room, .top = room, .right = mark_room, .bottom = room};
-}
-
-text::FontRole ClearlooksControlLook::group_label_font_role() const {
-  return text::FontRole::plain;
-}
-
 std::optional<Insets> ClearlooksControlLook::spinner_button_insets(
     const text::TextSystem& /*text*/) const {
   return Insets{.left = 0,
                 .top = line_width,
                 .right = line_width,
                 .bottom = line_width + edge};
-}
-
-std::optional<gfx::Size> ClearlooksControlLook::slider_thumb_size(
-    const text::TextSystem& text, layout::Orientation orientation) const {
-  const float width = scaled(slider_thumb.w, text);
-  const float length = scaled(slider_thumb.h, text);
-  return orientation == layout::Orientation::horizontal
-             ? gfx::Size{width, length}
-             : gfx::Size{length, width};
 }
 
 gfx::Size ClearlooksControlLook::switch_size(
@@ -889,20 +779,6 @@ void ClearlooksControlLook::draw_slider_thumb(
            thumb_face, plain_line(line));
   draw_grips(context.canvas, rect, orientation,
              disabled ? thumb_disabled_grips : thumb_grips);
-}
-
-void ClearlooksControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    ControlStateFlags flags, layout::Orientation orientation) const {
-  // the theme has one kind of thumb
-  draw_slider_thumb(context, rect, base, flags, orientation);
-}
-
-void ClearlooksControlLook::draw_slider_triangle(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& base,
-    const gfx::Color& /*fill*/, ControlStateFlags flags,
-    layout::Orientation orientation) const {
-  draw_slider_thumb(context, rect, base, flags, orientation);
 }
 
 void ClearlooksControlLook::draw_slider_hash_marks(
