@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET clearlookslook::clearlookslook)
   find_package(libclearlookslook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libclearlookslook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libclearlookslook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libclearlookslook-tests.${group} PRIVATE
-    clearlookslook::clearlookslook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libclearlookslook-tests.${group}
-    TEST_PREFIX libclearlookslook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libclearlookslook-tests.plugin PRIVATE
-  LIBCLEARLOOKSLOOK_TEST_PLUGIN="$<TARGET_FILE:clearlookslook::plugin>")
-if(TARGET libclearlookslook_plugin)
-  add_dependencies(libclearlookslook-tests.plugin libclearlookslook_plugin)
-endif()
+# libclearlookslook-tests.<group> for each <group>/driver.cpp
+add_look_tests(clearlooks look window plugin)

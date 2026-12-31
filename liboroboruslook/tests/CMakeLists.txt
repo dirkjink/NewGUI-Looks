@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET oroboruslook::oroboruslook)
   find_package(liboroboruslook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# liboroboruslook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(liboroboruslook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(liboroboruslook-tests.${group} PRIVATE
-    oroboruslook::oroboruslook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(liboroboruslook-tests.${group}
-    TEST_PREFIX liboroboruslook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(liboroboruslook-tests.plugin PRIVATE
-  LIBOROBORUSLOOK_TEST_PLUGIN="$<TARGET_FILE:oroboruslook::plugin>")
-if(TARGET liboroboruslook_plugin)
-  add_dependencies(liboroboruslook-tests.plugin liboroboruslook_plugin)
-endif()
+# liboroboruslook-tests.<group> for each <group>/driver.cpp
+add_look_tests(oroborus look window plugin)

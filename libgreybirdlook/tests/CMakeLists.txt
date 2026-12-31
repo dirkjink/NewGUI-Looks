@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET greybirdlook::greybirdlook)
   find_package(libgreybirdlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libgreybirdlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libgreybirdlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libgreybirdlook-tests.${group} PRIVATE
-    greybirdlook::greybirdlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libgreybirdlook-tests.${group}
-    TEST_PREFIX libgreybirdlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libgreybirdlook-tests.plugin PRIVATE
-  LIBGREYBIRDLOOK_TEST_PLUGIN="$<TARGET_FILE:greybirdlook::plugin>")
-if(TARGET libgreybirdlook_plugin)
-  add_dependencies(libgreybirdlook-tests.plugin libgreybirdlook_plugin)
-endif()
+# libgreybirdlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(greybird look window plugin)

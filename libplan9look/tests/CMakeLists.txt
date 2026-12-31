@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET plan9look::plan9look)
   find_package(libplan9look 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libplan9look-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libplan9look-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libplan9look-tests.${group} PRIVATE
-    plan9look::plan9look lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libplan9look-tests.${group}
-    TEST_PREFIX libplan9look-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libplan9look-tests.plugin PRIVATE
-  LIBPLAN9LOOK_TEST_PLUGIN="$<TARGET_FILE:plan9look::plugin>")
-if(TARGET libplan9look_plugin)
-  add_dependencies(libplan9look-tests.plugin libplan9look_plugin)
-endif()
+# libplan9look-tests.<group> for each <group>/driver.cpp
+add_look_tests(plan9 look window plugin)

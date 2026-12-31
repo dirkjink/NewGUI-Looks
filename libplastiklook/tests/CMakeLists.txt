@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET plastiklook::plastiklook)
   find_package(libplastiklook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libplastiklook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libplastiklook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libplastiklook-tests.${group} PRIVATE
-    plastiklook::plastiklook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libplastiklook-tests.${group}
-    TEST_PREFIX libplastiklook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libplastiklook-tests.plugin PRIVATE
-  LIBPLASTIKLOOK_TEST_PLUGIN="$<TARGET_FILE:plastiklook::plugin>")
-if(TARGET libplastiklook_plugin)
-  add_dependencies(libplastiklook-tests.plugin libplastiklook_plugin)
-endif()
+# libplastiklook-tests.<group> for each <group>/driver.cpp
+add_look_tests(plastik look window plugin)

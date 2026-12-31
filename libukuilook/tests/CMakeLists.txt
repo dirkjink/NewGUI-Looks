@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET ukuilook::ukuilook)
   find_package(libukuilook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libukuilook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libukuilook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libukuilook-tests.${group} PRIVATE
-    ukuilook::ukuilook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libukuilook-tests.${group}
-    TEST_PREFIX libukuilook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libukuilook-tests.plugin PRIVATE
-  LIBUKUILOOK_TEST_PLUGIN="$<TARGET_FILE:ukuilook::plugin>")
-if(TARGET libukuilook_plugin)
-  add_dependencies(libukuilook-tests.plugin libukuilook_plugin)
-endif()
+# libukuilook-tests.<group> for each <group>/driver.cpp
+add_look_tests(ukui look window plugin)

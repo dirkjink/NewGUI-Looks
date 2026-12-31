@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET oxygenlook::oxygenlook)
   find_package(liboxygenlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# liboxygenlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(liboxygenlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(liboxygenlook-tests.${group} PRIVATE
-    oxygenlook::oxygenlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(liboxygenlook-tests.${group}
-    TEST_PREFIX liboxygenlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(liboxygenlook-tests.plugin PRIVATE
-  LIBOXYGENLOOK_TEST_PLUGIN="$<TARGET_FILE:oxygenlook::plugin>")
-if(TARGET liboxygenlook_plugin)
-  add_dependencies(liboxygenlook-tests.plugin liboxygenlook_plugin)
-endif()
+# liboxygenlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(oxygen look window plugin)

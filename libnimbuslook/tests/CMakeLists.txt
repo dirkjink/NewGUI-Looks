@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET nimbuslook::nimbuslook)
   find_package(libnimbuslook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libnimbuslook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libnimbuslook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libnimbuslook-tests.${group} PRIVATE
-    nimbuslook::nimbuslook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libnimbuslook-tests.${group}
-    TEST_PREFIX libnimbuslook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libnimbuslook-tests.plugin PRIVATE
-  LIBNIMBUSLOOK_TEST_PLUGIN="$<TARGET_FILE:nimbuslook::plugin>")
-if(TARGET libnimbuslook_plugin)
-  add_dependencies(libnimbuslook-tests.plugin libnimbuslook_plugin)
-endif()
+# libnimbuslook-tests.<group> for each <group>/driver.cpp
+add_look_tests(nimbus look window plugin)

@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET aginggorillalook::aginggorillalook)
   find_package(libaginggorillalook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libaginggorillalook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libaginggorillalook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libaginggorillalook-tests.${group} PRIVATE
-    aginggorillalook::aginggorillalook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libaginggorillalook-tests.${group}
-    TEST_PREFIX libaginggorillalook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libaginggorillalook-tests.plugin PRIVATE
-  LIBAGINGGORILLALOOK_TEST_PLUGIN="$<TARGET_FILE:aginggorillalook::plugin>")
-if(TARGET libaginggorillalook_plugin)
-  add_dependencies(libaginggorillalook-tests.plugin libaginggorillalook_plugin)
-endif()
+# libaginggorillalook-tests.<group> for each <group>/driver.cpp
+add_look_tests(aginggorilla look window plugin)

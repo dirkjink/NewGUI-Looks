@@ -14,4 +14,6 @@ endif()
 unset(_liblookcommon_targets)
 
 include("${CMAKE_CURRENT_LIST_DIR}/liblookcommon-targets.cmake")
+# add_look_package() and add_look_tests(), for building a look package
+include("${CMAKE_CURRENT_LIST_DIR}/liblookcommon-look-package.cmake")
 check_required_components(liblookcommon)

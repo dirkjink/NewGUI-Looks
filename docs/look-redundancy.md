@@ -158,6 +158,10 @@ and they record the measured values of their look.
 - Technically a function such as `add_ngui_look(breeze ...)` would do. But it
   contradicts the aim that each package stands on its own and follows the
   template cmake-canonical. **That has to be decided in the template first.**
+  Decided since, for this repository only: `add_look_package()` in
+  `liblookcommon`, installed with it, so that each package still builds on its
+  own ([CONVENTION.md](https://github.com/dirkjink/NewGUI-Looks/blob/main/CONVENTION.md)). All 62 looks use it, which
+  saved about 10,100 lines of build files.
 - Of the measuring tools, `mouse.py`, `frames.py` and `screen.py` are 28 files
   with only 6 different contents. The gain is small, and so is the effort.
 
@@ -224,7 +228,7 @@ class. What stays in the looks although it is the same in some of them:
 - `menu_item_margins`, `text_control_insets` and `list_item_text_color`, which
   exist in three or four versions; one function for all would need switches.
 
-This saved about 13,400 lines of code (by tokei, less the new class and its
+This saved about 12,600 lines of code (by tokei, less the new class and its
 tests), about twice the estimate: the headers shrink too, by every method that a
 look no longer declares.
 

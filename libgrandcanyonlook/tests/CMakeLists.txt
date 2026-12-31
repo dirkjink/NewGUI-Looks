@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET grandcanyonlook::grandcanyonlook)
   find_package(libgrandcanyonlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libgrandcanyonlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libgrandcanyonlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libgrandcanyonlook-tests.${group} PRIVATE
-    grandcanyonlook::grandcanyonlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libgrandcanyonlook-tests.${group}
-    TEST_PREFIX libgrandcanyonlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libgrandcanyonlook-tests.plugin PRIVATE
-  LIBGRANDCANYONLOOK_TEST_PLUGIN="$<TARGET_FILE:grandcanyonlook::plugin>")
-if(TARGET libgrandcanyonlook_plugin)
-  add_dependencies(libgrandcanyonlook-tests.plugin libgrandcanyonlook_plugin)
-endif()
+# libgrandcanyonlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(grandcanyon look window plugin)

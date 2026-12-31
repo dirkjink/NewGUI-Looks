@@ -16,225 +16,36 @@ project(libbreezelook VERSION 0.1.0
   DESCRIPTION "Breeze, the look of the KDE Plasma desktop, for NewGUI"
   LANGUAGES CXX)
 
-# Tests are on by default only when this package is the top-level project.
-# A workspace (superbuild) switches them on explicitly; a third-party
-# consumer pulling libbreezelook in via add_subdirectory/FetchContent does not.
+# Not in add_look_package(): it works only in the directory's own scope.
 if(PROJECT_IS_TOP_LEVEL)
   include(CTest)
 endif()
-option(LIBBREEZELOOK_BUILD_TESTS "Build libbreezelook unit and functional tests" ${PROJECT_IS_TOP_LEVEL})
-option(LIBBREEZELOOK_BUILD_API_DOCS "Add the target libbreezelook_api_docs (requires Doxygen)" OFF)
-option(LIBBREEZELOOK_FUZZING "Build the fuzz targets as libFuzzer executables (Clang)" OFF)
-if(LIBBREEZELOOK_FUZZING AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  message(FATAL_ERROR "LIBBREEZELOOK_FUZZING requires Clang (libFuzzer); use the preset fuzz with CC=clang CXX=clang++")
-endif()
 
-include(GenerateExportHeader)
-include(GNUInstallDirs)
-include(CMakePackageConfigHelpers)
-
-# NewGUI's core: a look draws only through the canvas, palette and text system
-# it is handed, so it needs no backend and no platform. In the workspace the
-# target exists already; otherwise it comes from an installed NewGUI.
-if(NOT TARGET ngui::ngui)
-  find_package(libngui 0.1 CONFIG REQUIRED)
-endif()
-# What all looks draw with, and the drivers of their fuzz targets
+# How a look package is built and installed, its options and tests included, is
+# the same for all looks (liblookcommon/cmake/liblookcommon-look-package.cmake).
 if(NOT TARGET lookcommon::lookcommon)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-# --- Version compatibility ------------------------------------------------------
-# Semantic versioning: a new major version may break the API and ABI, and so
-# may every new minor version while the major version is 0. The soname and
-# the installed package's compatibility follow that: libbreezelook.so.0.1 and
-# SameMinorVersion during 0.x, libbreezelook.so.1 and SameMajorVersion from 1.0 on.
-# A consumer built against 0.1 then neither loads nor finds 0.2 (CMK-8,
-# CMK-14).
-if(PROJECT_VERSION_MAJOR EQUAL 0)
-  set(libbreezelook_soversion 0.${PROJECT_VERSION_MINOR})
-  set(libbreezelook_compatibility SameMinorVersion)
-else()
-  set(libbreezelook_soversion ${PROJECT_VERSION_MAJOR})
-  set(libbreezelook_compatibility SameMajorVersion)
-endif()
-
-# --- Library target -----------------------------------------------------------
-# Target name keeps the lib prefix (unique in a workspace), the file name and
-# the exported name drop it: libbreezelook.a / libbreezelook.so, imported as breezelook::breezelook.
-add_library(libbreezelook)
-add_library(breezelook::breezelook ALIAS libbreezelook)
-set_target_properties(libbreezelook PROPERTIES
-  OUTPUT_NAME               breezelook
-  EXPORT_NAME               breezelook
-  # Debug and Release installed into one prefix (multi-config) must not
-  # overwrite each other: libbreezelookd.a next to libbreezelook.a.
-  DEBUG_POSTFIX             d
-  VERSION                   ${PROJECT_VERSION}
-  SOVERSION                 ${libbreezelook_soversion}
-  CXX_VISIBILITY_PRESET     hidden
-  VISIBILITY_INLINES_HIDDEN ON)
-
-# Generated headers live in the binary tree but keep the <libbreezelook/...> prefix.
-generate_export_header(libbreezelook
-  BASE_NAME        libbreezelook
-  EXPORT_FILE_NAME ${PROJECT_BINARY_DIR}/libbreezelook/export.hpp)
-configure_file(libbreezelook/version.hpp.in ${PROJECT_BINARY_DIR}/libbreezelook/version.hpp @ONLY)
-
-# The look's sources, compiled into the library and once more into the plugin
-# below.
-set(libbreezelook_sources
-  libbreezelook/breeze_colors.cpp
-  libbreezelook/breeze_control_look.cpp
-  libbreezelook/breeze_control_look_containers.cpp
-  libbreezelook/breeze_control_look_lists.cpp
-  libbreezelook/breeze_drawing.cpp
-  libbreezelook/breeze_palette.cpp
-  libbreezelook/breeze_window_decorator.cpp)
-
-# All file sets are created here, in the package root, with explicit base dirs.
-target_sources(libbreezelook
-  PRIVATE
-    ${libbreezelook_sources}
-  # Public API. Base dir is the package root, so the include path is
-  # <libbreezelook/...> in the build tree and after installation.
-  PUBLIC FILE_SET HEADERS
-    BASE_DIRS ${PROJECT_SOURCE_DIR}
-    FILES
-      libbreezelook/breeze_look.hpp
-  # Generated headers need their own file set: base dirs of one file set must
-  # not nest, and the binary dir usually sits below the source dir.
-  PUBLIC FILE_SET generated TYPE HEADERS
-    BASE_DIRS ${PROJECT_BINARY_DIR}
-    FILES
-      ${PROJECT_BINARY_DIR}/libbreezelook/export.hpp
-      ${PROJECT_BINARY_DIR}/libbreezelook/version.hpp
-  # Internal headers: usable while building, never installed.
-  PRIVATE FILE_SET private TYPE HEADERS
-    BASE_DIRS ${PROJECT_SOURCE_DIR}
-    FILES
-      libbreezelook/private/breeze_colors.hpp
-      libbreezelook/private/breeze_control_look.hpp
-      libbreezelook/private/breeze_drawing.hpp
-      libbreezelook/private/breeze_window_decorator.hpp)
-
-# NewGUI's headers use C++23, and the public header includes them.
-target_compile_features(libbreezelook PUBLIC cxx_std_23)
-target_link_libraries(libbreezelook PUBLIC ngui::ngui PRIVATE lookcommon::lookcommon)
-if(NOT BUILD_SHARED_LIBS)
-  target_compile_definitions(libbreezelook PUBLIC LIBBREEZELOOK_STATIC_DEFINE)
-endif()
-
-# --- Look plugin ------------------------------------------------------------------
-# The same look for LookRegistry::load_plugin() and load_plugins():
-# ngui-look-breeze.so. It compiles the look's sources itself, since a shared
-# libbreezelook exports only the public API, and exports only the plugin's
-# functions, with an export macro of its own.
-add_library(libbreezelook_plugin MODULE libbreezelook/breeze_look_plugin.cpp ${libbreezelook_sources})
-add_library(breezelook::plugin ALIAS libbreezelook_plugin)
-generate_export_header(libbreezelook_plugin
-  BASE_NAME        libbreezelook_plugin
-  EXPORT_FILE_NAME ${PROJECT_BINARY_DIR}/libbreezelook/private/plugin_export.hpp)
-set_target_properties(libbreezelook_plugin PROPERTIES
-  OUTPUT_NAME               ngui-look-breeze
-  EXPORT_NAME               plugin
-  PREFIX                    ""
-  CXX_VISIBILITY_PRESET     hidden
-  VISIBILITY_INLINES_HIDDEN ON)
-target_include_directories(libbreezelook_plugin PRIVATE ${PROJECT_SOURCE_DIR} ${PROJECT_BINARY_DIR})
-target_compile_definitions(libbreezelook_plugin PRIVATE LIBBREEZELOOK_STATIC_DEFINE)
-target_compile_features(libbreezelook_plugin PRIVATE cxx_std_23)
-target_link_libraries(libbreezelook_plugin PRIVATE ngui::ngui lookcommon::lookcommon)
-
-# --- Unit tests -------------------------------------------------------------------
-# Unit tests (*.test.cpp next to the code) exercise internals. With hidden
-# visibility those symbols are not exported from a shared library, so unit
-# tests run in static configurations only; functional tests run in both.
-get_target_property(libbreezelook_type libbreezelook TYPE)
-if(BUILD_TESTING AND LIBBREEZELOOK_BUILD_TESTS AND libbreezelook_type STREQUAL "STATIC_LIBRARY")
-  set(libbreezelook_unit_tests ON)
-else()
-  set(libbreezelook_unit_tests OFF)
-endif()
-
-# libbreezelook_add_unit_test(<source>): <source> is relative to the calling
-# directory, so subdirectories can register their own tests.
-# libbreezelook/breeze_colors.test.cpp -> target libbreezelook.breeze_colors.test
-function(libbreezelook_add_unit_test source)
-  if(NOT libbreezelook_unit_tests)
-    return()
-  endif()
-  file(RELATIVE_PATH test_name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
-  string(REGEX REPLACE "\\.cpp$" "" test_name "${test_name}")
-  string(REPLACE "/" "." test_name "${test_name}")
-  add_executable(${test_name} ${source})
-  target_link_libraries(${test_name} PRIVATE libbreezelook lookcommon::lookcommon)
-  add_test(NAME ${test_name} COMMAND ${test_name})
-endfunction()
-
-libbreezelook_add_unit_test(libbreezelook/breeze_colors.test.cpp)
-
-# --- Fuzz targets -------------------------------------------------------------------
-# A fuzz target (*.fuzz.cpp next to the code, like a unit test) defines
-# libFuzzer's entry point LLVMFuzzerTestOneInput and checks the invariants
-# of the code under test (cmake-canonical/docs/spec/testing.md, TEST-8). It is built one of two
-# ways:
-# - regression, in every test run and with any compiler: linked with
-#   lookcommon::fuzz_main, it replays the empty input and its corpus
-#   fuzz/corpus/<target>/ (static configurations only, as unit tests);
-# - with LIBBREEZELOOK_FUZZING (Clang, preset "fuzz"): a libFuzzer executable,
-#   run by the nightly Fuzz workflow.
-# libbreezelook/breeze_control_look.fuzz.cpp -> target
-# libbreezelook.breeze_control_look.fuzz
-function(libbreezelook_add_fuzz_target source)
-  file(RELATIVE_PATH name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
-  string(REGEX REPLACE "\\.cpp$" "" name "${name}")
-  string(REPLACE "/" "." name "${name}")
-  if(LIBBREEZELOOK_FUZZING)
-    add_executable(${name} ${source})
-    target_link_libraries(${name} PRIVATE libbreezelook lookcommon::testing)
-    target_link_options(${name} PRIVATE -fsanitize=fuzzer)
-  elseif(libbreezelook_unit_tests)
-    add_executable(${name} ${source})
-    target_link_libraries(${name} PRIVATE libbreezelook lookcommon::testing lookcommon::fuzz_main)
-    add_test(NAME ${name} COMMAND ${name} ${PROJECT_SOURCE_DIR}/fuzz/corpus/${name})
-  endif()
-endfunction()
-
-libbreezelook_add_fuzz_target(libbreezelook/breeze_control_look.fuzz.cpp)
-libbreezelook_add_fuzz_target(libbreezelook/breeze_window_decorator.fuzz.cpp)
-
-# --- API reference ----------------------------------------------------------------
-if(LIBBREEZELOOK_BUILD_API_DOCS)
-  include(cmake/libbreezelook-api-docs.cmake)
-endif()
-
-# --- Installation and package export -------------------------------------------
-# The plugin goes next to the library: loaded, not linked, its target only
-# names the file.
-install(TARGETS libbreezelook libbreezelook_plugin EXPORT libbreezelook-targets
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  FILE_SET HEADERS
-  FILE_SET generated)
-install(EXPORT libbreezelook-targets
-  NAMESPACE   breezelook::
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libbreezelook)
-configure_package_config_file(cmake/libbreezelook-config.cmake.in
-  ${PROJECT_BINARY_DIR}/libbreezelook-config.cmake
-  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libbreezelook)
-write_basic_package_version_file(${PROJECT_BINARY_DIR}/libbreezelook-config-version.cmake
-  COMPATIBILITY ${libbreezelook_compatibility})
-install(FILES
-    ${PROJECT_BINARY_DIR}/libbreezelook-config.cmake
-    ${PROJECT_BINARY_DIR}/libbreezelook-config-version.cmake
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libbreezelook)
-install(FILES LICENSE
-  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/libbreezelook)
-
-# --- Functional tests -------------------------------------------------------------
-if(BUILD_TESTING AND LIBBREEZELOOK_BUILD_TESTS)
-  if(NOT libbreezelook_unit_tests)
-    message(STATUS "libbreezelook: shared build, unit tests skipped (functional tests still run)")
-  endif()
-  add_subdirectory(tests)
-endif()
+add_look_package(breeze
+  SOURCES
+    libbreezelook/breeze_colors.cpp
+    libbreezelook/breeze_control_look.cpp
+    libbreezelook/breeze_control_look_containers.cpp
+    libbreezelook/breeze_control_look_lists.cpp
+    libbreezelook/breeze_drawing.cpp
+    libbreezelook/breeze_palette.cpp
+    libbreezelook/breeze_window_decorator.cpp
+  PLUGIN_SOURCE libbreezelook/breeze_look_plugin.cpp
+  HEADERS
+    libbreezelook/breeze_look.hpp
+  PRIVATE_HEADERS
+    libbreezelook/private/breeze_colors.hpp
+    libbreezelook/private/breeze_control_look.hpp
+    libbreezelook/private/breeze_drawing.hpp
+    libbreezelook/private/breeze_window_decorator.hpp
+  UNIT_TESTS
+    libbreezelook/breeze_colors.test.cpp
+  FUZZ_TARGETS
+    libbreezelook/breeze_control_look.fuzz.cpp
+    libbreezelook/breeze_window_decorator.fuzz.cpp)

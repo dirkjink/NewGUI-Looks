@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET openlooklook::openlooklook)
   find_package(libopenlooklook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libopenlooklook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libopenlooklook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libopenlooklook-tests.${group} PRIVATE
-    openlooklook::openlooklook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libopenlooklook-tests.${group}
-    TEST_PREFIX libopenlooklook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libopenlooklook-tests.plugin PRIVATE
-  LIBOPENLOOKLOOK_TEST_PLUGIN="$<TARGET_FILE:openlooklook::plugin>")
-if(TARGET libopenlooklook_plugin)
-  add_dependencies(libopenlooklook-tests.plugin libopenlooklook_plugin)
-endif()
+# libopenlooklook-tests.<group> for each <group>/driver.cpp
+add_look_tests(openlook look window plugin)

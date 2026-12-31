@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET kde2look::kde2look)
   find_package(libkde2look 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libkde2look-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libkde2look-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libkde2look-tests.${group} PRIVATE
-    kde2look::kde2look lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libkde2look-tests.${group}
-    TEST_PREFIX libkde2look-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libkde2look-tests.plugin PRIVATE
-  LIBKDE2LOOK_TEST_PLUGIN="$<TARGET_FILE:kde2look::plugin>")
-if(TARGET libkde2look_plugin)
-  add_dependencies(libkde2look-tests.plugin libkde2look_plugin)
-endif()
+# libkde2look-tests.<group> for each <group>/driver.cpp
+add_look_tests(kde2 look window plugin)

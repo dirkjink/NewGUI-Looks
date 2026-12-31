@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET cruxlook::cruxlook)
   find_package(libcruxlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libcruxlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libcruxlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libcruxlook-tests.${group} PRIVATE
-    cruxlook::cruxlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libcruxlook-tests.${group}
-    TEST_PREFIX libcruxlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libcruxlook-tests.plugin PRIVATE
-  LIBCRUXLOOK_TEST_PLUGIN="$<TARGET_FILE:cruxlook::plugin>")
-if(TARGET libcruxlook_plugin)
-  add_dependencies(libcruxlook-tests.plugin libcruxlook_plugin)
-endif()
+# libcruxlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(crux look window plugin)

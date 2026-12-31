@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET serenityoslook::serenityoslook)
   find_package(libserenityoslook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libserenityoslook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libserenityoslook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libserenityoslook-tests.${group} PRIVATE
-    serenityoslook::serenityoslook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libserenityoslook-tests.${group}
-    TEST_PREFIX libserenityoslook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libserenityoslook-tests.plugin PRIVATE
-  LIBSERENITYOSLOOK_TEST_PLUGIN="$<TARGET_FILE:serenityoslook::plugin>")
-if(TARGET libserenityoslook_plugin)
-  add_dependencies(libserenityoslook-tests.plugin libserenityoslook_plugin)
-endif()
+# libserenityoslook-tests.<group> for each <group>/driver.cpp
+add_look_tests(serenityos look window plugin)

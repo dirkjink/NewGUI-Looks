@@ -58,7 +58,7 @@ jobs:
 
       # From the signed Ubuntu archive; the version is fixed per Ubuntu
       # release (1.9.8 on 24.04, the minimum that
-      # libyarulook/cmake/libyarulook-api-docs.cmake asks for, cmake-canonical/docs/spec/toolset.md).
+      # liblookcommon/cmake/liblookcommon-look-package.cmake asks for, cmake-canonical/docs/spec/toolset.md).
       - name: Install Doxygen
         run: .github/scripts/apt-install.sh doxygen
 

@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET numixlook::numixlook)
   find_package(libnumixlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libnumixlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libnumixlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libnumixlook-tests.${group} PRIVATE
-    numixlook::numixlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libnumixlook-tests.${group}
-    TEST_PREFIX libnumixlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libnumixlook-tests.plugin PRIVATE
-  LIBNUMIXLOOK_TEST_PLUGIN="$<TARGET_FILE:numixlook::plugin>")
-if(TARGET libnumixlook_plugin)
-  add_dependencies(libnumixlook-tests.plugin libnumixlook_plugin)
-endif()
+# libnumixlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(numix look window plugin)

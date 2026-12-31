@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET breezelook::breezelook)
   find_package(libbreezelook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libbreezelook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libbreezelook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libbreezelook-tests.${group} PRIVATE
-    breezelook::breezelook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libbreezelook-tests.${group}
-    TEST_PREFIX libbreezelook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libbreezelook-tests.plugin PRIVATE
-  LIBBREEZELOOK_TEST_PLUGIN="$<TARGET_FILE:breezelook::plugin>")
-if(TARGET libbreezelook_plugin)
-  add_dependencies(libbreezelook-tests.plugin libbreezelook_plugin)
-endif()
+# libbreezelook-tests.<group> for each <group>/driver.cpp
+add_look_tests(breeze look window plugin)

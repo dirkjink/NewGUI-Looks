@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET motiflook::motiflook)
   find_package(libmotiflook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libmotiflook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libmotiflook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libmotiflook-tests.${group} PRIVATE
-    motiflook::motiflook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libmotiflook-tests.${group}
-    TEST_PREFIX libmotiflook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libmotiflook-tests.plugin PRIVATE
-  LIBMOTIFLOOK_TEST_PLUGIN="$<TARGET_FILE:motiflook::plugin>")
-if(TARGET libmotiflook_plugin)
-  add_dependencies(libmotiflook-tests.plugin libmotiflook_plugin)
-endif()
+# libmotiflook-tests.<group> for each <group>/driver.cpp
+add_look_tests(motif look window plugin)

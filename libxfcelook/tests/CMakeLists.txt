@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET xfcelook::xfcelook)
   find_package(libxfcelook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libxfcelook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libxfcelook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libxfcelook-tests.${group} PRIVATE
-    xfcelook::xfcelook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libxfcelook-tests.${group}
-    TEST_PREFIX libxfcelook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libxfcelook-tests.plugin PRIVATE
-  LIBXFCELOOK_TEST_PLUGIN="$<TARGET_FILE:xfcelook::plugin>")
-if(TARGET libxfcelook_plugin)
-  add_dependencies(libxfcelook-tests.plugin libxfcelook_plugin)
-endif()
+# libxfcelook-tests.<group> for each <group>/driver.cpp
+add_look_tests(xfce look window plugin)

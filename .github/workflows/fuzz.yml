@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
 
       # The file name is the convention, and the target name follows from the
-      # path as in <package>_add_fuzz_target(): <package>/<path>.fuzz.cpp
+      # path as in add_look_package(): <package>/<path>.fuzz.cpp
       # (or .fuzz.c) ->
       # target <path with "." for "/">.fuzz, so there is no list to keep in
       # sync. The package, nested workspaces included, comes from the layout

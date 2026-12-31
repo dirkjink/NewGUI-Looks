@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET mentalook::mentalook)
   find_package(libmentalook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libmentalook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libmentalook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libmentalook-tests.${group} PRIVATE
-    mentalook::mentalook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libmentalook-tests.${group}
-    TEST_PREFIX libmentalook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libmentalook-tests.plugin PRIVATE
-  LIBMENTALOOK_TEST_PLUGIN="$<TARGET_FILE:mentalook::plugin>")
-if(TARGET libmentalook_plugin)
-  add_dependencies(libmentalook-tests.plugin libmentalook_plugin)
-endif()
+# libmentalook-tests.<group> for each <group>/driver.cpp
+add_look_tests(menta look window plugin)

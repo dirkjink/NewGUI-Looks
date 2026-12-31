@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET fluxboxlook::fluxboxlook)
   find_package(libfluxboxlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libfluxboxlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libfluxboxlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libfluxboxlook-tests.${group} PRIVATE
-    fluxboxlook::fluxboxlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libfluxboxlook-tests.${group}
-    TEST_PREFIX libfluxboxlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libfluxboxlook-tests.plugin PRIVATE
-  LIBFLUXBOXLOOK_TEST_PLUGIN="$<TARGET_FILE:fluxboxlook::plugin>")
-if(TARGET libfluxboxlook_plugin)
-  add_dependencies(libfluxboxlook-tests.plugin libfluxboxlook_plugin)
-endif()
+# libfluxboxlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(fluxbox look window plugin)

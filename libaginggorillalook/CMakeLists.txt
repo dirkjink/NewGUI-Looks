@@ -16,225 +16,36 @@ project(libaginggorillalook VERSION 0.1.0
   DESCRIPTION "The look AgingGorilla for NewGUI"
   LANGUAGES CXX)
 
-# Tests are on by default only when this package is the top-level project.
-# A workspace (superbuild) switches them on explicitly; a third-party
-# consumer pulling libaginggorillalook in via add_subdirectory/FetchContent does not.
+# Not in add_look_package(): it works only in the directory's own scope.
 if(PROJECT_IS_TOP_LEVEL)
   include(CTest)
 endif()
-option(LIBAGINGGORILLALOOK_BUILD_TESTS "Build libaginggorillalook unit and functional tests" ${PROJECT_IS_TOP_LEVEL})
-option(LIBAGINGGORILLALOOK_BUILD_API_DOCS "Add the target libaginggorillalook_api_docs (requires Doxygen)" OFF)
-option(LIBAGINGGORILLALOOK_FUZZING "Build the fuzz targets as libFuzzer executables (Clang)" OFF)
-if(LIBAGINGGORILLALOOK_FUZZING AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  message(FATAL_ERROR "LIBAGINGGORILLALOOK_FUZZING requires Clang (libFuzzer); use the preset fuzz with CC=clang CXX=clang++")
-endif()
 
-include(GenerateExportHeader)
-include(GNUInstallDirs)
-include(CMakePackageConfigHelpers)
-
-# NewGUI's core: a look draws only through the canvas, palette and text system
-# it is handed, so it needs no backend and no platform. In the workspace the
-# target exists already; otherwise it comes from an installed NewGUI.
-if(NOT TARGET ngui::ngui)
-  find_package(libngui 0.1 CONFIG REQUIRED)
-endif()
-# What all looks draw with, and the drivers of their fuzz targets
+# How a look package is built and installed, its options and tests included, is
+# the same for all looks (liblookcommon/cmake/liblookcommon-look-package.cmake).
 if(NOT TARGET lookcommon::lookcommon)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-# --- Version compatibility ------------------------------------------------------
-# Semantic versioning: a new major version may break the API and ABI, and so
-# may every new minor version while the major version is 0. The soname and
-# the installed package's compatibility follow that: libaginggorillalook.so.0.1 and
-# SameMinorVersion during 0.x, libaginggorillalook.so.1 and SameMajorVersion from 1.0 on.
-# A consumer built against 0.1 then neither loads nor finds 0.2 (CMK-8,
-# CMK-14).
-if(PROJECT_VERSION_MAJOR EQUAL 0)
-  set(libaginggorillalook_soversion 0.${PROJECT_VERSION_MINOR})
-  set(libaginggorillalook_compatibility SameMinorVersion)
-else()
-  set(libaginggorillalook_soversion ${PROJECT_VERSION_MAJOR})
-  set(libaginggorillalook_compatibility SameMajorVersion)
-endif()
-
-# --- Library target -----------------------------------------------------------
-# Target name keeps the lib prefix (unique in a workspace), the file name and
-# the exported name drop it: libaginggorillalook.a / libaginggorillalook.so, imported as aginggorillalook::aginggorillalook.
-add_library(libaginggorillalook)
-add_library(aginggorillalook::aginggorillalook ALIAS libaginggorillalook)
-set_target_properties(libaginggorillalook PROPERTIES
-  OUTPUT_NAME               aginggorillalook
-  EXPORT_NAME               aginggorillalook
-  # Debug and Release installed into one prefix (multi-config) must not
-  # overwrite each other: libaginggorillalookd.a next to libaginggorillalook.a.
-  DEBUG_POSTFIX             d
-  VERSION                   ${PROJECT_VERSION}
-  SOVERSION                 ${libaginggorillalook_soversion}
-  CXX_VISIBILITY_PRESET     hidden
-  VISIBILITY_INLINES_HIDDEN ON)
-
-# Generated headers live in the binary tree but keep the <libaginggorillalook/...> prefix.
-generate_export_header(libaginggorillalook
-  BASE_NAME        libaginggorillalook
-  EXPORT_FILE_NAME ${PROJECT_BINARY_DIR}/libaginggorillalook/export.hpp)
-configure_file(libaginggorillalook/version.hpp.in ${PROJECT_BINARY_DIR}/libaginggorillalook/version.hpp @ONLY)
-
-# The look's sources, compiled into the library and once more into the plugin
-# below.
-set(libaginggorillalook_sources
-  libaginggorillalook/aginggorilla_colors.cpp
-  libaginggorillalook/aginggorilla_control_look.cpp
-  libaginggorillalook/aginggorilla_control_look_containers.cpp
-  libaginggorillalook/aginggorilla_control_look_lists.cpp
-  libaginggorillalook/aginggorilla_drawing.cpp
-  libaginggorillalook/aginggorilla_palette.cpp
-  libaginggorillalook/aginggorilla_window_decorator.cpp)
-
-# All file sets are created here, in the package root, with explicit base dirs.
-target_sources(libaginggorillalook
-  PRIVATE
-    ${libaginggorillalook_sources}
-  # Public API. Base dir is the package root, so the include path is
-  # <libaginggorillalook/...> in the build tree and after installation.
-  PUBLIC FILE_SET HEADERS
-    BASE_DIRS ${PROJECT_SOURCE_DIR}
-    FILES
-      libaginggorillalook/aginggorilla_look.hpp
-  # Generated headers need their own file set: base dirs of one file set must
-  # not nest, and the binary dir usually sits below the source dir.
-  PUBLIC FILE_SET generated TYPE HEADERS
-    BASE_DIRS ${PROJECT_BINARY_DIR}
-    FILES
-      ${PROJECT_BINARY_DIR}/libaginggorillalook/export.hpp
-      ${PROJECT_BINARY_DIR}/libaginggorillalook/version.hpp
-  # Internal headers: usable while building, never installed.
-  PRIVATE FILE_SET private TYPE HEADERS
-    BASE_DIRS ${PROJECT_SOURCE_DIR}
-    FILES
-      libaginggorillalook/private/aginggorilla_colors.hpp
-      libaginggorillalook/private/aginggorilla_control_look.hpp
-      libaginggorillalook/private/aginggorilla_drawing.hpp
-      libaginggorillalook/private/aginggorilla_window_decorator.hpp)
-
-# NewGUI's headers use C++23, and the public header includes them.
-target_compile_features(libaginggorillalook PUBLIC cxx_std_23)
-target_link_libraries(libaginggorillalook PUBLIC ngui::ngui PRIVATE lookcommon::lookcommon)
-if(NOT BUILD_SHARED_LIBS)
-  target_compile_definitions(libaginggorillalook PUBLIC LIBAGINGGORILLALOOK_STATIC_DEFINE)
-endif()
-
-# --- Look plugin ------------------------------------------------------------------
-# The same look for LookRegistry::load_plugin() and load_plugins():
-# ngui-look-aginggorilla.so. It compiles the look's sources itself, since a shared
-# libaginggorillalook exports only the public API, and exports only the plugin's
-# functions, with an export macro of its own.
-add_library(libaginggorillalook_plugin MODULE libaginggorillalook/aginggorilla_look_plugin.cpp ${libaginggorillalook_sources})
-add_library(aginggorillalook::plugin ALIAS libaginggorillalook_plugin)
-generate_export_header(libaginggorillalook_plugin
-  BASE_NAME        libaginggorillalook_plugin
-  EXPORT_FILE_NAME ${PROJECT_BINARY_DIR}/libaginggorillalook/private/plugin_export.hpp)
-set_target_properties(libaginggorillalook_plugin PROPERTIES
-  OUTPUT_NAME               ngui-look-aginggorilla
-  EXPORT_NAME               plugin
-  PREFIX                    ""
-  CXX_VISIBILITY_PRESET     hidden
-  VISIBILITY_INLINES_HIDDEN ON)
-target_include_directories(libaginggorillalook_plugin PRIVATE ${PROJECT_SOURCE_DIR} ${PROJECT_BINARY_DIR})
-target_compile_definitions(libaginggorillalook_plugin PRIVATE LIBAGINGGORILLALOOK_STATIC_DEFINE)
-target_compile_features(libaginggorillalook_plugin PRIVATE cxx_std_23)
-target_link_libraries(libaginggorillalook_plugin PRIVATE ngui::ngui lookcommon::lookcommon)
-
-# --- Unit tests -------------------------------------------------------------------
-# Unit tests (*.test.cpp next to the code) exercise internals. With hidden
-# visibility those symbols are not exported from a shared library, so unit
-# tests run in static configurations only; functional tests run in both.
-get_target_property(libaginggorillalook_type libaginggorillalook TYPE)
-if(BUILD_TESTING AND LIBAGINGGORILLALOOK_BUILD_TESTS AND libaginggorillalook_type STREQUAL "STATIC_LIBRARY")
-  set(libaginggorillalook_unit_tests ON)
-else()
-  set(libaginggorillalook_unit_tests OFF)
-endif()
-
-# libaginggorillalook_add_unit_test(<source>): <source> is relative to the calling
-# directory, so subdirectories can register their own tests.
-# libaginggorillalook/aginggorilla_colors.test.cpp -> target libaginggorillalook.aginggorilla_colors.test
-function(libaginggorillalook_add_unit_test source)
-  if(NOT libaginggorillalook_unit_tests)
-    return()
-  endif()
-  file(RELATIVE_PATH test_name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
-  string(REGEX REPLACE "\\.cpp$" "" test_name "${test_name}")
-  string(REPLACE "/" "." test_name "${test_name}")
-  add_executable(${test_name} ${source})
-  target_link_libraries(${test_name} PRIVATE libaginggorillalook lookcommon::lookcommon)
-  add_test(NAME ${test_name} COMMAND ${test_name})
-endfunction()
-
-libaginggorillalook_add_unit_test(libaginggorillalook/aginggorilla_colors.test.cpp)
-
-# --- Fuzz targets -------------------------------------------------------------------
-# A fuzz target (*.fuzz.cpp next to the code, like a unit test) defines
-# libFuzzer's entry point LLVMFuzzerTestOneInput and checks the invariants
-# of the code under test (cmake-canonical/docs/spec/testing.md, TEST-8). It is built one of two
-# ways:
-# - regression, in every test run and with any compiler: linked with
-#   lookcommon::fuzz_main, it replays the empty input and its corpus
-#   fuzz/corpus/<target>/ (static configurations only, as unit tests);
-# - with LIBAGINGGORILLALOOK_FUZZING (Clang, preset "fuzz"): a libFuzzer executable,
-#   run by the nightly Fuzz workflow.
-# libaginggorillalook/aginggorilla_control_look.fuzz.cpp -> target
-# libaginggorillalook.aginggorilla_control_look.fuzz
-function(libaginggorillalook_add_fuzz_target source)
-  file(RELATIVE_PATH name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
-  string(REGEX REPLACE "\\.cpp$" "" name "${name}")
-  string(REPLACE "/" "." name "${name}")
-  if(LIBAGINGGORILLALOOK_FUZZING)
-    add_executable(${name} ${source})
-    target_link_libraries(${name} PRIVATE libaginggorillalook lookcommon::testing)
-    target_link_options(${name} PRIVATE -fsanitize=fuzzer)
-  elseif(libaginggorillalook_unit_tests)
-    add_executable(${name} ${source})
-    target_link_libraries(${name} PRIVATE libaginggorillalook lookcommon::testing lookcommon::fuzz_main)
-    add_test(NAME ${name} COMMAND ${name} ${PROJECT_SOURCE_DIR}/fuzz/corpus/${name})
-  endif()
-endfunction()
-
-libaginggorillalook_add_fuzz_target(libaginggorillalook/aginggorilla_control_look.fuzz.cpp)
-libaginggorillalook_add_fuzz_target(libaginggorillalook/aginggorilla_window_decorator.fuzz.cpp)
-
-# --- API reference ----------------------------------------------------------------
-if(LIBAGINGGORILLALOOK_BUILD_API_DOCS)
-  include(cmake/libaginggorillalook-api-docs.cmake)
-endif()
-
-# --- Installation and package export -------------------------------------------
-# The plugin goes next to the library: loaded, not linked, its target only
-# names the file.
-install(TARGETS libaginggorillalook libaginggorillalook_plugin EXPORT libaginggorillalook-targets
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  FILE_SET HEADERS
-  FILE_SET generated)
-install(EXPORT libaginggorillalook-targets
-  NAMESPACE   aginggorillalook::
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libaginggorillalook)
-configure_package_config_file(cmake/libaginggorillalook-config.cmake.in
-  ${PROJECT_BINARY_DIR}/libaginggorillalook-config.cmake
-  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libaginggorillalook)
-write_basic_package_version_file(${PROJECT_BINARY_DIR}/libaginggorillalook-config-version.cmake
-  COMPATIBILITY ${libaginggorillalook_compatibility})
-install(FILES
-    ${PROJECT_BINARY_DIR}/libaginggorillalook-config.cmake
-    ${PROJECT_BINARY_DIR}/libaginggorillalook-config-version.cmake
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libaginggorillalook)
-install(FILES LICENSE
-  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/libaginggorillalook)
-
-# --- Functional tests -------------------------------------------------------------
-if(BUILD_TESTING AND LIBAGINGGORILLALOOK_BUILD_TESTS)
-  if(NOT libaginggorillalook_unit_tests)
-    message(STATUS "libaginggorillalook: shared build, unit tests skipped (functional tests still run)")
-  endif()
-  add_subdirectory(tests)
-endif()
+add_look_package(aginggorilla
+  SOURCES
+    libaginggorillalook/aginggorilla_colors.cpp
+    libaginggorillalook/aginggorilla_control_look.cpp
+    libaginggorillalook/aginggorilla_control_look_containers.cpp
+    libaginggorillalook/aginggorilla_control_look_lists.cpp
+    libaginggorillalook/aginggorilla_drawing.cpp
+    libaginggorillalook/aginggorilla_palette.cpp
+    libaginggorillalook/aginggorilla_window_decorator.cpp
+  PLUGIN_SOURCE libaginggorillalook/aginggorilla_look_plugin.cpp
+  HEADERS
+    libaginggorillalook/aginggorilla_look.hpp
+  PRIVATE_HEADERS
+    libaginggorillalook/private/aginggorilla_colors.hpp
+    libaginggorillalook/private/aginggorilla_control_look.hpp
+    libaginggorillalook/private/aginggorilla_drawing.hpp
+    libaginggorillalook/private/aginggorilla_window_decorator.hpp
+  UNIT_TESTS
+    libaginggorillalook/aginggorilla_colors.test.cpp
+  FUZZ_TARGETS
+    libaginggorillalook/aginggorilla_control_look.fuzz.cpp
+    libaginggorillalook/aginggorilla_window_decorator.fuzz.cpp)
