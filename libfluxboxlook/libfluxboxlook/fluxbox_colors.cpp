@@ -20,11 +20,6 @@ gfx::Color shade(const gfx::Color& color, float factor) {
   return {tone(color.r), tone(color.g), tone(color.b), color.a};
 }
 
-bool is_light(const gfx::Color& color) {
-  constexpr float middle = 0.5F;
-  return (0.3F * color.r) + (0.59F * color.g) + (0.11F * color.b) > middle;
-}
-
 gfx::Color lower_end(const gfx::Color& top) {
   constexpr float darker = 0.67F;
   return shade(top, darker);

@@ -7,7 +7,6 @@
 #include <libkeramiklook/private/keramik_colors.hpp>
 #include <libkeramiklook/private/keramik_control_look.hpp>
 
-#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -72,29 +71,12 @@ void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
   rect = inner;
 }
 
-gfx::Radii radii_of(BorderFlags borders, float radius) {
-  const auto corner = [&](Border one, Border other) {
-    return borders.has(one) && borders.has(other) ? radius : 0;
-  };
-  return {.tl = corner(Border::top, Border::left),
-          .tr = corner(Border::top, Border::right),
-          .br = corner(Border::bottom, Border::right),
-          .bl = corner(Border::bottom, Border::left)};
-}
-
-void fill_round(gfx::Canvas& canvas, const gfx::Rect& rect,
-                const gfx::Radii& radii, const gfx::Paint& paint) {
-  if (has_area(rect)) {
-    canvas.fill_rrect({.rect = rect, .radii = radii}, paint);
-  }
-}
-
 void draw_box(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& line,
               const gfx::Paint& inside, BorderFlags borders, float radius) {
-  fill_round(canvas, rect, radii_of(borders, radius), {.color = line});
+  fill_round(canvas, rect, radii_of(radius, borders), {.color = line});
   rect = inset_sides(rect, line_width, borders);
   fill_round(canvas, rect,
-             radii_of(borders, std::max(0.0F, radius - line_width)), inside);
+             radii_of(std::max(0.0F, radius - line_width), borders), inside);
 }
 
 namespace {
@@ -197,7 +179,7 @@ void draw_raised(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& panel,
   if (!has_area(body)) {
     return;
   }
-  const gfx::Radii outer = radii_of(borders, raised.radius);
+  const gfx::Radii outer = radii_of(raised.radius, borders);
   // the shadow, paler further away
   constexpr float near = 0.775F;
   constexpr float far = 0.925F;
@@ -223,7 +205,7 @@ void draw_raised(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& panel,
             {.offset = 1, .color = times(raised.glaze.color, raised.line)}}},
           3));
   draw_shine(canvas, rect, raised.glaze, raised.shine, raised.side,
-             radii_of(borders, std::max(0.0F, raised.radius - line_width)));
+             radii_of(std::max(0.0F, raised.radius - line_width), borders));
   if (raised.hollows) {
     draw_hollows(canvas, rect, raised.side, borders);
   }
@@ -246,65 +228,6 @@ void draw_sunken_lines(gfx::Canvas& canvas, gfx::Rect& rect,
     side(Border::right, {inner.x1, inner.y0, rect.x1, inner.y1}, below);
   }
   rect = inner;
-}
-
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color) {
-  lookcommon::draw_dotted_sides(canvas, rect, color);
-}
-
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color,
-                float depth) {
-  if (!has_area(rect)) {
-    return;
-  }
-  const bool upright =
-      direction == ArrowDirection::up || direction == ArrowDirection::down;
-  const bool across =
-      direction == ArrowDirection::left || direction == ArrowDirection::right;
-  // where there is less room it is smaller
-  const float high = std::min({depth, upright ? rect.width() / 2 : rect.width(),
-                               across ? rect.height() / 2 : rect.height()});
-  if (!(high >= 1) || !std::isfinite(high)) {
-    return;
-  }
-  const gfx::Rect box = box_in(
-      rect, {upright ? 2 * high : high, across ? 2 * high : high}, false);
-  const gfx::Point middle{(box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2};
-  std::array<gfx::Point, 3> points{gfx::Point{box.x0, box.y0},
-                                   gfx::Point{box.x1, box.y0},
-                                   gfx::Point{box.x1, box.y1}};
-  switch (direction) {
-    case ArrowDirection::up:
-      points = {gfx::Point{middle.x, box.y0}, gfx::Point{box.x1, box.y1},
-                gfx::Point{box.x0, box.y1}};
-      break;
-    case ArrowDirection::down:
-      points = {gfx::Point{box.x0, box.y0}, gfx::Point{box.x1, box.y0},
-                gfx::Point{middle.x, box.y1}};
-      break;
-    case ArrowDirection::left:
-      points = {gfx::Point{box.x1, box.y0}, gfx::Point{box.x1, box.y1},
-                gfx::Point{box.x0, middle.y}};
-      break;
-    case ArrowDirection::right:
-      points = {gfx::Point{box.x0, box.y0}, gfx::Point{box.x1, middle.y},
-                gfx::Point{box.x0, box.y1}};
-      break;
-    case ArrowDirection::left_up:
-      points[2] = {box.x0, box.y1};
-      break;
-    case ArrowDirection::right_up:
-      break;
-    case ArrowDirection::right_down:
-      points[0] = {box.x0, box.y1};
-      break;
-    case ArrowDirection::left_down:
-      points[1] = {box.x0, box.y1};
-      break;
-  }
-  canvas.fill_convex_polygon(points, {.color = color});
 }
 
 void draw_stem_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,

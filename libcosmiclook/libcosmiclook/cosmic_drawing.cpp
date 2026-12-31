@@ -7,6 +7,7 @@
 #include <libcosmiclook/private/cosmic_colors.hpp>
 #include <libcosmiclook/private/cosmic_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -23,6 +24,7 @@
 
 namespace cosmiclook::details {
 
+using lookcommon::arrow_angle;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -92,12 +94,6 @@ gfx::Color mark_on_accent(const Palette& palette) {
   return palette.is_dark() ? accent_mark.light : accent_mark.dark;
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 void draw_box(gfx::Canvas& canvas, const gfx::RRect& shape,
               const gfx::Color& fill, const gfx::Color& line, float width,
               BorderFlags borders) {
@@ -134,41 +130,10 @@ void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
   if (!has_area(box)) {
     return;
   }
-  const float x = (box.x0 + box.x1) / 2;
-  const float y = (box.y0 + box.y1) / 2;
   const float wide = box.width() / 2;
   const float high = wide / 2;
-  std::array<gfx::Point, 3> points{};
-  switch (direction) {
-    case ArrowDirection::left:
-      points = {{{x + high, y - wide}, {x - high, y}, {x + high, y + wide}}};
-      break;
-    case ArrowDirection::right:
-      points = {{{x - high, y - wide}, {x + high, y}, {x - high, y + wide}}};
-      break;
-    case ArrowDirection::up:
-      points = {{{x - wide, y + high}, {x, y - high}, {x + wide, y + high}}};
-      break;
-    case ArrowDirection::down:
-      points = {{{x - wide, y - high}, {x, y + high}, {x + wide, y - high}}};
-      break;
-    case ArrowDirection::left_up:
-      points = {
-          {{x - high, y + high}, {x - high, y - high}, {x + high, y - high}}};
-      break;
-    case ArrowDirection::right_up:
-      points = {
-          {{x - high, y - high}, {x + high, y - high}, {x + high, y + high}}};
-      break;
-    case ArrowDirection::right_down:
-      points = {
-          {{x + high, y - high}, {x + high, y + high}, {x - high, y + high}}};
-      break;
-    case ArrowDirection::left_down:
-      points = {
-          {{x + high, y + high}, {x - high, y + high}, {x - high, y - high}}};
-      break;
-  }
+  const std::array<gfx::Point, 3> points =
+      arrow_angle(box, direction, wide, high);
   canvas.fill_convex_polygon(points, {.color = color});
 }
 

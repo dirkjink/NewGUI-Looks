@@ -23,6 +23,7 @@ namespace humanlook::details {
 
 using lookcommon::band_of;
 using lookcommon::box_in;
+using lookcommon::draw_dotted_sides;
 using lookcommon::draw_lines;
 using lookcommon::fill;
 using lookcommon::has_area;
@@ -168,13 +169,6 @@ void draw_thumb(gfx::Canvas& canvas, const Theme& theme, const gfx::Rect& rect,
 /// \param dark How much black their dark pixels have, 0 to 1.
 void draw_dots(gfx::Canvas& canvas, const Theme& theme, const gfx::Rect& rect,
                int columns, int rows, float dark);
-
-/// Draws a line of dots: the focus.
-/// \param canvas The canvas to draw on.
-/// \param rect The place of the line.
-/// \param color Its color.
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color);
 
 /// \param length A length at the font size of 12 pixels.
 /// \param text The text system with the plain font in use.

@@ -198,8 +198,9 @@ void SerenityOsControlLook::draw_active_tab(
   draw_tab_accent(context, rect, side);
   if (shows_focus(flags)) {
     constexpr float focus_inset = 4;
-    draw_dotted(context.canvas, rect.inset_by_copy(focus_inset, focus_inset),
-                context.palette.get(ColorRole::keyboard_navigation));
+    draw_dotted_sides(context.canvas,
+                      rect.inset_by_copy(focus_inset, focus_inset),
+                      context.palette.get(ColorRole::keyboard_navigation));
   }
 }
 

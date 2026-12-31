@@ -7,7 +7,7 @@
 #include <libplan9look/private/plan9_colors.hpp>
 #include <libplan9look/private/plan9_control_look.hpp>
 
-#include <liblookcommon/drawing.hpp>
+#include <liblookcommon/arrows.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/point.hpp>
@@ -23,7 +23,7 @@
 
 namespace plan9look::details {
 
-using lookcommon::triangle_in;
+using lookcommon::draw_triangle_arrow;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -63,9 +63,7 @@ void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
              direction == ArrowDirection::right) {
     size.w = half;
   }
-  if (const gfx::Rect box = box_in(rect, size); has_area(box)) {
-    canvas.fill_convex_polygon(triangle_in(box, direction), {.color = color});
-  }
+  draw_triangle_arrow(canvas, rect, direction, color, size);
 }
 
 void draw_cross(gfx::Canvas& canvas, const gfx::Rect& box,

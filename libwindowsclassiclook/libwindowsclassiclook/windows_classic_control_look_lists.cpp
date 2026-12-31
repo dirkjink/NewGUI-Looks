@@ -190,16 +190,11 @@ void WindowsClassicControlLook::draw_sort_indicator(DrawContext& context,
                                                     const gfx::Color& /*base*/,
                                                     bool ascending,
                                                     bool primary) const {
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::up : ArrowDirection::down,
-             primary ? context.palette.get(ColorRole::panel_text)
-                     : panel_shades(context.palette).disabled,
-             scaled(sort_arrow, context.text));
-}
-
-gfx::Color WindowsClassicControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
+  draw_tipped_arrow(context.canvas, rect,
+                    ascending ? ArrowDirection::up : ArrowDirection::down,
+                    primary ? context.palette.get(ColorRole::panel_text)
+                            : panel_shades(context.palette).disabled,
+                    scaled(sort_arrow, context.text));
 }
 
 }  // namespace windowsclassiclook::details

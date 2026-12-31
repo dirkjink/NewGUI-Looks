@@ -11,6 +11,7 @@
 
 namespace ukuilook::details {
 
+using lookcommon::contrast;
 using lookcommon::draw_shadow;
 using lookcommon::hex;
 using lookcommon::over;
@@ -35,12 +36,6 @@ inline constexpr float veil_pressed = 0.2F;
 [[nodiscard]] ngui::gfx::Color veiled(const ngui::gfx::Color& color,
                                       const ngui::look::Palette& palette,
                                       float by);
-
-/// \param one An opaque color.
-/// \param other Another one.
-/// \return Their contrast as WCAG 2 defines it, 1 to 21.
-[[nodiscard]] float contrast(const ngui::gfx::Color& one,
-                             const ngui::gfx::Color& other);
 
 /// \param accent An accent color.
 /// \return The color of text on it: the theme's white, but dark on an accent

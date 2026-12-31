@@ -83,8 +83,6 @@ class NimbusControlLook final : public ThemedControlLook {
   void draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
                         const gfx::Color& base, ArrowDirection direction,
                         ControlStateFlags flags, float tint) const override;
-  [[nodiscard]] gfx::Color slider_bar_color(
-      const Palette& palette, const gfx::Color& base) const override;
   using ThemedControlLook::draw_slider_bar;
   void draw_slider_bar(DrawContext& context, gfx::Rect rect,
                        const gfx::Color& base, gfx::Color left_fill_color,
@@ -183,9 +181,6 @@ class NimbusControlLook final : public ThemedControlLook {
   void draw_list_latch(DrawContext& context, gfx::Rect rect,
                        const gfx::Color& base, bool expanded,
                        ControlStateFlags flags, ListKind kind) const override;
-  void draw_menu_bar_item_background(DrawContext& context, gfx::Rect& rect,
-                                     const gfx::Color& base,
-                                     ControlStateFlags flags) const override;
   [[nodiscard]] std::optional<gfx::Color> group_background(
       const Palette& palette) const override;
   [[nodiscard]] bool has_stepper() const override;

@@ -40,6 +40,7 @@ using lookcommon::draw_hash_marks;
 using lookcommon::hash_marks_at_edges;
 using lookcommon::HashMarks;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -154,12 +155,6 @@ void draw_drop_down(DrawContext& context, const gfx::Rect& rect,
     draw_arrow(context.canvas, {end - side, rect.y0, end, rect.y1},
                ArrowDirection::down, color, side);
   }
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect mark_square(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
 }
 
 // The groove of a slider in \a bar.
@@ -414,12 +409,6 @@ void AthenaControlLook::draw_radio_button(DrawContext& context, gfx::Rect& rect,
 }
 
 // --- Text fields ---
-
-std::optional<gfx::Color> AthenaControlLook::text_control_background(
-    const Palette& palette, const gfx::Color& /*panel*/,
-    ControlStateFlags /*flags*/) const {
-  return palette.get(ColorRole::document_background);
-}
 
 void AthenaControlLook::draw_text_control_border(DrawContext& context,
                                                  gfx::Rect& rect,

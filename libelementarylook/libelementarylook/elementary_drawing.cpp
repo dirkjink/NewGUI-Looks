@@ -7,10 +7,9 @@
 #include <libelementarylook/private/elementary_colors.hpp>
 #include <libelementarylook/private/elementary_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/linear_gradient.hpp>
-#include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
@@ -25,6 +24,7 @@
 
 namespace elementarylook::details {
 
+using lookcommon::draw_rounded_arrow;
 namespace {
 
 // The theme's font: 9 pt at 96 dpi
@@ -60,31 +60,12 @@ gfx::Color accent_of(const Palette& palette) {
   return palette.get(ngui::look::ColorRole::control_highlight);
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 Face FaceShade::for_palette(const Palette& palette) const {
   return {.first = first.for_palette(palette),
           .from = from.for_palette(palette),
           .to = to.for_palette(palette),
           .edge = edge.has_value() ? std::optional(edge->for_palette(palette))
                                    : std::nullopt};
-}
-
-gfx::Paint falling_paint(const gfx::Rect& rect, const gfx::Color& from,
-                         const gfx::Color& to) {
-  if (from == to) {
-    return {.color = from};
-  }
-  return {
-      .gradient = gfx::LinearGradient{
-          .p0 = {rect.x0, rect.y0},
-          .p1 = {rect.x0, rect.y1},
-          .stops = {{{.offset = 0, .color = from}, {.offset = 1, .color = to}}},
-          .count = 2}};
 }
 
 void draw_face(gfx::Canvas& canvas, const gfx::RRect& shape, const Face& face) {
@@ -163,51 +144,9 @@ gfx::Color accent_text(const Palette& palette) {
 
 void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                 ArrowDirection direction, const gfx::Color& color, float half) {
-  const gfx::Rect box = square_in(rect, 2 * half);
-  if (!has_area(box)) {
-    return;
-  }
-  const float x = (box.x0 + box.x1) / 2;
-  const float y = (box.y0 + box.y1) / 2;
-  const float rounding = std::min(arrow_rounding, box.width() / 4);
-  const float wide = (box.width() - rounding) / 2;
-  const float high = wide * arrow_height;
-  std::array<gfx::Point, 3> points{};
-  switch (direction) {
-    case ArrowDirection::left:
-      points = {{{x + high, y - wide}, {x - high, y}, {x + high, y + wide}}};
-      break;
-    case ArrowDirection::right:
-      points = {{{x - high, y - wide}, {x + high, y}, {x - high, y + wide}}};
-      break;
-    case ArrowDirection::up:
-      points = {{{x - wide, y + high}, {x, y - high}, {x + wide, y + high}}};
-      break;
-    case ArrowDirection::down:
-      points = {{{x - wide, y - high}, {x, y + high}, {x + wide, y - high}}};
-      break;
-    case ArrowDirection::left_up:
-      points = {
-          {{x - high, y + high}, {x - high, y - high}, {x + high, y - high}}};
-      break;
-    case ArrowDirection::right_up:
-      points = {
-          {{x - high, y - high}, {x + high, y - high}, {x + high, y + high}}};
-      break;
-    case ArrowDirection::right_down:
-      points = {
-          {{x + high, y - high}, {x + high, y + high}, {x - high, y + high}}};
-      break;
-    case ArrowDirection::left_down:
-      points = {
-          {{x + high, y + high}, {x - high, y + high}, {x - high, y - high}}};
-      break;
-  }
-  canvas.fill_convex_polygon(points, {.color = color});
-  canvas.stroke_polyline(points, true,
-                         {.color = color,
-                          .stroke_width = rounding,
-                          .join = gfx::Paint::Join::round});
+  draw_rounded_arrow(
+      canvas, rect, direction, color,
+      {.half = half, .height = arrow_height, .rounding = arrow_rounding});
 }
 
 void draw_check_mark(gfx::Canvas& canvas, const gfx::Rect& box,

@@ -98,29 +98,12 @@ gfx::Paint face_paint(const gfx::Rect& rect, const Face& face, Border side) {
                                   .count = 2}};
 }
 
-gfx::Radii radii_of(BorderFlags borders, float radius) {
-  const auto corner = [&](Border one, Border other) {
-    return borders.has(one) && borders.has(other) ? radius : 0;
-  };
-  return {.tl = corner(Border::top, Border::left),
-          .tr = corner(Border::top, Border::right),
-          .br = corner(Border::bottom, Border::right),
-          .bl = corner(Border::bottom, Border::left)};
-}
-
-void fill_round(gfx::Canvas& canvas, const gfx::Rect& rect,
-                const gfx::Radii& radii, const gfx::Paint& paint) {
-  if (has_area(rect)) {
-    canvas.fill_rrect({.rect = rect, .radii = radii}, paint);
-  }
-}
-
 void draw_box(gfx::Canvas& canvas, gfx::Rect& rect, const Skin& skin,
               Border side, BorderFlags borders, float radius) {
-  fill_round(canvas, rect, radii_of(borders, radius), {.color = skin.line});
+  fill_round(canvas, rect, radii_of(radius, borders), {.color = skin.line});
   rect = inset_sides(rect, line_width, borders);
   const gfx::Radii inner =
-      radii_of(borders, std::max(0.0F, radius - line_width));
+      radii_of(std::max(0.0F, radius - line_width), borders);
   gfx::Rect surface = rect;
   if (skin.light.a > 0) {
     fill_round(canvas, rect, inner, {.color = skin.light});
@@ -144,7 +127,7 @@ void draw_relief(gfx::Canvas& canvas, const gfx::Rect& rect, const Theme& theme,
   // the same box again, a pixel away
   const auto copy = [&](float by, BorderFlags sides, float light) {
     if (borders.has(Border::left) && borders.has(Border::right)) {
-      fill_round(canvas, rect.offset_by_copy(by, by), radii_of(borders, radius),
+      fill_round(canvas, rect.offset_by_copy(by, by), radii_of(radius, borders),
                  {.color = shade(theme.panel, light)});
     } else {
       // a box that goes on in another one has them above and below only
@@ -171,7 +154,7 @@ void draw_hollow(gfx::Canvas& canvas, gfx::Rect& rect, const Theme& theme,
   const BorderFlags far = BorderFlags(Border::right) | Border::bottom;
   const BorderFlags near = BorderFlags(Border::left) | Border::top;
   // the line is dark at the left and above, faint at the other two sides
-  const gfx::Radii radii = radii_of(borders, radius);
+  const gfx::Radii radii = radii_of(radius, borders);
   fill_round(canvas, rect, radii,
              {.color = over(line.with_alpha(far_part), theme.panel)});
   fill_round(canvas, inset_sides(rect, line_width, borders & far), radii,
@@ -179,7 +162,7 @@ void draw_hollow(gfx::Canvas& canvas, gfx::Rect& rect, const Theme& theme,
   rect = inset_sides(rect, line_width, borders);
   // and has a shadow beside its dark part
   const gfx::Radii inner =
-      radii_of(borders, std::max(0.0F, radius - line_width));
+      radii_of(std::max(0.0F, radius - line_width), borders);
   fill_round(canvas, rect, inner,
              {.color = over(line.with_alpha(shadow_part), floor)});
   fill_round(canvas, inset_sides(rect, line_width, borders & near), inner,
@@ -193,9 +176,9 @@ void draw_ring(gfx::Canvas& canvas, const gfx::Rect& rect,
     return;
   }
   canvas.fill_ring(
-      {.rect = rect, .radii = radii_of(borders, radius)},
+      {.rect = rect, .radii = radii_of(radius, borders)},
       {.rect = inner,
-       .radii = radii_of(borders, std::max(0.0F, radius - line_width))},
+       .radii = radii_of(std::max(0.0F, radius - line_width), borders)},
       {.color = color});
 }
 

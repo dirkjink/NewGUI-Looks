@@ -255,9 +255,4 @@ text::FontRole SerenityOsControlLook::column_title_font_role() const {
   return text::FontRole::bold;
 }
 
-gfx::Color SerenityOsControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
-}
-
 }  // namespace serenityoslook::details

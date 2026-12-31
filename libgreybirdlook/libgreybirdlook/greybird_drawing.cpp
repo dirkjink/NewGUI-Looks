@@ -7,10 +7,10 @@
 #include <libgreybirdlook/private/greybird_colors.hpp>
 #include <libgreybirdlook/private/greybird_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/linear_gradient.hpp>
-#include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
@@ -25,6 +25,9 @@
 
 namespace greybirdlook::details {
 
+using lookcommon::Dashes;
+using lookcommon::draw_dashed;
+using lookcommon::draw_rounded_arrow;
 namespace {
 
 // The font measured with: 10 pt at 96 dpi
@@ -39,10 +42,8 @@ constexpr gfx::Rect bar_in_box{3, 6, 13, 10};
 constexpr float bar_radius = 1.5F;
 
 // The dashes of the focus
-constexpr float dash_length = 2;
-constexpr float dash_period = 3;
+constexpr Dashes dashes{.length = 2, .period = 3};
 // a longer line has none: they would be too many to draw
-constexpr float longest_dashed = 4096;
 
 constexpr gfx::Color drop_shadow = hex(0x000000, 0.097F);
 
@@ -50,31 +51,6 @@ constexpr gfx::Color drop_shadow = hex(0x000000, 0.097F);
 // its corners
 constexpr float arrow_height = 0.6F;
 constexpr float arrow_rounding = 1.2F;
-
-// A dashed line of a pixel in \a line, which is as wide or as high.
-void draw_dashes(gfx::Canvas& canvas, const gfx::Rect& line,
-                 const gfx::Paint& paint) {
-  const bool horizontal = line.width() > line.height();
-  const float from = horizontal ? line.x0 : line.y0;
-  const float to = horizontal ? line.x1 : line.y1;
-  if (!has_area(line)) {
-    return;
-  }
-  if (to - from > longest_dashed) {
-    canvas.fill_rect(line, paint);
-    return;
-  }
-  const int count = static_cast<int>(std::ceil((to - from) / dash_period));
-  for (int i = 0; i < count; i++) {
-    const float start = from + (static_cast<float>(i) * dash_period);
-    const float end = std::min(start + dash_length, to);
-    const gfx::Rect dash = horizontal ? gfx::Rect{start, line.y0, end, line.y1}
-                                      : gfx::Rect{line.x0, start, line.x1, end};
-    if (has_area(dash)) {
-      canvas.fill_rect(dash, paint);
-    }
-  }
-}
 
 }  // namespace
 
@@ -87,31 +63,12 @@ gfx::Color accent_of(const Palette& palette) {
   return palette.get(ngui::look::ColorRole::status_bar);
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 Face FaceShade::for_palette(const Palette& palette) const {
   return {.first = first.for_palette(palette),
           .from = from.for_palette(palette),
           .to = to.for_palette(palette),
           .last = last.has_value() ? std::optional(last->for_palette(palette))
                                    : std::nullopt};
-}
-
-gfx::Paint falling_paint(const gfx::Rect& rect, const gfx::Color& from,
-                         const gfx::Color& to) {
-  if (from == to) {
-    return {.color = from};
-  }
-  return {
-      .gradient = gfx::LinearGradient{
-          .p0 = {rect.x0, rect.y0},
-          .p1 = {rect.x0, rect.y1},
-          .stops = {{{.offset = 0, .color = from}, {.offset = 1, .color = to}}},
-          .count = 2}};
 }
 
 void draw_face(gfx::Canvas& canvas, const gfx::RRect& shape, const Face& face) {
@@ -181,18 +138,7 @@ void draw_box(gfx::Canvas& canvas, const gfx::RRect& shape,
 
 void draw_focus_line(gfx::Canvas& canvas, const gfx::Rect& rect,
                      const gfx::Color& color) {
-  if (!has_area(rect) ||
-      !has_area(rect.inset_by_copy(line_width, line_width))) {
-    return;
-  }
-  const gfx::Paint paint{.color = color.with_alpha(focus_opacity)};
-  draw_dashes(canvas, {rect.x0, rect.y0, rect.x1, rect.y0 + line_width}, paint);
-  draw_dashes(canvas, {rect.x0, rect.y1 - line_width, rect.x1, rect.y1}, paint);
-  // the sides between them, so that no pixel is drawn twice
-  const float top = rect.y0 + line_width;
-  const float bottom = rect.y1 - line_width;
-  draw_dashes(canvas, {rect.x0, top, rect.x0 + line_width, bottom}, paint);
-  draw_dashes(canvas, {rect.x1 - line_width, top, rect.x1, bottom}, paint);
+  draw_dashed(canvas, rect, color.with_alpha(focus_opacity), dashes);
 }
 
 void draw_drop(gfx::Canvas& canvas, const gfx::RRect& shape) {
@@ -205,51 +151,9 @@ void draw_drop(gfx::Canvas& canvas, const gfx::RRect& shape) {
 
 void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                 ArrowDirection direction, const gfx::Color& color, float half) {
-  const gfx::Rect box = square_in(rect, 2 * half);
-  if (!has_area(box)) {
-    return;
-  }
-  const float x = (box.x0 + box.x1) / 2;
-  const float y = (box.y0 + box.y1) / 2;
-  const float rounding = std::min(arrow_rounding, box.width() / 4);
-  const float wide = (box.width() - rounding) / 2;
-  const float high = wide * arrow_height;
-  std::array<gfx::Point, 3> points{};
-  switch (direction) {
-    case ArrowDirection::left:
-      points = {{{x + high, y - wide}, {x - high, y}, {x + high, y + wide}}};
-      break;
-    case ArrowDirection::right:
-      points = {{{x - high, y - wide}, {x + high, y}, {x - high, y + wide}}};
-      break;
-    case ArrowDirection::up:
-      points = {{{x - wide, y + high}, {x, y - high}, {x + wide, y + high}}};
-      break;
-    case ArrowDirection::down:
-      points = {{{x - wide, y - high}, {x, y + high}, {x + wide, y - high}}};
-      break;
-    case ArrowDirection::left_up:
-      points = {
-          {{x - high, y + high}, {x - high, y - high}, {x + high, y - high}}};
-      break;
-    case ArrowDirection::right_up:
-      points = {
-          {{x - high, y - high}, {x + high, y - high}, {x + high, y + high}}};
-      break;
-    case ArrowDirection::right_down:
-      points = {
-          {{x + high, y - high}, {x + high, y + high}, {x - high, y + high}}};
-      break;
-    case ArrowDirection::left_down:
-      points = {
-          {{x + high, y + high}, {x - high, y + high}, {x - high, y - high}}};
-      break;
-  }
-  canvas.fill_convex_polygon(points, {.color = color});
-  canvas.stroke_polyline(points, true,
-                         {.color = color,
-                          .stroke_width = rounding,
-                          .join = gfx::Paint::Join::round});
+  draw_rounded_arrow(
+      canvas, rect, direction, color,
+      {.half = half, .height = arrow_height, .rounding = arrow_rounding});
 }
 
 void draw_sign(gfx::Canvas& canvas, const gfx::Rect& box, Sign sign,

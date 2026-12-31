@@ -488,13 +488,6 @@ void EnlightenmentControlLook::draw_radio_button(
 
 // --- Text fields ---
 
-std::optional<gfx::Color> EnlightenmentControlLook::text_control_background(
-    const Palette& palette, const gfx::Color& /*panel*/,
-    ControlStateFlags /*flags*/) const {
-  // the same in every state
-  return palette.get(ColorRole::document_background);
-}
-
 void EnlightenmentControlLook::draw_text_control_border(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
     ControlStateFlags flags, BorderFlags borders) const {

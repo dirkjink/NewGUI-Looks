@@ -632,6 +632,12 @@ void YaruControlLook::draw_spinner_button(DrawContext& context, gfx::Rect& rect,
                                    rect.width(), rect.height()}));
 }
 
+std::optional<gfx::Color> YaruControlLook::text_control_background(
+    const Palette& /*palette*/, const gfx::Color& /*panel*/,
+    ControlStateFlags /*flags*/) const {
+  return std::nullopt;
+}
+
 std::optional<gfx::Color> YaruControlLook::text_selection_background(
     const Palette& palette, ControlStateFlags flags) const {
   // translucent in the theme, over the field's background

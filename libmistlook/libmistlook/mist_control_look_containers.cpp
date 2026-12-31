@@ -267,7 +267,7 @@ void MistControlLook::draw_scroll_bar_button(
   } else if (direction == ArrowDirection::right) {
     sign = sign.offset_by_copy(line_width, 0);
   }
-  draw_arrow(context.canvas, sign, direction, theme.ink, scroll_arrow);
+  draw_stepped_arrow(context.canvas, sign, direction, theme.ink, scroll_arrow);
 }
 
 void MistControlLook::draw_scroll_bar_thumb(DrawContext& context,

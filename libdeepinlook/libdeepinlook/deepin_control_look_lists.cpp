@@ -62,17 +62,6 @@ void draw_selection(DrawContext& context, const gfx::Rect& rect,
 
 // --- Menus ---
 
-void DeepinControlLook::draw_menu_bar_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, BorderFlags /*borders*/) const {
-  // a menu bar has the window's color; the line below it is
-  // widgets::MenuBar's
-  if (has_area(rect)) {
-    context.canvas.fill_rect(
-        rect, {.color = context.palette.get(ColorRole::panel_background)});
-  }
-}
-
 void DeepinControlLook::draw_menu_background(DrawContext& context,
                                              gfx::Rect& rect,
                                              const gfx::Color& /*base*/,

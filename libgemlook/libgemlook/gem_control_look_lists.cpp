@@ -127,12 +127,12 @@ void GemControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
                                      ControlStateFlags flags,
                                      ListKind /*kind*/) const {
   // GEM has no trees: a triangle which points to where the rows are or would be
-  draw_arrow(context.canvas, rect,
-             expanded ? ArrowDirection::down : ArrowDirection::right,
-             flags.has(ControlState::disabled)
-                 ? inks_of(context.palette).gray
-                 : context.palette.get(ColorRole::list_item_text),
-             scaled(latch_arrow, context.text));
+  draw_tipped_arrow(context.canvas, rect,
+                    expanded ? ArrowDirection::down : ArrowDirection::right,
+                    flags.has(ControlState::disabled)
+                        ? inks_of(context.palette).gray
+                        : context.palette.get(ColorRole::list_item_text),
+                    scaled(latch_arrow, context.text));
 }
 
 // --- Column lists ---
@@ -165,11 +165,11 @@ void GemControlLook::draw_column_title_separator(
 void GemControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
                                          const gfx::Color& /*base*/,
                                          bool ascending, bool primary) const {
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::up : ArrowDirection::down,
-             primary ? context.palette.get(ColorRole::control_text)
-                     : inks_of(context.palette).gray,
-             scaled(sort_arrow, context.text));
+  draw_tipped_arrow(context.canvas, rect,
+                    ascending ? ArrowDirection::up : ArrowDirection::down,
+                    primary ? context.palette.get(ColorRole::control_text)
+                            : inks_of(context.palette).gray,
+                    scaled(sort_arrow, context.text));
 }
 
 gfx::Color GemControlLook::column_title_text_color(

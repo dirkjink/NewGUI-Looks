@@ -271,7 +271,7 @@ void ThinIceControlLook::draw_scroll_bar_button(
   }
   draw_box(context.canvas, rect, surface_of(face),
            enabled && down ? Relief::sunk : Relief::raised);
-  draw_arrow(context.canvas, rect, direction, theme.ink, scroll_arrow);
+  draw_stepped_arrow(context.canvas, rect, direction, theme.ink, scroll_arrow);
 }
 
 void ThinIceControlLook::draw_scroll_bar_thumb(DrawContext& context,

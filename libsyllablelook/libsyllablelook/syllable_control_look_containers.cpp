@@ -374,7 +374,7 @@ void SyllableControlLook::draw_scroll_bar_button(
   const Theme theme = theme_of(context.palette);
   draw_plate(context.canvas, place, theme, theme.paper,
              down && !flags.has(ControlState::disabled));
-  draw_arrow(context.canvas, place, direction, theme.ink, 1);
+  draw_scaled_arrow(context.canvas, place, direction, theme.ink, 1);
 }
 
 void SyllableControlLook::draw_scroll_bar_thumb(

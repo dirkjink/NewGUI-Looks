@@ -7,6 +7,7 @@
 #include <libplastiklook/private/plastik_colors.hpp>
 #include <libplastiklook/private/plastik_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -22,9 +23,13 @@ namespace plastiklook::details {
 
 using lookcommon::band_of;
 using lookcommon::box_in;
+using lookcommon::draw_dotted_sides;
+using lookcommon::draw_smooth_arrow;
 using lookcommon::fill;
+using lookcommon::fill_round;
 using lookcommon::has_area;
 using lookcommon::inset_sides;
+using lookcommon::radii_of;
 using lookcommon::shows_focus;
 
 /// The width of the lines.
@@ -34,20 +39,6 @@ inline constexpr float check_box_size = 13;
 
 /// How round the corners of controls are.
 inline constexpr float corner_radius = 2.5F;
-
-/// \param borders The sides with a line.
-/// \param radius How round the corners are.
-/// \return The radii: a corner is round if both of its sides have a line.
-[[nodiscard]] gfx::Radii radii_of(BorderFlags borders,
-                                  float radius = corner_radius);
-
-/// Fills a box with round corners if there is anything of it.
-/// \param canvas The canvas to draw on.
-/// \param rect The box.
-/// \param radii The radii of its corners.
-/// \param paint Its color or gradient.
-void fill_round(gfx::Canvas& canvas, const gfx::Rect& rect,
-                const gfx::Radii& radii, const gfx::Paint& paint);
 
 /// Fills a box with round corners and draws its line.
 /// \param canvas The canvas to draw on.
@@ -105,13 +96,6 @@ void draw_inner_lines(gfx::Canvas& canvas, gfx::Rect& rect,
                       const gfx::Color& above, const gfx::Color& below,
                       BorderFlags borders = ngui::look::all_borders);
 
-/// Draws the sign of the focus: every other pixel along the inside of \a rect.
-/// \param canvas The canvas to draw on.
-/// \param rect The area.
-/// \param color The dots' color.
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color);
-
 /// Draws one of the dots by which one takes hold of something: 2 x 2 pixels,
 /// the last of which is light.
 /// \param canvas The canvas to draw on.
@@ -138,16 +122,6 @@ void draw_dot(gfx::Canvas& canvas, const gfx::Point& at,
 void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
                 BorderFlags borders = ngui::look::all_borders,
                 float thickness = line_width);
-
-/// Draws an arrow in the middle of \a rect, twice as wide as deep.
-/// \param canvas The canvas to draw on.
-/// \param rect Where to draw; the arrow is not larger.
-/// \param direction Where the arrow points; diagonal ones point into the
-/// corner.
-/// \param color The arrow's color.
-/// \param depth Its height from base to tip.
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float depth);
 
 /// Draws the check mark, a cross.
 /// \param canvas The canvas to draw on.

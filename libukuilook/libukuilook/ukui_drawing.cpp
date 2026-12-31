@@ -7,6 +7,7 @@
 #include <libukuilook/private/ukui_colors.hpp>
 #include <libukuilook/private/ukui_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -23,6 +24,7 @@
 
 namespace ukuilook::details {
 
+using lookcommon::arrow_angle;
 namespace {
 
 // The font measured with: 10 pt at 96 dpi
@@ -70,12 +72,6 @@ gfx::Color sign_on(const Palette& palette, const gfx::Color& surface,
   return over(text_on(accent_of(palette)).with_alpha(opacity), surface);
 }
 
-gfx::RRect capsule_of(const gfx::Rect& rect) {
-  const float radius =
-      std::max(0.0F, std::min(rect.width(), rect.height()) / 2);
-  return {.rect = rect, .radii = gfx::Radii::uniform(radius)};
-}
-
 void draw_face(gfx::Canvas& canvas, const gfx::RRect& shape,
                const gfx::Color& color) {
   if (has_area(shape.rect)) {
@@ -108,41 +104,10 @@ void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
   if (!has_area(box)) {
     return;
   }
-  const float x = (box.x0 + box.x1) / 2;
-  const float y = (box.y0 + box.y1) / 2;
   const float wide = std::max(0.0F, (box.width() - arrow_stroke) / 2);
   const float high = wide * arrow_height;
-  std::array<gfx::Point, 3> points{};
-  switch (direction) {
-    case ArrowDirection::left:
-      points = {{{x + high, y - wide}, {x - high, y}, {x + high, y + wide}}};
-      break;
-    case ArrowDirection::right:
-      points = {{{x - high, y - wide}, {x + high, y}, {x - high, y + wide}}};
-      break;
-    case ArrowDirection::up:
-      points = {{{x - wide, y + high}, {x, y - high}, {x + wide, y + high}}};
-      break;
-    case ArrowDirection::down:
-      points = {{{x - wide, y - high}, {x, y + high}, {x + wide, y - high}}};
-      break;
-    case ArrowDirection::left_up:
-      points = {
-          {{x - high, y + high}, {x - high, y - high}, {x + high, y - high}}};
-      break;
-    case ArrowDirection::right_up:
-      points = {
-          {{x - high, y - high}, {x + high, y - high}, {x + high, y + high}}};
-      break;
-    case ArrowDirection::right_down:
-      points = {
-          {{x + high, y - high}, {x + high, y + high}, {x - high, y + high}}};
-      break;
-    case ArrowDirection::left_down:
-      points = {
-          {{x + high, y + high}, {x - high, y + high}, {x - high, y - high}}};
-      break;
-  }
+  const std::array<gfx::Point, 3> points =
+      arrow_angle(box, direction, wide, high);
   canvas.stroke_polyline(points, false,
                          {.color = color,
                           .stroke_width = arrow_stroke,

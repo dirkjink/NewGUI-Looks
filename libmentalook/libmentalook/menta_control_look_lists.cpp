@@ -6,6 +6,7 @@
 #include <libmentalook/private/menta_control_look.hpp>
 #include <libmentalook/private/menta_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -23,6 +24,7 @@
 
 namespace mentalook::details {
 
+using lookcommon::is_sidebar;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -48,10 +50,6 @@ constexpr gfx::Color sidebar_fill = hex(0xDADADA);
 constexpr Face title_row{
     .first = hex(0xE3E3E3), .from = hex(0xF9F9F9), .to = hex(0xEAEAEA)};
 constexpr gfx::Color title_line = hex(0xD4D4D4);
-
-bool is_sidebar(ListKind kind) {
-  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
-}
 
 void draw_selection(DrawContext& context, const gfx::Rect& rect) {
   const gfx::Color accent = accent_of(context.palette);

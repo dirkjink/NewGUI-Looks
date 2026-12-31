@@ -289,8 +289,8 @@ void IceWMControlLook::draw_scroll_bar_button(
   const gfx::Rect place =
       rect.offset_by_copy(direction == ArrowDirection::left ? nearer : 0,
                           direction == ArrowDirection::up ? nearer : 0);
-  draw_arrow(context.canvas, place, direction, enabled ? theme.ink : theme.gray,
-             scroll_arrow);
+  draw_stepped_arrow(context.canvas, place, direction,
+                     enabled ? theme.ink : theme.gray, scroll_arrow);
 }
 
 void IceWMControlLook::draw_scroll_bar_thumb(DrawContext& context,

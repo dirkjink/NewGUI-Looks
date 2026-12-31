@@ -81,15 +81,6 @@ void RiscOsControlLook::draw_menu_item_background(
   }
 }
 
-void RiscOsControlLook::draw_menu_bar_item_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags flags) const {
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, rect,
-         context.palette.get(ColorRole::menu_selected_background));
-  }
-}
-
 Insets RiscOsControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   // the item is its font's line and the margins, and a pixel to the next item
@@ -143,7 +134,7 @@ void RiscOsControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
   // RISC OS has no trees: the triangle of its menus, which points to where the
   // rows are or would be
   const Shades shades = panel_shades(context.palette);
-  draw_arrow(
+  draw_tipped_arrow(
       context.canvas, rect,
       expanded ? ArrowDirection::down : ArrowDirection::right,
       flags.has(ControlState::disabled) ? shades.line : sign_gray(shades),
@@ -182,13 +173,13 @@ void RiscOsControlLook::draw_sort_indicator(DrawContext& context,
                                             const gfx::Color& /*base*/,
                                             bool ascending,
                                             bool primary) const {
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::up : ArrowDirection::down,
-             primary
-                 ? context.palette.get(ColorRole::window_inactive_text)
-                 : slab_of(context.palette.get(ColorRole::window_inactive_tab))
-                       .inner_dark,
-             scaled(sort_arrow, context.text));
+  draw_tipped_arrow(
+      context.canvas, rect,
+      ascending ? ArrowDirection::up : ArrowDirection::down,
+      primary ? context.palette.get(ColorRole::window_inactive_text)
+              : slab_of(context.palette.get(ColorRole::window_inactive_tab))
+                    .inner_dark,
+      scaled(sort_arrow, context.text));
 }
 
 gfx::Color RiscOsControlLook::column_title_text_color(

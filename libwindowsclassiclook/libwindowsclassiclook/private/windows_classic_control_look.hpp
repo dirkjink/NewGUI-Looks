@@ -84,8 +84,6 @@ class WindowsClassicControlLook final : public ThemedControlLook {
   void draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
                         const gfx::Color& base, ArrowDirection direction,
                         ControlStateFlags flags, float tint) const override;
-  [[nodiscard]] gfx::Color slider_bar_color(
-      const Palette& palette, const gfx::Color& base) const override;
   void draw_slider_bar(DrawContext& context, gfx::Rect rect,
                        const gfx::Color& base, gfx::Color left_fill_color,
                        gfx::Color right_fill_color, float slider_scale,
@@ -196,8 +194,6 @@ class WindowsClassicControlLook final : public ThemedControlLook {
   [[nodiscard]] std::optional<gfx::Color> text_control_background(
       const Palette& palette, const gfx::Color& panel,
       ControlStateFlags flags) const override;
-  [[nodiscard]] gfx::Color column_title_text_color(
-      const Palette& palette) const override;
 
  private:
   [[nodiscard]] LabelStyle label_style(

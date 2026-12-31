@@ -135,11 +135,6 @@ class ArcControlLook final : public ThemedControlLook {
                       const gfx::Color& base, ControlStateFlags flags,
                       BorderFlags borders, BorderStyle border_style,
                       Border side) const override;
-  void draw_scroll_bar_button(DrawContext& context, gfx::Rect rect,
-                              const gfx::Color& base, const gfx::Color& text,
-                              ControlStateFlags flags, ArrowDirection direction,
-                              layout::Orientation orientation,
-                              bool down) const override;
   void draw_scroll_bar_thumb(DrawContext& context, gfx::Rect& rect,
                              const gfx::Color& base, ControlStateFlags flags,
                              layout::Orientation orientation,
@@ -181,8 +176,6 @@ class ArcControlLook final : public ThemedControlLook {
   void draw_menu_item_mark(DrawContext& context, const gfx::Rect& margin,
                            const gfx::Color& color,
                            ControlStateFlags flags) const override;
-  [[nodiscard]] std::optional<gfx::Color> text_selection_background(
-      const Palette& palette, ControlStateFlags flags) const override;
   [[nodiscard]] std::optional<gfx::Color> list_background(
       const Palette& palette, ListKind kind) const override;
   [[nodiscard]] gfx::Color list_item_text_color(const Palette& palette,

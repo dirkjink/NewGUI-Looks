@@ -41,10 +41,12 @@
 namespace kde1look::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::has_edge;
 using lookcommon::hash_marks_at_edges;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::is_sunken;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -86,16 +88,6 @@ constexpr gfx::Size switch_area{34, 16};
 // --- Text fields ---
 constexpr float field_size = 22;
 constexpr float text_side_inset = 4;
-
-bool is_sunken(ControlStateFlags flags) {
-  return is_on(flags) || is_pressed(flags);
-}
-
-// Whether a button has an edge: a flat one only when there is something to say.
-bool has_edge(ControlStateFlags flags) {
-  return !flags.has(ControlState::flat) || is_sunken(flags) ||
-         (flags.has(ControlState::hover) && !flags.has(ControlState::disabled));
-}
 
 gfx::Color text_color_of(const Palette& palette) {
   return palette.get(ColorRole::control_text);

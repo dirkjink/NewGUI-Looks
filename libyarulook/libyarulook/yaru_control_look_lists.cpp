@@ -6,6 +6,7 @@
 #include <libyarulook/private/yaru_control_look.hpp>
 #include <libyarulook/private/yaru_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace yarulook::details {
 
+using lookcommon::is_sidebar;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -54,10 +56,6 @@ constexpr Shade title_line{.light = hex(0xD6D6D6), .dark = hex(0x515151)};
 constexpr Shade title_pressed{.light = hex(0xEBEBEB), .dark = hex(0x1B1B1B)};
 constexpr Shade latch_shade{.light = hex(0x4D4D4D), .dark = hex(0xBEBEBE)};
 constexpr float secondary_sort_opacity = 0.5F;
-
-bool is_sidebar(ListKind kind) {
-  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
-}
 
 }  // namespace
 

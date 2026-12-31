@@ -11,6 +11,7 @@
 
 namespace cosmiclook::details {
 
+using lookcommon::contrast;
 using lookcommon::draw_shadow;
 using lookcommon::hex;
 using lookcommon::over;
@@ -23,12 +24,6 @@ inline constexpr Shade default_accent{.light = hex(0x00525A),
 /// The color of windows, on which COSMIC's translucent colors were measured.
 inline constexpr Shade window_shade{.light = hex(0xD7D7D7),
                                     .dark = hex(0x1B1B1B)};
-
-/// \param one An opaque color.
-/// \param other Another one.
-/// \return The contrast between them as WCAG 2 defines it, 1 to 21.
-[[nodiscard]] float contrast(const ngui::gfx::Color& one,
-                             const ngui::gfx::Color& other);
 
 /// \param accent An accent color.
 /// \param dark true for the dark variant.

@@ -28,7 +28,9 @@ namespace lookcommon {
 namespace gfx = ngui::gfx;
 namespace layout = ngui::layout;
 namespace text = ngui::text;
+using ngui::look::ArrowDirection;
 using ngui::look::BackgroundType;
+using ngui::look::BorderFlags;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 using ngui::look::ControlStateFlags;
@@ -279,6 +281,46 @@ bool ThemedControlLook::highlights_menu_field_label() const { return false; }
 std::optional<gfx::Color> ThemedControlLook::tab_background(
     const Palette& palette) const {
   return palette.get(ColorRole::panel_background);
+}
+
+void ThemedControlLook::draw_menu_bar_background(
+    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
+    ControlStateFlags /*flags*/, BorderFlags /*borders*/) const {
+  fill(context.canvas, rect, context.palette.get(ColorRole::panel_background));
+}
+
+void ThemedControlLook::draw_menu_bar_item_background(
+    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
+    ControlStateFlags flags) const {
+  if (flags.has(ControlState::activated)) {
+    fill(context.canvas, rect,
+         context.palette.get(ColorRole::menu_selected_background));
+  }
+}
+
+void ThemedControlLook::draw_scroll_bar_button(
+    DrawContext& context, gfx::Rect rect, const gfx::Color& base,
+    const gfx::Color& /*text*/, ControlStateFlags flags,
+    ArrowDirection direction, layout::Orientation orientation,
+    bool /*down*/) const {
+  draw_scroll_bar_background(context, rect, base, flags, orientation);
+  draw_arrow_shape(context, rect, base, direction, flags, ngui::look::no_tint);
+}
+
+gfx::Color ThemedControlLook::slider_bar_color(
+    const Palette& palette, const gfx::Color& /*base*/) const {
+  return palette.get(ColorRole::panel_background);
+}
+
+std::optional<gfx::Color> ThemedControlLook::text_selection_background(
+    const Palette& palette, ControlStateFlags /*flags*/) const {
+  return palette.get(ColorRole::status_bar);
+}
+
+std::optional<gfx::Color> ThemedControlLook::text_control_background(
+    const Palette& palette, const gfx::Color& /*panel*/,
+    ControlStateFlags /*flags*/) const {
+  return palette.get(ColorRole::document_background);
 }
 
 text::FontRole ThemedControlLook::group_label_font_role() const {

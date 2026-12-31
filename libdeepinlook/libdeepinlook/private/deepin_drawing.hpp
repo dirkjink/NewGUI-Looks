@@ -22,6 +22,7 @@
 namespace deepinlook::details {
 
 using lookcommon::band_of;
+using lookcommon::capsule_of;
 using lookcommon::draw_lines;
 using lookcommon::has_area;
 using lookcommon::inner_radii;
@@ -114,10 +115,6 @@ void draw_face(gfx::Canvas& canvas, const gfx::RRect& shape, const Face& face);
 /// \param palette The palette drawn with.
 /// \return The color of text and signs on a faded() accent.
 [[nodiscard]] gfx::Color faded_text(const Palette& palette);
-
-/// \param rect A rectangle.
-/// \return \a rect rounded by half its smaller side.
-[[nodiscard]] gfx::RRect capsule_of(const gfx::Rect& rect);
 
 /// Draws a surface with a border of its own color under a veil. Where a side is
 /// not in \a borders the surface goes on in what lies beside it.

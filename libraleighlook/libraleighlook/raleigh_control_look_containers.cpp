@@ -95,8 +95,9 @@ void draw_tab(DrawContext& context, const gfx::Rect& rect, Border side,
          face);
   }
   if (shows_focus(flags)) {
-    draw_dotted(canvas, inset_sides(rect, focus_inset, ngui::look::all_borders),
-                theme.ink);
+    draw_dotted_sides(canvas,
+                      inset_sides(rect, focus_inset, ngui::look::all_borders),
+                      theme.ink);
   }
 }
 
@@ -303,8 +304,8 @@ void RaleighControlLook::draw_scroll_bar_button(
   }
   draw_box(context.canvas, rect, surface_of(face),
            enabled && down ? Relief::sunk : Relief::raised);
-  draw_arrow(context.canvas, arrow_area(rect, direction), direction, theme.ink,
-             scroll_arrow);
+  draw_stepped_arrow(context.canvas, arrow_area(rect, direction), direction,
+                     theme.ink, scroll_arrow);
 }
 
 void RaleighControlLook::draw_scroll_bar_thumb(

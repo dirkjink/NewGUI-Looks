@@ -41,10 +41,12 @@
 namespace plastiklook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::filled_part;
 using lookcommon::hash_marks_beside_thumb;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -131,7 +133,7 @@ void draw_control(DrawContext& context, gfx::Rect& rect, const Bevel& rest,
     // one more line, in the place of the others' line
     constexpr float outer = 0.86F;
     constexpr float inner = 0.95F;
-    fill_round(canvas, box, radii_of(borders),
+    fill_round(canvas, box, radii_of(corner_radius, borders),
                {.color = times(theme.panel, outer)});
     box = inset_sides(box, line_width, borders);
     draw_surface(canvas, box, times(theme.line, inner),
@@ -160,8 +162,8 @@ void draw_button(DrawContext& context, gfx::Rect& rect, ControlStateFlags flags,
     rect = inset_sides(rect, line_width, borders);
   }
   if (shows_focus(flags)) {
-    draw_dotted(context.canvas, inset_sides(around, focus_inset, borders),
-                theme.text);
+    draw_dotted_sides(context.canvas, inset_sides(around, focus_inset, borders),
+                      theme.text);
   }
 }
 
@@ -183,31 +185,12 @@ gfx::Color mark_color(const DrawContext& context, ControlStateFlags flags) {
 // The arrow that stands for a menu, at the right end of \a rect.
 void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
                     ControlStateFlags flags) {
-  draw_arrow(
+  draw_smooth_arrow(
       context.canvas,
       {std::max(rect.x0, rect.x1 - scaled(menu_sign_width, context.text)),
        rect.y0, rect.x1, rect.y1},
       ArrowDirection::down, sign_color(theme_of(context.palette), flags),
       scaled(menu_sign_depth, context.text));
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect begin_mark(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// The part of \a bar before \a scale, from the left or from below.
-gfx::Rect filled_part(const gfx::Rect& bar, float scale,
-                      layout::Orientation orientation) {
-  const float part = std::isfinite(scale) ? std::clamp(scale, 0.0F, 1.0F) : 0;
-  gfx::Rect filled = bar;
-  if (orientation == layout::Orientation::horizontal) {
-    filled.x1 = bar.x0 + std::round(bar.width() * part);
-  } else {
-    filled.y0 = bar.y1 - std::round(bar.height() * part);
-  }
-  return filled;
 }
 
 // The groove in which a thumb moves.
@@ -442,8 +425,9 @@ void PlastikControlLook::do_draw_menu_field_frame(
     if (shows_focus(flags)) {
       gfx::Rect label = rect;
       label.x1 -= scaled(menu_sign_width, context.text);
-      draw_dotted(context.canvas, label.inset_by_copy(focus_inset, focus_inset),
-                  theme.text);
+      draw_dotted_sides(context.canvas,
+                        label.inset_by_copy(focus_inset, focus_inset),
+                        theme.text);
     }
   }
   rect = inset_sides(rect, field_line, borders);
@@ -465,10 +449,11 @@ void PlastikControlLook::do_draw_menu_field_background(
          {x - line_width, rect.y0 - line_width, x, rect.y1 + line_width},
          line_color(theme_of(context.palette), flags));
   }
-  draw_arrow(context.canvas,
-             {std::max(rect.x0, rect.x1 - width), rect.y0, rect.x1, rect.y1},
-             ArrowDirection::down, sign_color(theme_of(context.palette), flags),
-             scaled(menu_sign_depth, context.text));
+  draw_smooth_arrow(
+      context.canvas,
+      {std::max(rect.x0, rect.x1 - width), rect.y0, rect.x1, rect.y1},
+      ArrowDirection::down, sign_color(theme_of(context.palette), flags),
+      scaled(menu_sign_depth, context.text));
 }
 void PlastikControlLook::do_draw_plain_menu_field_background(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
@@ -487,7 +472,7 @@ void PlastikControlLook::draw_check_box(DrawContext& context, gfx::Rect& rect,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   if (!has_area(rect)) {
     return;
   }
@@ -528,7 +513,7 @@ void PlastikControlLook::draw_radio_button(DrawContext& context,
   if (!has_area(rect)) {
     return;
   }
-  rect = begin_mark(rect);
+  rect = mark_square(rect);
   if (!has_area(rect)) {
     return;
   }
@@ -637,11 +622,6 @@ std::optional<gfx::Color> PlastikControlLook::text_selection_background(
 }
 
 // --- Sliders ---
-
-gfx::Color PlastikControlLook::slider_bar_color(
-    const Palette& palette, const gfx::Color& /*base*/) const {
-  return palette.get(ColorRole::panel_background);
-}
 
 void PlastikControlLook::draw_slider_bar(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
@@ -755,8 +735,8 @@ void PlastikControlLook::draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
       base == context.palette.get(ColorRole::menu_selected_item_text)) {
     color = base;
   }
-  draw_arrow(context.canvas, rect, direction, color,
-             scaled(depth, context.text));
+  draw_smooth_arrow(context.canvas, rect, direction, color,
+                    scaled(depth, context.text));
 }
 
 }  // namespace plastiklook::details

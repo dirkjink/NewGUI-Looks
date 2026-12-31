@@ -7,6 +7,7 @@
 #include <libfusionlook/private/fusion_colors.hpp>
 #include <libfusionlook/private/fusion_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -22,9 +23,12 @@ namespace fusionlook::details {
 
 using lookcommon::band_of;
 using lookcommon::box_in;
+using lookcommon::draw_smooth_arrow;
 using lookcommon::fill;
+using lookcommon::fill_round;
 using lookcommon::has_area;
 using lookcommon::inset_sides;
+using lookcommon::radii_of;
 using lookcommon::shows_focus;
 
 /// The width of the lines.
@@ -45,20 +49,6 @@ inline constexpr float arrow_part = 0.63F;
 /// \return The paint of its gradient.
 [[nodiscard]] gfx::Paint face_paint(const gfx::Rect& rect, const Face& face,
                                     Border side = Border::top);
-
-/// \param borders The sides with a line.
-/// \param radius How round the corners are.
-/// \return The radii: a corner is round if both of its sides have a line.
-[[nodiscard]] gfx::Radii radii_of(BorderFlags borders,
-                                  float radius = corner_radius);
-
-/// Fills a box with round corners if there is anything of it.
-/// \param canvas The canvas to draw on.
-/// \param rect The box.
-/// \param radii The radii of its corners.
-/// \param paint Its color or gradient.
-void fill_round(gfx::Canvas& canvas, const gfx::Rect& rect,
-                const gfx::Radii& radii, const gfx::Paint& paint);
 
 /// Fills a box with round corners and draws its line.
 /// \param canvas The canvas to draw on.
@@ -108,16 +98,6 @@ void draw_focus_box(gfx::Canvas& canvas, const gfx::Rect& rect,
 void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
                 BorderFlags borders = ngui::look::all_borders,
                 float thickness = line_width);
-
-/// Draws an arrow in the middle of \a rect, twice as wide as deep.
-/// \param canvas The canvas to draw on.
-/// \param rect Where to draw; the arrow is not larger.
-/// \param direction Where the arrow points; diagonal ones point into the
-/// corner.
-/// \param color The arrow's color.
-/// \param depth Its height from base to tip.
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float depth);
 
 /// Draws the check mark.
 /// \param canvas The canvas to draw on.

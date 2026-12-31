@@ -7,6 +7,7 @@
 #include <libos2warplook/private/os2_warp_colors.hpp>
 #include <libos2warplook/private/os2_warp_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -21,7 +22,9 @@ namespace os2warplook::details {
 
 using lookcommon::band_of;
 using lookcommon::box_in;
+using lookcommon::draw_dotted_sides;
 using lookcommon::draw_lines;
+using lookcommon::draw_tipped_arrow;
 using lookcommon::fill;
 using lookcommon::has_area;
 using lookcommon::inset_sides;
@@ -81,13 +84,6 @@ void draw_button_outline(gfx::Canvas& canvas, gfx::Rect& rect,
 void draw_etched(gfx::Canvas& canvas, gfx::Rect& rect, const Shades& shades,
                  BorderFlags borders = ngui::look::all_borders);
 
-/// Draws a line of dots along the inside of \a rect: the focus.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle.
-/// \param color The color of the dots.
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color);
-
 /// \param length A length at the font size OS/2 was measured with.
 /// \param text The text system with the plain font in use.
 /// \return \a length for that font, whole pixels.
@@ -100,19 +96,6 @@ void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
 /// \param palette The palette drawn with.
 /// \return The shades of menus and menu bars.
 [[nodiscard]] Shades menu_shades(const Palette& palette);
-
-/// Draws an arrow in the middle of \a rect, in steps of whole pixels.
-/// \param canvas The canvas to draw on.
-/// \param rect Where to draw; the arrow is not larger.
-/// \param direction Where the arrow points; diagonal ones point into the
-/// corner.
-/// \param color The arrow's color.
-/// \param depth Its height from base to tip.
-/// \param tip How wide its tip is; the base is wider by twice the depth less
-/// one.
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float depth,
-                float tip = 1);
 
 /// Draws the sunken shaft of a slider or a progress bar: three dark lines above
 /// and at the left, a dark and a light one below and at the right.

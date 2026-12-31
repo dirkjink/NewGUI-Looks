@@ -41,6 +41,7 @@ using lookcommon::draw_hash_marks;
 using lookcommon::hash_marks_at_edges;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
+using lookcommon::joined_radii;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -242,14 +243,8 @@ void draw_glow(gfx::Canvas& canvas, const gfx::Rect& rect,
 // where a side not in \a borders joins another button.
 gfx::Radii button_radii(const std::optional<gfx::Radii>& radii,
                         BorderFlags borders) {
-  if (!radii.has_value()) {
-    return radii_of(corner_radius, borders);
-  }
-  const gfx::Radii joined = radii_of(1, borders);
-  return {.tl = radii->tl * joined.tl,
-          .tr = radii->tr * joined.tr,
-          .br = radii->br * joined.br,
-          .bl = radii->bl * joined.bl};
+  return radii.has_value() ? joined_radii(*radii, borders)
+                           : radii_of(corner_radius, borders);
 }
 
 // A button in \a rect, which on return is the area inside its border.
@@ -667,12 +662,6 @@ void MentaControlLook::draw_spinner_button(DrawContext& context,
   }
   rect = square_in(inside, std::min({scaled(spinner_sign, context.text),
                                      inside.width(), inside.height()}));
-}
-
-std::optional<gfx::Color> MentaControlLook::text_selection_background(
-    const Palette& palette, ControlStateFlags /*flags*/) const {
-  // the theme keeps the selection's color without the focus
-  return accent_of(palette);
 }
 
 // --- Sliders ---

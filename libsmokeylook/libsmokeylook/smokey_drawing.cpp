@@ -7,6 +7,7 @@
 #include <libsmokeylook/private/smokey_colors.hpp>
 #include <libsmokeylook/private/smokey_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -14,7 +15,6 @@
 #include <libngui/gfx/paint.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
-#include <libngui/gfx/size.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -28,8 +28,9 @@
 
 namespace smokeylook::details {
 
-using lookcommon::is_diagonal;
-using lookcommon::triangle_in;
+using lookcommon::ArrowRows;
+using lookcommon::draw_pattern_arrow;
+using lookcommon::pattern_in;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -230,53 +231,21 @@ constexpr auto closed_rows = std::to_array<std::string_view>(
     {"#....", "##...", "#o#..", "#oo#.", "#ooo#", "#oo#.", "#o#..", "##...",
      "#...."});
 
-std::span<const std::string_view> arrow_rows(ArrowDirection direction) {
-  switch (direction) {
-    case ArrowDirection::left:
-      return left_rows;
-    case ArrowDirection::right:
-      return right_rows;
-    case ArrowDirection::up:
-      return up_rows;
-    default:
-      return down_rows;
-  }
-}
-
-// The place of a pattern in the middle of \a rect, scaled to whole pixels.
-gfx::Rect middle_of(const gfx::Rect& rect,
-                    std::span<const std::string_view> rows, float scale) {
-  return box_in(rect,
-                {std::round(static_cast<float>(rows.front().size()) * scale),
-                 std::round(static_cast<float>(rows.size()) * scale)});
-}
+constexpr ArrowRows arrow_rows{
+    .left = left_rows, .right = right_rows, .up = up_rows, .down = down_rows};
 
 }  // namespace
 
 void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                 ArrowDirection direction, const gfx::Color& color,
                 float scale) {
-  if (!is_diagonal(direction)) {
-    if (has_area(rect)) {
-      const std::span<const std::string_view> rows = arrow_rows(direction);
-      draw_pattern(canvas, middle_of(rect, rows, scale), rows, '#', color);
-    }
-    return;
-  }
-  constexpr float corner = 6;
-  const float side = std::round(corner * scale);
-  if (!has_area(rect)) {
-    return;
-  }
-  if (const gfx::Rect box = box_in(rect, {side, side}); has_area(box)) {
-    canvas.fill_convex_polygon(triangle_in(box, direction), {.color = color});
-  }
+  draw_pattern_arrow(canvas, rect, direction, color, scale, arrow_rows);
 }
 
 void draw_sign(gfx::Canvas& canvas, const gfx::Rect& rect,
                std::span<const std::string_view> rows, const gfx::Color& color,
                float scale) {
-  const gfx::Rect place = middle_of(rect, rows, scale);
+  const gfx::Rect place = pattern_in(rect, rows, scale);
   draw_pattern(canvas, place, rows, '#', color);
   constexpr float parts = 10;
   for (char part = '1'; part <= '9'; part++) {
@@ -292,14 +261,14 @@ void draw_double_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
       {"...#...", "..###..", ".#####.", "#######", ".......", ".......",
        ".......", ".......", "#######", ".#####.", "..###..", "...#..."});
   if (has_area(rect)) {
-    draw_pattern(canvas, middle_of(rect, rows, scale), rows, '#', color);
+    draw_pattern(canvas, pattern_in(rect, rows, scale), rows, '#', color);
   }
 }
 
 void draw_cross(gfx::Canvas& canvas, const gfx::Rect& rect,
                 const gfx::Color& color, float scale) {
   if (has_area(rect)) {
-    draw_pattern(canvas, middle_of(rect, cross_rows, scale), cross_rows, '#',
+    draw_pattern(canvas, pattern_in(rect, cross_rows, scale), cross_rows, '#',
                  color);
   }
 }
@@ -307,7 +276,7 @@ void draw_cross(gfx::Canvas& canvas, const gfx::Rect& rect,
 void draw_tick(gfx::Canvas& canvas, const gfx::Rect& rect,
                const gfx::Color& color, float scale) {
   if (has_area(rect)) {
-    draw_pattern(canvas, middle_of(rect, tick_rows, scale), tick_rows, '#',
+    draw_pattern(canvas, pattern_in(rect, tick_rows, scale), tick_rows, '#',
                  color);
   }
 }
@@ -320,7 +289,7 @@ void draw_latch(gfx::Canvas& canvas, const gfx::Rect& rect, bool expanded,
   const std::span<const std::string_view> rows =
       expanded ? std::span<const std::string_view>(open_rows)
                : std::span<const std::string_view>(closed_rows);
-  const gfx::Rect place = middle_of(rect, rows, scale);
+  const gfx::Rect place = pattern_in(rect, rows, scale);
   draw_pattern(canvas, place, rows, 'o', inside);
   draw_pattern(canvas, place, rows, '#', line);
 }

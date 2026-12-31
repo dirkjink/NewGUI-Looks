@@ -7,6 +7,7 @@
 #include <libbluecurvelook/private/bluecurve_colors.hpp>
 #include <libbluecurvelook/private/bluecurve_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -27,8 +28,8 @@
 
 namespace bluecurvelook::details {
 
+using lookcommon::draw_triangle_arrow;
 using lookcommon::is_diagonal;
-using lookcommon::triangle_in;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -100,11 +101,6 @@ void draw_colored(gfx::Canvas& canvas, gfx::Rect rect, const gfx::Color& color,
   fill(canvas, rect, gradient(rect, shade(color, first), shade(color, last)));
 }
 
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color) {
-  lookcommon::draw_dotted_sides(canvas, rect, color);
-}
-
 void draw_grip(gfx::Canvas& canvas, const gfx::Rect& rect, const Theme& theme,
                layout::Orientation orientation, int most) {
   if (!has_area(rect)) {
@@ -147,9 +143,7 @@ void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
     return;
   }
   if (is_diagonal(direction)) {
-    if (const gfx::Rect box = box_in(rect, {side, side}); has_area(box)) {
-      canvas.fill_convex_polygon(triangle_in(box, direction), {.color = color});
-    }
+    draw_triangle_arrow(canvas, rect, direction, color, {side, side});
     return;
   }
   const bool upright =

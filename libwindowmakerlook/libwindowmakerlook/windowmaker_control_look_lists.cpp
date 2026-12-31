@@ -102,15 +102,6 @@ void WindowMakerControlLook::draw_menu_item_background(
   }
 }
 
-void WindowMakerControlLook::draw_menu_bar_item_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags flags) const {
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, rect,
-         context.palette.get(ColorRole::menu_selected_background));
-  }
-}
-
 Insets WindowMakerControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),
@@ -210,7 +201,7 @@ void WindowMakerControlLook::draw_sort_indicator(DrawContext& context,
   constexpr float pale = 0.5F;
   const Palette& palette = context.palette;
   const gfx::Color ink = column_title_text_color(palette);
-  draw_arrow(
+  draw_stepped_arrow(
       context.canvas, rect,
       ascending ? ArrowDirection::down : ArrowDirection::up,
       primary ? ink : mix(ink, title_color_of(theme_of(palette), false), pale),

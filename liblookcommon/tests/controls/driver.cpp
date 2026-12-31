@@ -101,6 +101,25 @@ class TestLook final : public EmptyLook {
     rect.x0 += 1;
   }
 
+  using EmptyLook::draw_scroll_bar_background;
+  void draw_scroll_bar_background(
+      DrawContext& /*context*/, gfx::Rect& rect, const gfx::Color& /*base*/,
+      ControlStateFlags /*flags*/,
+      layout::Orientation /*orientation*/) const override {
+    if (rect == room) {
+      calls.emplace_back("ground");
+    }
+  }
+  void draw_arrow_shape(DrawContext& /*context*/, gfx::Rect& rect,
+                        const gfx::Color& /*base*/,
+                        look::ArrowDirection direction,
+                        ControlStateFlags /*flags*/,
+                        float /*tint*/) const override {
+    if (rect == room && direction == look::ArrowDirection::up) {
+      calls.emplace_back("arrow");
+    }
+  }
+
  private:
   [[nodiscard]] LabelStyle label_style(
       const Palette& /*palette*/, const gfx::Color& /*base*/,
@@ -116,10 +135,10 @@ class TestLook final : public EmptyLook {
 };
 
 // What a drawing records, as bytes to compare.
-auto recorded(const std::function<void(DrawContext&)>& draw) {
+auto recorded(const std::function<void(DrawContext&)>& draw,
+              const Palette& palette = {}) {
   const SevenWideText text;
   const gfx::extension::Caps caps;
-  const Palette palette;
   gfx::Canvas canvas({0, 0, 120, 50});
   DrawContext context{.canvas = canvas,
                       .caps = caps,
@@ -375,6 +394,72 @@ TEST(ThemedControlLookTest, DecidesWhatNearlyAllThemesDo) {
   palette.set(look::ColorRole::panel_background, panel);
   EXPECT_EQ(look.list_background(palette, ListKind::sidebar_list), white);
   EXPECT_EQ(look.tab_background(palette), panel);
+}
+
+TEST(ThemedControlLookTest, HasTheColorsOfThePalette) {
+  // What is tested: the colors and backgrounds that a look gets without a
+  //   function of its own: slider, selected text, text field, menu bar and an
+  //   open menu's title.
+  // Success criteria: the roles of the palette that the header names; a title
+  //   that is not open has no background.
+  // Why it matters: many looks rely on them; another role would make text
+  //   unreadable in palettes with other colors.
+  using look::ColorRole;
+  const TestLook look;
+  // in the light palette several roles have the same color
+  Palette palette;
+  float part = 0;
+  for (const ColorRole role :
+       {ColorRole::panel_background, ColorRole::status_bar,
+        ColorRole::document_background, ColorRole::menu_selected_background}) {
+    part += 0.2F;
+    palette.set(role, {part, 0, 1 - part, 1});
+  }
+  EXPECT_EQ(look.slider_bar_color(palette, red),
+            palette.get(ColorRole::panel_background));
+  EXPECT_EQ(look.text_selection_background(palette, {}),
+            palette.get(ColorRole::status_bar));
+  EXPECT_EQ(look.text_control_background(palette, red, {}),
+            palette.get(ColorRole::document_background));
+  const auto filled = [&palette](ColorRole role) {
+    return recorded([&](DrawContext& context) {
+      context.canvas.fill_rect(room, {.color = palette.get(role)});
+    });
+  };
+  const auto nothing = recorded([](DrawContext& /*context*/) {});
+  EXPECT_EQ(recorded(
+                [&](DrawContext& context) {
+                  gfx::Rect rect = room;
+                  look.draw_menu_bar_background(context, rect, red, {}, {});
+                },
+                palette),
+            filled(ColorRole::panel_background));
+  const auto title = [&look, &palette](ControlStateFlags flags) {
+    return recorded(
+        [&look, flags](DrawContext& context) {
+          gfx::Rect rect = room;
+          look.draw_menu_bar_item_background(context, rect, red, flags);
+        },
+        palette);
+  };
+  EXPECT_EQ(title(ControlState::activated),
+            filled(ColorRole::menu_selected_background));
+  EXPECT_EQ(title({}), nothing);
+}
+
+TEST(ThemedControlLookTest, PutsAnArrowOnTheScrollBarsGround) {
+  // What is tested: the button of a scroll bar that a look gets without a
+  //   function of its own.
+  // Success criteria: first the ground of the scroll bar, then the arrow, both
+  //   with the button's area.
+  // Why it matters: the arrow would be hidden the other way round.
+  const TestLook look;
+  recorded([&look](DrawContext& context) {
+    look.draw_scroll_bar_button(context, room, panel, red, {},
+                                look::ArrowDirection::up,
+                                layout::Orientation::vertical, false);
+  });
+  EXPECT_EQ(look.calls, (std::vector<std::string>{"ground", "arrow"}));
 }
 
 TEST(TextViewHeightTest, HoldsALineOfThePlainFont) {

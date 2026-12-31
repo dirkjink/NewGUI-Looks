@@ -7,6 +7,7 @@
 #include <libmistlook/private/mist_colors.hpp>
 #include <libmistlook/private/mist_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -22,8 +23,10 @@ namespace mistlook::details {
 using lookcommon::band_of;
 using lookcommon::box_in;
 using lookcommon::draw_dotted;
+using lookcommon::draw_edge;
 using lookcommon::draw_lines;
 using lookcommon::draw_pattern;
+using lookcommon::draw_stepped_arrow;
 using lookcommon::fill;
 using lookcommon::has_area;
 using lookcommon::inset_sides;
@@ -69,17 +72,6 @@ void draw_box(gfx::Canvas& canvas, const gfx::Rect& rect,
               const Surface& surface, Relief relief = Relief::raised,
               BorderFlags borders = ngui::look::all_borders);
 
-/// Draws a line on each side of \a rect in \a borders: in one color above and
-/// at the left, in another below and at the right.
-/// \param canvas The canvas to draw on.
-/// \param rect The rectangle.
-/// \param upper The color above and at the left.
-/// \param lower The color below and at the right, which the corners get.
-/// \param borders The sides to draw.
-void draw_edge(gfx::Canvas& canvas, const gfx::Rect& rect,
-               const gfx::Color& upper, const gfx::Color& lower,
-               BorderFlags borders = ngui::look::all_borders);
-
 /// Draws a row of up to three dots in the middle of \a rect: the handle between
 /// two views.
 /// \param canvas The canvas to draw on.
@@ -106,16 +98,5 @@ void draw_check(gfx::Canvas& canvas, const gfx::Rect& box, const Theme& theme,
 /// \param text The text system with the plain font in use.
 /// \return \a length for that font, whole pixels.
 [[nodiscard]] float scaled(float length, const text::TextSystem& text);
-
-/// Draws an arrow in the middle of \a rect: a triangle in steps of whole
-/// pixels.
-/// \param canvas The canvas to draw on.
-/// \param rect Where to draw; the arrow is not larger.
-/// \param direction Where the arrow points; diagonal ones are plain triangles
-/// that point into the corner.
-/// \param color The arrow's color.
-/// \param side The length of its base, made odd.
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float side);
 
 }  // namespace mistlook::details

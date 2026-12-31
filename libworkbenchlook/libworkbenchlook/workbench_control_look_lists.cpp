@@ -80,15 +80,6 @@ void WorkbenchControlLook::draw_menu_item_background(
   }
 }
 
-void WorkbenchControlLook::draw_menu_bar_item_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags flags) const {
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, rect,
-         context.palette.get(ColorRole::menu_selected_background));
-  }
-}
-
 Insets WorkbenchControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   return {.left = scaled(menu_label_left, text),
@@ -132,12 +123,12 @@ void WorkbenchControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
   // Workbench has no trees: the triangle of its menus, which points to where
   // the rows are or would be
   const Shades shades = panel_shades(context.palette);
-  draw_arrow(context.canvas, rect,
-             expanded ? ArrowDirection::down : ArrowDirection::right,
-             flags.has(ControlState::disabled)
-                 ? shades.disabled
-                 : context.palette.get(ColorRole::list_item_text),
-             scaled(latch_arrow, context.text));
+  draw_tipped_arrow(context.canvas, rect,
+                    expanded ? ArrowDirection::down : ArrowDirection::right,
+                    flags.has(ControlState::disabled)
+                        ? shades.disabled
+                        : context.palette.get(ColorRole::list_item_text),
+                    scaled(latch_arrow, context.text));
 }
 
 // --- Column lists ---
@@ -174,11 +165,12 @@ void WorkbenchControlLook::draw_sort_indicator(DrawContext& context,
                                                const gfx::Color& /*base*/,
                                                bool ascending,
                                                bool primary) const {
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::up : ArrowDirection::down,
-             primary ? context.palette.get(ColorRole::window_inactive_text)
-                     : panel_shades(context.palette).trough,
-             scaled(sort_arrow, context.text));
+  draw_tipped_arrow(context.canvas, rect,
+                    ascending ? ArrowDirection::up : ArrowDirection::down,
+                    primary
+                        ? context.palette.get(ColorRole::window_inactive_text)
+                        : panel_shades(context.palette).trough,
+                    scaled(sort_arrow, context.text));
 }
 
 gfx::Color WorkbenchControlLook::column_title_text_color(

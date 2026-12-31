@@ -23,8 +23,7 @@
 
 namespace syllablelook::details {
 
-using lookcommon::is_diagonal;
-using lookcommon::triangle_in;
+using lookcommon::pattern_in;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -125,91 +124,28 @@ constexpr auto closed_rows = std::to_array<std::string_view>(
      "#.....#.....#", "#.....#.....#", "#.....#.....#", "#...........#",
      ".###########."});
 
-// The place of a pattern in the middle of \a rect, scaled to whole pixels.
-gfx::Rect middle_of(const gfx::Rect& rect,
-                    std::span<const std::string_view> rows, float scale) {
-  return box_in(rect,
-                {std::round(static_cast<float>(rows.front().size()) * scale),
-                 std::round(static_cast<float>(rows.size()) * scale)});
-}
-
 }  // namespace
-
-namespace {
-
-// An arrow up, down, to the left or to the right.
-void draw_steps(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float scale,
-                int rows) {
-  const bool upright =
-      direction == ArrowDirection::up || direction == ArrowDirection::down;
-  const bool tip_first =
-      direction == ArrowDirection::up || direction == ArrowDirection::left;
-  const auto count = static_cast<float>(rows);
-  const float across = (2 * count) - 1;
-  const float wide = std::round(across * scale);
-  const float deep = std::round(count * scale);
-  const gfx::Rect box =
-      box_in(rect, upright ? gfx::Size{wide, deep} : gfx::Size{deep, wide});
-  // each row begins and ends on a whole pixel, so that none gets lost
-  const float x_step = box.width() / (upright ? across : count);
-  const float y_step = box.height() / (upright ? count : across);
-  for (int row = 0; row < rows; row++) {
-    const auto depth = static_cast<float>(row);
-    const auto from = static_cast<float>(tip_first ? rows - 1 - row : row);
-    const gfx::Rect cells =
-        upright ? gfx::Rect{from, depth, across - from, depth + 1}
-                : gfx::Rect{depth, from, depth + 1, across - from};
-    fill(canvas,
-         {box.x0 + std::round(cells.x0 * x_step),
-          box.y0 + std::round(cells.y0 * y_step),
-          box.x0 + std::round(cells.x1 * x_step),
-          box.y0 + std::round(cells.y1 * y_step)},
-         color);
-  }
-}
-
-}  // namespace
-
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float scale,
-                int rows) {
-  if (!is_diagonal(direction)) {
-    if (has_area(rect)) {
-      draw_steps(canvas, rect, direction, color, scale, rows);
-    }
-    return;
-  }
-  constexpr float corner = 6;
-  const float side = std::round(corner * scale);
-  if (!has_area(rect)) {
-    return;
-  }
-  if (const gfx::Rect box = box_in(rect, {side, side}); has_area(box)) {
-    canvas.fill_convex_polygon(triangle_in(box, direction), {.color = color});
-  }
-}
 
 void draw_sign(gfx::Canvas& canvas, const gfx::Rect& rect,
                std::span<const std::string_view> rows, const gfx::Color& color,
                float scale) {
-  draw_pattern(canvas, middle_of(rect, rows, scale), rows, '#', color);
+  draw_pattern(canvas, pattern_in(rect, rows, scale), rows, '#', color);
 }
 
 void draw_button_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                        ArrowDirection direction, const Theme& theme,
                        bool disabled, float scale, int rows) {
   if (!disabled || theme.dark) {
-    draw_arrow(canvas, rect, direction, disabled ? theme.gray_arrow : theme.ink,
-               scale, rows);
+    draw_scaled_arrow(canvas, rect, direction,
+                      disabled ? theme.gray_arrow : theme.ink, scale, rows);
     return;
   }
   // as measured, the light copy is to the right of where the arrow usually is,
   // and the gray one above that place
-  draw_arrow(canvas, rect.offset_by_copy(line_width, 0), direction, theme.light,
-             scale, rows);
-  draw_arrow(canvas, rect.offset_by_copy(0, -line_width), direction,
-             theme.gray_arrow, scale, rows);
+  draw_scaled_arrow(canvas, rect.offset_by_copy(line_width, 0), direction,
+                    theme.light, scale, rows);
+  draw_scaled_arrow(canvas, rect.offset_by_copy(0, -line_width), direction,
+                    theme.gray_arrow, scale, rows);
 }
 
 void draw_grips(gfx::Canvas& canvas, const gfx::Rect& rect, const Theme& theme,
@@ -254,7 +190,7 @@ void draw_cross(gfx::Canvas& canvas, const gfx::Rect& rect, const Theme& theme,
       small ? std::span<const std::string_view>(small_cross_rows)
             : std::span<const std::string_view>(cross_rows);
   // to the right of the middle where that is no whole pixel
-  gfx::Rect place = middle_of(rect, rows, scale);
+  gfx::Rect place = pattern_in(rect, rows, scale);
   place.offset_by(rect.x1 - place.x1 > place.x0 - rect.x0 ? line_width : 0, 0);
   if (disabled && !theme.dark) {
     // as measured, the light copy has the usual place, and the gray one moves

@@ -6,6 +6,7 @@
 #include <libmintlook/private/mint_control_look.hpp>
 #include <libmintlook/private/mint_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace mintlook::details {
 
+using lookcommon::is_sidebar;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -46,10 +48,6 @@ constexpr Shade row_hover{.light = hex(0xF8F8F8), .dark = hex(0x494949)};
 constexpr Shade sidebar_fill{.light = hex(0xFAFAFA), .dark = hex(0x3D3D3D)};
 constexpr Shade title_fill{.light = hex(0xF2F2F2), .dark = hex(0x353535)};
 constexpr Shade title_text{.light = hex(0x515151), .dark = hex(0xC0C0C0)};
-
-bool is_sidebar(ListKind kind) {
-  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
-}
 
 gfx::RRect rounded(const gfx::Rect& rect) {
   return {.rect = rect, .radii = gfx::Radii::uniform(menu_radius)};

@@ -41,10 +41,13 @@
 namespace windowmakerlook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::groove_of;
+using lookcommon::has_surface;
 using lookcommon::hash_marks_beside_groove;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -83,16 +86,6 @@ constexpr float stepper_arrow = 5;
 
 // --- Text fields ---
 constexpr float text_side_inset = 4;
-
-// Whether a button shows its border: a flat one only when there is something to
-// say.
-bool has_surface(ControlStateFlags flags) {
-  if (flags.has(ControlState::flat) && flags.has(ControlState::disabled)) {
-    return is_on(flags);
-  }
-  return !flags.has(ControlState::flat) || is_on(flags) || is_pressed(flags) ||
-         flags.has(ControlState::hover) || shows_focus(flags);
-}
 
 // Whether a button is sunk.
 bool is_sunk(ControlStateFlags flags) {
@@ -179,23 +172,6 @@ void draw_pop_up_sign(DrawContext& context, const gfx::Rect& rect) {
   draw_pattern(context.canvas, place, pop_up_rows, 'W', theme.light);
   draw_pattern(context.canvas, place, pop_up_rows, 'a', theme.shadow);
   draw_pattern(context.canvas, place, pop_up_rows, '#', line_color);
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect mark_square(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
-}
-
-// The groove of a slider whose bar is \a rect: NewGUI gives one of another
-// thickness.
-gfx::Rect groove_of(const gfx::Rect& rect, layout::Orientation orientation) {
-  const bool level = orientation == layout::Orientation::horizontal;
-  const float missing =
-      std::max(0.0F, slider_groove - (level ? rect.height() : rect.width()));
-  return band_of(
-      level ? rect.inset_by_copy(0, -missing) : rect.inset_by_copy(-missing, 0),
-      slider_groove, orientation);
 }
 
 // --- Lists and scroll bars ---
@@ -519,8 +495,9 @@ void WindowMakerControlLook::draw_stepper_button(
   const bool down = is_sunk(flags);
   draw_box(context.canvas, rect, theme, down ? Relief::pressed : Relief::raised,
            down ? theme.chosen : theme.paper);
-  draw_arrow(context.canvas, rect, direction, text_color_of(theme, flags),
-             scaled(stepper_arrow, context.text));
+  draw_stepped_arrow(context.canvas, rect, direction,
+                     text_color_of(theme, flags),
+                     scaled(stepper_arrow, context.text));
 }
 
 std::optional<gfx::Color> WindowMakerControlLook::text_selection_background(
@@ -587,7 +564,7 @@ void WindowMakerControlLook::draw_slider_bar(
   if (!has_area(rect)) {
     return;
   }
-  const gfx::Rect bar = groove_of(rect, orientation);
+  const gfx::Rect bar = groove_of(rect, orientation, slider_groove);
   draw_box(context.canvas, bar, theme_of(context.palette), Relief::pressed,
            right_fill_color);
   // the part before the thumb only when the application asked for a color
@@ -681,9 +658,9 @@ void WindowMakerControlLook::draw_arrow_shape(
                   flags.has(ControlState::disabled), scale_of(context.text));
     return;
   }
-  draw_arrow(context.canvas, rect, direction,
-             in_menu ? base : text_color_of(theme, flags),
-             scaled(arrow_size, context.text));
+  draw_stepped_arrow(context.canvas, rect, direction,
+                     in_menu ? base : text_color_of(theme, flags),
+                     scaled(arrow_size, context.text));
 }
 
 }  // namespace windowmakerlook::details

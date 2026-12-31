@@ -6,6 +6,7 @@
 #include <libwindowmakerlook/private/windowmaker_control_look.hpp>
 #include <libwindowmakerlook/private/windowmaker_drawing.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -27,6 +28,7 @@
 
 namespace windowmakerlook::details {
 
+using lookcommon::ArrowRows;
 using lookcommon::page_side;
 using ngui::look::ControlState;
 
@@ -67,18 +69,8 @@ constexpr auto down_rows = std::to_array<std::string_view>(
     {"a#######a", ".#######.", ".a#####a.", "..#####..", "..a###a..",
      "...###...", "...a#a...", "....#....", "....a...."});
 
-std::span<const std::string_view> arrow_rows(ArrowDirection direction) {
-  switch (direction) {
-    case ArrowDirection::left:
-      return left_rows;
-    case ArrowDirection::right:
-      return right_rows;
-    case ArrowDirection::up:
-      return up_rows;
-    default:
-      return down_rows;
-  }
-}
+constexpr ArrowRows arrow_rows{
+    .left = left_rows, .right = right_rows, .up = up_rows, .down = down_rows};
 
 // The handle of the scroll bar \a rect, which has a line on every side.
 void draw_thumb(gfx::Canvas& canvas, const gfx::Rect& rect,
@@ -357,7 +349,7 @@ void WindowMakerControlLook::draw_scroll_bar_button(
   const gfx::Rect button = rect.inset_by_copy(line_width, line_width);
   const gfx::Color face = down ? theme.chosen : theme.paper;
   draw_box(canvas, button, theme, Relief::raised, face);
-  const std::span<const std::string_view> rows = arrow_rows(direction);
+  const std::span<const std::string_view> rows = arrow_rows.toward(direction);
   const gfx::Rect arrow =
       box_in(button, {static_cast<float>(rows.front().size()),
                       static_cast<float>(rows.size())});

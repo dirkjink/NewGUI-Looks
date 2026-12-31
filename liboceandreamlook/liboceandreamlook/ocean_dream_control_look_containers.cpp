@@ -281,7 +281,7 @@ void OceanDreamControlLook::draw_scroll_bar_button(
                        !flags.has(ControlState::disabled);
   draw_box(context.canvas, rect.inset_by_copy(-line_width, -line_width),
            knob_face(theme, hovered ? State::hover : State::rest));
-  draw_arrow(context.canvas, room, direction, theme.ink, 1);
+  draw_scaled_arrow(context.canvas, room, direction, theme.ink, 1);
 }
 
 void OceanDreamControlLook::draw_scroll_bar_thumb(

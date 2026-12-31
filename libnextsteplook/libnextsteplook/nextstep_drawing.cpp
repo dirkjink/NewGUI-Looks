@@ -7,6 +7,7 @@
 #include <libnextsteplook/private/nextstep_colors.hpp>
 #include <libnextsteplook/private/nextstep_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -25,6 +26,7 @@
 
 namespace nextsteplook::details {
 
+using lookcommon::draw_triangle_arrow;
 using lookcommon::Triangle;
 using lookcommon::triangle_in;
 using ngui::look::ColorRole;
@@ -123,9 +125,7 @@ void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
 
 void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                 ArrowDirection direction, const gfx::Color& color, float side) {
-  if (const gfx::Rect box = box_in(rect, {side, side}); has_area(box)) {
-    canvas.fill_convex_polygon(triangle_in(box, direction), {.color = color});
-  }
+  draw_triangle_arrow(canvas, rect, direction, color, {side, side});
 }
 
 void draw_edged_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,

@@ -6,6 +6,7 @@
 #include <libgreybirdlook/private/greybird_control_look.hpp>
 #include <libgreybirdlook/private/greybird_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -24,6 +25,7 @@
 
 namespace greybirdlook::details {
 
+using lookcommon::is_sidebar;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -64,10 +66,6 @@ constexpr FaceShade sidebar_selection{
     .last = Shade{.light = hex(0xE7E7E7), .dark = hex(0x424547)}};
 constexpr Shade title_text{.light = hex(0x9C9C9C), .dark = hex(0x8E8E8E)};
 
-bool is_sidebar(ListKind kind) {
-  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
-}
-
 void draw_selection(DrawContext& context, const gfx::Rect& rect,
                     const Selection& selection) {
   const gfx::Color accent = accent_of(context.palette);
@@ -80,17 +78,6 @@ void draw_selection(DrawContext& context, const gfx::Rect& rect,
 }  // namespace
 
 // --- Menus ---
-
-void GreybirdControlLook::draw_menu_bar_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags /*flags*/, BorderFlags /*borders*/) const {
-  // a menu bar has the window's color; the line below it is
-  // widgets::MenuBar's
-  if (has_area(rect)) {
-    context.canvas.fill_rect(
-        rect, {.color = context.palette.get(ColorRole::panel_background)});
-  }
-}
 
 void GreybirdControlLook::draw_menu_background(DrawContext& context,
                                                gfx::Rect& rect,

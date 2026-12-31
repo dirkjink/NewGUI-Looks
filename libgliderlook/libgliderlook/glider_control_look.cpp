@@ -41,10 +41,12 @@
 namespace gliderlook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::has_surface;
 using lookcommon::hash_marks_beside_groove;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
+using lookcommon::mark_square;
 using lookcommon::text_view_height;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
@@ -78,16 +80,6 @@ constexpr gfx::Size switch_area{38, 19};
 // --- Text fields: their two lines and that of the focus ---
 constexpr float text_frame_inset = 3;
 constexpr float text_side_inset = 4;
-
-// Whether a button shows its border: a flat one only when there is something to
-// say.
-bool has_surface(ControlStateFlags flags) {
-  if (flags.has(ControlState::flat) && flags.has(ControlState::disabled)) {
-    return is_on(flags);
-  }
-  return !flags.has(ControlState::flat) || is_on(flags) || is_pressed(flags) ||
-         flags.has(ControlState::hover) || shows_focus(flags);
-}
 
 // What a button has to say.
 State state_of(ControlStateFlags flags) {
@@ -180,16 +172,11 @@ void draw_drop_down(DrawContext& context, const gfx::Rect& rect,
   const float left = room.x0 + std::floor((room.width() - wide) / 2);
   const float top = room.y0 + std::ceil((room.height() - all) / 2);
   const gfx::Color ink = text_color_of(theme, flags);
-  draw_arrow(context.canvas, {left, top, left + wide, top + high},
-             ArrowDirection::up, ink, scale, arrow_rows);
-  draw_arrow(context.canvas, {left, top + all - high, left + wide, top + all},
-             ArrowDirection::down, ink, scale, arrow_rows);
-}
-
-// The square of a check box or radio button in \a rect.
-gfx::Rect mark_square(const gfx::Rect& rect) {
-  const float side = std::min(rect.width(), rect.height());
-  return box_in(rect, {side, side});
+  draw_scaled_arrow(context.canvas, {left, top, left + wide, top + high},
+                    ArrowDirection::up, ink, scale, arrow_rows);
+  draw_scaled_arrow(context.canvas,
+                    {left, top + all - high, left + wide, top + all},
+                    ArrowDirection::down, ink, scale, arrow_rows);
 }
 
 // The lane of a slider whose bar is \a rect: NewGUI gives one of another
@@ -532,8 +519,9 @@ void GliderControlLook::draw_stepper_button(DrawContext& context,
   constexpr int arrow_rows = 3;
   draw_face(context.canvas, rect,
             button_face(theme_of(context.palette), state_of(flags)));
-  draw_arrow(context.canvas, rect, direction, ink_on(context.palette, flags),
-             scale_of(context.text), arrow_rows);
+  draw_scaled_arrow(context.canvas, rect, direction,
+                    ink_on(context.palette, flags), scale_of(context.text),
+                    arrow_rows);
 }
 
 std::optional<gfx::Color> GliderControlLook::text_selection_background(
@@ -676,7 +664,8 @@ void GliderControlLook::draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
   if (in_menu && !flags.has(ControlState::disabled)) {
     ink = base;
   }
-  draw_arrow(context.canvas, rect, direction, ink, scale_of(context.text));
+  draw_scaled_arrow(context.canvas, rect, direction, ink,
+                    scale_of(context.text));
 }
 
 }  // namespace gliderlook::details

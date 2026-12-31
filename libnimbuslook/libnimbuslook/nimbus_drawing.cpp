@@ -7,6 +7,7 @@
 #include <libnimbuslook/private/nimbus_colors.hpp>
 #include <libnimbuslook/private/nimbus_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/linear_gradient.hpp>
@@ -25,6 +26,7 @@
 
 namespace nimbuslook::details {
 
+using lookcommon::arrow_points;
 using ngui::look::ColorRole;
 
 namespace {
@@ -99,29 +101,12 @@ gfx::Paint edge_paint(const gfx::Rect& rect, const Edge& edge) {
                                   .count = 2}};
 }
 
-gfx::Radii radii_of(BorderFlags borders, float radius) {
-  const auto corner = [&](Border one, Border other) {
-    return borders.has(one) && borders.has(other) ? radius : 0;
-  };
-  return {.tl = corner(Border::top, Border::left),
-          .tr = corner(Border::top, Border::right),
-          .br = corner(Border::bottom, Border::right),
-          .bl = corner(Border::bottom, Border::left)};
-}
-
-void fill_round(gfx::Canvas& canvas, const gfx::Rect& rect,
-                const gfx::Radii& radii, const gfx::Paint& paint) {
-  if (has_area(rect)) {
-    canvas.fill_rrect({.rect = rect, .radii = radii}, paint);
-  }
-}
-
 void draw_box(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Paint& line,
               const gfx::Paint& inside, BorderFlags borders, float radius) {
-  fill_round(canvas, rect, radii_of(borders, radius), line);
+  fill_round(canvas, rect, radii_of(radius, borders), line);
   rect = inset_sides(rect, line_width, borders);
   fill_round(canvas, rect,
-             radii_of(borders, std::max(0.0F, radius - line_width)), inside);
+             radii_of(std::max(0.0F, radius - line_width), borders), inside);
 }
 
 void draw_surface(gfx::Canvas& canvas, gfx::Rect& rect, const Skin& skin,
@@ -142,9 +127,9 @@ void draw_ring(gfx::Canvas& canvas, const gfx::Rect& rect,
     return;
   }
   canvas.fill_ring(
-      {.rect = rect, .radii = radii_of(borders, radius)},
+      {.rect = rect, .radii = radii_of(radius, borders)},
       {.rect = inner,
-       .radii = radii_of(borders, std::max(0.0F, radius - line_width))},
+       .radii = radii_of(std::max(0.0F, radius - line_width), borders)},
       {.color = color});
 }
 
@@ -189,40 +174,7 @@ void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
     return;
   }
   const gfx::Rect box = box_in(rect, {wide * part, high * part}, false);
-  const gfx::Point middle{(box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2};
-  std::array<gfx::Point, 3> points{gfx::Point{box.x0, box.y0},
-                                   gfx::Point{box.x1, box.y0},
-                                   gfx::Point{box.x1, box.y1}};
-  switch (direction) {
-    case ArrowDirection::up:
-      points = {gfx::Point{middle.x, box.y0}, gfx::Point{box.x1, box.y1},
-                gfx::Point{box.x0, box.y1}};
-      break;
-    case ArrowDirection::down:
-      points = {gfx::Point{box.x0, box.y0}, gfx::Point{box.x1, box.y0},
-                gfx::Point{middle.x, box.y1}};
-      break;
-    case ArrowDirection::left:
-      points = {gfx::Point{box.x1, box.y0}, gfx::Point{box.x1, box.y1},
-                gfx::Point{box.x0, middle.y}};
-      break;
-    case ArrowDirection::right:
-      points = {gfx::Point{box.x0, box.y0}, gfx::Point{box.x1, middle.y},
-                gfx::Point{box.x0, box.y1}};
-      break;
-    case ArrowDirection::left_up:
-      points[2] = {box.x0, box.y1};
-      break;
-    case ArrowDirection::right_up:
-      break;
-    case ArrowDirection::right_down:
-      points[0] = {box.x0, box.y1};
-      break;
-    case ArrowDirection::left_down:
-      points[1] = {box.x0, box.y1};
-      break;
-  }
-  canvas.fill_convex_polygon(points, {.color = color});
+  canvas.fill_convex_polygon(arrow_points(box, direction), {.color = color});
 }
 
 void draw_check(gfx::Canvas& canvas, const gfx::Point& origin, float unit,

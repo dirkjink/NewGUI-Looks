@@ -11,6 +11,7 @@
 
 namespace enlightenmentlook::details {
 
+using lookcommon::contrast;
 using lookcommon::draw_shadow;
 using lookcommon::hex;
 using lookcommon::over;
@@ -20,12 +21,6 @@ using lookcommon::Shadow;
 /// The accent colors of the theme's two variants, used unless the system has
 /// another one: gray in the light variant, blue in the dark one.
 inline constexpr Shade accents{.light = hex(0x778899), .dark = hex(0x3399FF)};
-
-/// \param one An opaque color.
-/// \param other Another one.
-/// \return Their contrast as WCAG 2 defines it, 1 to 21.
-[[nodiscard]] float contrast(const ngui::gfx::Color& one,
-                             const ngui::gfx::Color& other);
 
 /// The color of text and signs on the accent and on what the mouse holds.
 inline constexpr Shade strong_text{.light = hex(0xE0E0E0),

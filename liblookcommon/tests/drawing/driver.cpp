@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/colors.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <liblookcommon/hash_marks.hpp>
@@ -13,6 +14,7 @@
 #include <gtest/gtest.h>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
+#include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
 #include <libngui/interface_defs.hpp>
@@ -22,7 +24,9 @@
 #include <libngui/test/image.hpp>
 #include <libngui/text/text_system.hpp>
 
+#include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <functional>
 #include <limits>
@@ -177,6 +181,48 @@ TEST(GeometryTest, MeasuresALineOfText) {
   EXPECT_FLOAT_EQ(line_height(Text()), 16);
 }
 
+TEST(GeometryTest, PlacesThePartsOfControls) {
+  // What is tested: mark_square(), groove_of() in a bar with and without room
+  //   for it, capsule_of() and joined_radii().
+  // Success criteria: the mark is the largest square in the middle; the groove
+  //   keeps its thickness also in a thinner bar; the capsule's radius is half
+  //   its short side; a joined button is square at the side without a border.
+  // Why it matters: nearly all looks place their marks and grooves with them.
+  constexpr gfx::Rect rect{10, 20, 30, 26};
+  EXPECT_EQ(mark_square(rect), (gfx::Rect{17, 20, 23, 26}));
+  EXPECT_EQ(groove_of(rect, Orientation::horizontal, 4),
+            (gfx::Rect{10, 21, 30, 25}));
+  EXPECT_EQ(groove_of(rect, Orientation::vertical, 4),
+            (gfx::Rect{18, 20, 22, 26}));
+  EXPECT_FLOAT_EQ(groove_of(rect, Orientation::horizontal, 10).height(), 10);
+  EXPECT_EQ(capsule_of(rect).rect, rect);
+  EXPECT_EQ(capsule_of(rect).radii, gfx::Radii::uniform(3));
+  EXPECT_EQ(joined_radii({.tl = 1, .tr = 2, .br = 3, .bl = 4},
+                         look::all_borders & ~BorderFlags(Border::right)),
+            (gfx::Radii{.tl = 1, .tr = 0, .br = 0, .bl = 4}));
+}
+
+TEST(GeometryTest, FillsAPartOfABar) {
+  // What is tested: filled_part() for a third and for values that are no part,
+  //   in both directions.
+  // Success criteria: from the left or from below, on whole pixels; never less
+  //   than nothing or more than the bar; nothing for what is not a number.
+  // Why it matters: applications give the progress unchecked.
+  constexpr gfx::Rect bar{10, 20, 20, 30};
+  constexpr float none = std::numeric_limits<float>::quiet_NaN();
+  constexpr float third = 1.0F / 3;
+  EXPECT_EQ(filled_part(bar, third, Orientation::horizontal),
+            (gfx::Rect{10, 20, 13, 30}));
+  EXPECT_EQ(filled_part(bar, third, Orientation::vertical),
+            (gfx::Rect{10, 27, 20, 30}));
+  for (const Orientation to :
+       {Orientation::horizontal, Orientation::vertical}) {
+    EXPECT_EQ(filled_part(bar, 7, to), bar);
+    EXPECT_FALSE(has_area(filled_part(bar, -7, to)));
+    EXPECT_FALSE(has_area(filled_part(bar, none, to)));
+  }
+}
+
 TEST(StatesTest, DisabledControlsDoNotReact) {
   // What is tested: is_on(), is_pressed() and shows_focus() with their states,
   //   alone and together with disabled.
@@ -194,6 +240,39 @@ TEST(StatesTest, DisabledControlsDoNotReact) {
   EXPECT_FALSE(shows_focus(off));
   EXPECT_TRUE(shows_focus(ControlState::focused));
   EXPECT_FALSE(shows_focus(ControlState::focused | ControlState::disabled));
+}
+
+TEST(StatesTest, FlatButtonsShowTheirSurfaceInUse) {
+  // What is tested: has_surface(), has_edge(), is_sunken() and is_hot() for a
+  //   flat button in every state, and for a plain one.
+  // Success criteria: a flat button has a surface when it is on, held down,
+  //   under the mouse or focused, but no edge for the focus alone; a disabled
+  //   one only when it is on; a plain one always.
+  // Why it matters: tool bars are made of such buttons; one without a surface
+  //   under the mouse does not look like a button.
+  constexpr ControlStateFlags flat = ControlState::flat;
+  constexpr ControlStateFlags off = flat | ControlState::disabled;
+  EXPECT_TRUE(has_surface({}));
+  EXPECT_TRUE(has_edge({}));
+  EXPECT_FALSE(has_surface(flat));
+  EXPECT_FALSE(has_edge(flat));
+  EXPECT_FALSE(is_sunken(flat));
+  for (const ControlState state :
+       {ControlState::hover, ControlState::clicked, ControlState::activated,
+        ControlState::partially_activated, ControlState::focused}) {
+    SCOPED_TRACE(static_cast<int>(state));
+    const bool on = state == ControlState::activated ||
+                    state == ControlState::partially_activated;
+    EXPECT_TRUE(has_surface(flat | state));
+    EXPECT_EQ(has_edge(flat | state), state != ControlState::focused);
+    EXPECT_EQ(is_sunken(flat | state), on || state == ControlState::clicked);
+    EXPECT_EQ(is_hot(flat | state), state == ControlState::hover);
+    EXPECT_EQ(has_surface(off | state), on);
+    EXPECT_FALSE(is_hot(off | state));
+  }
+  EXPECT_TRUE(is_sidebar(look::ListKind::sidebar_list));
+  EXPECT_TRUE(is_sidebar(look::ListKind::sidebar_outline));
+  EXPECT_FALSE(is_sidebar(look::ListKind::outline));
 }
 
 TEST(LinesTest, DrawsTheGivenSides) {
@@ -252,6 +331,70 @@ TEST(LinesTest, DotsEveryOtherPixel) {
             "........\n");
 }
 
+TEST(LinesTest, DashesEverySide) {
+  // What is tested: draw_dashed() with dashes of 2 every 3 pixels, around
+  //   6 x 5 pixels and in a rectangle without room for a line.
+  // Success criteria: each side starts with a dash, the vertical ones below the
+  //   upper line; nothing without room.
+  // Why it matters: this is the focus of the looks from GTK+.
+  constexpr Dashes dashes{.length = 2, .period = 3};
+  EXPECT_EQ(
+      red_pixels([&](gfx::Canvas& c) { draw_dashed(c, box, red, dashes); }),
+      "........\n.##.##..\n.#....#.\n.#....#.\n........\n.##.##..\n"
+      "........\n");
+  EXPECT_EQ(red_pixels([&](gfx::Canvas& c) {
+              draw_dashed(c, {1, 1, 3, 5}, red, dashes);
+            }),
+            red_pixels([](gfx::Canvas& /*c*/) {}));
+}
+
+TEST(LinesTest, EdgesHaveTheLowerLineBelow) {
+  // What is tested: draw_edge() around 6 x 5 pixels, with all sides and
+  //   without the lower one; the upper line is red, the lower one blue.
+  // Success criteria: the lower right corner and both ends of the upper line
+  //   belong to the lower line; a side that is not there leaves no gap.
+  // Why it matters: whose the corners are tells a raised edge from a sunken
+  //   one.
+  const gfx::Color blue = helpers::color(0x0000FF);
+  const auto edge = [&](BorderFlags borders) {
+    return [&blue, borders](gfx::Canvas& canvas) {
+      draw_edge(canvas, box, red, blue, borders);
+    };
+  };
+  EXPECT_EQ(red_pixels(edge(look::all_borders)),
+            "........\n.#####..\n.#......\n.#......\n.#......\n........\n"
+            "........\n");
+  EXPECT_EQ(helpers::pattern(drawn(edge(look::all_borders)), {0, 0, 8, 7},
+                             helpers::rgb(0x0000FF)),
+            "........\n......#.\n......#.\n......#.\n......#.\n.######.\n"
+            "........\n");
+  EXPECT_EQ(red_pixels(edge(look::all_borders & ~BorderFlags(Border::bottom))),
+            "........\n.#####..\n.#......\n.#......\n.#......\n.#......\n"
+            "........\n");
+}
+
+TEST(LinesTest, FillsFromAboveToBelow) {
+  // What is tested: fill_round() with falling_paint() from red to blue and
+  //   from red to red, and without an area.
+  // Success criteria: above there is more red, below more blue; one color
+  //   needs no gradient; without an area nothing is drawn.
+  // Why it matters: these are the faces of buttons in several looks.
+  const gfx::Color blue = helpers::color(0x0000FF);
+  const test::Image image = drawn([&](gfx::Canvas& canvas) {
+    fill_round(canvas, box, gfx::Radii::uniform(0),
+               falling_paint(box, red, blue));
+  });
+  EXPECT_GT(image.at(3, 1).r, image.at(3, 5).r);
+  EXPECT_LT(image.at(3, 1).b, image.at(3, 5).b);
+  EXPECT_FALSE(falling_paint(box, red, red).gradient.has_value());
+  EXPECT_EQ(falling_paint(box, red, red).color, red);
+  EXPECT_EQ(red_pixels([](gfx::Canvas& c) {
+              fill_round(c, {5, 5, 2, 2}, gfx::Radii::uniform(1),
+                         {.color = red});
+            }),
+            red_pixels([](gfx::Canvas& /*c*/) {}));
+}
+
 TEST(PatternTest, DrawsTheWantedPixels) {
   // What is tested: draw_pattern() in its own size.
   // Success criteria: the pixels with the wanted character, no others.
@@ -262,6 +405,202 @@ TEST(PatternTest, DrawsTheWantedPixels) {
             }),
             "........\n..#.....\n...##...\n....#...\n........\n........\n"
             "........\n");
+}
+
+// The four arrows that do not point into a corner, five pixels at their base.
+struct Straight {
+  ArrowDirection direction;
+  std::string pixels;
+};
+
+std::array<Straight, 4> straight_arrows() {
+  return {{{.direction = ArrowDirection::up,
+            .pixels = "........\n........\n...#....\n..###...\n.#####..\n"
+                      "........\n........\n"},
+           {.direction = ArrowDirection::down,
+            .pixels = "........\n........\n.#####..\n..###...\n...#....\n"
+                      "........\n........\n"},
+           {.direction = ArrowDirection::left,
+            .pixels = "........\n....#...\n...##...\n..###...\n...##...\n"
+                      "....#...\n........\n"},
+           {.direction = ArrowDirection::right,
+            .pixels = "........\n..#.....\n..##....\n..###...\n..##....\n"
+                      "..#.....\n........\n"}}};
+}
+
+constexpr std::array<ArrowDirection, 8> all_directions{
+    ArrowDirection::left,       ArrowDirection::right,
+    ArrowDirection::up,         ArrowDirection::down,
+    ArrowDirection::left_up,    ArrowDirection::right_up,
+    ArrowDirection::right_down, ArrowDirection::left_down};
+
+TEST(ArrowsTest, StepInWholePixels) {
+  // What is tested: draw_stepped_arrow(), draw_tipped_arrow(),
+  //   draw_scaled_arrow() and draw_pattern_arrow() with measures that give the
+  //   same arrow, in the four straight directions of a square of 5 pixels.
+  // Success criteria: all of them draw the same steps from a tip of one pixel
+  //   to a base of five, in the middle of the square.
+  // Why it matters: most looks draw their arrows with one of them, measured
+  //   pixel by pixel in the originals.
+  constexpr gfx::Rect square{1, 1, 6, 6};
+  constexpr auto left =
+      std::to_array<std::string_view>({"..#", ".##", "###", ".##", "..#"});
+  constexpr auto right =
+      std::to_array<std::string_view>({"#..", "##.", "###", "##.", "#.."});
+  constexpr auto up =
+      std::to_array<std::string_view>({"..#..", ".###.", "#####"});
+  constexpr auto down =
+      std::to_array<std::string_view>({"#####", ".###.", "..#.."});
+  const ArrowRows rows{.left = left, .right = right, .up = up, .down = down};
+  for (const Straight& arrow : straight_arrows()) {
+    const ArrowDirection to = arrow.direction;
+    SCOPED_TRACE(static_cast<int>(to));
+    EXPECT_EQ(red_pixels([&](gfx::Canvas& c) {
+                draw_stepped_arrow(c, square, to, red, 5);
+              }),
+              arrow.pixels);
+    EXPECT_EQ(red_pixels([&](gfx::Canvas& c) {
+                draw_tipped_arrow(c, square, to, red, 3);
+              }),
+              arrow.pixels);
+    EXPECT_EQ(red_pixels([&](gfx::Canvas& c) {
+                draw_scaled_arrow(c, square, to, red, 1, 3);
+              }),
+              arrow.pixels);
+    EXPECT_EQ(red_pixels([&](gfx::Canvas& c) {
+                draw_pattern_arrow(c, square, to, red, 1, rows);
+              }),
+              arrow.pixels);
+  }
+}
+
+TEST(ArrowsTest, HaveTheWantedTip) {
+  // What is tested: draw_tipped_arrow() with a tip of two pixels, and one that
+  //   points into the corner; draw_stepped_arrow() with less room than wanted.
+  // Success criteria: the base is wider than the tip by two for each further
+  //   row; the diagonal one has steps, too; the one without room is smaller and
+  //   keeps its shape.
+  // Why it matters: some originals have such tips, and a cut off arrow would
+  //   look like a bar.
+  EXPECT_EQ(
+      red_pixels([](gfx::Canvas& c) {
+        draw_tipped_arrow(c, {1, 1, 7, 5}, ArrowDirection::up, red, 2, 2);
+      }),
+      "........\n........\n...##...\n..####..\n........\n........\n........\n");
+  EXPECT_EQ(
+      red_pixels([](gfx::Canvas& c) {
+        draw_tipped_arrow(c, {1, 1, 6, 6}, ArrowDirection::left_up, red, 3);
+      }),
+      "........\n........\n..###...\n..##....\n..#.....\n........\n........\n");
+  EXPECT_EQ(
+      red_pixels([](gfx::Canvas& c) {
+        draw_stepped_arrow(c, {1, 1, 4, 5}, ArrowDirection::down, red, 5);
+      }),
+      "........\n........\n.###....\n..#.....\n........\n........\n........\n");
+}
+
+TEST(ArrowsTest, PointWhereTheyShould) {
+  // What is tested: arrow_angle(), and arrow_points() beside triangle_in(), in
+  //   all eight directions.
+  // Success criteria: the tip of the angle is in the middle of its points, high
+  //   from the center towards the wanted side or corner, and both ends are as
+  //   far from it; the two triangles have the same corners.
+  // Why it matters: an arrow that points elsewhere tells the opposite of what a
+  //   menu or a scroll bar does.
+  constexpr gfx::Rect rect{10, 20, 30, 40};
+  constexpr float wide = 6;
+  constexpr float high = 4;
+  const std::array<gfx::Point, all_directions.size()> tips{{{16, 30},
+                                                            {24, 30},
+                                                            {20, 26},
+                                                            {20, 34},
+                                                            {16, 26},
+                                                            {24, 26},
+                                                            {24, 34},
+                                                            {16, 34}}};
+  const auto far = [](const gfx::Point& a, const gfx::Point& b) {
+    return ((a.x - b.x) * (a.x - b.x)) + ((a.y - b.y) * (a.y - b.y));
+  };
+  for (std::size_t i = 0; i < tips.size(); i++) {
+    const ArrowDirection to = all_directions.at(i);
+    SCOPED_TRACE(i);
+    const std::array<gfx::Point, 3> angle = arrow_angle(rect, to, wide, high);
+    EXPECT_EQ(angle[1], tips.at(i));
+    EXPECT_FLOAT_EQ(far(angle[0], angle[1]), far(angle[2], angle[1]));
+    EXPECT_FLOAT_EQ(far(angle[0], angle[2]),
+                    is_diagonal(to) ? 8 * high * high : 4 * wide * wide);
+    EXPECT_TRUE(std::ranges::is_permutation(arrow_points(rect, to),
+                                            triangle_in(rect, to)));
+  }
+}
+
+TEST(ArrowsTest, StayInTheirRectangle) {
+  // What is tested: every function that draws an arrow, in all eight
+  //   directions, much larger than its rectangle, and in rectangles that are
+  //   empty or not finite.
+  // Success criteria: the arrow has pixels inside its rectangle and none
+  //   outside; without a rectangle nothing is drawn.
+  // Why it matters: views hand over whatever their layout gave; an arrow
+  //   outside would be left behind when the view draws itself again.
+  constexpr auto dot = std::to_array<std::string_view>({"###", "###"});
+  constexpr float large = 50;
+  constexpr float infinite = std::numeric_limits<float>::infinity();
+  using Draw =
+      std::function<void(gfx::Canvas&, const gfx::Rect&, ArrowDirection)>;
+  const std::array<Draw, 7> functions{
+      {[](gfx::Canvas& c, const gfx::Rect& rect, ArrowDirection to) {
+         draw_triangle_arrow(c, rect, to, red, {large, large});
+       },
+       [](gfx::Canvas& c, const gfx::Rect& rect, ArrowDirection to) {
+         draw_smooth_arrow(c, rect, to, red, large);
+       },
+       [](gfx::Canvas& c, const gfx::Rect& rect, ArrowDirection to) {
+         draw_rounded_arrow(c, rect, to, red,
+                            {.half = large, .height = 0.5F, .rounding = 1});
+       },
+       [](gfx::Canvas& c, const gfx::Rect& rect, ArrowDirection to) {
+         draw_stepped_arrow(c, rect, to, red, large);
+       },
+       [](gfx::Canvas& c, const gfx::Rect& rect, ArrowDirection to) {
+         draw_tipped_arrow(c, rect, to, red, large);
+       },
+       [](gfx::Canvas& c, const gfx::Rect& rect, ArrowDirection to) {
+         draw_scaled_arrow(c, rect, to, red, large);
+       },
+       [&dot](gfx::Canvas& c, const gfx::Rect& rect, ArrowDirection to) {
+         draw_pattern_arrow(
+             c, rect, to, red, large,
+             {.left = dot, .right = dot, .up = dot, .down = dot});
+       }}};
+  const auto colored = [](const test::Image& image, bool inside) {
+    int number = 0;
+    for (int y = 0; y < 7; y++) {
+      for (int x = 0; x < 8; x++) {
+        const bool within = x >= 1 && x < 7 && y >= 1 && y < 6;
+        if (within == inside && image.at(x, y) != helpers::rgb(0xFFFFFF)) {
+          number++;
+        }
+      }
+    }
+    return number;
+  };
+  for (std::size_t i = 0; i < functions.size(); i++) {
+    for (const ArrowDirection to : all_directions) {
+      SCOPED_TRACE(std::to_string(i) + " " +
+                   std::to_string(static_cast<int>(to)));
+      const auto image = [&](const gfx::Rect& rect) {
+        return drawn(
+            [&](gfx::Canvas& canvas) { functions.at(i)(canvas, rect, to); });
+      };
+      EXPECT_GT(colored(image(box), true), 0);
+      EXPECT_EQ(colored(image(box), false), 0);
+      for (const gfx::Rect& none :
+           {gfx::Rect{3, 3, 3, 3}, gfx::Rect{5, 5, 2, 2},
+            gfx::Rect{0, 0, infinite, 7}}) {
+        EXPECT_EQ(colored(image(none), true), 0);
+      }
+    }
+  }
 }
 
 TEST(HashMarksTest, SpreadsThemFromEndToEnd) {
@@ -424,6 +763,62 @@ TEST(ColorsTest, ComputesWithChannels) {
   constexpr Shade shade{.light = hex(0x111111), .dark = hex(0xEEEEEE)};
   EXPECT_EQ(shade.for_palette(look::Palette::light()), shade.light);
   EXPECT_EQ(shade.for_palette(look::Palette::dark()), shade.dark);
+}
+
+TEST(ColorsTest, TellsColorsApart) {
+  // What is tested: luminance(), contrast() and is_light() for black, white,
+  //   and the gray 0x777777, whose contrast to white WCAG 2 gives as 4.48.
+  // Success criteria: the values of WCAG 2, in any order of the colors;
+  //   yellow is light and blue is not.
+  // Why it matters: the looks choose the color of the text on an accent with
+  //   them; a wrong one cannot be read.
+  constexpr float near = 0.01F;
+  EXPECT_FLOAT_EQ(luminance(hex(0x000000)), 0);
+  EXPECT_NEAR(luminance(hex(0xFFFFFF)), 1, near);
+  EXPECT_NEAR(contrast(hex(0x000000), hex(0xFFFFFF)), 21, near);
+  EXPECT_NEAR(contrast(hex(0xFFFFFF), hex(0x777777)), 4.48F, near);
+  EXPECT_FLOAT_EQ(contrast(hex(0x777777), hex(0xFFFFFF)),
+                  contrast(hex(0xFFFFFF), hex(0x777777)));
+  EXPECT_TRUE(is_light(hex(0xFFFF00)));
+  EXPECT_FALSE(is_light(hex(0x0000FF)));
+  EXPECT_FALSE(is_light(hex(0x999999), 0.7F));
+}
+
+TEST(ColorsTest, DerivesLighterAndDarkerOnes) {
+  // What is tested: shade() and both toned() for a blue, a gray, black and
+  //   white.
+  // Success criteria: the factor 1 changes nothing; a smaller one darkens and
+  //   keeps the hue; gray stays gray; toned() is not lighter than asked for;
+  //   the opacity stays.
+  // Why it matters: the looks derive all shades of their surfaces from the
+  //   palette with them.
+  const gfx::Color blue = hex(0x336699, 0.5F);
+  for (const gfx::Color& color :
+       {blue, hex(0x808080), hex(0x000000), hex(0xFFFFFF)}) {
+    const auto same = [&color](const gfx::Color& other) {
+      constexpr float near = 0.001F;
+      EXPECT_NEAR(other.r, color.r, near);
+      EXPECT_NEAR(other.g, color.g, near);
+      EXPECT_NEAR(other.b, color.b, near);
+      EXPECT_FLOAT_EQ(other.a, color.a);
+    };
+    same(shade(color, 1));
+    same(toned(color, 1));
+    same(toned(color, Tone{.lightness = 1, .saturation = 1}));
+  }
+  constexpr float half = 0.5F;
+  for (const gfx::Color& darker : {shade(blue, half), toned(blue, half)}) {
+    EXPECT_LT(darker.b, blue.b);
+    EXPECT_LT(darker.r, darker.g);
+    EXPECT_LT(darker.g, darker.b);
+    EXPECT_FLOAT_EQ(darker.a, half);
+  }
+  const gfx::Color gray = shade(hex(0x808080), half);
+  EXPECT_FLOAT_EQ(gray.r, gray.b);
+  const gfx::Color pale = toned(blue, Tone{.lightness = 1, .saturation = 0});
+  EXPECT_FLOAT_EQ(pale.r, pale.b);
+  const gfx::Color bounded = toned(hex(0x808080), 9, 0.75F);
+  EXPECT_FLOAT_EQ(bounded.r, 0.75F);
 }
 
 TEST(ShadowTest, FadesAwayFromItsShape) {

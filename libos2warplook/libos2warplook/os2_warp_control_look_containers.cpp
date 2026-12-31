@@ -185,10 +185,10 @@ void Os2WarpControlLook::draw_active_tab(
     constexpr float focus_inset = 3;
     constexpr float along = tab_slant + edge_width;
     const bool level = side == Border::top || side == Border::bottom;
-    draw_dotted(context.canvas,
-                rect.inset_by_copy(level ? along : focus_inset,
-                                   level ? focus_inset : along),
-                context.palette.get(ColorRole::keyboard_navigation));
+    draw_dotted_sides(context.canvas,
+                      rect.inset_by_copy(level ? along : focus_inset,
+                                         level ? focus_inset : along),
+                      context.palette.get(ColorRole::keyboard_navigation));
   }
 }
 
@@ -333,9 +333,10 @@ void Os2WarpControlLook::draw_scroll_bar_button(
                        rect.y1 + shift};
   draw_surface(context.canvas, rect, shades,
                pressed ? Edge::pressed : Edge::raised, shades.surface);
-  draw_arrow(context.canvas, sign, direction,
-             disabled ? shades.disabled : palette.get(ColorRole::control_text),
-             arrow_depth, arrow_tip);
+  draw_tipped_arrow(
+      context.canvas, sign, direction,
+      disabled ? shades.disabled : palette.get(ColorRole::control_text),
+      arrow_depth, arrow_tip);
 }
 
 void Os2WarpControlLook::draw_scroll_bar_thumb(DrawContext& context,

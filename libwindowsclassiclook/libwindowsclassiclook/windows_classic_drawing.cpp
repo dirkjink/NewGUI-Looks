@@ -7,12 +7,10 @@
 #include <libwindowsclassiclook/private/windows_classic_colors.hpp>
 #include <libwindowsclassiclook/private/windows_classic_control_look.hpp>
 
-#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
-#include <libngui/gfx/size.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
@@ -20,7 +18,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <cstdint>
 
 namespace windowsclassiclook::details {
 
@@ -46,33 +43,6 @@ void draw_line_pair(gfx::Canvas& canvas, gfx::Rect& rect, const Lines& lines,
   gfx::Rect lower = rect;
   draw_lines(canvas, lower, lines.lower, borders & second);
   rect = inset_sides(rect, line_width, borders);
-}
-
-// Line \a i, from the tip on, of an arrow \a depth high that fills \a box. In a
-// corner its two sides are the arrow's; there the lines go away from it.
-gfx::Rect arrow_line(const gfx::Rect& box, ArrowDirection direction,
-                     float depth, float i) {
-  const float from = depth - 1 - i;
-  const float to = depth + i;
-  switch (direction) {
-    case ArrowDirection::up:
-      return {box.x0 + from, box.y0 + i, box.x0 + to, box.y0 + i + 1};
-    case ArrowDirection::down:
-      return {box.x0 + from, box.y1 - i - 1, box.x0 + to, box.y1 - i};
-    case ArrowDirection::left:
-      return {box.x0 + i, box.y0 + from, box.x0 + i + 1, box.y0 + to};
-    case ArrowDirection::right:
-      return {box.x1 - i - 1, box.y0 + from, box.x1 - i, box.y0 + to};
-    case ArrowDirection::left_up:
-      return {box.x0, box.y0 + i, box.x1 - i, box.y0 + i + 1};
-    case ArrowDirection::right_up:
-      return {box.x0 + i, box.y0 + i, box.x1, box.y0 + i + 1};
-    case ArrowDirection::right_down:
-      return {box.x0 + i, box.y1 - i - 1, box.x1, box.y1 - i};
-    case ArrowDirection::left_down:
-      return {box.x0, box.y1 - i - 1, box.x1 - i, box.y1 - i};
-  }
-  return {};
 }
 
 }  // namespace
@@ -135,53 +105,17 @@ void draw_etched(gfx::Canvas& canvas, gfx::Rect& rect, const Shades& shades,
   draw_edge(canvas, rect, shades, Edge::thin_raised, borders);
 }
 
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color) {
-  lookcommon::draw_dotted_sides(canvas, rect, color);
-}
-
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color,
-                float depth) {
-  constexpr float deepest = 64;
-  if (!has_area(rect)) {
-    return;
-  }
-  const bool upright =
-      direction == ArrowDirection::up || direction == ArrowDirection::down;
-  const bool across =
-      direction == ArrowDirection::left || direction == ArrowDirection::right;
-  // where there is less room it is smaller
-  const auto deep_enough = [](float base) {
-    return std::floor((base + 1) / 2);
-  };
-  const float fit = std::min(
-      {depth, deepest,
-       upright ? deep_enough(rect.width()) : std::floor(rect.width()),
-       across ? deep_enough(rect.height()) : std::floor(rect.height())});
-  if (!(fit >= 1)) {
-    return;
-  }
-  const float base = (2 * fit) - 1;
-  const gfx::Rect box =
-      box_in(rect, {upright ? base : fit, across ? base : fit});
-  // one line of pixels after the other
-  for (std::int32_t i = 0; i < static_cast<std::int32_t>(fit); i++) {
-    fill(canvas, arrow_line(box, direction, fit, static_cast<float>(i)), color);
-  }
-}
-
 void draw_control_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                         ArrowDirection direction, const gfx::Color& color,
                         const Shades& shades, bool disabled, float depth) {
   if (disabled) {
-    draw_arrow(canvas,
-               {rect.x0 + line_width, rect.y0 + line_width,
-                rect.x1 + line_width, rect.y1 + line_width},
-               direction, shades.emboss, depth);
+    draw_tipped_arrow(canvas,
+                      {rect.x0 + line_width, rect.y0 + line_width,
+                       rect.x1 + line_width, rect.y1 + line_width},
+                      direction, shades.emboss, depth);
   }
-  draw_arrow(canvas, rect, direction, disabled ? shades.disabled : color,
-             depth);
+  draw_tipped_arrow(canvas, rect, direction, disabled ? shades.disabled : color,
+                    depth);
 }
 
 void draw_check(gfx::Canvas& canvas, const gfx::Rect& box,

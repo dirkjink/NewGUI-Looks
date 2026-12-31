@@ -20,6 +20,7 @@ namespace bluecurvelook::details {
 
 using lookcommon::band_of;
 using lookcommon::box_in;
+using lookcommon::draw_dotted_sides;
 using lookcommon::draw_lines;
 using lookcommon::fill;
 using lookcommon::has_area;
@@ -89,13 +90,6 @@ void draw_raised(gfx::Canvas& canvas, const gfx::Rect& rect, const Theme& theme,
 /// \param last The tone of \a color its surface ends with below.
 void draw_colored(gfx::Canvas& canvas, gfx::Rect rect, const gfx::Color& color,
                   const gfx::Color& line, const gfx::Color& rim, float last);
-
-/// Draws a line of dots: the focus.
-/// \param canvas The canvas to draw on.
-/// \param rect The place of the line.
-/// \param color Its color.
-void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
-                 const gfx::Color& color);
 
 /// Draws the slanting lines of what one can take with the mouse, in the middle
 /// of \a rect.

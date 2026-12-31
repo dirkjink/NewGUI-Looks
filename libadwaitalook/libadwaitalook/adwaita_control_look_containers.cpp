@@ -28,6 +28,7 @@
 namespace adwaitalook::details {
 
 using lookcommon::page_side;
+using lookcommon::strip_of;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -53,25 +54,6 @@ constexpr float indicator_inset = 4;
 constexpr Shade indicator_edge{.light = hex(0xFFFFFF, 0.4F),
                                .dark = hex(0x000000, 0.4F)};
 constexpr float overlay_trough_opacity = 0.10F;
-
-// A strip \a thickness thick along \a side inside \a rect.
-gfx::Rect strip_along(const gfx::Rect& rect, Border side, float thickness) {
-  switch (side) {
-    case Border::left:
-      return {rect.x0, rect.y0, std::min(rect.x0 + thickness, rect.x1),
-              rect.y1};
-    case Border::right:
-      return {std::max(rect.x1 - thickness, rect.x0), rect.y0, rect.x1,
-              rect.y1};
-    case Border::top:
-      return {rect.x0, rect.y0, rect.x1,
-              std::min(rect.y0 + thickness, rect.y1)};
-    case Border::bottom:
-      return {rect.x0, std::max(rect.y1 - thickness, rect.y0), rect.x1,
-              rect.y1};
-  }
-  return rect;
-}
 
 // How strong a thumb is; its color is the text's.
 Ink thumb_strength(ControlStateFlags flags) {
@@ -139,7 +121,7 @@ void AdwaitaControlLook::draw_active_tab(
     std::int32_t /*index*/, std::int32_t /*selected*/, std::int32_t /*first*/,
     std::int32_t /*last*/) const {
   // a line at the page's side; the tab itself stays the header's color
-  const gfx::Rect line = strip_along(rect, page_side(side), tab_line);
+  const gfx::Rect line = strip_of(rect, page_side(side), tab_line);
   if (!has_area(rect) || !has_area(line)) {
     return;
   }
@@ -161,7 +143,7 @@ void AdwaitaControlLook::draw_inactive_tab(
   context.canvas.fill_rect(rect,
                            {.color = tab_hover.for_palette(context.palette)});
   context.canvas.fill_rect(
-      strip_along(rect, page_side(side), tab_line),
+      strip_of(rect, page_side(side), tab_line),
       {.color = tab_hover_line.for_palette(context.palette)});
 }
 
@@ -289,16 +271,6 @@ void AdwaitaControlLook::draw_scroll_bar_background(
   if (has_area(rect)) {
     context.canvas.fill_rect(rect, {.color = bar_fill(context.palette)});
   }
-}
-
-void AdwaitaControlLook::draw_scroll_bar_button(
-    DrawContext& context, gfx::Rect rect, const gfx::Color& base,
-    const gfx::Color& /*text*/, ControlStateFlags flags,
-    ArrowDirection direction, layout::Orientation orientation,
-    bool /*down*/) const {
-  // only for callers that ask for one: the theme's bars have no buttons
-  draw_scroll_bar_background(context, rect, base, flags, orientation);
-  draw_arrow_shape(context, rect, base, direction, flags, ngui::look::no_tint);
 }
 
 void AdwaitaControlLook::draw_scroll_bar_thumb(DrawContext& context,

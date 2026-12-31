@@ -11,15 +11,7 @@ namespace thinicelook::details {
 
 using lookcommon::hex;
 using lookcommon::mix;
-
-/// Makes a color lighter or darker, and stronger or paler with it: all lines
-/// and edges are such shades of the surface they are on.
-/// \param color The color.
-/// \param factor What its lightness and its saturation are multiplied by; both
-/// end at 1.
-/// \return The shade, as opaque as \a color.
-[[nodiscard]] ngui::gfx::Color shade(const ngui::gfx::Color& color,
-                                     float factor);
+using lookcommon::shade;
 
 /// \param color An opaque color.
 /// \return Whether text on it has to be black.

@@ -6,32 +6,11 @@
 
 #include <libngui/gfx/color.hpp>
 
-#include <algorithm>
 #include <cmath>
 
 namespace thinicelook::details {
 
 namespace gfx = ngui::gfx;
-
-gfx::Color shade(const gfx::Color& color, float factor) {
-  const float high = std::max({color.r, color.g, color.b});
-  const float low = std::min({color.r, color.g, color.b});
-  const float lightness = (high + low) / 2;
-  const float range = high - low;
-  // the widest range of the channels a lightness has room for
-  const auto room = [](float at) { return 1 - std::fabs((2 * at) - 1); };
-  const float target = std::clamp(lightness * factor, 0.0F, 1.0F);
-  if (!(range > 0)) {
-    return {target, target, target, color.a};
-  }
-  const float saturation =
-      std::clamp(range / room(lightness) * factor, 0.0F, 1.0F);
-  const float stretch = saturation * room(target) / range;
-  const auto tone = [&](float channel) {
-    return std::clamp(target + ((channel - lightness) * stretch), 0.0F, 1.0F);
-  };
-  return {tone(color.r), tone(color.g), tone(color.b), color.a};
-}
 
 bool is_light(const gfx::Color& color) {
   constexpr float middle = 0.6F;

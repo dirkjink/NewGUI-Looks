@@ -431,12 +431,6 @@ void MotifControlLook::draw_radio_button(DrawContext& context, gfx::Rect& rect,
 
 // --- Text fields ---
 
-std::optional<gfx::Color> MotifControlLook::text_control_background(
-    const Palette& palette, const gfx::Color& /*panel*/,
-    ControlStateFlags /*flags*/) const {
-  return palette.get(ColorRole::document_background);
-}
-
 void MotifControlLook::draw_text_control_border(DrawContext& context,
                                                 gfx::Rect& rect,
                                                 const gfx::Color& /*base*/,

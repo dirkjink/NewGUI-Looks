@@ -216,11 +216,11 @@ void OpenLookControlLook::draw_sort_indicator(DrawContext& context,
                                               const gfx::Color& /*base*/,
                                               bool ascending,
                                               bool primary) const {
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::up : ArrowDirection::down,
-             primary ? context.palette.get(ColorRole::list_item_text)
-                     : panel_shades(context.palette).disabled,
-             scaled(sort_arrow, context.text));
+  draw_tipped_arrow(context.canvas, rect,
+                    ascending ? ArrowDirection::up : ArrowDirection::down,
+                    primary ? context.palette.get(ColorRole::list_item_text)
+                            : panel_shades(context.palette).disabled,
+                    scaled(sort_arrow, context.text));
 }
 
 text::FontRole OpenLookControlLook::column_title_font_role() const {

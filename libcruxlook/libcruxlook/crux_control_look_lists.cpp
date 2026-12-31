@@ -241,9 +241,4 @@ void CruxControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
              scaled(list_arrow, context.text));
 }
 
-gfx::Color CruxControlLook::column_title_text_color(
-    const Palette& palette) const {
-  return palette.get(ColorRole::panel_text);
-}
-
 }  // namespace cruxlook::details

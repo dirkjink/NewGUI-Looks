@@ -86,6 +86,7 @@ set_target_properties(liblookcommon PROPERTIES
   VISIBILITY_INLINES_HIDDEN ON)
 target_sources(liblookcommon
   PRIVATE
+    liblookcommon/arrows.cpp
     liblookcommon/colors.cpp
     liblookcommon/drawing.cpp
     liblookcommon/hash_marks.cpp
@@ -97,6 +98,7 @@ target_sources(liblookcommon
   PUBLIC FILE_SET HEADERS
     BASE_DIRS ${PROJECT_SOURCE_DIR}
     FILES
+      liblookcommon/arrows.hpp
       liblookcommon/colors.hpp
       liblookcommon/drawing.hpp
       liblookcommon/hash_marks.hpp

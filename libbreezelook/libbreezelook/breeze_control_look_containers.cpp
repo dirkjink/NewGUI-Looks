@@ -28,6 +28,7 @@
 namespace breezelook::details {
 
 using lookcommon::page_side;
+using lookcommon::strip_of;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -42,25 +43,6 @@ constexpr float thumb_thickness = 8;
 constexpr float thumb_end_inset = 4;
 constexpr Ink thumb_ink{0.3F};
 constexpr Tint thumb_marked{0.5F};
-
-// A strip \a thickness thick along \a side inside \a rect.
-gfx::Rect strip_along(const gfx::Rect& rect, Border side, float thickness) {
-  switch (side) {
-    case Border::left:
-      return {rect.x0, rect.y0, std::min(rect.x0 + thickness, rect.x1),
-              rect.y1};
-    case Border::right:
-      return {std::max(rect.x1 - thickness, rect.x0), rect.y0, rect.x1,
-              rect.y1};
-    case Border::top:
-      return {rect.x0, rect.y0, rect.x1,
-              std::min(rect.y0 + thickness, rect.y1)};
-    case Border::bottom:
-      return {rect.x0, std::max(rect.y1 - thickness, rect.y0), rect.x1,
-              rect.y1};
-  }
-  return rect;
-}
 
 // \a side and the two beside it: the sides of a tab without its page.
 BorderFlags all_but_page(Border side) {
@@ -143,7 +125,7 @@ void BreezeControlLook::draw_active_tab(
     ControlStateFlags flags, BorderFlags /*borders*/, Border side,
     std::int32_t /*index*/, std::int32_t /*selected*/, std::int32_t /*first*/,
     std::int32_t /*last*/) const {
-  const gfx::Rect line = strip_along(rect, side, tab_line);
+  const gfx::Rect line = strip_of(rect, side, tab_line);
   if (!has_area(rect) || !has_area(line)) {
     return;
   }
@@ -307,16 +289,6 @@ void BreezeControlLook::draw_scroll_bar_background(
   if (has_area(rect)) {
     context.canvas.fill_rect(rect, {.color = bar_fill(context.palette)});
   }
-}
-
-void BreezeControlLook::draw_scroll_bar_button(
-    DrawContext& context, gfx::Rect rect, const gfx::Color& base,
-    const gfx::Color& /*text*/, ControlStateFlags flags,
-    ArrowDirection direction, layout::Orientation orientation,
-    bool /*down*/) const {
-  // only for callers that ask for one: the theme's bars have no buttons
-  draw_scroll_bar_background(context, rect, base, flags, orientation);
-  draw_arrow_shape(context, rect, base, direction, flags, ngui::look::no_tint);
 }
 
 void BreezeControlLook::draw_scroll_bar_thumb(DrawContext& context,

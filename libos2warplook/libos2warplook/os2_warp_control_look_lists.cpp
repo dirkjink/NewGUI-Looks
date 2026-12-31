@@ -84,15 +84,6 @@ void Os2WarpControlLook::draw_menu_item_background(
   }
 }
 
-void Os2WarpControlLook::draw_menu_bar_item_background(
-    DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
-    ControlStateFlags flags) const {
-  if (flags.has(ControlState::activated)) {
-    fill(context.canvas, rect,
-         context.palette.get(ColorRole::menu_selected_background));
-  }
-}
-
 Insets Os2WarpControlLook::menu_item_margins(
     const text::TextSystem& text) const {
   // the item is its font's line and the margins, and a pixel to the next item
@@ -230,11 +221,11 @@ void Os2WarpControlLook::draw_sort_indicator(DrawContext& context,
                                              const gfx::Color& /*base*/,
                                              bool ascending,
                                              bool primary) const {
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::up : ArrowDirection::down,
-             primary ? context.palette.get(ColorRole::list_item_text)
-                     : panel_shades(context.palette).disabled,
-             scaled(sort_arrow, context.text));
+  draw_tipped_arrow(context.canvas, rect,
+                    ascending ? ArrowDirection::up : ArrowDirection::down,
+                    primary ? context.palette.get(ColorRole::list_item_text)
+                            : panel_shades(context.palette).disabled,
+                    scaled(sort_arrow, context.text));
 }
 
 gfx::Color Os2WarpControlLook::column_title_text_color(

@@ -6,6 +6,7 @@
 #include <libarclook/private/arc_control_look.hpp>
 #include <libarclook/private/arc_drawing.hpp>
 
+#include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -23,6 +24,7 @@
 
 namespace arclook::details {
 
+using lookcommon::is_sidebar;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -43,10 +45,6 @@ constexpr Shade menu_bar_fill{.light = hex(0xE7E8EB), .dark = hex(0x2F343F)};
 constexpr Shade sidebar_fill{.light = hex(0xFBFBFC), .dark = hex(0x3C4150)};
 constexpr Shade title_text{.light = hex(0x7D8189), .dark = hex(0xB6BCC6)};
 constexpr Shade title_line{.light = hex(0xDADBDC), .dark = hex(0x4E515E)};
-
-bool is_sidebar(ListKind kind) {
-  return kind == ListKind::sidebar_list || kind == ListKind::sidebar_outline;
-}
 
 void draw_selection(DrawContext& context, const gfx::Rect& rect) {
   if (has_area(rect)) {

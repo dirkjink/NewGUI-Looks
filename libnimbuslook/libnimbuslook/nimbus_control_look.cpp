@@ -39,6 +39,7 @@
 namespace nimbuslook::details {
 
 using lookcommon::draw_hash_marks;
+using lookcommon::filled_part;
 using lookcommon::hash_marks_beside_thumb;
 using lookcommon::HashMarks;
 using lookcommon::is_on;
@@ -197,19 +198,6 @@ gfx::Rect begin_mark(const gfx::Rect& rect) {
   const gfx::Rect room = box_in(rect, {side, side});
   const float around = std::round(focus_room * side / check_box_size);
   return room.inset_by_copy(around, around);
-}
-
-// The part of \a bar before \a scale, from the left or from below.
-gfx::Rect filled_part(const gfx::Rect& bar, float scale,
-                      layout::Orientation orientation) {
-  const float part = std::isfinite(scale) ? std::clamp(scale, 0.0F, 1.0F) : 0;
-  gfx::Rect filled = bar;
-  if (orientation == layout::Orientation::horizontal) {
-    filled.x1 = bar.x0 + std::round(bar.width() * part);
-  } else {
-    filled.y0 = bar.y1 - std::round(bar.height() * part);
-  }
-  return filled;
 }
 
 // The groove in which a thumb moves, darker above, with a light below.
@@ -657,13 +645,13 @@ void NimbusControlLook::draw_stepper_button(DrawContext& context,
   if (!up && !disabled) {
     draw_below(context.canvas, box, theme, false);
   }
-  fill_round(context.canvas, box, radii_of(outer),
+  fill_round(context.canvas, box, radii_of(corner_radius, outer),
              edge_paint(whole, skin.edge));
   rect = inset_sides(box, line_width, up ? ngui::look::all_borders : outer);
   if (!has_area(rect)) {
     return;
   }
-  fill_round(context.canvas, rect, radii_of(outer, corner_radius - line_width),
+  fill_round(context.canvas, rect, radii_of(corner_radius - line_width, outer),
              face_paint(whole.inset_by_copy(0, line_width), skin.face));
   draw_arrow(context.canvas, rect, direction,
              held ? hex(0xFFFFFF) : sign_color(theme, flags),
@@ -679,11 +667,6 @@ std::optional<gfx::Color> NimbusControlLook::text_selection_background(
 }
 
 // --- Sliders ---
-
-gfx::Color NimbusControlLook::slider_bar_color(
-    const Palette& palette, const gfx::Color& /*base*/) const {
-  return palette.get(ColorRole::panel_background);
-}
 
 void NimbusControlLook::draw_slider_bar(
     DrawContext& context, gfx::Rect rect, const gfx::Color& /*base*/,
