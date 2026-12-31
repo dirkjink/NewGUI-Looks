@@ -51,8 +51,17 @@ void check_fixed_window(const look::ControlLook& look) {
   EXPECT_TRUE(fixed->resize_rect().is_empty());
 }
 
-// What dragging a point resizes, in the order the window looks for it.
+bool is_button(Region region) {
+  return region == Region::close_button || region == Region::zoom_button ||
+         region == Region::minimize_button;
+}
+
+// What dragging a point resizes, in the order the window looks for it: a button
+// over an edge that resizes stays a button.
 Region resized_by(const look::WindowDecorator& frame, const gfx::Point& where) {
+  if (is_button(frame.region_at(where))) {
+    return Region::none;
+  }
   if (frame.resize_rect().contains(where)) {
     return Region::right_bottom_corner;
   }

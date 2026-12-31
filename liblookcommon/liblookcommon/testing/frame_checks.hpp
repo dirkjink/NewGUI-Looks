@@ -66,8 +66,8 @@ struct ResizePoint {
 /// \param look The look.
 /// \param points The points, in the frame of the window of 300 x 200.
 /// \param title_inset For a look whose title bar resizes nothing: how far in
-/// from its edges the areas must stay out of it. This takes the place of the
-/// buttons, which lie in it.
+/// from its edges the areas must stay out of it. The areas may then reach under
+/// the buttons, which NewGUI prefers: a point on a button resizes nothing.
 void check_resize_areas(
     const ngui::look::ControlLook& look, const std::vector<ResizePoint>& points,
     const std::optional<ngui::gfx::Size>& title_inset = std::nullopt);

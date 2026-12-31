@@ -131,8 +131,9 @@ switches fonts is described for [the Adwaita look](adwaita-look.md#fonts).
   lies a pixel or two below the middle, where NewGUI puts an item of a menu.
 - **Button that minimizes:** Workbench has no such button. The one in its place puts
   the window behind the others, which NewGUI has none for; the look keeps its sign.
-- **Resizing:** a window can be resized at every edge of its frame. Workbench has only
-  the button in the corner, which the look gives to windows for documents.
+- **Resizing:** a window can be resized at every edge of its frame, except where a
+  button of the title bar lies. Workbench has only the button in the corner, which
+  the look gives to windows for documents.
 - **Scroll bars** have an arrow at each end. In Workbench both are at one end.
 - **Default button:** it has a second edge like a text field. Workbench has no default
   button.
