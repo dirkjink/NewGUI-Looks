@@ -5,6 +5,7 @@
 #include <libsawfishlook/sawfish_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frame_checks.hpp>
 #include <liblookcommon/testing/frames.hpp>
 #include <liblookcommon/testing/pixels.hpp>
 #include <liblookcommon/testing/text_systems.hpp>
@@ -36,6 +37,7 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::check_frames_without_title;
 using lookcommon::testing::color;
 using lookcommon::testing::draw_frame;
 using lookcommon::testing::pixel_at;
@@ -101,16 +103,11 @@ TEST(SawfishWindowTest, FramesWindowsByTheirLook) {
   //   frame of the others, as measured; one without border has none at all.
   // Why it matters: menus and tool tips are windows without border; a frame
   //   around them would show in every application.
-  const auto bordered = make_frame(WindowLook::bordered);
-  EXPECT_TRUE(bordered->title_bar_rect().is_empty());
-  EXPECT_TRUE(bordered->button_rect(Region::close_button).is_empty());
-  EXPECT_FALSE(bordered->footprint().empty());
-  EXPECT_EQ(bordered->bounds(), (gfx::Rect{-6, -6, 306, 206}));
+  check_frames_without_title(*sawfishlook::create_sawfish_look());
+  EXPECT_EQ(make_frame(WindowLook::bordered)->bounds(),
+            (gfx::Rect{-6, -6, 306, 206}));
   EXPECT_EQ(make_frame(WindowLook::titled, WindowFlag::not_resizable)->bounds(),
             (gfx::Rect{-6, -19, 306, 206}));
-  const auto bare = make_frame(WindowLook::no_border);
-  EXPECT_TRUE(bare->footprint().empty());
-  EXPECT_EQ(bare->bounds(), (gfx::Rect{0, 0, 300, 200}));
 }
 
 TEST(SawfishWindowTest, ResizesByItsEdges) {

@@ -5,12 +5,10 @@
 #include <libctwmlook/ctwm_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/look_checks.hpp>
 #include <liblookcommon/testing/pixels.hpp>
-#include <libngui/error.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/extension/backend.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/text/text_system.hpp>
 
@@ -22,6 +20,7 @@ namespace {
 
 using namespace ngui;
 using look::ColorRole;
+using lookcommon::testing::check_registration;
 using lookcommon::testing::color;
 
 TEST(CtwmLookTest, RegistersOnceUnderItsId) {
@@ -34,21 +33,8 @@ TEST(CtwmLookTest, RegistersOnceUnderItsId) {
   // Why it matters: the look is made of Athena's controls; under Athena's id
   // one
   //   of the two could not be registered.
-  look::LookRegistry registry;
-  ASSERT_TRUE(ctwmlook::register_ctwm_look(registry).has_value());
-  const auto again = ctwmlook::register_ctwm_look(registry);
-  if (again.has_value()) {
-    FAIL() << "registered twice";
-  }
-  EXPECT_EQ(again.error().code, ErrorCode::already_exists);
-  const auto found =
-      registry.find(ctwmlook::ctwm_look_id, gfx::extension::Caps{});
-  if (!found.has_value()) {
-    FAIL() << found.error().message;
-  }
-  EXPECT_EQ((*found)->info().id, "ctwm");
-  EXPECT_EQ((*found)->info().display_name, "ctwm");
-  EXPECT_EQ((*found)->info().required, look::ConformanceLevel::c1);
+  check_registration(ctwmlook::register_ctwm_look, ctwmlook::ctwm_look_id,
+                     "ctwm", "ctwm");
 }
 
 TEST(CtwmLookTest, HasTheColorsOfNetBsd) {

@@ -5,10 +5,7 @@
 #include <libclearlookslook/clearlooks_look.hpp>
 
 #include <gtest/gtest.h>
-#include <libngui/error.hpp>
-#include <libngui/gfx/extension/backend.hpp>
-#include <libngui/look/control_look.hpp>
-#include <libngui/look/look_registry.hpp>
+#include <liblookcommon/testing/look_checks.hpp>
 
 namespace {
 
@@ -20,17 +17,9 @@ TEST(ClearlooksPluginTest, LoadsIntoARegistry) {
   // Why it matters: the loader refuses a plugin with another build key or
   //   interface version or without its exported functions; that must show here
   //   and not in the application that is to use the look.
-  ngui::look::LookRegistry registry;
-  const auto id = registry.load_plugin(LIBCLEARLOOKSLOOK_TEST_PLUGIN);
-  ASSERT_TRUE(id.has_value()) << id.error().message;
-  EXPECT_EQ(*id, clearlookslook::clearlooks_look_id);
-
-  const auto found = registry.find(clearlookslook::clearlooks_look_id,
-                                   ngui::gfx::extension::Caps{});
-  ASSERT_TRUE(found.has_value());
-  const auto linked = clearlookslook::create_clearlooks_look();
-  EXPECT_EQ((*found)->info().display_name, linked->info().display_name);
-  EXPECT_EQ((*found)->info().version, linked->info().version);
+  lookcommon::testing::check_plugin(LIBCLEARLOOKSLOOK_TEST_PLUGIN,
+                                    clearlookslook::clearlooks_look_id,
+                                    *clearlookslook::create_clearlooks_look());
 }
 
 }  // namespace

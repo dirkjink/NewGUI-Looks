@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 #include <liblookcommon/testing/controls.hpp>
+#include <liblookcommon/testing/look_checks.hpp>
 #include <liblookcommon/testing/pixels.hpp>
 #include <liblookcommon/testing/text_systems.hpp>
 #include <libngui/error.hpp>
@@ -14,16 +15,13 @@
 #include <libngui/gfx/display_list.hpp>
 #include <libngui/gfx/extension/backend.hpp>
 #include <libngui/gfx/glyph_run.hpp>
-#include <libngui/gfx/image_registry.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/skia_backend.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/test/image.hpp>
-#include <libngui/test/look_calls.hpp>
 #include <libngui/test/render.hpp>
 #include <libngui/text/text_system.hpp>
 
@@ -32,10 +30,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
-#include <functional>
 #include <limits>
 #include <optional>
-#include <string>
 #include <string_view>
 #include <tuple>
 #include <utility>
@@ -49,10 +45,12 @@ using look::ControlState;
 using look::ControlStateFlags;
 using lookcommon::testing::Balance;
 using lookcommon::testing::button_drawing;
+using lookcommon::testing::check_odd_rectangles;
+using lookcommon::testing::check_registration;
+using lookcommon::testing::check_tool_button_icon;
 using lookcommon::testing::color;
 using lookcommon::testing::draw_control;
 using lookcommon::testing::Drawing;
-using lookcommon::testing::every_call;
 using lookcommon::testing::is_near;
 using lookcommon::testing::OneGlyphText;
 using lookcommon::testing::pixel;
@@ -79,23 +77,8 @@ TEST(MetalLookTest, RegistersOnceUnderItsId) {
   // Why it matters: applications name the look by its id; at a higher level
   //   the registry would refuse it on a simple backend and fall back to
   //   another look without a word.
-  look::LookRegistry registry;
-  ASSERT_TRUE(metallook::register_metal_look(registry).has_value());
-  const auto again = metallook::register_metal_look(registry);
-  if (again.has_value()) {
-    FAIL() << "registered twice";
-  }
-  EXPECT_EQ(again.error().code, ErrorCode::already_exists);
-
-  const auto found =
-      registry.find(metallook::metal_look_id, gfx::extension::Caps{});
-  if (!found.has_value()) {
-    FAIL() << found.error().message;
-  }
-  const look::LookInfo info = (*found)->info();
-  EXPECT_EQ(info.id, "metal");
-  EXPECT_EQ(info.display_name, "Metal");
-  EXPECT_EQ(info.required, look::ConformanceLevel::c1);
+  check_registration(metallook::register_metal_look, metallook::metal_look_id,
+                     "metal", "Metal");
 }
 
 TEST(MetalLookTest, SuppliesTheColorsOfOcean) {
@@ -496,35 +479,8 @@ TEST(MetalLookTest, DrawsTheIconOfAToolButton) {
   //   edge.
   // Why it matters: such a button has nothing but its icon; a look that leaves
   //   it out shows an empty tool bar.
-  const std::vector<std::uint8_t> red = [] {
-    std::vector<std::uint8_t> bytes;
-    for (int i = 0; i < 20 * 20; i++) {
-      bytes.insert(bytes.end(), {255, 0, 0, 255});
-    }
-    return bytes;
-  }();
-  gfx::ImageRegistry& images = gfx::ImageRegistry::get_default();
-  const auto icon =
-      images.add({.width = 20, .height = 20, .stride = 80, .bytes = red});
-  if (!icon.has_value()) {
-    FAIL() << icon.error().message;
-  }
-  const test::Image tool = drawn(
-      30, 30,
-      [&icon](const look::ControlLook& look, look::DrawContext& context,
-              gfx::Rect& rect) {
-        const gfx::Color base{};
-        const ControlStateFlags flat = ControlState::flat;
-        look.draw_button_frame(context, rect, base, base, flat);
-        look.draw_button_background(context, rect, base, flat);
-        look.draw_label(
-            context, "", *icon, rect, base, flat,
-            layout::Alignment{.horizontal = layout::HorizontalAlignment::center,
-                              .vertical = layout::VerticalAlignment::middle});
-      });
-  EXPECT_TRUE(is_near(tool.at(15, 15), rgb(0xFF0000)));
-  EXPECT_TRUE(is_near(tool.at(1, 1), rgb(0xEEEEEE)));
-  EXPECT_TRUE(images.release(*icon).has_value());
+  check_tool_button_icon(*metallook::create_metal_look(),
+                         metallook::metal_palette(false), rgb(0xEEEEEE));
 }
 
 TEST(MetalLookTest, SwitchesMoveTheirKnob) {
@@ -1432,38 +1388,8 @@ TEST(MetalLookTest, KeepsWithinItsRectangle) {
   // Success criteria: no operation the canvas has to discard.
   // Why it matters: views have any size while a window is laid out; a method
   //   that went on with such a rectangle would draw garbage or nothing at all.
-  const auto look = metallook::create_metal_look();
-  const float nan = std::numeric_limits<float>::quiet_NaN();
-  const float infinity = std::numeric_limits<float>::infinity();
-  const std::vector<gfx::Rect> rects{{5, 5, 5, 5},
-                                     {5, 5, 6, 6},
-                                     {nan, 0, 9, 9},
-                                     {0, 0, infinity, 9},
-                                     {9, 9, 0, 0}};
-  const gfx::extension::Caps caps;
-  const look::Palette palette = metallook::metal_palette(false);
-  for (const test::LookCall& call : every_call(*look)) {
-    for (const ControlState state :
-         {ControlState::focused, ControlState::clicked, ControlState::activated,
-          ControlState::hover, ControlState::disabled,
-          ControlState::default_button}) {
-      for (const gfx::Rect& given : rects) {
-        SCOPED_TRACE(std::string(call.name) + " state " +
-                     std::to_string(static_cast<unsigned>(state)) + " x0 " +
-                     std::to_string(given.x0) + " x1 " +
-                     std::to_string(given.x1));
-        gfx::Canvas canvas({0, 0, 100, 40});
-        look::DrawContext context{.canvas = canvas,
-                                  .caps = caps,
-                                  .palette = palette,
-                                  .text = text::TextSystem::get_default(),
-                                  .scale = 1};
-        gfx::Rect rect = given;
-        call.draw(context, rect, state);
-        EXPECT_EQ(canvas.discarded_operations(), 0U);
-      }
-    }
-  }
+  check_odd_rectangles(*metallook::create_metal_look(),
+                       {metallook::metal_palette(false)});
 }
 
 }  // namespace

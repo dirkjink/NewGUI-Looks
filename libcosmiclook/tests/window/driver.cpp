@@ -5,6 +5,7 @@
 #include <libcosmiclook/cosmic_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frame_checks.hpp>
 #include <liblookcommon/testing/frames.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/extension/backend.hpp>
@@ -28,6 +29,8 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::check_frames_without_title;
+using lookcommon::testing::check_seven_resize_areas;
 
 std::unique_ptr<look::WindowDecorator> make_frame(WindowLook window_look,
                                                   WindowFlags flags = {}) {
@@ -99,14 +102,8 @@ TEST(CosmicWindowTest, FramesWindowsByTheirLook) {
   //   no buttons; one without border has no frame at all.
   // Why it matters: menus and tool tips are windows without border; a frame
   //   around them would show in every application.
-  const auto bordered = make_frame(WindowLook::bordered);
-  EXPECT_TRUE(bordered->title_bar_rect().is_empty());
-  EXPECT_TRUE(bordered->button_rect(Region::close_button).is_empty());
-  EXPECT_FALSE(bordered->footprint().empty());
-  EXPECT_LT(bordered->bounds().x0, 0);
-  const auto bare = make_frame(WindowLook::no_border);
-  EXPECT_TRUE(bare->footprint().empty());
-  EXPECT_EQ(bare->bounds(), (gfx::Rect{0, 0, 300, 200}));
+  check_frames_without_title(*cosmiclook::create_cosmic_look());
+  EXPECT_LT(make_frame(WindowLook::bordered)->bounds().x0, 0);
 }
 
 TEST(CosmicWindowTest, ResizesAtEveryEdge) {
@@ -116,19 +113,7 @@ TEST(CosmicWindowTest, ResizesAtEveryEdge) {
   //   bounds and in none of the buttons; none for a fixed window.
   // Why it matters: an area over the close button would resize instead of
   //   close, one outside the bounds would get no mouse.
-  const auto frame = make_frame(WindowLook::titled);
-  ASSERT_EQ(frame->resize_areas().size(), 7U);
-  EXPECT_TRUE(frame->bounds().contains(frame->resize_rect()));
-  for (const look::WindowDecorator::ResizeArea& area : frame->resize_areas()) {
-    EXPECT_TRUE(frame->bounds().contains(area.rect));
-    for (const Region button :
-         {Region::close_button, Region::zoom_button, Region::minimize_button}) {
-      EXPECT_FALSE(area.rect.intersects(frame->button_rect(button)));
-    }
-  }
-  const auto fixed = make_frame(WindowLook::titled, WindowFlag::not_resizable);
-  EXPECT_TRUE(fixed->resize_areas().empty());
-  EXPECT_TRUE(fixed->resize_rect().is_empty());
+  check_seven_resize_areas(*cosmiclook::create_cosmic_look());
 }
 
 // The pixels of a frame, by the frame's own coordinates.

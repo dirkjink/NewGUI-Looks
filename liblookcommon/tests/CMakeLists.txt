@@ -99,3 +99,12 @@ add_test(NAME liblookcommon-tests.replay.missing
   COMMAND liblookcommon-tests.replay ${corpora}/missing)
 set_tests_properties(liblookcommon-tests.replay.bad liblookcommon-tests.replay.empty
   liblookcommon-tests.replay.missing PROPERTIES WILL_FAIL ON)
+
+# liblookcommon-tests.checks: what every look is checked with, on a look with
+# faults.
+add_executable(liblookcommon-tests.checks checks/driver.cpp)
+target_link_libraries(liblookcommon-tests.checks PRIVATE
+  lookcommon::lookcommon lookcommon::test_helpers ngui::testkit_main)
+gtest_discover_tests(liblookcommon-tests.checks
+  TEST_PREFIX liblookcommon-tests.checks.
+  DISCOVERY_TIMEOUT 60 PROPERTIES TIMEOUT 120)

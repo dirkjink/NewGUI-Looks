@@ -5,6 +5,7 @@
 #include <libgemlook/gem_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frame_checks.hpp>
 #include <liblookcommon/testing/frames.hpp>
 #include <liblookcommon/testing/pixels.hpp>
 #include <libngui/gfx/point.hpp>
@@ -27,6 +28,7 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::check_frames_without_title;
 using lookcommon::testing::color;
 using lookcommon::testing::count_in;
 using lookcommon::testing::draw_frame;
@@ -81,15 +83,11 @@ TEST(GemWindowTest, FramesWindowsByTheirLook) {
   //   buttons; one without border has no frame at all.
   // Why it matters: menus and tool tips are windows without border; a frame
   //   around them would show in every application.
-  const auto bordered =
-      make_frame(WindowLook::bordered, WindowFlag::not_resizable);
-  EXPECT_TRUE(bordered->title_bar_rect().is_empty());
-  EXPECT_TRUE(bordered->button_rect(Region::close_button).is_empty());
-  EXPECT_FALSE(bordered->footprint().empty());
-  EXPECT_EQ(bordered->bounds(), (gfx::Rect{-1, -1, 301, 201}));
-  const auto bare = make_frame(WindowLook::no_border);
-  EXPECT_TRUE(bare->footprint().empty());
-  EXPECT_EQ(bare->bounds(), (gfx::Rect{0, 0, 300, 200}));
+  check_frames_without_title(*gemlook::create_gem_look(),
+                             WindowFlag::not_resizable);
+  EXPECT_EQ(
+      make_frame(WindowLook::bordered, WindowFlag::not_resizable)->bounds(),
+      (gfx::Rect{-1, -1, 301, 201}));
 }
 
 TEST(GemWindowTest, ResizesByAStripAroundIt) {

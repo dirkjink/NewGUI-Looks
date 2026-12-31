@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT
 
+#include <liblookcommon/testing/empty_look.hpp>
 #include <liblookcommon/testing/text_systems.hpp>
 #include <liblookcommon/themed_control_look.hpp>
 
@@ -13,7 +14,6 @@
 #include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
-#include <libngui/gfx/rrect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
@@ -22,7 +22,6 @@
 #include <libngui/text/text_system.hpp>
 
 #include <cmath>
-#include <cstdint>
 #include <functional>
 #include <limits>
 #include <optional>
@@ -33,21 +32,17 @@
 namespace {
 
 using namespace ngui;
-using look::ArrowDirection;
 using look::BackgroundType;
-using look::Border;
 using look::BorderFlags;
 using look::ControlState;
 using look::ControlStateFlags;
 using look::DrawContext;
-using look::FrameType;
 using look::Insets;
-using look::KnobStyle;
 using look::ListKind;
-using look::LookInfo;
 using look::Palette;
 using lookcommon::ControlMeasures;
 using lookcommon::LabelStyle;
+using lookcommon::testing::EmptyLook;
 using lookcommon::testing::SevenWideText;
 
 constexpr gfx::Color red{1, 0, 0, 1};
@@ -73,13 +68,13 @@ constexpr ControlMeasures measures{.scaled = doubled,
                                    .title_height = 22};
 
 // A look that draws nothing itself but writes down what it is asked for.
-class TestLook final : public lookcommon::ThemedControlLook {
+class TestLook final : public EmptyLook {
  public:
   explicit TestLook(LabelStyle style = {},
                     const ControlMeasures& sizes = measures)
-      : ThemedControlLook(sizes), style_(style) {}
+      : EmptyLook(sizes), style_(style) {}
 
-  using ThemedControlLook::draw_slider_bar;
+  using EmptyLook::draw_slider_bar;
 
   // What label_style() was asked for last.
   mutable std::optional<gfx::Color> asked_color;
@@ -105,136 +100,6 @@ class TestLook final : public lookcommon::ThemedControlLook {
     calls.emplace_back("thumb");
     rect.x0 += 1;
   }
-  [[nodiscard]] LookInfo info() const override { return {}; }
-  void draw_menu_bar_background(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                                const gfx::Color& /*base*/,
-                                ControlStateFlags /*flags*/,
-                                BorderFlags /*borders*/) const override {}
-  void draw_menu_background(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                            const gfx::Color& /*base*/,
-                            ControlStateFlags /*flags*/,
-                            BorderFlags /*borders*/) const override {}
-  void draw_menu_item_background(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                                 const gfx::Color& /*base*/,
-                                 ControlStateFlags /*flags*/,
-                                 BorderFlags /*borders*/) const override {}
-  void draw_status_bar(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                       const gfx::Color& /*base*/,
-                       const gfx::Color& /*bar_color*/,
-                       float /*progress_position*/) const override {}
-  void draw_check_box(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                      const gfx::Color& /*base*/,
-                      ControlStateFlags /*flags*/) const override {}
-  void draw_radio_button(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                         const gfx::Color& /*base*/,
-                         ControlStateFlags /*flags*/) const override {}
-  void draw_scroll_view_frame(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                              gfx::Rect /*vertical_scroll_bar_frame*/,
-                              gfx::Rect /*horizontal_scroll_bar_frame*/,
-                              const gfx::Color& /*base*/,
-                              BorderStyle /*border_style*/,
-                              ControlStateFlags /*flags*/,
-                              BorderFlags /*borders*/) const override {}
-  void draw_arrow_shape(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                        const gfx::Color& /*base*/,
-                        ArrowDirection /*direction*/,
-                        ControlStateFlags /*flags*/,
-                        float /*tint*/) const override {}
-  [[nodiscard]] gfx::Color slider_bar_color(
-      const Palette& /*palette*/, const gfx::Color& /*base*/) const override {
-    return {};
-  }
-  void draw_slider_hash_marks(
-      DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-      std::int32_t /*count*/, HashMarkLocation /*location*/,
-      ControlStateFlags /*flags*/,
-      layout::Orientation /*orientation*/) const override {}
-  void draw_active_tab(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                       const gfx::Color& /*base*/, ControlStateFlags /*flags*/,
-                       BorderFlags /*borders*/, Border /*side*/,
-                       std::int32_t /*index*/, std::int32_t /*selected*/,
-                       std::int32_t /*first*/,
-                       std::int32_t /*last*/) const override {}
-  void draw_inactive_tab(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                         const gfx::Color& /*base*/,
-                         ControlStateFlags /*flags*/, BorderFlags /*borders*/,
-                         Border /*side*/, std::int32_t /*index*/,
-                         std::int32_t /*selected*/, std::int32_t /*first*/,
-                         std::int32_t /*last*/) const override {}
-  void draw_splitter(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                     const gfx::Color& /*base*/,
-                     layout::Orientation /*orientation*/,
-                     ControlStateFlags /*flags*/,
-                     BorderFlags /*borders*/) const override {}
-  void draw_border(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                   const gfx::Color& /*base*/, BorderStyle /*border_style*/,
-                   ControlStateFlags /*flags*/,
-                   BorderFlags /*borders*/) const override {}
-  void draw_raised_border(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                          const gfx::Color& /*base*/,
-                          ControlStateFlags /*flags*/,
-                          BorderFlags /*borders*/) const override {}
-  void draw_group_frame(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                        const gfx::Color& /*base*/,
-                        BorderFlags /*borders*/) const override {}
-  void draw_text_control_border(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                                const gfx::Color& /*base*/,
-                                ControlStateFlags /*flags*/,
-                                BorderFlags /*borders*/) const override {}
-  [[nodiscard]] Insets frame_insets(
-      const text::TextSystem& /*text*/, FrameType /*frame_type*/,
-      ControlStateFlags /*flags*/) const override {
-    return {};
-  }
-  void draw_tab_frame(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                      const gfx::Color& /*base*/, ControlStateFlags /*flags*/,
-                      BorderFlags /*borders*/, BorderStyle /*border_style*/,
-                      Border /*side*/) const override {}
-  void draw_scroll_bar_button(DrawContext& /*context*/, gfx::Rect /*rect*/,
-                              const gfx::Color& /*base*/,
-                              const gfx::Color& /*text*/,
-                              ControlStateFlags /*flags*/,
-                              ArrowDirection /*direction*/,
-                              layout::Orientation /*orientation*/,
-                              bool /*down*/) const override {}
-  void draw_scroll_bar_thumb(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                             const gfx::Color& /*base*/,
-                             ControlStateFlags /*flags*/,
-                             layout::Orientation /*orientation*/,
-                             KnobStyle /*knob_style*/) const override {}
-  void draw_scroll_bar_border(
-      DrawContext& /*context*/, gfx::Rect /*rect*/, const gfx::Color& /*base*/,
-      ControlStateFlags /*flags*/,
-      layout::Orientation /*orientation*/) const override {}
-  void do_draw_button_frame(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                            const std::optional<gfx::Radii>& /*radii*/,
-                            const gfx::Color& /*base*/,
-                            const gfx::Color& /*background*/,
-                            ControlStateFlags /*flags*/,
-                            BorderFlags /*borders*/) const override {}
-  void do_draw_button_background(
-      DrawContext& /*context*/, gfx::Rect& /*rect*/,
-      const std::optional<gfx::Radii>& /*radii*/, const gfx::Color& /*base*/,
-      ControlStateFlags /*flags*/, BorderFlags /*borders*/,
-      layout::Orientation /*orientation*/) const override {}
-  void do_draw_button_with_pop_up_background(
-      DrawContext& /*context*/, gfx::Rect& /*rect*/,
-      const std::optional<gfx::Radii>& /*radii*/, const gfx::Color& /*base*/,
-      ControlStateFlags /*flags*/, BorderFlags /*borders*/,
-      layout::Orientation /*orientation*/) const override {}
-  void do_draw_menu_field_frame(DrawContext& /*context*/, gfx::Rect& /*rect*/,
-                                const std::optional<gfx::Radii>& /*radii*/,
-                                const gfx::Color& /*base*/,
-                                const gfx::Color& /*background*/,
-                                ControlStateFlags /*flags*/,
-                                BorderFlags /*borders*/) const override {}
-  void do_draw_menu_field_background(
-      DrawContext& /*context*/, gfx::Rect& /*rect*/,
-      const std::optional<gfx::Radii>& /*radii*/, const gfx::Color& /*base*/,
-      bool /*popup_indicator*/, ControlStateFlags /*flags*/) const override {}
-  void do_draw_plain_menu_field_background(
-      DrawContext& /*context*/, gfx::Rect& /*rect*/, const gfx::Color& /*base*/,
-      ControlStateFlags /*flags*/, BorderFlags /*borders*/) const override {}
 
  private:
   [[nodiscard]] LabelStyle label_style(
