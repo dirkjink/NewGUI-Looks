@@ -377,6 +377,13 @@ jobs:
           LIBRARIES: ${{ matrix.libraries }}
         run: .github/scripts/standalone-build.sh "$RUNNER_TEMP/prefix" "$LIBRARIES"
 
+      # As an application's developer builds them: a few looks only, with a
+      # NewGUI that has neither test kit nor Skia.
+      - name: Build an application with chosen looks only
+        env:
+          LIBRARIES: ${{ matrix.libraries }}
+        run: .github/scripts/selected-looks.sh "$RUNNER_TEMP/selected" "$LIBRARIES"
+
       # vcpkg's new packages for later runs, also when the step failed
       - name: Keep the vcpkg packages
         if: always() && env.VCPKG_ROOT != ''

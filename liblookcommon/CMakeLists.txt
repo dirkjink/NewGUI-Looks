@@ -26,7 +26,7 @@ option(LIBLOOKCOMMON_BUILD_TESTS "Build liblookcommon unit and functional tests"
 # Off for whoever only links a look: the test libraries need NewGUI's test kit.
 option(LIBLOOKCOMMON_BUILD_TEST_LIBRARIES "Build the libraries the looks' tests and fuzz targets link" ON)
 option(LIBLOOKCOMMON_BUILD_API_DOCS "Add the target liblookcommon_api_docs (requires Doxygen)" OFF)
-if(LIBLOOKCOMMON_BUILD_TESTS AND NOT LIBLOOKCOMMON_BUILD_TEST_LIBRARIES)
+if(BUILD_TESTING AND LIBLOOKCOMMON_BUILD_TESTS AND NOT LIBLOOKCOMMON_BUILD_TEST_LIBRARIES)
   message(FATAL_ERROR "LIBLOOKCOMMON_BUILD_TESTS needs LIBLOOKCOMMON_BUILD_TEST_LIBRARIES")
 endif()
 

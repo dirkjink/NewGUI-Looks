@@ -206,6 +206,30 @@ target_link_libraries(app PRIVATE yarulook::yarulook)
 yarulook::register_yaru_look(ngui::look::LookRegistry::get_default());
 ```
 
+### Building only the looks you need
+
+Three options of the workspace leave out what an application does not need, such
+as in the recipe of a package manager:
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `NEWGUI_LOOKS` | `all` | the looks to build, such as `fluxbox;breeze`; ctwm and fvwm bring Athena, whose controls they have |
+| `NEWGUI_LOOKS_INSTALLED_NEWGUI` | `OFF` | find an installed NewGUI instead of building the submodule `external/NewGUI` |
+| `NEWGUI_LOOKS_BUILD_PLUGINS` | `ON` | build each look as a plugin too, not only as a library |
+
+This installs Fluxbox and Breeze next to a NewGUI in `<prefix>`, which needs
+neither its test kit nor Skia:
+
+```sh
+cmake -B build/looks -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<prefix> \
+  -DNEWGUI_LOOKS="fluxbox;breeze" -DNEWGUI_LOOKS_INSTALLED_NEWGUI=ON \
+  -DNEWGUI_LOOKS_BUILD_PLUGINS=OFF -DBUILD_TESTING=OFF -DLIBLOOKCOMMON_BUILD_TEST_LIBRARIES=OFF
+cmake --build build/looks
+cmake --install build/looks --prefix <prefix>
+```
+
+There is no vcpkg port yet; it needs one for NewGUI first.
+
 ## Layout
 
 The workspace follows the P1204R0 layout (Canonical Project Structure): each
