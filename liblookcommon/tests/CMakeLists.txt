@@ -22,40 +22,47 @@ endif()
 
 find_package(GTest CONFIG REQUIRED)
 include(GoogleTest)
+# DISCOVERY_TIMEOUT below: the build runs each program to list its tests. The
+# default limit of 5 s is too short for the sanitizers on a busy CI runner.
 
 # liblookcommon-tests.fuzz: the fuzz drivers on a look of NewGUI's own.
 add_executable(liblookcommon-tests.fuzz fuzz/driver.cpp)
 target_link_libraries(liblookcommon-tests.fuzz PRIVATE lookcommon::testing ngui::testkit_main)
 gtest_discover_tests(liblookcommon-tests.fuzz
-  TEST_PREFIX liblookcommon-tests.fuzz. PROPERTIES TIMEOUT 120)
+  TEST_PREFIX liblookcommon-tests.fuzz.
+  DISCOVERY_TIMEOUT 60 PROPERTIES TIMEOUT 120)
 
 # liblookcommon-tests.helpers: the helpers of the looks' tests.
 add_executable(liblookcommon-tests.helpers helpers/driver.cpp)
 target_link_libraries(liblookcommon-tests.helpers PRIVATE
   lookcommon::test_helpers ngui::testkit_main)
 gtest_discover_tests(liblookcommon-tests.helpers
-  TEST_PREFIX liblookcommon-tests.helpers. PROPERTIES TIMEOUT 120)
+  TEST_PREFIX liblookcommon-tests.helpers.
+  DISCOVERY_TIMEOUT 60 PROPERTIES TIMEOUT 120)
 
 # liblookcommon-tests.drawing: what the looks draw with.
 add_executable(liblookcommon-tests.drawing drawing/driver.cpp)
 target_link_libraries(liblookcommon-tests.drawing PRIVATE
   lookcommon::lookcommon lookcommon::test_helpers ngui::testkit_main)
 gtest_discover_tests(liblookcommon-tests.drawing
-  TEST_PREFIX liblookcommon-tests.drawing. PROPERTIES TIMEOUT 120)
+  TEST_PREFIX liblookcommon-tests.drawing.
+  DISCOVERY_TIMEOUT 60 PROPERTIES TIMEOUT 120)
 
 # liblookcommon-tests.frames: the base classes of the window frames.
 add_executable(liblookcommon-tests.frames frames/driver.cpp)
 target_link_libraries(liblookcommon-tests.frames PRIVATE
   lookcommon::lookcommon lookcommon::test_helpers ngui::testkit_main)
 gtest_discover_tests(liblookcommon-tests.frames
-  TEST_PREFIX liblookcommon-tests.frames. PROPERTIES TIMEOUT 120)
+  TEST_PREFIX liblookcommon-tests.frames.
+  DISCOVERY_TIMEOUT 60 PROPERTIES TIMEOUT 120)
 
 # liblookcommon-tests.controls: the base class of the control looks.
 add_executable(liblookcommon-tests.controls controls/driver.cpp)
 target_link_libraries(liblookcommon-tests.controls PRIVATE
   lookcommon::lookcommon lookcommon::test_helpers ngui::testkit_main)
 gtest_discover_tests(liblookcommon-tests.controls
-  TEST_PREFIX liblookcommon-tests.controls. PROPERTIES TIMEOUT 120)
+  TEST_PREFIX liblookcommon-tests.controls.
+  DISCOVERY_TIMEOUT 60 PROPERTIES TIMEOUT 120)
 
 # liblookcommon-tests.replay: lookcommon::fuzz_main in a program like a look's
 # fuzz target, run with corpora written here.

@@ -305,7 +305,10 @@ function(add_look_tests look)
     add_executable(${name} ${group}/driver.cpp)
     target_link_libraries(${name} PRIVATE
       ${namespace}::${namespace} lookcommon::test_helpers ngui::testkit_main)
-    gtest_discover_tests(${name} TEST_PREFIX ${name}. PROPERTIES TIMEOUT 120)
+    # The build runs each program to list its tests. The default limit of 5 s is
+    # too short for the sanitizers on a busy CI runner.
+    gtest_discover_tests(${name} TEST_PREFIX ${name}.
+      DISCOVERY_TIMEOUT 60 PROPERTIES TIMEOUT 120)
     if(group STREQUAL "plugin")
       target_compile_definitions(${name} PRIVATE
         ${macro}_TEST_PLUGIN="$<TARGET_FILE:${namespace}::plugin>")
