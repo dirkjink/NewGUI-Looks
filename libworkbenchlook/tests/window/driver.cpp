@@ -92,24 +92,29 @@ TEST(WorkbenchWindowTest, FramesWindowsByTheirLook) {
 
 TEST(WorkbenchWindowTest, ResizesByItsFrame) {
   // What is tested: resize_areas() and resize_rect() of a resizable window, of
-  //   a very small one and of one that is not resizable.
+  //   a very small one and of one that is not resizable; the outer pixels of
+  //   the buttons, which lie over these areas.
   // Success criteria: the frame resizes, by the corner within 20 of it, above
-  // the
-  //   title bar only its outer line; the areas lie in the window's bounds, and
-  //   none covers the content or more of the title bar than its edge; none for
-  //   a fixed window.
-  // Why it matters: an area over the close button would resize instead of
-  //   close, one over the content would take the application's clicks.
+  //   the title bar only its outer line; the buttons resize nothing up to
+  //   their edges; the areas lie in the window's bounds, and none covers the
+  //   content or more of the title bar than its edge; none for a fixed window.
+  // Why it matters: the buttons fill the upper corners of the frame; a click on
+  //   the edge of the one that closes must close the window, not resize it. An
+  //   area over the content would take the application's clicks.
   // the frame beside the title bar and the line above it resize
   constexpr gfx::Size title_inset{4, 1};
   check_resize_areas(
       *workbenchlook::create_workbench_look(),
-      {{.where = {-3, -20}, .region = Region::left_top_corner},
-       {.where = {15, -20}, .region = Region::left_top_corner},
-       {.where = {-3, -10}, .region = Region::left_top_corner},
+      {{.where = {-3, -20}, .region = Region::none},
+       {.where = {15, -20}, .region = Region::none},
+       {.where = {-3, -10}, .region = Region::none},
+       {.where = {17, -20}, .region = Region::top_border},
        {.where = {150, -20}, .region = Region::top_border},
        {.where = {150, -19}, .region = Region::none},
-       {.where = {290, -20}, .region = Region::right_top_corner},
+       {.where = {263, -20}, .region = Region::top_border},
+       {.where = {274, -20}, .region = Region::none},
+       {.where = {290, -20}, .region = Region::none},
+       {.where = {302, -10}, .region = Region::none},
        {.where = {-3, 100}, .region = Region::left_border},
        {.where = {302, 100}, .region = Region::right_border},
        {.where = {150, 202}, .region = Region::bottom_border},

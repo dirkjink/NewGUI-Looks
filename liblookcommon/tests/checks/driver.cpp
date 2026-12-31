@@ -520,9 +520,10 @@ TEST(FrameChecksTest, FindWrongResizeAreas) {
   // What is tested: check_seven_resize_areas() and check_resize_areas(), with
   //   and without a title bar that resizes nothing, with a correct frame, with
   //   one for each way to get the areas wrong, and with a point that resizes
-  //   something else.
+  //   something else; a point on a button with an area under it.
   // Success criteria: no failure for the correct frame, some for each fault
-  //   that the check is there for.
+  //   that the check is there for; the point on the button resizes nothing, so
+  //   that expecting the area under it is one failure more.
   // Why it matters: every look is checked with one of them; a check that lets a
   //   fault pass would hide it in all of them.
   const auto check_with = [](Region corner,
@@ -556,6 +557,14 @@ TEST(FrameChecksTest, FindWrongResizeAreas) {
   EXPECT_EQ(failures_with(Fault::none,
                           check_with(Region::right_border, std::nullopt)),
             1);
+  const auto on_button = [](Region expected) -> LookCheck {
+    return [expected](const look::ControlLook& look) {
+      check_resize_areas(look, {{.where = {285, -5}, .region = expected}});
+    };
+  };
+  EXPECT_EQ(
+      failures_with(Fault::area_in_button, on_button(Region::bottom_border)),
+      failures_with(Fault::area_in_button, on_button(Region::none)) + 1);
 }
 
 }  // namespace
