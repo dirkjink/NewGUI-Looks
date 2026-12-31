@@ -88,6 +88,7 @@ target_sources(liblookcommon
   PRIVATE
     liblookcommon/colors.cpp
     liblookcommon/drawing.cpp
+    liblookcommon/hash_marks.cpp
     liblookcommon/shadow.cpp
     liblookcommon/themed_control_look.cpp
     liblookcommon/window_frame.cpp
@@ -98,6 +99,7 @@ target_sources(liblookcommon
     FILES
       liblookcommon/colors.hpp
       liblookcommon/drawing.hpp
+      liblookcommon/hash_marks.hpp
       liblookcommon/shadow.hpp
       liblookcommon/themed_control_look.hpp
       liblookcommon/window_frame.hpp
