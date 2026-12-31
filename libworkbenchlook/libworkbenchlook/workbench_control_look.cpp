@@ -137,10 +137,12 @@ void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
   const float depth = scaled(menu_sign_depth, context.text);
   const float gap = scaled(menu_sign_gap, context.text);
   const gfx::Rect both = box_in(area, {area.width(), (2 * depth) + gap});
-  draw_arrow(context.canvas, {both.x0, both.y0, both.x1, both.y0 + depth},
-             ArrowDirection::up, color, depth);
-  draw_arrow(context.canvas, {both.x0, both.y1 - depth, both.x1, both.y1},
-             ArrowDirection::down, color, depth);
+  draw_tipped_arrow(context.canvas,
+                    {both.x0, both.y0, both.x1, both.y0 + depth},
+                    ArrowDirection::up, color, depth);
+  draw_tipped_arrow(context.canvas,
+                    {both.x0, both.y1 - depth, both.x1, both.y1},
+                    ArrowDirection::down, color, depth);
 }
 
 // The square of a check box or radio button in \a rect.
@@ -607,8 +609,8 @@ void WorkbenchControlLook::draw_arrow_shape(
   const float size = scaled(2 * depth, context.text);
   const float missing = std::max(
       0.0F, std::ceil((size - std::min(rect.width(), rect.height())) / 2));
-  draw_arrow(context.canvas, rect.inset_by_copy(-missing, -missing), direction,
-             color, scaled(depth, context.text));
+  draw_tipped_arrow(context.canvas, rect.inset_by_copy(-missing, -missing),
+                    direction, color, scaled(depth, context.text));
 }
 
 }  // namespace workbenchlook::details

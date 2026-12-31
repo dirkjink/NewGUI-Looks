@@ -7,6 +7,7 @@
 #include <libplastiklook/private/plastik_colors.hpp>
 #include <libplastiklook/private/plastik_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -22,6 +23,7 @@ namespace plastiklook::details {
 
 using lookcommon::band_of;
 using lookcommon::box_in;
+using lookcommon::draw_smooth_arrow;
 using lookcommon::fill;
 using lookcommon::has_area;
 using lookcommon::inset_sides;
@@ -138,16 +140,6 @@ void draw_dot(gfx::Canvas& canvas, const gfx::Point& at,
 void draw_lines(gfx::Canvas& canvas, gfx::Rect& rect, const gfx::Color& color,
                 BorderFlags borders = ngui::look::all_borders,
                 float thickness = line_width);
-
-/// Draws an arrow in the middle of \a rect, twice as wide as deep.
-/// \param canvas The canvas to draw on.
-/// \param rect Where to draw; the arrow is not larger.
-/// \param direction Where the arrow points; diagonal ones point into the
-/// corner.
-/// \param color The arrow's color.
-/// \param depth Its height from base to tip.
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float depth);
 
 /// Draws the check mark, a cross.
 /// \param canvas The canvas to draw on.

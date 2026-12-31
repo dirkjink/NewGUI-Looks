@@ -7,6 +7,7 @@
 #include <liboroboruslook/private/oroborus_colors.hpp>
 #include <liboroboruslook/private/oroborus_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -15,7 +16,6 @@
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
-#include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/palette.hpp>
@@ -29,8 +29,9 @@
 
 namespace oroboruslook::details {
 
-using lookcommon::is_diagonal;
-using lookcommon::triangle_in;
+using lookcommon::ArrowRows;
+using lookcommon::draw_pattern_arrow;
+using lookcommon::pattern_in;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -182,53 +183,21 @@ constexpr auto cross_rows =
     std::to_array<std::string_view>({"##...##", "###.###", ".#####.", "..###..",
                                      ".#####.", "###.###", "##...##"});
 
-std::span<const std::string_view> arrow_rows(ArrowDirection direction) {
-  switch (direction) {
-    case ArrowDirection::left:
-      return left_rows;
-    case ArrowDirection::right:
-      return right_rows;
-    case ArrowDirection::up:
-      return up_rows;
-    default:
-      return down_rows;
-  }
-}
-
-// The place of a pattern in the middle of \a rect, scaled to whole pixels.
-gfx::Rect middle_of(const gfx::Rect& rect,
-                    std::span<const std::string_view> rows, float scale) {
-  return box_in(rect,
-                {std::round(static_cast<float>(rows.front().size()) * scale),
-                 std::round(static_cast<float>(rows.size()) * scale)});
-}
+constexpr ArrowRows arrow_rows{
+    .left = left_rows, .right = right_rows, .up = up_rows, .down = down_rows};
 
 }  // namespace
 
 void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                 ArrowDirection direction, const gfx::Color& color,
                 float scale) {
-  if (!is_diagonal(direction)) {
-    if (has_area(rect)) {
-      const std::span<const std::string_view> rows = arrow_rows(direction);
-      draw_pattern(canvas, middle_of(rect, rows, scale), rows, '#', color);
-    }
-    return;
-  }
-  constexpr float corner = 6;
-  const float side = std::round(corner * scale);
-  if (!has_area(rect)) {
-    return;
-  }
-  if (const gfx::Rect box = box_in(rect, {side, side}); has_area(box)) {
-    canvas.fill_convex_polygon(triangle_in(box, direction), {.color = color});
-  }
+  draw_pattern_arrow(canvas, rect, direction, color, scale, arrow_rows);
 }
 
 void draw_cross(gfx::Canvas& canvas, const gfx::Rect& rect,
                 const gfx::Color& color, float scale) {
   if (has_area(rect)) {
-    draw_pattern(canvas, middle_of(rect, cross_rows, scale), cross_rows, '#',
+    draw_pattern(canvas, pattern_in(rect, cross_rows, scale), cross_rows, '#',
                  color);
   }
 }

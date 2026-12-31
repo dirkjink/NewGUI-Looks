@@ -7,6 +7,7 @@
 #include <liboceandreamlook/private/ocean_dream_colors.hpp>
 #include <liboceandreamlook/private/ocean_dream_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -25,6 +26,7 @@ using lookcommon::box_in;
 using lookcommon::draw_dotted;
 using lookcommon::draw_lines;
 using lookcommon::draw_pattern;
+using lookcommon::draw_scaled_arrow;
 using lookcommon::fill;
 using lookcommon::has_area;
 using lookcommon::inset_sides;
@@ -107,19 +109,6 @@ inline constexpr float scroll_bar_size = 15;
 /// \param text The text system with the plain font in use.
 /// \return How much larger than 12 pixels that font is.
 [[nodiscard]] float scale_of(const text::TextSystem& text);
-
-/// Draws an arrow in the middle of \a rect: rows that get two pixels shorter
-/// from one to the next, down to a single one.
-/// \param canvas The canvas to draw on.
-/// \param rect Where to draw; the arrow is not larger.
-/// \param direction Where the arrow points; diagonal ones are plain triangles
-/// that point into the corner.
-/// \param color The arrow's color.
-/// \param scale How much larger than at the font size of 12 pixels it is.
-/// \param rows How many rows it has at that size.
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float scale,
-                int rows = 4);
 
 /// Draws the three grips on the handle of a slider or a scroll bar, in its
 /// middle.

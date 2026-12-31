@@ -179,9 +179,9 @@ void draw_drop_down(DrawContext& context, const gfx::Rect& rect,
   }
   constexpr gfx::Color brown = hex(0x2D2D2A);
   const gfx::Color ink = theme.dark ? theme.ink : brown;
-  draw_arrow(context.canvas, room, ArrowDirection::left,
-             flags.has(ControlState::disabled) ? theme.gray : ink,
-             scale_of(context.text), arrow_rows);
+  draw_scaled_arrow(context.canvas, room, ArrowDirection::left,
+                    flags.has(ControlState::disabled) ? theme.gray : ink,
+                    scale_of(context.text), arrow_rows);
 }
 
 // The square of a check box or radio button in \a rect.
@@ -523,8 +523,9 @@ void OceanDreamControlLook::draw_stepper_button(
   constexpr int arrow_rows = 3;
   draw_box(context.canvas, rect,
            stepper_face(theme_of(context.palette), state_of(flags)));
-  draw_arrow(context.canvas, rect, direction, ink_on(context.palette, flags),
-             scale_of(context.text), arrow_rows);
+  draw_scaled_arrow(context.canvas, rect, direction,
+                    ink_on(context.palette, flags), scale_of(context.text),
+                    arrow_rows);
 }
 
 std::optional<gfx::Color> OceanDreamControlLook::text_selection_background(
@@ -661,8 +662,8 @@ void OceanDreamControlLook::draw_arrow_shape(
   }
   constexpr int menu_rows = 5;
   constexpr int other_rows = 4;
-  draw_arrow(context.canvas, rect, direction, ink, scale_of(context.text),
-             in_menu ? menu_rows : other_rows);
+  draw_scaled_arrow(context.canvas, rect, direction, ink,
+                    scale_of(context.text), in_menu ? menu_rows : other_rows);
 }
 
 }  // namespace oceandreamlook::details

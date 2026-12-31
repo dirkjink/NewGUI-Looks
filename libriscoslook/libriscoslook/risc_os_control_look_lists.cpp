@@ -143,7 +143,7 @@ void RiscOsControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
   // RISC OS has no trees: the triangle of its menus, which points to where the
   // rows are or would be
   const Shades shades = panel_shades(context.palette);
-  draw_arrow(
+  draw_tipped_arrow(
       context.canvas, rect,
       expanded ? ArrowDirection::down : ArrowDirection::right,
       flags.has(ControlState::disabled) ? shades.line : sign_gray(shades),
@@ -182,13 +182,13 @@ void RiscOsControlLook::draw_sort_indicator(DrawContext& context,
                                             const gfx::Color& /*base*/,
                                             bool ascending,
                                             bool primary) const {
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::up : ArrowDirection::down,
-             primary
-                 ? context.palette.get(ColorRole::window_inactive_text)
-                 : slab_of(context.palette.get(ColorRole::window_inactive_tab))
-                       .inner_dark,
-             scaled(sort_arrow, context.text));
+  draw_tipped_arrow(
+      context.canvas, rect,
+      ascending ? ArrowDirection::up : ArrowDirection::down,
+      primary ? context.palette.get(ColorRole::window_inactive_text)
+              : slab_of(context.palette.get(ColorRole::window_inactive_tab))
+                    .inner_dark,
+      scaled(sort_arrow, context.text));
 }
 
 gfx::Color RiscOsControlLook::column_title_text_color(

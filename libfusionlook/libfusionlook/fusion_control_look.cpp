@@ -152,7 +152,7 @@ gfx::Color mark_color(const Palette& palette, ControlStateFlags flags) {
 void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
                     ControlStateFlags flags) {
   const gfx::Color color = sign_color(theme_of(context.palette), flags);
-  draw_arrow(
+  draw_smooth_arrow(
       context.canvas,
       {std::max(rect.x0, rect.x1 - scaled(menu_sign_width, context.text)),
        rect.y0, rect.x1, rect.y1},
@@ -669,8 +669,8 @@ void FusionControlLook::draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
       base == context.palette.get(ColorRole::menu_selected_item_text)) {
     color = base;
   }
-  draw_arrow(context.canvas, rect, direction, color.with_alpha(arrow_part),
-             scaled(depth, context.text));
+  draw_smooth_arrow(context.canvas, rect, direction,
+                    color.with_alpha(arrow_part), scaled(depth, context.text));
 }
 
 }  // namespace fusionlook::details

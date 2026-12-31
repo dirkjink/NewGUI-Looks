@@ -7,6 +7,7 @@
 #include <libwindowsclassiclook/private/windows_classic_colors.hpp>
 #include <libwindowsclassiclook/private/windows_classic_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -22,6 +23,7 @@ namespace windowsclassiclook::details {
 using lookcommon::band_of;
 using lookcommon::box_in;
 using lookcommon::draw_lines;
+using lookcommon::draw_tipped_arrow;
 using lookcommon::fill;
 using lookcommon::has_area;
 using lookcommon::inset_sides;
@@ -92,17 +94,7 @@ void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
 /// \return The shades of menus and menu bars.
 [[nodiscard]] Shades menu_shades(const Palette& palette);
 
-/// Draws an arrow in the middle of \a rect, in steps of whole pixels.
-/// \param canvas The canvas to draw on.
-/// \param rect Where to draw; the arrow is not larger.
-/// \param direction Where the arrow points; diagonal ones point into the
-/// corner.
-/// \param color The arrow's color.
-/// \param depth Its height from base to tip; the base is twice that less one.
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float depth);
-
-/// Draws an arrow as draw_arrow(), embossed when disabled.
+/// Draws an arrow as draw_tipped_arrow(), embossed when disabled.
 /// \param canvas The canvas to draw on.
 /// \param rect Where to draw.
 /// \param direction Where the arrow points.

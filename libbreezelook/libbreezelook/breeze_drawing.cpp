@@ -7,6 +7,7 @@
 #include <libbreezelook/private/breeze_colors.hpp>
 #include <libbreezelook/private/breeze_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/point.hpp>
@@ -24,6 +25,7 @@
 
 namespace breezelook::details {
 
+using lookcommon::arrow_angle;
 namespace {
 
 // The theme's font: 10 pt at 96 dpi
@@ -120,41 +122,10 @@ void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
   if (!has_area(box)) {
     return;
   }
-  const float x = (box.x0 + box.x1) / 2;
-  const float y = (box.y0 + box.y1) / 2;
   const float wide = box.width() / 2;
   const float high = wide / 2;
-  std::array<gfx::Point, 3> points{};
-  switch (direction) {
-    case ArrowDirection::left:
-      points = {{{x + high, y - wide}, {x - high, y}, {x + high, y + wide}}};
-      break;
-    case ArrowDirection::right:
-      points = {{{x - high, y - wide}, {x + high, y}, {x - high, y + wide}}};
-      break;
-    case ArrowDirection::up:
-      points = {{{x - wide, y + high}, {x, y - high}, {x + wide, y + high}}};
-      break;
-    case ArrowDirection::down:
-      points = {{{x - wide, y - high}, {x, y + high}, {x + wide, y - high}}};
-      break;
-    case ArrowDirection::left_up:
-      points = {
-          {{x - high, y + high}, {x - high, y - high}, {x + high, y - high}}};
-      break;
-    case ArrowDirection::right_up:
-      points = {
-          {{x - high, y - high}, {x + high, y - high}, {x + high, y + high}}};
-      break;
-    case ArrowDirection::right_down:
-      points = {
-          {{x + high, y - high}, {x + high, y + high}, {x - high, y + high}}};
-      break;
-    case ArrowDirection::left_down:
-      points = {
-          {{x + high, y + high}, {x - high, y + high}, {x - high, y - high}}};
-      break;
-  }
+  const std::array<gfx::Point, 3> points =
+      arrow_angle(box, direction, wide, high);
   draw_stroke(canvas, points, line_width, color);
 }
 

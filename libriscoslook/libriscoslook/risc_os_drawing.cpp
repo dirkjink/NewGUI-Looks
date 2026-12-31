@@ -58,34 +58,6 @@ void draw_line_pair(gfx::Canvas& canvas, gfx::Rect& rect, const Lines& lines,
   rect = inset_sides(rect, line_width, borders);
 }
 
-// Line \a i, from the tip on, of an arrow \a depth high whose tip is \a tip
-// wide and that fills \a box. In a corner its two sides are the arrow's; there
-// the lines go away from it.
-gfx::Rect arrow_line(const gfx::Rect& box, ArrowDirection direction,
-                     float depth, float i, float tip) {
-  const float from = depth - 1 - i;
-  const float to = depth - 1 + tip + i;
-  switch (direction) {
-    case ArrowDirection::up:
-      return {box.x0 + from, box.y0 + i, box.x0 + to, box.y0 + i + 1};
-    case ArrowDirection::down:
-      return {box.x0 + from, box.y1 - i - 1, box.x0 + to, box.y1 - i};
-    case ArrowDirection::left:
-      return {box.x0 + i, box.y0 + from, box.x0 + i + 1, box.y0 + to};
-    case ArrowDirection::right:
-      return {box.x1 - i - 1, box.y0 + from, box.x1 - i, box.y0 + to};
-    case ArrowDirection::left_up:
-      return {box.x0, box.y0 + i, box.x1 - i, box.y0 + i + 1};
-    case ArrowDirection::right_up:
-      return {box.x0 + i, box.y0 + i, box.x1, box.y0 + i + 1};
-    case ArrowDirection::right_down:
-      return {box.x0 + i, box.y1 - i - 1, box.x1, box.y1 - i};
-    case ArrowDirection::left_down:
-      return {box.x0, box.y1 - i - 1, box.x1 - i, box.y1 - i};
-  }
-  return {};
-}
-
 }  // namespace
 
 float scaled(float length, const text::TextSystem& text) {
@@ -235,38 +207,6 @@ void draw_trough(gfx::Canvas& canvas, const gfx::Rect& bar,
   }
   draw_surface(canvas, frame, shades, Edge::sunken, shades.surface);
   fill(canvas, bar, color);
-}
-
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float depth,
-                float tip) {
-  constexpr float deepest = 64;
-  if (!has_area(rect)) {
-    return;
-  }
-  const bool upright =
-      direction == ArrowDirection::up || direction == ArrowDirection::down;
-  const bool across =
-      direction == ArrowDirection::left || direction == ArrowDirection::right;
-  // where there is less room it is smaller
-  const auto deep_enough = [tip](float base) {
-    return std::floor((base - tip) / 2) + 1;
-  };
-  const float fit = std::min(
-      {depth, deepest,
-       upright ? deep_enough(rect.width()) : std::floor(rect.width()),
-       across ? deep_enough(rect.height()) : std::floor(rect.height())});
-  if (!(fit >= 1)) {
-    return;
-  }
-  const float base = (2 * fit) - 2 + tip;
-  const gfx::Rect box =
-      box_in(rect, {upright ? base : fit, across ? base : fit});
-  // one line of pixels after the other
-  for (std::int32_t i = 0; i < static_cast<std::int32_t>(fit); i++) {
-    fill(canvas, arrow_line(box, direction, fit, static_cast<float>(i), tip),
-         color);
-  }
 }
 
 void draw_check(gfx::Canvas& canvas, const gfx::Rect& box,

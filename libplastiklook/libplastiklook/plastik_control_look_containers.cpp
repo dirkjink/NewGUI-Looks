@@ -428,8 +428,9 @@ void PlastikControlLook::draw_scroll_bar_button(
   }
   draw_bar_part(context.canvas, button, theme, bevel, disabled, orientation,
                 corner_radius);
-  draw_arrow(context.canvas, button, direction,
-             disabled ? disabled_color(theme) : theme.text, scroll_arrow);
+  draw_smooth_arrow(context.canvas, button, direction,
+                    disabled ? disabled_color(theme) : theme.text,
+                    scroll_arrow);
 }
 
 void PlastikControlLook::draw_scroll_bar_thumb(DrawContext& context,

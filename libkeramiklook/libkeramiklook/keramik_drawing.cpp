@@ -253,60 +253,6 @@ void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
   lookcommon::draw_dotted_sides(canvas, rect, color);
 }
 
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color,
-                float depth) {
-  if (!has_area(rect)) {
-    return;
-  }
-  const bool upright =
-      direction == ArrowDirection::up || direction == ArrowDirection::down;
-  const bool across =
-      direction == ArrowDirection::left || direction == ArrowDirection::right;
-  // where there is less room it is smaller
-  const float high = std::min({depth, upright ? rect.width() / 2 : rect.width(),
-                               across ? rect.height() / 2 : rect.height()});
-  if (!(high >= 1) || !std::isfinite(high)) {
-    return;
-  }
-  const gfx::Rect box = box_in(
-      rect, {upright ? 2 * high : high, across ? 2 * high : high}, false);
-  const gfx::Point middle{(box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2};
-  std::array<gfx::Point, 3> points{gfx::Point{box.x0, box.y0},
-                                   gfx::Point{box.x1, box.y0},
-                                   gfx::Point{box.x1, box.y1}};
-  switch (direction) {
-    case ArrowDirection::up:
-      points = {gfx::Point{middle.x, box.y0}, gfx::Point{box.x1, box.y1},
-                gfx::Point{box.x0, box.y1}};
-      break;
-    case ArrowDirection::down:
-      points = {gfx::Point{box.x0, box.y0}, gfx::Point{box.x1, box.y0},
-                gfx::Point{middle.x, box.y1}};
-      break;
-    case ArrowDirection::left:
-      points = {gfx::Point{box.x1, box.y0}, gfx::Point{box.x1, box.y1},
-                gfx::Point{box.x0, middle.y}};
-      break;
-    case ArrowDirection::right:
-      points = {gfx::Point{box.x0, box.y0}, gfx::Point{box.x1, middle.y},
-                gfx::Point{box.x0, box.y1}};
-      break;
-    case ArrowDirection::left_up:
-      points[2] = {box.x0, box.y1};
-      break;
-    case ArrowDirection::right_up:
-      break;
-    case ArrowDirection::right_down:
-      points[0] = {box.x0, box.y1};
-      break;
-    case ArrowDirection::left_down:
-      points[1] = {box.x0, box.y1};
-      break;
-  }
-  canvas.fill_convex_polygon(points, {.color = color});
-}
-
 void draw_stem_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                      ArrowDirection direction, const gfx::Color& color,
                      float unit) {

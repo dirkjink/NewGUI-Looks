@@ -321,8 +321,8 @@ void RiscOsControlLook::draw_scroll_bar_button(
   const bool disabled = flags.has(ControlState::disabled);
   draw_slab(context.canvas, rect, slab, down && !disabled);
   if (disabled) {
-    draw_arrow(context.canvas, rect, direction, slab.inner_dark,
-               scroll_arrow_half);
+    draw_tipped_arrow(context.canvas, rect, direction, slab.inner_dark,
+                      scroll_arrow_half);
   } else {
     draw_carved_arrow(context.canvas, rect, direction, slab, scroll_arrow_half);
   }

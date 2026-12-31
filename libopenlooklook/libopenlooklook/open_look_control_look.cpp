@@ -593,8 +593,8 @@ void OpenLookControlLook::draw_arrow_shape(
                       direction, control_shades(palette, flags), half);
     return;
   }
-  draw_arrow(context.canvas, rect, direction, sign_color(palette, flags),
-             scaled(arrow_half + 1, context.text));
+  draw_tipped_arrow(context.canvas, rect, direction, sign_color(palette, flags),
+                    scaled(arrow_half + 1, context.text));
 }
 
 }  // namespace openlooklook::details

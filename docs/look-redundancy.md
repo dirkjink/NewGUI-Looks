@@ -247,6 +247,12 @@ computed their places in the same way, for a groove, a thumb or the edges of the
 bar. `hash_marks.hpp` returns the places, and each look keeps its colors and
 measures. This saved about 1,250 lines of code, tests included.
 
+Then the arrows: `arrows.hpp` draws them as plain or rounded triangles, in steps
+of whole pixels or from the pattern of a look. 57 looks use it, each with its
+own measures. Arrows with a shape of their own, such as those of Bluecurve or
+QtCurve, stay in their looks. This saved about 1,400 lines of code, tests
+included.
+
 | Step | Contents | Saving (lines of code) | Risk |
 | --- | --- | ---: | --- |
 | 1 | create the package, fuzz driver and `regression_main` | about 30,000 | low, no production code |

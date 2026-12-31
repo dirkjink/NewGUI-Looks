@@ -183,7 +183,7 @@ gfx::Color mark_color(const DrawContext& context, ControlStateFlags flags) {
 // The arrow that stands for a menu, at the right end of \a rect.
 void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
                     ControlStateFlags flags) {
-  draw_arrow(
+  draw_smooth_arrow(
       context.canvas,
       {std::max(rect.x0, rect.x1 - scaled(menu_sign_width, context.text)),
        rect.y0, rect.x1, rect.y1},
@@ -465,10 +465,11 @@ void PlastikControlLook::do_draw_menu_field_background(
          {x - line_width, rect.y0 - line_width, x, rect.y1 + line_width},
          line_color(theme_of(context.palette), flags));
   }
-  draw_arrow(context.canvas,
-             {std::max(rect.x0, rect.x1 - width), rect.y0, rect.x1, rect.y1},
-             ArrowDirection::down, sign_color(theme_of(context.palette), flags),
-             scaled(menu_sign_depth, context.text));
+  draw_smooth_arrow(
+      context.canvas,
+      {std::max(rect.x0, rect.x1 - width), rect.y0, rect.x1, rect.y1},
+      ArrowDirection::down, sign_color(theme_of(context.palette), flags),
+      scaled(menu_sign_depth, context.text));
 }
 void PlastikControlLook::do_draw_plain_menu_field_background(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
@@ -755,8 +756,8 @@ void PlastikControlLook::draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
       base == context.palette.get(ColorRole::menu_selected_item_text)) {
     color = base;
   }
-  draw_arrow(context.canvas, rect, direction, color,
-             scaled(depth, context.text));
+  draw_smooth_arrow(context.canvas, rect, direction, color,
+                    scaled(depth, context.text));
 }
 
 }  // namespace plastiklook::details

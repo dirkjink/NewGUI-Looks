@@ -155,10 +155,11 @@ void draw_sign(DrawContext& context, const gfx::Rect& rect,
                float side) {
   if (disabled) {
     const Theme theme = theme_of(context.palette);
-    draw_arrow(context.canvas, rect.offset_by_copy(line_width, line_width),
-               direction, surface_of(theme.paper).light, side);
+    draw_stepped_arrow(context.canvas,
+                       rect.offset_by_copy(line_width, line_width), direction,
+                       surface_of(theme.paper).light, side);
   }
-  draw_arrow(context.canvas, rect, direction, color, side);
+  draw_stepped_arrow(context.canvas, rect, direction, color, side);
 }
 
 // The sign of the drop-down \a rect: an arrow up above one down.

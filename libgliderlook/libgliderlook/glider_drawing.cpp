@@ -25,8 +25,7 @@
 
 namespace gliderlook::details {
 
-using lookcommon::is_diagonal;
-using lookcommon::triangle_in;
+using lookcommon::pattern_in;
 using ngui::look::ColorRole;
 using ngui::look::ControlState;
 
@@ -131,75 +130,14 @@ constexpr auto closed_rows = std::to_array<std::string_view>(
     {"#....", "##...", "#o#..", "#oo#.", "#ooo#", "#oo#.", "#o#..", "##...",
      "#...."});
 
-// The place of a pattern in the middle of \a rect, scaled to whole pixels.
-gfx::Rect middle_of(const gfx::Rect& rect,
-                    std::span<const std::string_view> rows, float scale) {
-  return box_in(rect,
-                {std::round(static_cast<float>(rows.front().size()) * scale),
-                 std::round(static_cast<float>(rows.size()) * scale)});
-}
-
 }  // namespace
 
-namespace {
-
-// An arrow up, down, to the left or to the right.
-void draw_steps(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float scale,
-                int rows) {
-  const bool upright =
-      direction == ArrowDirection::up || direction == ArrowDirection::down;
-  const bool tip_first =
-      direction == ArrowDirection::up || direction == ArrowDirection::left;
-  const auto count = static_cast<float>(rows);
-  const float across = (2 * count) - 1;
-  const float wide = std::round(across * scale);
-  const float deep = std::round(count * scale);
-  const gfx::Rect box =
-      box_in(rect, upright ? gfx::Size{wide, deep} : gfx::Size{deep, wide});
-  // each row begins and ends on a whole pixel, so that none gets lost
-  const float x_step = box.width() / (upright ? across : count);
-  const float y_step = box.height() / (upright ? count : across);
-  for (int row = 0; row < rows; row++) {
-    const auto depth = static_cast<float>(row);
-    const auto from = static_cast<float>(tip_first ? rows - 1 - row : row);
-    const gfx::Rect cells =
-        upright ? gfx::Rect{from, depth, across - from, depth + 1}
-                : gfx::Rect{depth, from, depth + 1, across - from};
-    fill(canvas,
-         {box.x0 + std::round(cells.x0 * x_step),
-          box.y0 + std::round(cells.y0 * y_step),
-          box.x0 + std::round(cells.x1 * x_step),
-          box.y0 + std::round(cells.y1 * y_step)},
-         color);
-  }
-}
-
-}  // namespace
-
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float scale,
-                int rows) {
-  if (!is_diagonal(direction)) {
-    if (has_area(rect)) {
-      draw_steps(canvas, rect, direction, color, scale, rows);
-    }
-    return;
-  }
-  constexpr float corner = 6;
-  const float side = std::round(corner * scale);
-  if (!has_area(rect)) {
-    return;
-  }
-  if (const gfx::Rect box = box_in(rect, {side, side}); has_area(box)) {
-    canvas.fill_convex_polygon(triangle_in(box, direction), {.color = color});
-  }
-}
+namespace {}  // namespace
 
 void draw_sign(gfx::Canvas& canvas, const gfx::Rect& rect,
                std::span<const std::string_view> rows, const gfx::Color& color,
                float scale) {
-  draw_pattern(canvas, middle_of(rect, rows, scale), rows, '#', color);
+  draw_pattern(canvas, pattern_in(rect, rows, scale), rows, '#', color);
 }
 
 void draw_grips(gfx::Canvas& canvas, const gfx::Rect& rect, const Face& face,
@@ -254,7 +192,7 @@ void draw_latch(gfx::Canvas& canvas, const gfx::Rect& rect, bool expanded,
   const std::span<const std::string_view> rows =
       expanded ? std::span<const std::string_view>(open_rows)
                : std::span<const std::string_view>(closed_rows);
-  const gfx::Rect place = middle_of(rect, rows, scale);
+  const gfx::Rect place = pattern_in(rect, rows, scale);
   draw_pattern(canvas, place, rows, 'o', inside);
   draw_pattern(canvas, place, rows, '#', line);
 }

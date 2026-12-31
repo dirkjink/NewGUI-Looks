@@ -195,9 +195,10 @@ void SyllableControlLook::draw_sort_indicator(DrawContext& context,
                                               bool primary) const {
   // it points to where the values get larger
   const Theme theme = theme_of(context.palette);
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::down : ArrowDirection::up,
-             primary ? theme.ink : theme.gray, scale_of(context.text), 5);
+  draw_scaled_arrow(context.canvas, rect,
+                    ascending ? ArrowDirection::down : ArrowDirection::up,
+                    primary ? theme.ink : theme.gray, scale_of(context.text),
+                    5);
 }
 
 gfx::Color SyllableControlLook::column_title_text_color(

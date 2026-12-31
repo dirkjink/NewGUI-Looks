@@ -151,10 +151,10 @@ void IceWMControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
                                        bool expanded, ControlStateFlags flags,
                                        ListKind /*kind*/) const {
   if (has_area(rect)) {
-    draw_arrow(context.canvas, rect,
-               expanded ? ArrowDirection::down : ArrowDirection::right,
-               text_color_of(theme_of(context.palette), flags),
-               scaled(latch_arrow, context.text));
+    draw_stepped_arrow(context.canvas, rect,
+                       expanded ? ArrowDirection::down : ArrowDirection::right,
+                       text_color_of(theme_of(context.palette), flags),
+                       scaled(latch_arrow, context.text));
   }
 }
 
@@ -191,10 +191,10 @@ void IceWMControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
                                            bool ascending, bool primary) const {
   // it points to where the values get larger
   const Theme theme = theme_of(context.palette);
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::down : ArrowDirection::up,
-             primary ? theme.ink : theme.gray,
-             scaled(list_arrow, context.text));
+  draw_stepped_arrow(context.canvas, rect,
+                     ascending ? ArrowDirection::down : ArrowDirection::up,
+                     primary ? theme.ink : theme.gray,
+                     scaled(list_arrow, context.text));
 }
 
 gfx::Color IceWMControlLook::column_title_text_color(

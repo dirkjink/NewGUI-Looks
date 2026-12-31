@@ -209,10 +209,10 @@ void RaleighControlLook::draw_sort_indicator(DrawContext& context,
                                              bool primary) const {
   // it points to where the values get larger
   const Theme theme = theme_of(context.palette);
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::down : ArrowDirection::up,
-             primary ? theme.ink : theme.gray,
-             scaled(list_arrow, context.text));
+  draw_stepped_arrow(context.canvas, rect,
+                     ascending ? ArrowDirection::down : ArrowDirection::up,
+                     primary ? theme.ink : theme.gray,
+                     scaled(list_arrow, context.text));
 }
 
 gfx::Color RaleighControlLook::column_title_text_color(

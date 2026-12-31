@@ -271,8 +271,8 @@ void GliderControlLook::draw_scroll_bar_button(
   } else {
     room.x0 += line_width;
   }
-  draw_arrow(context.canvas, room, direction, disabled ? theme.gray : theme.ink,
-             1);
+  draw_scaled_arrow(context.canvas, room, direction,
+                    disabled ? theme.gray : theme.ink, 1);
 }
 
 void GliderControlLook::draw_scroll_bar_thumb(DrawContext& context,

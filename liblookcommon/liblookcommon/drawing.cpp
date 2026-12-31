@@ -261,6 +261,13 @@ void draw_pattern(gfx::Canvas& canvas, const gfx::Rect& rect,
   }
 }
 
+gfx::Rect pattern_in(const gfx::Rect& rect,
+                     std::span<const std::string_view> rows, float scale) {
+  return box_in(rect,
+                {std::round(static_cast<float>(rows.front().size()) * scale),
+                 std::round(static_cast<float>(rows.size()) * scale)});
+}
+
 void draw_dotted(gfx::Canvas& canvas, const gfx::Rect& rect,
                  const gfx::Color& color, bool corner) {
   // a view's size is not bounded, a screen's is

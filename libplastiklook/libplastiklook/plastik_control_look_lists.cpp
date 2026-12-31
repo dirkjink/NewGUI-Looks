@@ -212,10 +212,10 @@ void PlastikControlLook::draw_sort_indicator(DrawContext& context,
                                              bool primary) const {
   // as in Plastik, it points down when the first is the smallest
   const Theme theme = theme_of(context.palette);
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::down : ArrowDirection::up,
-             primary ? theme.text : disabled_color(theme),
-             scaled(list_arrow, context.text));
+  draw_smooth_arrow(context.canvas, rect,
+                    ascending ? ArrowDirection::down : ArrowDirection::up,
+                    primary ? theme.text : disabled_color(theme),
+                    scaled(list_arrow, context.text));
 }
 
 gfx::Color PlastikControlLook::column_title_text_color(

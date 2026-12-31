@@ -176,11 +176,11 @@ void draw_drop_down(DrawContext& context, const gfx::Rect& rect,
       std::floor(rect.x1 - scaled(drop_down_sign, context.text) - (side / 2));
   const float top = rect.y0 + std::floor((rect.height() - drop_down_gap) / 2);
   const gfx::Color color = text_color_of(theme, flags);
-  draw_arrow(canvas, {left, top - height, left + side, top}, ArrowDirection::up,
-             color, side);
+  draw_stepped_arrow(canvas, {left, top - height, left + side, top},
+                     ArrowDirection::up, color, side);
   const float below = top + drop_down_gap;
-  draw_arrow(canvas, {left, below, left + side, below + height},
-             ArrowDirection::down, color, side);
+  draw_stepped_arrow(canvas, {left, below, left + side, below + height},
+                     ArrowDirection::down, color, side);
 }
 
 // The square of a check box or radio button in \a rect.
@@ -704,9 +704,9 @@ void IndustrialControlLook::draw_arrow_shape(
       (base == palette.get(ColorRole::menu_item_text) ||
        base == palette.get(ColorRole::menu_selected_item_text));
   if (has_area(rect)) {
-    draw_arrow(context.canvas, rect, direction,
-               in_menu ? base : text_color_of(theme_of(palette), flags),
-               scaled(arrow_size, context.text));
+    draw_stepped_arrow(context.canvas, rect, direction,
+                       in_menu ? base : text_color_of(theme_of(palette), flags),
+                       scaled(arrow_size, context.text));
   }
 }
 

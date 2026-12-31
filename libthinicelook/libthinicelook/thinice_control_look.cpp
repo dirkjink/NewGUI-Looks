@@ -174,11 +174,11 @@ void draw_sign(DrawContext& context, const gfx::Rect& rect,
                ArrowDirection direction, const gfx::Color& color, bool disabled,
                float side) {
   if (disabled) {
-    draw_arrow(context.canvas, rect.offset_by_copy(line_width, line_width),
-               direction, surface_of(theme_of(context.palette).paper).light,
-               side);
+    draw_stepped_arrow(context.canvas,
+                       rect.offset_by_copy(line_width, line_width), direction,
+                       surface_of(theme_of(context.palette).paper).light, side);
   }
-  draw_arrow(context.canvas, rect, direction, color, side);
+  draw_stepped_arrow(context.canvas, rect, direction, color, side);
 }
 
 // The sign of the drop-down \a rect: the edges of a triangle.

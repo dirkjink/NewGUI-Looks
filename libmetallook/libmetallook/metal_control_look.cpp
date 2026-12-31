@@ -178,7 +178,7 @@ gfx::Color mark_color(const Palette& palette, ControlStateFlags flags) {
 void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
                     const gfx::Color& color) {
   constexpr float tip = 2;
-  draw_arrow(
+  draw_tipped_arrow(
       context.canvas,
       {std::max(rect.x0, rect.x1 - scaled(menu_sign_width, context.text)),
        rect.y0, rect.x1, rect.y1},
@@ -743,8 +743,8 @@ void MetalControlLook::draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
   const float missing = std::max(
       0.0F, std::ceil((size - std::min(rect.width(), rect.height())) / 2));
   constexpr float tip = 2;
-  draw_arrow(context.canvas, rect.inset_by_copy(-missing, -missing), direction,
-             color, scaled(depth, context.text), tip);
+  draw_tipped_arrow(context.canvas, rect.inset_by_copy(-missing, -missing),
+                    direction, color, scaled(depth, context.text), tip);
 }
 
 }  // namespace metallook::details

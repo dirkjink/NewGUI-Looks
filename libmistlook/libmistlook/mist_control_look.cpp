@@ -157,10 +157,11 @@ void draw_sign(DrawContext& context, const gfx::Rect& rect,
                ArrowDirection direction, const gfx::Color& color, bool disabled,
                float side) {
   if (disabled) {
-    draw_arrow(context.canvas, rect.offset_by_copy(line_width, line_width),
-               direction, hex(0xFFFFFF), side);
+    draw_stepped_arrow(context.canvas,
+                       rect.offset_by_copy(line_width, line_width), direction,
+                       hex(0xFFFFFF), side);
   }
-  draw_arrow(context.canvas, rect, direction, color, side);
+  draw_stepped_arrow(context.canvas, rect, direction, color, side);
 }
 
 // The sign of the drop-down \a rect: an arrow behind a line.

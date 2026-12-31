@@ -215,7 +215,7 @@ void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
   const gfx::Color color = sign_color(theme_of(context.palette), flags);
   if (!has_area(sign) || sign.width() < bar_width * unit ||
       sign.height() < sign_height * unit) {
-    draw_arrow(canvas, rect, ArrowDirection::down, color, bar_room);
+    draw_smooth_arrow(canvas, rect, ArrowDirection::down, color, bar_room);
     return;
   }
   fill(canvas, {sign.x0, sign.y0, sign.x1, sign.y0 + unit}, color);
@@ -742,8 +742,8 @@ void KeramikControlLook::draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
       base == context.palette.get(ColorRole::menu_selected_item_text)) {
     color = base;
   }
-  draw_arrow(context.canvas, rect, direction, color,
-             scaled(depth, context.text));
+  draw_smooth_arrow(context.canvas, rect, direction, color,
+                    scaled(depth, context.text));
 }
 
 }  // namespace keramiklook::details

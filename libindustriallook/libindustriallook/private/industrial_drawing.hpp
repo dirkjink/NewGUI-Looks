@@ -7,6 +7,7 @@
 #include <libindustriallook/private/industrial_colors.hpp>
 #include <libindustriallook/private/industrial_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -21,6 +22,7 @@ namespace industriallook::details {
 using lookcommon::band_of;
 using lookcommon::box_in;
 using lookcommon::draw_lines;
+using lookcommon::draw_stepped_arrow;
 using lookcommon::fill;
 using lookcommon::has_area;
 using lookcommon::inset_sides;
@@ -120,17 +122,6 @@ void draw_grip(gfx::Canvas& canvas, const gfx::Rect& rect,
 /// \param text The text system with the plain font in use.
 /// \return \a length for that font, whole pixels.
 [[nodiscard]] float scaled(float length, const text::TextSystem& text);
-
-/// Draws an arrow in the middle of \a rect: a triangle in steps of whole
-/// pixels.
-/// \param canvas The canvas to draw on.
-/// \param rect Where to draw; the arrow is not larger.
-/// \param direction Where the arrow points; diagonal ones are plain triangles
-/// that point into the corner.
-/// \param color The arrow's color.
-/// \param side The length of its base, made odd.
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float side);
 
 /// Draws the check mark.
 /// \param canvas The canvas to draw on.

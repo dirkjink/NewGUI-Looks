@@ -588,8 +588,8 @@ void GemControlLook::draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
   const float size = scaled(2 * depth, context.text);
   const float missing = std::max(
       0.0F, std::ceil((size - std::min(rect.width(), rect.height())) / 2));
-  draw_arrow(context.canvas, rect.inset_by_copy(-missing, -missing), direction,
-             color, scaled(depth, context.text));
+  draw_tipped_arrow(context.canvas, rect.inset_by_copy(-missing, -missing),
+                    direction, color, scaled(depth, context.text));
 }
 
 }  // namespace gemlook::details

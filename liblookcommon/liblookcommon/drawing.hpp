@@ -173,6 +173,15 @@ void draw_pattern(ngui::gfx::Canvas& canvas, const ngui::gfx::Rect& rect,
                   std::span<const std::string_view> rows, char wanted,
                   const ngui::gfx::Color& color);
 
+/// The place of a pattern in the middle of a rectangle, scaled to whole pixels.
+/// \param rect A rectangle.
+/// \param rows The pattern, as for draw_pattern(); not empty.
+/// \param scale How large a pixel of the pattern is.
+/// \return The place, at most as large as \a rect.
+[[nodiscard]] ngui::gfx::Rect pattern_in(const ngui::gfx::Rect& rect,
+                                         std::span<const std::string_view> rows,
+                                         float scale);
+
 /// Draws a line of dots, every other pixel all the way around: the focus.
 /// \param canvas The canvas to draw on.
 /// \param rect The place of the line.

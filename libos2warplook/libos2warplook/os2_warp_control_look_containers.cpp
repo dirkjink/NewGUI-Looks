@@ -333,9 +333,10 @@ void Os2WarpControlLook::draw_scroll_bar_button(
                        rect.y1 + shift};
   draw_surface(context.canvas, rect, shades,
                pressed ? Edge::pressed : Edge::raised, shades.surface);
-  draw_arrow(context.canvas, sign, direction,
-             disabled ? shades.disabled : palette.get(ColorRole::control_text),
-             arrow_depth, arrow_tip);
+  draw_tipped_arrow(
+      context.canvas, sign, direction,
+      disabled ? shades.disabled : palette.get(ColorRole::control_text),
+      arrow_depth, arrow_tip);
 }
 
 void Os2WarpControlLook::draw_scroll_bar_thumb(DrawContext& context,

@@ -244,8 +244,8 @@ void OpenLookControlLook::draw_scroll_bar_button(
   const Shades plain = panel_shades(context.palette);
   const Shades shades = disabled ? faded(plain) : plain;
   draw_box(context.canvas, rect, shades, down && !disabled);
-  draw_arrow(context.canvas, rect, direction, shades.sign, arrow_depth,
-             arrow_tip);
+  draw_tipped_arrow(context.canvas, rect, direction, shades.sign, arrow_depth,
+                    arrow_tip);
 }
 
 void OpenLookControlLook::draw_scroll_bar_thumb(

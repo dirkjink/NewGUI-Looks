@@ -210,7 +210,7 @@ void WindowMakerControlLook::draw_sort_indicator(DrawContext& context,
   constexpr float pale = 0.5F;
   const Palette& palette = context.palette;
   const gfx::Color ink = column_title_text_color(palette);
-  draw_arrow(
+  draw_stepped_arrow(
       context.canvas, rect,
       ascending ? ArrowDirection::down : ArrowDirection::up,
       primary ? ink : mix(ink, title_color_of(theme_of(palette), false), pale),

@@ -392,8 +392,9 @@ void MetalControlLook::draw_scroll_bar_button(
   // the arrow stands a pixel further from the light line
   const gfx::Rect area = aside ? button.offset_by_copy(0, line_width)
                                : button.offset_by_copy(line_width, 0);
-  draw_arrow(context.canvas, area, direction,
-             disabled ? theme.shade : theme.text, scroll_arrow, aside ? 2 : 1);
+  draw_tipped_arrow(context.canvas, area, direction,
+                    disabled ? theme.shade : theme.text, scroll_arrow,
+                    aside ? 2 : 1);
 }
 
 void MetalControlLook::draw_scroll_bar_thumb(DrawContext& context,

@@ -390,8 +390,8 @@ void FusionControlLook::draw_scroll_bar_button(
   draw_bar_part(context.canvas, button, theme, pressed,
                 flags.has(ControlState::hover) && !disabled, orientation);
   const gfx::Color color = disabled ? disabled_color(theme) : theme.text;
-  draw_arrow(context.canvas, button, direction, color.with_alpha(arrow_part),
-             scroll_arrow);
+  draw_smooth_arrow(context.canvas, button, direction,
+                    color.with_alpha(arrow_part), scroll_arrow);
 }
 
 void FusionControlLook::draw_scroll_bar_thumb(DrawContext& context,

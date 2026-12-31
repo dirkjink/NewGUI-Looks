@@ -221,11 +221,11 @@ void MetalControlLook::draw_column_title_separator(
 void MetalControlLook::draw_sort_indicator(DrawContext& context, gfx::Rect rect,
                                            const gfx::Color& /*base*/,
                                            bool ascending, bool primary) const {
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::up : ArrowDirection::down,
-             primary ? context.palette.get(ColorRole::control_text)
-                     : disabled_color(theme_of(context.palette)),
-             scaled(sort_arrow, context.text));
+  draw_tipped_arrow(context.canvas, rect,
+                    ascending ? ArrowDirection::up : ArrowDirection::down,
+                    primary ? context.palette.get(ColorRole::control_text)
+                            : disabled_color(theme_of(context.palette)),
+                    scaled(sort_arrow, context.text));
 }
 
 gfx::Color MetalControlLook::column_title_text_color(

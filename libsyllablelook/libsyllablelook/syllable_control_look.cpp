@@ -666,8 +666,8 @@ void SyllableControlLook::draw_arrow_shape(
   const Theme theme = theme_of(palette);
   const bool disabled = flags.has(ControlState::disabled);
   if (in_menu && !disabled) {
-    draw_arrow(context.canvas, rect, direction, base, scale_of(context.text),
-               submenu_rows);
+    draw_scaled_arrow(context.canvas, rect, direction, base,
+                      scale_of(context.text), submenu_rows);
     return;
   }
   draw_button_arrow(context.canvas, rect, direction, theme, disabled,

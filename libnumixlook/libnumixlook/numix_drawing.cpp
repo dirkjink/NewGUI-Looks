@@ -7,6 +7,7 @@
 #include <libnumixlook/private/numix_colors.hpp>
 #include <libnumixlook/private/numix_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/paint.hpp>
@@ -25,6 +26,7 @@
 
 namespace numixlook::details {
 
+using lookcommon::draw_rounded_arrow;
 namespace {
 
 // The font measured with: 10 pt at 96 dpi
@@ -141,51 +143,9 @@ void draw_focus_line(gfx::Canvas& canvas, const gfx::Rect& rect,
 
 void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
                 ArrowDirection direction, const gfx::Color& color, float half) {
-  const gfx::Rect box = square_in(rect, 2 * half);
-  if (!has_area(box)) {
-    return;
-  }
-  const float x = (box.x0 + box.x1) / 2;
-  const float y = (box.y0 + box.y1) / 2;
-  const float rounding = std::min(arrow_rounding, box.width() / 4);
-  const float wide = (box.width() - rounding) / 2;
-  const float high = wide * arrow_height;
-  std::array<gfx::Point, 3> points{};
-  switch (direction) {
-    case ArrowDirection::left:
-      points = {{{x + high, y - wide}, {x - high, y}, {x + high, y + wide}}};
-      break;
-    case ArrowDirection::right:
-      points = {{{x - high, y - wide}, {x + high, y}, {x - high, y + wide}}};
-      break;
-    case ArrowDirection::up:
-      points = {{{x - wide, y + high}, {x, y - high}, {x + wide, y + high}}};
-      break;
-    case ArrowDirection::down:
-      points = {{{x - wide, y - high}, {x, y + high}, {x + wide, y - high}}};
-      break;
-    case ArrowDirection::left_up:
-      points = {
-          {{x - high, y + high}, {x - high, y - high}, {x + high, y - high}}};
-      break;
-    case ArrowDirection::right_up:
-      points = {
-          {{x - high, y - high}, {x + high, y - high}, {x + high, y + high}}};
-      break;
-    case ArrowDirection::right_down:
-      points = {
-          {{x + high, y - high}, {x + high, y + high}, {x - high, y + high}}};
-      break;
-    case ArrowDirection::left_down:
-      points = {
-          {{x + high, y + high}, {x - high, y + high}, {x - high, y - high}}};
-      break;
-  }
-  canvas.fill_convex_polygon(points, {.color = color});
-  canvas.stroke_polyline(points, true,
-                         {.color = color,
-                          .stroke_width = rounding,
-                          .join = gfx::Paint::Join::round});
+  draw_rounded_arrow(
+      canvas, rect, direction, color,
+      {.half = half, .height = arrow_height, .rounding = arrow_rounding});
 }
 
 void draw_sign(gfx::Canvas& canvas, const gfx::Rect& box, Sign sign,

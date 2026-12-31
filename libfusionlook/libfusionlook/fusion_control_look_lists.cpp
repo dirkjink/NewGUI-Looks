@@ -144,9 +144,10 @@ void FusionControlLook::draw_list_latch(DrawContext& context, gfx::Rect rect,
   } else if (flags.has(ControlState::activated)) {
     color = context.palette.get(ColorRole::list_selected_item_text);
   }
-  draw_arrow(context.canvas, rect,
-             expanded ? ArrowDirection::down : ArrowDirection::right,
-             color.with_alpha(arrow_part), scaled(list_arrow, context.text));
+  draw_smooth_arrow(context.canvas, rect,
+                    expanded ? ArrowDirection::down : ArrowDirection::right,
+                    color.with_alpha(arrow_part),
+                    scaled(list_arrow, context.text));
 }
 
 // --- Column lists ---
@@ -192,7 +193,7 @@ void FusionControlLook::draw_sort_indicator(DrawContext& context,
                                             bool primary) const {
   // as in Fusion, it points down when the first is the smallest
   const Theme theme = theme_of(context.palette);
-  draw_arrow(
+  draw_smooth_arrow(
       context.canvas, rect,
       ascending ? ArrowDirection::down : ArrowDirection::up,
       (primary ? theme.text : disabled_color(theme)).with_alpha(arrow_part),

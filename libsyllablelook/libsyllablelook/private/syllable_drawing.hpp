@@ -7,6 +7,7 @@
 #include <libsyllablelook/private/syllable_colors.hpp>
 #include <libsyllablelook/private/syllable_control_look.hpp>
 
+#include <liblookcommon/arrows.hpp>
 #include <liblookcommon/drawing.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
@@ -24,6 +25,7 @@ using lookcommon::band_of;
 using lookcommon::box_in;
 using lookcommon::draw_lines;
 using lookcommon::draw_pattern;
+using lookcommon::draw_scaled_arrow;
 using lookcommon::fill;
 using lookcommon::has_area;
 using lookcommon::inset_sides;
@@ -123,21 +125,8 @@ inline constexpr float scroll_bar_size = 16;
 /// \return How much larger than 12 pixels that font is.
 [[nodiscard]] float scale_of(const text::TextSystem& text);
 
-/// Draws an arrow in the middle of \a rect: rows that get two pixels shorter
-/// from one to the next, down to a single one.
-/// \param canvas The canvas to draw on.
-/// \param rect Where to draw; the arrow is not larger.
-/// \param direction Where the arrow points; diagonal ones are plain triangles
-/// that point into the corner.
-/// \param color The arrow's color.
-/// \param scale How much larger than at the font size of 12 pixels it is.
-/// \param rows How many rows it has at that size.
-void draw_arrow(gfx::Canvas& canvas, const gfx::Rect& rect,
-                ArrowDirection direction, const gfx::Color& color, float scale,
-                int rows = 4);
-
-/// Draws an arrow as draw_arrow() does; on something disabled it is gray and
-/// has a light copy below and to the right of it.
+/// Draws an arrow as draw_scaled_arrow() does; on something disabled it is gray
+/// and has a light copy below and to the right of it.
 /// \param canvas The canvas to draw on.
 /// \param rect Where to draw.
 /// \param direction Where the arrow points.

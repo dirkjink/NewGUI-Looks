@@ -230,11 +230,11 @@ void Os2WarpControlLook::draw_sort_indicator(DrawContext& context,
                                              const gfx::Color& /*base*/,
                                              bool ascending,
                                              bool primary) const {
-  draw_arrow(context.canvas, rect,
-             ascending ? ArrowDirection::up : ArrowDirection::down,
-             primary ? context.palette.get(ColorRole::list_item_text)
-                     : panel_shades(context.palette).disabled,
-             scaled(sort_arrow, context.text));
+  draw_tipped_arrow(context.canvas, rect,
+                    ascending ? ArrowDirection::up : ArrowDirection::down,
+                    primary ? context.palette.get(ColorRole::list_item_text)
+                            : panel_shades(context.palette).disabled,
+                    scaled(sort_arrow, context.text));
 }
 
 gfx::Color Os2WarpControlLook::column_title_text_color(

@@ -519,8 +519,9 @@ void WindowMakerControlLook::draw_stepper_button(
   const bool down = is_sunk(flags);
   draw_box(context.canvas, rect, theme, down ? Relief::pressed : Relief::raised,
            down ? theme.chosen : theme.paper);
-  draw_arrow(context.canvas, rect, direction, text_color_of(theme, flags),
-             scaled(stepper_arrow, context.text));
+  draw_stepped_arrow(context.canvas, rect, direction,
+                     text_color_of(theme, flags),
+                     scaled(stepper_arrow, context.text));
 }
 
 std::optional<gfx::Color> WindowMakerControlLook::text_selection_background(
@@ -681,9 +682,9 @@ void WindowMakerControlLook::draw_arrow_shape(
                   flags.has(ControlState::disabled), scale_of(context.text));
     return;
   }
-  draw_arrow(context.canvas, rect, direction,
-             in_menu ? base : text_color_of(theme, flags),
-             scaled(arrow_size, context.text));
+  draw_stepped_arrow(context.canvas, rect, direction,
+                     in_menu ? base : text_color_of(theme, flags),
+                     scaled(arrow_size, context.text));
 }
 
 }  // namespace windowmakerlook::details

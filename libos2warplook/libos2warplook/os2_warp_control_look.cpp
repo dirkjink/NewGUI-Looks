@@ -404,9 +404,9 @@ void Os2WarpControlLook::do_draw_button_with_pop_up_background(
     layout::Orientation /*orientation*/) const {
   draw_button_inside(context, rect, flags);
   const float room = scaled(button_arrow_room, context.text);
-  draw_arrow(context.canvas, {rect.x1 - room, rect.y0, rect.x1, rect.y1},
-             ArrowDirection::down, sign_color(context.palette, flags),
-             scaled(arrow_depth, context.text), arrow_tip);
+  draw_tipped_arrow(context.canvas, {rect.x1 - room, rect.y0, rect.x1, rect.y1},
+                    ArrowDirection::down, sign_color(context.palette, flags),
+                    scaled(arrow_depth, context.text), arrow_tip);
   const Insets insets = background_insets(
       context.text, BackgroundType::button_with_pop_up, flags);
   rect = {rect.x0 + insets.left, rect.y0 + insets.top, rect.x1 - insets.right,
@@ -448,11 +448,11 @@ void Os2WarpControlLook::do_draw_menu_field_background(
                  is_sunken(flags) ? Edge::pressed : Edge::raised,
                  shades.surface);
     const float shift = is_sunken(flags) ? line_width : 0;
-    draw_arrow(context.canvas,
-               {button.x0 + shift, button.y0 + shift, button.x1 + shift,
-                button.y1 + shift},
-               ArrowDirection::down, sign_color(context.palette, flags),
-               scaled(arrow_depth, context.text), arrow_tip);
+    draw_tipped_arrow(context.canvas,
+                      {button.x0 + shift, button.y0 + shift, button.x1 + shift,
+                       button.y1 + shift},
+                      ArrowDirection::down, sign_color(context.palette, flags),
+                      scaled(arrow_depth, context.text), arrow_tip);
   }
   draw_focus(context, text.inset_by_copy(line_width, line_width), flags);
 }
@@ -707,9 +707,10 @@ void Os2WarpControlLook::draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
   const float depth = scaled(arrow_depth, context.text);
   const float missing =
       std::max(0.0F, ((2 * depth) - std::min(rect.width(), rect.height())) / 2);
-  draw_arrow(context.canvas,
-             rect.inset_by_copy(-std::ceil(missing), -std::ceil(missing)),
-             direction, color, depth, arrow_tip);
+  draw_tipped_arrow(
+      context.canvas,
+      rect.inset_by_copy(-std::ceil(missing), -std::ceil(missing)), direction,
+      color, depth, arrow_tip);
 }
 
 }  // namespace os2warplook::details

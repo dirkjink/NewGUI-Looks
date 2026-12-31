@@ -154,8 +154,8 @@ void draw_menu_sign(DrawContext& context, const gfx::Rect& rect,
   fill(context.canvas, {menu.x0, menu.y0, menu.x1, title}, shades.dark);
   fill(context.canvas,
        {menu.x0, title, menu.x1, std::min(title + line_width, menu.y1)}, line);
-  draw_arrow(context.canvas, {box.x0, box.y0, left, box.y1},
-             ArrowDirection::right, shades.dark, 3);
+  draw_tipped_arrow(context.canvas, {box.x0, box.y0, left, box.y1},
+                    ArrowDirection::right, shades.dark, 3);
 }
 
 // The square of a check box or radio button in \a rect.
@@ -654,8 +654,8 @@ void RiscOsControlLook::draw_arrow_shape(DrawContext& context, gfx::Rect& rect,
   const float size = scaled(2 * depth, context.text);
   const float missing = std::max(
       0.0F, std::ceil((size - std::min(rect.width(), rect.height())) / 2));
-  draw_arrow(context.canvas, rect.inset_by_copy(-missing, -missing), direction,
-             color, scaled(depth, context.text));
+  draw_tipped_arrow(context.canvas, rect.inset_by_copy(-missing, -missing),
+                    direction, color, scaled(depth, context.text));
 }
 
 }  // namespace riscoslook::details

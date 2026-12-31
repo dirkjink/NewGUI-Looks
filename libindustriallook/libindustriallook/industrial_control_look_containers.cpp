@@ -315,7 +315,7 @@ void IndustrialControlLook::draw_scroll_bar_button(
   const gfx::Color ink = pressed || hot || theme.dark
                              ? theme.ink
                              : mix(theme.ink, theme.paper, pale);
-  draw_arrow(context.canvas, button, direction, ink, scroll_arrow);
+  draw_stepped_arrow(context.canvas, button, direction, ink, scroll_arrow);
 }
 
 void IndustrialControlLook::draw_scroll_bar_thumb(
