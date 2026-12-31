@@ -8,9 +8,9 @@
 #include <gtest/gtest.h>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/display_list.hpp>
 #include <libngui/gfx/extension/backend.hpp>
 #include <libngui/gfx/glyph_run.hpp>
+#include <libngui/gfx/insets.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/rrect.hpp>
@@ -28,7 +28,6 @@
 #include <optional>
 #include <string>
 #include <string_view>
-#include <utility>
 #include <vector>
 
 namespace {
@@ -272,8 +271,9 @@ using LabelCall =
                        ControlStateFlags, const gfx::Color*)>;
 
 std::vector<LabelCall> label_calls() {
-  constexpr layout::Alignment centered{layout::HorizontalAlignment::center,
-                                       layout::VerticalAlignment::middle};
+  constexpr layout::Alignment centered{
+      .horizontal = layout::HorizontalAlignment::center,
+      .vertical = layout::VerticalAlignment::middle};
   return {
       [](const look::ControlLook& look, DrawContext& context, float by,
          ControlStateFlags flags, const gfx::Color* color) {
