@@ -228,7 +228,7 @@ class. What stays in the looks although it is the same in some of them:
 - `menu_item_margins`, `text_control_insets` and `list_item_text_color`, which
   exist in three or four versions; one function for all would need switches.
 
-This saved about 13,400 lines of code (by tokei, less the new class and its
+This saved about 12,600 lines of code (by tokei, less the new class and its
 tests), about twice the estimate: the headers shrink too, by every method that a
 look no longer declares.
 
