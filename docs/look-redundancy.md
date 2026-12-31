@@ -158,6 +158,10 @@ and they record the measured values of their look.
 - Technically a function such as `add_ngui_look(breeze ...)` would do. But it
   contradicts the aim that each package stands on its own and follows the
   template cmake-canonical. **That has to be decided in the template first.**
+  Decided since, for this repository only: `add_look_package()` in
+  `liblookcommon`, installed with it, so that each package still builds on its
+  own ([CONVENTION.md](../CONVENTION.md)). All 62 looks use it, which
+  saved about 10,100 lines of build files.
 - Of the measuring tools, `mouse.py`, `frames.py` and `screen.py` are 28 files
   with only 6 different contents. The gain is small, and so is the effort.
 

@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET deepinlook::deepinlook)
   find_package(libdeepinlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libdeepinlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libdeepinlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libdeepinlook-tests.${group} PRIVATE
-    deepinlook::deepinlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libdeepinlook-tests.${group}
-    TEST_PREFIX libdeepinlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libdeepinlook-tests.plugin PRIVATE
-  LIBDEEPINLOOK_TEST_PLUGIN="$<TARGET_FILE:deepinlook::plugin>")
-if(TARGET libdeepinlook_plugin)
-  add_dependencies(libdeepinlook-tests.plugin libdeepinlook_plugin)
-endif()
+# libdeepinlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(deepin look window plugin)

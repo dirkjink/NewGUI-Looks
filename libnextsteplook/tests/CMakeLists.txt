@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET nextsteplook::nextsteplook)
   find_package(libnextsteplook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libnextsteplook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libnextsteplook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libnextsteplook-tests.${group} PRIVATE
-    nextsteplook::nextsteplook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libnextsteplook-tests.${group}
-    TEST_PREFIX libnextsteplook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libnextsteplook-tests.plugin PRIVATE
-  LIBNEXTSTEPLOOK_TEST_PLUGIN="$<TARGET_FILE:nextsteplook::plugin>")
-if(TARGET libnextsteplook_plugin)
-  add_dependencies(libnextsteplook-tests.plugin libnextsteplook_plugin)
-endif()
+# libnextsteplook-tests.<group> for each <group>/driver.cpp
+add_look_tests(nextstep look window plugin)

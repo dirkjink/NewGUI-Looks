@@ -16,234 +16,34 @@ project(libctwmlook VERSION 0.1.0
   DESCRIPTION "The look of NetBSD with the window manager ctwm for NewGUI"
   LANGUAGES CXX)
 
-# Tests are on by default only when this package is the top-level project.
-# A workspace (superbuild) switches them on explicitly; a third-party
-# consumer pulling libctwmlook in via add_subdirectory/FetchContent does not.
+# Not in add_look_package(): it works only in the directory's own scope.
 if(PROJECT_IS_TOP_LEVEL)
   include(CTest)
 endif()
-option(LIBCTWMLOOK_BUILD_TESTS "Build libctwmlook unit and functional tests" ${PROJECT_IS_TOP_LEVEL})
-option(LIBCTWMLOOK_BUILD_API_DOCS "Add the target libctwmlook_api_docs (requires Doxygen)" OFF)
-option(LIBCTWMLOOK_FUZZING "Build the fuzz targets as libFuzzer executables (Clang)" OFF)
-if(LIBCTWMLOOK_FUZZING AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  message(FATAL_ERROR "LIBCTWMLOOK_FUZZING requires Clang (libFuzzer); use the preset fuzz with CC=clang CXX=clang++")
-endif()
 
-include(GenerateExportHeader)
-include(GNUInstallDirs)
-include(CMakePackageConfigHelpers)
-
-# NewGUI's core: a look draws only through the canvas, palette and text system
-# it is handed, so it needs no backend and no platform. In the workspace the
-# target exists already; otherwise it comes from an installed NewGUI.
-if(NOT TARGET ngui::ngui)
-  find_package(libngui 0.1 CONFIG REQUIRED)
-endif()
-# What all looks draw with, and the drivers of their fuzz targets
+# How a look package is built and installed, its options and tests included, is
+# the same for all looks (liblookcommon/cmake/liblookcommon-look-package.cmake).
 if(NOT TARGET lookcommon::lookcommon)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
-# The controls are those of the look Athena, NetBSD's own programs being
-# drawn by the Athena widgets.
-if(NOT TARGET athenalook::athenalook)
-  find_package(libathenalook 0.1 CONFIG REQUIRED)
-endif()
 
-# --- Version compatibility ------------------------------------------------------
-# Semantic versioning: a new major version may break the API and ABI, and so
-# may every new minor version while the major version is 0. The soname and
-# the installed package's compatibility follow that: libctwmlook.so.0.1 and
-# SameMinorVersion during 0.x, libctwmlook.so.1 and SameMajorVersion from 1.0 on.
-# A consumer built against 0.1 then neither loads nor finds 0.2 (CMK-8,
-# CMK-14).
-if(PROJECT_VERSION_MAJOR EQUAL 0)
-  set(libctwmlook_soversion 0.${PROJECT_VERSION_MINOR})
-  set(libctwmlook_compatibility SameMinorVersion)
-else()
-  set(libctwmlook_soversion ${PROJECT_VERSION_MAJOR})
-  set(libctwmlook_compatibility SameMajorVersion)
-endif()
-
-# A shared libathenalook lies beside the library and the plugin once installed.
-if(APPLE)
-  set(libctwmlook_rpath "@loader_path")
-else()
-  set(libctwmlook_rpath "$ORIGIN")
-endif()
-
-# --- Library target -----------------------------------------------------------
-# Target name keeps the lib prefix (unique in a workspace), the file name and
-# the exported name drop it: libctwmlook.a / libctwmlook.so, imported as ctwmlook::ctwmlook.
-add_library(libctwmlook)
-add_library(ctwmlook::ctwmlook ALIAS libctwmlook)
-set_target_properties(libctwmlook PROPERTIES
-  OUTPUT_NAME               ctwmlook
-  EXPORT_NAME               ctwmlook
-  # Debug and Release installed into one prefix (multi-config) must not
-  # overwrite each other: libctwmlookd.a next to libctwmlook.a.
-  DEBUG_POSTFIX             d
-  VERSION                   ${PROJECT_VERSION}
-  SOVERSION                 ${libctwmlook_soversion}
-  CXX_VISIBILITY_PRESET     hidden
-  VISIBILITY_INLINES_HIDDEN ON
-  INSTALL_RPATH             "${libctwmlook_rpath}")
-
-# Generated headers live in the binary tree but keep the <libctwmlook/...> prefix.
-generate_export_header(libctwmlook
-  BASE_NAME        libctwmlook
-  EXPORT_FILE_NAME ${PROJECT_BINARY_DIR}/libctwmlook/export.hpp)
-configure_file(libctwmlook/version.hpp.in ${PROJECT_BINARY_DIR}/libctwmlook/version.hpp @ONLY)
-
-# The look's sources, compiled into the library and once more into the plugin
-# below.
-set(libctwmlook_sources
-  libctwmlook/ctwm_colors.cpp
-  libctwmlook/ctwm_look.cpp
-  libctwmlook/ctwm_palette.cpp
-  libctwmlook/ctwm_window_decorator.cpp)
-
-# All file sets are created here, in the package root, with explicit base dirs.
-target_sources(libctwmlook
-  PRIVATE
-    ${libctwmlook_sources}
-  # Public API. Base dir is the package root, so the include path is
-  # <libctwmlook/...> in the build tree and after installation.
-  PUBLIC FILE_SET HEADERS
-    BASE_DIRS ${PROJECT_SOURCE_DIR}
-    FILES
-      libctwmlook/ctwm_look.hpp
-  # Generated headers need their own file set: base dirs of one file set must
-  # not nest, and the binary dir usually sits below the source dir.
-  PUBLIC FILE_SET generated TYPE HEADERS
-    BASE_DIRS ${PROJECT_BINARY_DIR}
-    FILES
-      ${PROJECT_BINARY_DIR}/libctwmlook/export.hpp
-      ${PROJECT_BINARY_DIR}/libctwmlook/version.hpp
-  # Internal headers: usable while building, never installed.
-  PRIVATE FILE_SET private TYPE HEADERS
-    BASE_DIRS ${PROJECT_SOURCE_DIR}
-    FILES
-      libctwmlook/private/ctwm_colors.hpp
-      libctwmlook/private/ctwm_variant.hpp
-      libctwmlook/private/ctwm_window_decorator.hpp)
-
-# NewGUI's headers use C++23, and the public header includes them.
-target_compile_features(libctwmlook PUBLIC cxx_std_23)
-target_link_libraries(libctwmlook PUBLIC ngui::ngui PRIVATE athenalook::athenalook lookcommon::lookcommon)
-if(NOT BUILD_SHARED_LIBS)
-  target_compile_definitions(libctwmlook PUBLIC LIBCTWMLOOK_STATIC_DEFINE)
-endif()
-
-# --- Look plugin ------------------------------------------------------------------
-# The same look for LookRegistry::load_plugin() and load_plugins():
-# ngui-look-ctwm.so. It compiles the look's sources itself, since a shared
-# libctwmlook exports only the public API, and exports only the plugin's
-# functions, with an export macro of its own.
-add_library(libctwmlook_plugin MODULE libctwmlook/ctwm_look_plugin.cpp ${libctwmlook_sources})
-add_library(ctwmlook::plugin ALIAS libctwmlook_plugin)
-generate_export_header(libctwmlook_plugin
-  BASE_NAME        libctwmlook_plugin
-  EXPORT_FILE_NAME ${PROJECT_BINARY_DIR}/libctwmlook/private/plugin_export.hpp)
-set_target_properties(libctwmlook_plugin PROPERTIES
-  OUTPUT_NAME               ngui-look-ctwm
-  EXPORT_NAME               plugin
-  PREFIX                    ""
-  CXX_VISIBILITY_PRESET     hidden
-  VISIBILITY_INLINES_HIDDEN ON
-  INSTALL_RPATH             "${libctwmlook_rpath}")
-target_include_directories(libctwmlook_plugin PRIVATE ${PROJECT_SOURCE_DIR} ${PROJECT_BINARY_DIR})
-target_compile_definitions(libctwmlook_plugin PRIVATE LIBCTWMLOOK_STATIC_DEFINE)
-target_compile_features(libctwmlook_plugin PRIVATE cxx_std_23)
-target_link_libraries(libctwmlook_plugin PRIVATE ngui::ngui athenalook::athenalook lookcommon::lookcommon)
-
-# --- Unit tests -------------------------------------------------------------------
-# Unit tests (*.test.cpp next to the code) exercise internals. With hidden
-# visibility those symbols are not exported from a shared library, so unit
-# tests run in static configurations only; functional tests run in both.
-get_target_property(libctwmlook_type libctwmlook TYPE)
-if(BUILD_TESTING AND LIBCTWMLOOK_BUILD_TESTS AND libctwmlook_type STREQUAL "STATIC_LIBRARY")
-  set(libctwmlook_unit_tests ON)
-else()
-  set(libctwmlook_unit_tests OFF)
-endif()
-
-# libctwmlook_add_unit_test(<source>): <source> is relative to the calling
-# directory, so subdirectories can register their own tests.
-# libctwmlook/ctwm_colors.test.cpp -> target libctwmlook.ctwm_colors.test
-function(libctwmlook_add_unit_test source)
-  if(NOT libctwmlook_unit_tests)
-    return()
-  endif()
-  file(RELATIVE_PATH test_name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
-  string(REGEX REPLACE "\\.cpp$" "" test_name "${test_name}")
-  string(REPLACE "/" "." test_name "${test_name}")
-  add_executable(${test_name} ${source})
-  target_link_libraries(${test_name} PRIVATE libctwmlook lookcommon::lookcommon)
-  add_test(NAME ${test_name} COMMAND ${test_name})
-endfunction()
-
-libctwmlook_add_unit_test(libctwmlook/ctwm_colors.test.cpp)
-
-# --- Fuzz targets -------------------------------------------------------------------
-# A fuzz target (*.fuzz.cpp next to the code, like a unit test) defines
-# libFuzzer's entry point LLVMFuzzerTestOneInput and checks the invariants
-# of the code under test (cmake-canonical/docs/spec/testing.md, TEST-8). It is built one of two
-# ways:
-# - regression, in every test run and with any compiler: linked with
-#   lookcommon::fuzz_main, it replays the empty input and its corpus
-#   fuzz/corpus/<target>/ (static configurations only, as unit tests);
-# - with LIBCTWMLOOK_FUZZING (Clang, preset "fuzz"): a libFuzzer executable,
-#   run by the nightly Fuzz workflow.
-# libctwmlook/ctwm_window_decorator.fuzz.cpp -> target
-# libctwmlook.ctwm_window_decorator.fuzz
-function(libctwmlook_add_fuzz_target source)
-  file(RELATIVE_PATH name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
-  string(REGEX REPLACE "\\.cpp$" "" name "${name}")
-  string(REPLACE "/" "." name "${name}")
-  if(LIBCTWMLOOK_FUZZING)
-    add_executable(${name} ${source})
-    target_link_libraries(${name} PRIVATE libctwmlook lookcommon::testing)
-    target_link_options(${name} PRIVATE -fsanitize=fuzzer)
-  elseif(libctwmlook_unit_tests)
-    add_executable(${name} ${source})
-    target_link_libraries(${name} PRIVATE libctwmlook lookcommon::testing lookcommon::fuzz_main)
-    add_test(NAME ${name} COMMAND ${name} ${PROJECT_SOURCE_DIR}/fuzz/corpus/${name})
-  endif()
-endfunction()
-
-libctwmlook_add_fuzz_target(libctwmlook/ctwm_window_decorator.fuzz.cpp)
-
-# --- API reference ----------------------------------------------------------------
-if(LIBCTWMLOOK_BUILD_API_DOCS)
-  include(cmake/libctwmlook-api-docs.cmake)
-endif()
-
-# --- Installation and package export -------------------------------------------
-# The plugin goes next to the library: loaded, not linked, its target only
-# names the file.
-install(TARGETS libctwmlook libctwmlook_plugin EXPORT libctwmlook-targets
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  FILE_SET HEADERS
-  FILE_SET generated)
-install(EXPORT libctwmlook-targets
-  NAMESPACE   ctwmlook::
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libctwmlook)
-configure_package_config_file(cmake/libctwmlook-config.cmake.in
-  ${PROJECT_BINARY_DIR}/libctwmlook-config.cmake
-  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libctwmlook)
-write_basic_package_version_file(${PROJECT_BINARY_DIR}/libctwmlook-config-version.cmake
-  COMPATIBILITY ${libctwmlook_compatibility})
-install(FILES
-    ${PROJECT_BINARY_DIR}/libctwmlook-config.cmake
-    ${PROJECT_BINARY_DIR}/libctwmlook-config-version.cmake
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libctwmlook)
-install(FILES LICENSE
-  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/libctwmlook)
-
-# --- Functional tests -------------------------------------------------------------
-if(BUILD_TESTING AND LIBCTWMLOOK_BUILD_TESTS)
-  if(NOT libctwmlook_unit_tests)
-    message(STATUS "libctwmlook: shared build, unit tests skipped (functional tests still run)")
-  endif()
-  add_subdirectory(tests)
-endif()
+add_look_package(ctwm
+  # The controls are those of the look Athena, NetBSD's own programs being
+  # drawn by the Athena widgets.
+  LOOKS athena
+  SOURCES
+    libctwmlook/ctwm_colors.cpp
+    libctwmlook/ctwm_look.cpp
+    libctwmlook/ctwm_palette.cpp
+    libctwmlook/ctwm_window_decorator.cpp
+  PLUGIN_SOURCE libctwmlook/ctwm_look_plugin.cpp
+  HEADERS
+    libctwmlook/ctwm_look.hpp
+  PRIVATE_HEADERS
+    libctwmlook/private/ctwm_colors.hpp
+    libctwmlook/private/ctwm_variant.hpp
+    libctwmlook/private/ctwm_window_decorator.hpp
+  UNIT_TESTS
+    libctwmlook/ctwm_colors.test.cpp
+  FUZZ_TARGETS
+    libctwmlook/ctwm_window_decorator.fuzz.cpp)

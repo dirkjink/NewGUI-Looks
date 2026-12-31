@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET bluecurvelook::bluecurvelook)
   find_package(libbluecurvelook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libbluecurvelook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libbluecurvelook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libbluecurvelook-tests.${group} PRIVATE
-    bluecurvelook::bluecurvelook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libbluecurvelook-tests.${group}
-    TEST_PREFIX libbluecurvelook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libbluecurvelook-tests.plugin PRIVATE
-  LIBBLUECURVELOOK_TEST_PLUGIN="$<TARGET_FILE:bluecurvelook::plugin>")
-if(TARGET libbluecurvelook_plugin)
-  add_dependencies(libbluecurvelook-tests.plugin libbluecurvelook_plugin)
-endif()
+# libbluecurvelook-tests.<group> for each <group>/driver.cpp
+add_look_tests(bluecurve look window plugin)

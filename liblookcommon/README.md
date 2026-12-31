@@ -19,6 +19,20 @@ tests only, and no look links them.
 `lookcommon::test_helpers` exists only with a NewGUI that has its test kit and
 Skia.
 
+**Building a look package:** the package also brings two CMake functions, in the
+workspace and installed
+([liblookcommon-look-package.cmake](cmake/liblookcommon-look-package.cmake)).
+`add_look_package()` creates a look's library, plugin, unit tests, fuzz targets,
+API reference and installation from its name and its files; `add_look_tests()`
+builds its functional tests.
+
+**Only linking a look:** two options leave out what an application does not need.
+
+| Option | Default | Off |
+| --- | --- | --- |
+| `LIBLOOKCOMMON_BUILD_TEST_LIBRARIES` | `ON` | only `lookcommon::lookcommon` is built, and NewGUI needs no test kit |
+| `LIB<LOOK>LOOK_BUILD_PLUGIN` | `ON` | the look is built as a library only |
+
 **What stays in a look:** its colors, measures, arrows and check marks, and
 functions that only have the name in common. Some looks keep an `over()`, a
 `draw_lines()` or a `draw_dotted()` of their own, because the shared one rounds

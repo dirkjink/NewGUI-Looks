@@ -22,13 +22,23 @@ of the scripts and workflows, is a file of the template's repository.
   `yarulook::yarulook`, the namespace `yarulook` and the macros `LIBYARULOOK_*`.
 - There is no program package and no nested workspace.
 - [liblookcommon](liblookcommon/README.md) holds what the looks share. It
-  deviates from two rules:
+  deviates from these rules:
   [CMK-8](https://dirkjink.github.io/cmake-canonical/spec/cmake/#cmk-8), because
   its libraries are always static, so that each plugin stays a single file, and
   those for tests are named after their part, and
   [TEST-8](https://dirkjink.github.io/cmake-canonical/spec/testing/#test-8),
   because the looks' fuzz targets replay their corpus with its
   `lookcommon::fuzz_main` in place of a `fuzz/regression_main.cpp` of their own.
+- Look packages share CMake code: `add_look_package()` and `add_look_tests()` of
+  [liblookcommon](liblookcommon/cmake/liblookcommon-look-package.cmake) build,
+  test, document and install them. This deviates from
+  [LAY-5](https://dirkjink.github.io/cmake-canonical/spec/layout/#lay-5),
+  [CMK-11](https://dirkjink.github.io/cmake-canonical/spec/cmake/#cmk-11) and
+  [CMK-16](https://dirkjink.github.io/cmake-canonical/spec/cmake/#cmk-16),
+  because 62 packages differ only in their names and files. The reason for LAY-5,
+  that a package must not depend on the workspace, still holds: the functions are
+  installed with `liblookcommon`, which every look needs anyway, so each look
+  still builds on its own.
 - [Dependencies](docs/dependencies.md) lists the submodules, and where one
   deviates from the rules.
 

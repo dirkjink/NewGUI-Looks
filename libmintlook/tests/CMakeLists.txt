@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET mintlook::mintlook)
   find_package(libmintlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libmintlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libmintlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libmintlook-tests.${group} PRIVATE
-    mintlook::mintlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libmintlook-tests.${group}
-    TEST_PREFIX libmintlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libmintlook-tests.plugin PRIVATE
-  LIBMINTLOOK_TEST_PLUGIN="$<TARGET_FILE:mintlook::plugin>")
-if(TARGET libmintlook_plugin)
-  add_dependencies(libmintlook-tests.plugin libmintlook_plugin)
-endif()
+# libmintlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(mint look window plugin)

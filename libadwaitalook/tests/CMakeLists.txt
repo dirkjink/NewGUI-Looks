@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET adwaitalook::adwaitalook)
   find_package(libadwaitalook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libadwaitalook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libadwaitalook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libadwaitalook-tests.${group} PRIVATE
-    adwaitalook::adwaitalook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libadwaitalook-tests.${group}
-    TEST_PREFIX libadwaitalook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libadwaitalook-tests.plugin PRIVATE
-  LIBADWAITALOOK_TEST_PLUGIN="$<TARGET_FILE:adwaitalook::plugin>")
-if(TARGET libadwaitalook_plugin)
-  add_dependencies(libadwaitalook-tests.plugin libadwaitalook_plugin)
-endif()
+# libadwaitalook-tests.<group> for each <group>/driver.cpp
+add_look_tests(adwaita look window plugin)

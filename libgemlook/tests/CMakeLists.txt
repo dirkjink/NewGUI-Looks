@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET gemlook::gemlook)
   find_package(libgemlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libgemlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libgemlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libgemlook-tests.${group} PRIVATE
-    gemlook::gemlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libgemlook-tests.${group}
-    TEST_PREFIX libgemlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libgemlook-tests.plugin PRIVATE
-  LIBGEMLOOK_TEST_PLUGIN="$<TARGET_FILE:gemlook::plugin>")
-if(TARGET libgemlook_plugin)
-  add_dependencies(libgemlook-tests.plugin libgemlook_plugin)
-endif()
+# libgemlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(gem look window plugin)

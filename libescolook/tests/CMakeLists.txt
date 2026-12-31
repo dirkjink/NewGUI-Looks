@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET escolook::escolook)
   find_package(libescolook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libescolook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libescolook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libescolook-tests.${group} PRIVATE
-    escolook::escolook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libescolook-tests.${group}
-    TEST_PREFIX libescolook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libescolook-tests.plugin PRIVATE
-  LIBESCOLOOK_TEST_PLUGIN="$<TARGET_FILE:escolook::plugin>")
-if(TARGET libescolook_plugin)
-  add_dependencies(libescolook-tests.plugin libescolook_plugin)
-endif()
+# libescolook-tests.<group> for each <group>/driver.cpp
+add_look_tests(esco look window plugin)

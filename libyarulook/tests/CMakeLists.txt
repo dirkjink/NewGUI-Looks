@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET yarulook::yarulook)
   find_package(libyarulook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libyarulook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libyarulook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libyarulook-tests.${group} PRIVATE
-    yarulook::yarulook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libyarulook-tests.${group}
-    TEST_PREFIX libyarulook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libyarulook-tests.plugin PRIVATE
-  LIBYARULOOK_TEST_PLUGIN="$<TARGET_FILE:yarulook::plugin>")
-if(TARGET libyarulook_plugin)
-  add_dependencies(libyarulook-tests.plugin libyarulook_plugin)
-endif()
+# libyarulook-tests.<group> for each <group>/driver.cpp
+add_look_tests(yaru look window plugin)

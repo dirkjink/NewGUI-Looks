@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET enlightenmentlook::enlightenmentlook)
   find_package(libenlightenmentlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libenlightenmentlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libenlightenmentlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libenlightenmentlook-tests.${group} PRIVATE
-    enlightenmentlook::enlightenmentlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libenlightenmentlook-tests.${group}
-    TEST_PREFIX libenlightenmentlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libenlightenmentlook-tests.plugin PRIVATE
-  LIBENLIGHTENMENTLOOK_TEST_PLUGIN="$<TARGET_FILE:enlightenmentlook::plugin>")
-if(TARGET libenlightenmentlook_plugin)
-  add_dependencies(libenlightenmentlook-tests.plugin libenlightenmentlook_plugin)
-endif()
+# libenlightenmentlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(enlightenment look window plugin)

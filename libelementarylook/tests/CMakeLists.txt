@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET elementarylook::elementarylook)
   find_package(libelementarylook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libelementarylook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libelementarylook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libelementarylook-tests.${group} PRIVATE
-    elementarylook::elementarylook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libelementarylook-tests.${group}
-    TEST_PREFIX libelementarylook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libelementarylook-tests.plugin PRIVATE
-  LIBELEMENTARYLOOK_TEST_PLUGIN="$<TARGET_FILE:elementarylook::plugin>")
-if(TARGET libelementarylook_plugin)
-  add_dependencies(libelementarylook-tests.plugin libelementarylook_plugin)
-endif()
+# libelementarylook-tests.<group> for each <group>/driver.cpp
+add_look_tests(elementary look window plugin)

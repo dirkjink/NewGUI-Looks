@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET keramiklook::keramiklook)
   find_package(libkeramiklook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libkeramiklook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libkeramiklook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libkeramiklook-tests.${group} PRIVATE
-    keramiklook::keramiklook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libkeramiklook-tests.${group}
-    TEST_PREFIX libkeramiklook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libkeramiklook-tests.plugin PRIVATE
-  LIBKERAMIKLOOK_TEST_PLUGIN="$<TARGET_FILE:keramiklook::plugin>")
-if(TARGET libkeramiklook_plugin)
-  add_dependencies(libkeramiklook-tests.plugin libkeramiklook_plugin)
-endif()
+# libkeramiklook-tests.<group> for each <group>/driver.cpp
+add_look_tests(keramik look window plugin)

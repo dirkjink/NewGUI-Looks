@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET industriallook::industriallook)
   find_package(libindustriallook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libindustriallook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libindustriallook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libindustriallook-tests.${group} PRIVATE
-    industriallook::industriallook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libindustriallook-tests.${group}
-    TEST_PREFIX libindustriallook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libindustriallook-tests.plugin PRIVATE
-  LIBINDUSTRIALLOOK_TEST_PLUGIN="$<TARGET_FILE:industriallook::plugin>")
-if(TARGET libindustriallook_plugin)
-  add_dependencies(libindustriallook-tests.plugin libindustriallook_plugin)
-endif()
+# libindustriallook-tests.<group> for each <group>/driver.cpp
+add_look_tests(industrial look window plugin)

@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET gliderlook::gliderlook)
   find_package(libgliderlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libgliderlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libgliderlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libgliderlook-tests.${group} PRIVATE
-    gliderlook::gliderlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libgliderlook-tests.${group}
-    TEST_PREFIX libgliderlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libgliderlook-tests.plugin PRIVATE
-  LIBGLIDERLOOK_TEST_PLUGIN="$<TARGET_FILE:gliderlook::plugin>")
-if(TARGET libgliderlook_plugin)
-  add_dependencies(libgliderlook-tests.plugin libgliderlook_plugin)
-endif()
+# libgliderlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(glider look window plugin)

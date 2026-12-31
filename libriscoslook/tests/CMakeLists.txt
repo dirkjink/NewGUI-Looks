@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET riscoslook::riscoslook)
   find_package(libriscoslook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libriscoslook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libriscoslook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libriscoslook-tests.${group} PRIVATE
-    riscoslook::riscoslook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libriscoslook-tests.${group}
-    TEST_PREFIX libriscoslook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libriscoslook-tests.plugin PRIVATE
-  LIBRISCOSLOOK_TEST_PLUGIN="$<TARGET_FILE:riscoslook::plugin>")
-if(TARGET libriscoslook_plugin)
-  add_dependencies(libriscoslook-tests.plugin libriscoslook_plugin)
-endif()
+# libriscoslook-tests.<group> for each <group>/driver.cpp
+add_look_tests(riscos look window plugin)

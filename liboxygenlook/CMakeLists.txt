@@ -16,225 +16,36 @@ project(liboxygenlook VERSION 0.1.0
   DESCRIPTION "Oxygen, the look of KDE's Plasma 4, for NewGUI"
   LANGUAGES CXX)
 
-# Tests are on by default only when this package is the top-level project.
-# A workspace (superbuild) switches them on explicitly; a third-party
-# consumer pulling liboxygenlook in via add_subdirectory/FetchContent does not.
+# Not in add_look_package(): it works only in the directory's own scope.
 if(PROJECT_IS_TOP_LEVEL)
   include(CTest)
 endif()
-option(LIBOXYGENLOOK_BUILD_TESTS "Build liboxygenlook unit and functional tests" ${PROJECT_IS_TOP_LEVEL})
-option(LIBOXYGENLOOK_BUILD_API_DOCS "Add the target liboxygenlook_api_docs (requires Doxygen)" OFF)
-option(LIBOXYGENLOOK_FUZZING "Build the fuzz targets as libFuzzer executables (Clang)" OFF)
-if(LIBOXYGENLOOK_FUZZING AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  message(FATAL_ERROR "LIBOXYGENLOOK_FUZZING requires Clang (libFuzzer); use the preset fuzz with CC=clang CXX=clang++")
-endif()
 
-include(GenerateExportHeader)
-include(GNUInstallDirs)
-include(CMakePackageConfigHelpers)
-
-# NewGUI's core: a look draws only through the canvas, palette and text system
-# it is handed, so it needs no backend and no platform. In the workspace the
-# target exists already; otherwise it comes from an installed NewGUI.
-if(NOT TARGET ngui::ngui)
-  find_package(libngui 0.1 CONFIG REQUIRED)
-endif()
-# What all looks draw with, and the drivers of their fuzz targets
+# How a look package is built and installed, its options and tests included, is
+# the same for all looks (liblookcommon/cmake/liblookcommon-look-package.cmake).
 if(NOT TARGET lookcommon::lookcommon)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-# --- Version compatibility ------------------------------------------------------
-# Semantic versioning: a new major version may break the API and ABI, and so
-# may every new minor version while the major version is 0. The soname and
-# the installed package's compatibility follow that: liboxygenlook.so.0.1 and
-# SameMinorVersion during 0.x, liboxygenlook.so.1 and SameMajorVersion from 1.0 on.
-# A consumer built against 0.1 then neither loads nor finds 0.2 (CMK-8,
-# CMK-14).
-if(PROJECT_VERSION_MAJOR EQUAL 0)
-  set(liboxygenlook_soversion 0.${PROJECT_VERSION_MINOR})
-  set(liboxygenlook_compatibility SameMinorVersion)
-else()
-  set(liboxygenlook_soversion ${PROJECT_VERSION_MAJOR})
-  set(liboxygenlook_compatibility SameMajorVersion)
-endif()
-
-# --- Library target -----------------------------------------------------------
-# Target name keeps the lib prefix (unique in a workspace), the file name and
-# the exported name drop it: liboxygenlook.a / liboxygenlook.so, imported as oxygenlook::oxygenlook.
-add_library(liboxygenlook)
-add_library(oxygenlook::oxygenlook ALIAS liboxygenlook)
-set_target_properties(liboxygenlook PROPERTIES
-  OUTPUT_NAME               oxygenlook
-  EXPORT_NAME               oxygenlook
-  # Debug and Release installed into one prefix (multi-config) must not
-  # overwrite each other: liboxygenlookd.a next to liboxygenlook.a.
-  DEBUG_POSTFIX             d
-  VERSION                   ${PROJECT_VERSION}
-  SOVERSION                 ${liboxygenlook_soversion}
-  CXX_VISIBILITY_PRESET     hidden
-  VISIBILITY_INLINES_HIDDEN ON)
-
-# Generated headers live in the binary tree but keep the <liboxygenlook/...> prefix.
-generate_export_header(liboxygenlook
-  BASE_NAME        liboxygenlook
-  EXPORT_FILE_NAME ${PROJECT_BINARY_DIR}/liboxygenlook/export.hpp)
-configure_file(liboxygenlook/version.hpp.in ${PROJECT_BINARY_DIR}/liboxygenlook/version.hpp @ONLY)
-
-# The look's sources, compiled into the library and once more into the plugin
-# below.
-set(liboxygenlook_sources
-  liboxygenlook/oxygen_colors.cpp
-  liboxygenlook/oxygen_control_look.cpp
-  liboxygenlook/oxygen_control_look_containers.cpp
-  liboxygenlook/oxygen_control_look_lists.cpp
-  liboxygenlook/oxygen_drawing.cpp
-  liboxygenlook/oxygen_palette.cpp
-  liboxygenlook/oxygen_window_decorator.cpp)
-
-# All file sets are created here, in the package root, with explicit base dirs.
-target_sources(liboxygenlook
-  PRIVATE
-    ${liboxygenlook_sources}
-  # Public API. Base dir is the package root, so the include path is
-  # <liboxygenlook/...> in the build tree and after installation.
-  PUBLIC FILE_SET HEADERS
-    BASE_DIRS ${PROJECT_SOURCE_DIR}
-    FILES
-      liboxygenlook/oxygen_look.hpp
-  # Generated headers need their own file set: base dirs of one file set must
-  # not nest, and the binary dir usually sits below the source dir.
-  PUBLIC FILE_SET generated TYPE HEADERS
-    BASE_DIRS ${PROJECT_BINARY_DIR}
-    FILES
-      ${PROJECT_BINARY_DIR}/liboxygenlook/export.hpp
-      ${PROJECT_BINARY_DIR}/liboxygenlook/version.hpp
-  # Internal headers: usable while building, never installed.
-  PRIVATE FILE_SET private TYPE HEADERS
-    BASE_DIRS ${PROJECT_SOURCE_DIR}
-    FILES
-      liboxygenlook/private/oxygen_colors.hpp
-      liboxygenlook/private/oxygen_control_look.hpp
-      liboxygenlook/private/oxygen_drawing.hpp
-      liboxygenlook/private/oxygen_window_decorator.hpp)
-
-# NewGUI's headers use C++23, and the public header includes them.
-target_compile_features(liboxygenlook PUBLIC cxx_std_23)
-target_link_libraries(liboxygenlook PUBLIC ngui::ngui PRIVATE lookcommon::lookcommon)
-if(NOT BUILD_SHARED_LIBS)
-  target_compile_definitions(liboxygenlook PUBLIC LIBOXYGENLOOK_STATIC_DEFINE)
-endif()
-
-# --- Look plugin ------------------------------------------------------------------
-# The same look for LookRegistry::load_plugin() and load_plugins():
-# ngui-look-oxygen.so. It compiles the look's sources itself, since a shared
-# liboxygenlook exports only the public API, and exports only the plugin's
-# functions, with an export macro of its own.
-add_library(liboxygenlook_plugin MODULE liboxygenlook/oxygen_look_plugin.cpp ${liboxygenlook_sources})
-add_library(oxygenlook::plugin ALIAS liboxygenlook_plugin)
-generate_export_header(liboxygenlook_plugin
-  BASE_NAME        liboxygenlook_plugin
-  EXPORT_FILE_NAME ${PROJECT_BINARY_DIR}/liboxygenlook/private/plugin_export.hpp)
-set_target_properties(liboxygenlook_plugin PROPERTIES
-  OUTPUT_NAME               ngui-look-oxygen
-  EXPORT_NAME               plugin
-  PREFIX                    ""
-  CXX_VISIBILITY_PRESET     hidden
-  VISIBILITY_INLINES_HIDDEN ON)
-target_include_directories(liboxygenlook_plugin PRIVATE ${PROJECT_SOURCE_DIR} ${PROJECT_BINARY_DIR})
-target_compile_definitions(liboxygenlook_plugin PRIVATE LIBOXYGENLOOK_STATIC_DEFINE)
-target_compile_features(liboxygenlook_plugin PRIVATE cxx_std_23)
-target_link_libraries(liboxygenlook_plugin PRIVATE ngui::ngui lookcommon::lookcommon)
-
-# --- Unit tests -------------------------------------------------------------------
-# Unit tests (*.test.cpp next to the code) exercise internals. With hidden
-# visibility those symbols are not exported from a shared library, so unit
-# tests run in static configurations only; functional tests run in both.
-get_target_property(liboxygenlook_type liboxygenlook TYPE)
-if(BUILD_TESTING AND LIBOXYGENLOOK_BUILD_TESTS AND liboxygenlook_type STREQUAL "STATIC_LIBRARY")
-  set(liboxygenlook_unit_tests ON)
-else()
-  set(liboxygenlook_unit_tests OFF)
-endif()
-
-# liboxygenlook_add_unit_test(<source>): <source> is relative to the calling
-# directory, so subdirectories can register their own tests.
-# liboxygenlook/oxygen_colors.test.cpp -> target liboxygenlook.oxygen_colors.test
-function(liboxygenlook_add_unit_test source)
-  if(NOT liboxygenlook_unit_tests)
-    return()
-  endif()
-  file(RELATIVE_PATH test_name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
-  string(REGEX REPLACE "\\.cpp$" "" test_name "${test_name}")
-  string(REPLACE "/" "." test_name "${test_name}")
-  add_executable(${test_name} ${source})
-  target_link_libraries(${test_name} PRIVATE liboxygenlook lookcommon::lookcommon)
-  add_test(NAME ${test_name} COMMAND ${test_name})
-endfunction()
-
-liboxygenlook_add_unit_test(liboxygenlook/oxygen_colors.test.cpp)
-
-# --- Fuzz targets -------------------------------------------------------------------
-# A fuzz target (*.fuzz.cpp next to the code, like a unit test) defines
-# libFuzzer's entry point LLVMFuzzerTestOneInput and checks the invariants
-# of the code under test (cmake-canonical/docs/spec/testing.md, TEST-8). It is built one of two
-# ways:
-# - regression, in every test run and with any compiler: linked with
-#   lookcommon::fuzz_main, it replays the empty input and its corpus
-#   fuzz/corpus/<target>/ (static configurations only, as unit tests);
-# - with LIBOXYGENLOOK_FUZZING (Clang, preset "fuzz"): a libFuzzer executable,
-#   run by the nightly Fuzz workflow.
-# liboxygenlook/oxygen_control_look.fuzz.cpp -> target
-# liboxygenlook.oxygen_control_look.fuzz
-function(liboxygenlook_add_fuzz_target source)
-  file(RELATIVE_PATH name ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${source})
-  string(REGEX REPLACE "\\.cpp$" "" name "${name}")
-  string(REPLACE "/" "." name "${name}")
-  if(LIBOXYGENLOOK_FUZZING)
-    add_executable(${name} ${source})
-    target_link_libraries(${name} PRIVATE liboxygenlook lookcommon::testing)
-    target_link_options(${name} PRIVATE -fsanitize=fuzzer)
-  elseif(liboxygenlook_unit_tests)
-    add_executable(${name} ${source})
-    target_link_libraries(${name} PRIVATE liboxygenlook lookcommon::testing lookcommon::fuzz_main)
-    add_test(NAME ${name} COMMAND ${name} ${PROJECT_SOURCE_DIR}/fuzz/corpus/${name})
-  endif()
-endfunction()
-
-liboxygenlook_add_fuzz_target(liboxygenlook/oxygen_control_look.fuzz.cpp)
-liboxygenlook_add_fuzz_target(liboxygenlook/oxygen_window_decorator.fuzz.cpp)
-
-# --- API reference ----------------------------------------------------------------
-if(LIBOXYGENLOOK_BUILD_API_DOCS)
-  include(cmake/liboxygenlook-api-docs.cmake)
-endif()
-
-# --- Installation and package export -------------------------------------------
-# The plugin goes next to the library: loaded, not linked, its target only
-# names the file.
-install(TARGETS liboxygenlook liboxygenlook_plugin EXPORT liboxygenlook-targets
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  FILE_SET HEADERS
-  FILE_SET generated)
-install(EXPORT liboxygenlook-targets
-  NAMESPACE   oxygenlook::
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/liboxygenlook)
-configure_package_config_file(cmake/liboxygenlook-config.cmake.in
-  ${PROJECT_BINARY_DIR}/liboxygenlook-config.cmake
-  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/liboxygenlook)
-write_basic_package_version_file(${PROJECT_BINARY_DIR}/liboxygenlook-config-version.cmake
-  COMPATIBILITY ${liboxygenlook_compatibility})
-install(FILES
-    ${PROJECT_BINARY_DIR}/liboxygenlook-config.cmake
-    ${PROJECT_BINARY_DIR}/liboxygenlook-config-version.cmake
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/liboxygenlook)
-install(FILES LICENSE
-  DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/liboxygenlook)
-
-# --- Functional tests -------------------------------------------------------------
-if(BUILD_TESTING AND LIBOXYGENLOOK_BUILD_TESTS)
-  if(NOT liboxygenlook_unit_tests)
-    message(STATUS "liboxygenlook: shared build, unit tests skipped (functional tests still run)")
-  endif()
-  add_subdirectory(tests)
-endif()
+add_look_package(oxygen
+  SOURCES
+    liboxygenlook/oxygen_colors.cpp
+    liboxygenlook/oxygen_control_look.cpp
+    liboxygenlook/oxygen_control_look_containers.cpp
+    liboxygenlook/oxygen_control_look_lists.cpp
+    liboxygenlook/oxygen_drawing.cpp
+    liboxygenlook/oxygen_palette.cpp
+    liboxygenlook/oxygen_window_decorator.cpp
+  PLUGIN_SOURCE liboxygenlook/oxygen_look_plugin.cpp
+  HEADERS
+    liboxygenlook/oxygen_look.hpp
+  PRIVATE_HEADERS
+    liboxygenlook/private/oxygen_colors.hpp
+    liboxygenlook/private/oxygen_control_look.hpp
+    liboxygenlook/private/oxygen_drawing.hpp
+    liboxygenlook/private/oxygen_window_decorator.hpp
+  UNIT_TESTS
+    liboxygenlook/oxygen_colors.test.cpp
+  FUZZ_TARGETS
+    liboxygenlook/oxygen_control_look.fuzz.cpp
+    liboxygenlook/oxygen_window_decorator.fuzz.cpp)

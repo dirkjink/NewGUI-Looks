@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET workbenchlook::workbenchlook)
   find_package(libworkbenchlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libworkbenchlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libworkbenchlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libworkbenchlook-tests.${group} PRIVATE
-    workbenchlook::workbenchlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libworkbenchlook-tests.${group}
-    TEST_PREFIX libworkbenchlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libworkbenchlook-tests.plugin PRIVATE
-  LIBWORKBENCHLOOK_TEST_PLUGIN="$<TARGET_FILE:workbenchlook::plugin>")
-if(TARGET libworkbenchlook_plugin)
-  add_dependencies(libworkbenchlook-tests.plugin libworkbenchlook_plugin)
-endif()
+# libworkbenchlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(workbench look window plugin)

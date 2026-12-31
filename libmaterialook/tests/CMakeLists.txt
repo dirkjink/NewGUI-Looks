@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET materialook::materialook)
   find_package(libmaterialook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libmaterialook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libmaterialook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libmaterialook-tests.${group} PRIVATE
-    materialook::materialook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libmaterialook-tests.${group}
-    TEST_PREFIX libmaterialook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libmaterialook-tests.plugin PRIVATE
-  LIBMATERIALOOK_TEST_PLUGIN="$<TARGET_FILE:materialook::plugin>")
-if(TARGET libmaterialook_plugin)
-  add_dependencies(libmaterialook-tests.plugin libmaterialook_plugin)
-endif()
+# libmaterialook-tests.<group> for each <group>/driver.cpp
+add_look_tests(materia look window plugin)

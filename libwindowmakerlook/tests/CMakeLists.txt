@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET windowmakerlook::windowmakerlook)
   find_package(libwindowmakerlook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libwindowmakerlook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libwindowmakerlook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libwindowmakerlook-tests.${group} PRIVATE
-    windowmakerlook::windowmakerlook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libwindowmakerlook-tests.${group}
-    TEST_PREFIX libwindowmakerlook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libwindowmakerlook-tests.plugin PRIVATE
-  LIBWINDOWMAKERLOOK_TEST_PLUGIN="$<TARGET_FILE:windowmakerlook::plugin>")
-if(TARGET libwindowmakerlook_plugin)
-  add_dependencies(libwindowmakerlook-tests.plugin libwindowmakerlook_plugin)
-endif()
+# libwindowmakerlook-tests.<group> for each <group>/driver.cpp
+add_look_tests(windowmaker look window plugin)

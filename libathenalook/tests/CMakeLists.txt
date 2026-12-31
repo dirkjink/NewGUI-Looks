@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET athenalook::athenalook)
   find_package(libathenalook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libathenalook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libathenalook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libathenalook-tests.${group} PRIVATE
-    athenalook::athenalook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libathenalook-tests.${group}
-    TEST_PREFIX libathenalook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libathenalook-tests.plugin PRIVATE
-  LIBATHENALOOK_TEST_PLUGIN="$<TARGET_FILE:athenalook::plugin>")
-if(TARGET libathenalook_plugin)
-  add_dependencies(libathenalook-tests.plugin libathenalook_plugin)
-endif()
+# libathenalook-tests.<group> for each <group>/driver.cpp
+add_look_tests(athena look window plugin)

@@ -19,25 +19,10 @@ endif()
 if(NOT TARGET arclook::arclook)
   find_package(libarclook 0.1 CONFIG REQUIRED)
 endif()
-# What the tests of all looks share (liblookcommon)
+# What the tests of all looks share (liblookcommon), add_look_tests() included
 if(NOT TARGET lookcommon::test_helpers)
   find_package(liblookcommon 0.1 CONFIG REQUIRED)
 endif()
 
-find_package(GTest CONFIG REQUIRED)
-include(GoogleTest)
-
-# libarclook-tests.<group>: GoogleTest with NewGUI's test kit; Skia renders
-# the look, as in an application.
-foreach(group IN ITEMS look window plugin)
-  add_executable(libarclook-tests.${group} ${group}/driver.cpp)
-  target_link_libraries(libarclook-tests.${group} PRIVATE
-    arclook::arclook lookcommon::test_helpers ngui::testkit_main)
-  gtest_discover_tests(libarclook-tests.${group}
-    TEST_PREFIX libarclook-tests.${group}. PROPERTIES TIMEOUT 120)
-endforeach()
-target_compile_definitions(libarclook-tests.plugin PRIVATE
-  LIBARCLOOK_TEST_PLUGIN="$<TARGET_FILE:arclook::plugin>")
-if(TARGET libarclook_plugin)
-  add_dependencies(libarclook-tests.plugin libarclook_plugin)
-endif()
+# libarclook-tests.<group> for each <group>/driver.cpp
+add_look_tests(arc look window plugin)
