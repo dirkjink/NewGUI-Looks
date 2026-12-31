@@ -127,10 +127,10 @@ void draw_scaled_arrow(ngui::gfx::Canvas& canvas, const ngui::gfx::Rect& rect,
 /// The patterns of an arrow, as draw_pattern() draws them. They refer to rows
 /// that have to outlive them.
 struct ArrowRows {
-  std::span<const std::string_view> left{};   ///< The one to the left.
-  std::span<const std::string_view> right{};  ///< The one to the right.
-  std::span<const std::string_view> up{};     ///< The one that points up.
-  std::span<const std::string_view> down{};   ///< The one that points down.
+  std::span<const std::string_view> left;   ///< The one to the left.
+  std::span<const std::string_view> right;  ///< The one to the right.
+  std::span<const std::string_view> up;     ///< The one that points up.
+  std::span<const std::string_view> down;   ///< The one that points down.
 
   /// The pattern of one of them.
   /// \param direction Where the arrow points.
