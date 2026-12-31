@@ -148,7 +148,8 @@ long as the numbers of the methods stay the same.
 | `make_frame` | 62 | 28 |
 
 The `TEST` cases themselves should stay where they are: 1,749 of 2,077 differ,
-and they record the measured values of their look.
+and they record the measured values of their look. About ten that every
+look has are an exception, see [the steps](#steps).
 
 ## 5. Build files and tools
 
@@ -231,6 +232,15 @@ class. What stays in the looks although it is the same in some of them:
 This saved about 12,600 lines of code (by tokei, less the new class and its
 tests), about twice the estimate: the headers shrink too, by every method that a
 look no longer declares.
+
+After the five steps, the test cases that check the same in every look followed:
+that it registers once, that its plugin loads, that it draws nothing on odd
+rectangles, that a tool button shows its icon, that its sizes follow the font,
+and where its frame resizes. The checks are in `look_checks.hpp` and
+`frame_checks.hpp`; each look keeps its `TEST` with the reason for it and passes
+its measured values. This saved about 6,700 lines of code, less the checks and
+their own tests. The other test cases, which differ in what they look at, stay in
+the looks.
 
 | Step | Contents | Saving (lines of code) | Risk |
 | --- | --- | ---: | --- |

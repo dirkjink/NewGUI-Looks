@@ -5,6 +5,7 @@
 #include <libgliderlook/glider_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frame_checks.hpp>
 #include <liblookcommon/testing/frames.hpp>
 #include <liblookcommon/testing/pixels.hpp>
 #include <liblookcommon/testing/text_systems.hpp>
@@ -34,6 +35,8 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::check_frames_without_title;
+using lookcommon::testing::check_resize_areas;
 using lookcommon::testing::color;
 using lookcommon::testing::draw_frame;
 using lookcommon::testing::is_near;
@@ -101,16 +104,11 @@ TEST(GliderWindowTest, FramesWindowsByTheirLook) {
   //   of the others, as measured; one without border has none at all.
   // Why it matters: menus and tool tips are windows without border; a frame
   //   around them would show in every application.
-  const auto bordered = make_frame(WindowLook::bordered);
-  EXPECT_TRUE(bordered->title_bar_rect().is_empty());
-  EXPECT_TRUE(bordered->button_rect(Region::close_button).is_empty());
-  EXPECT_FALSE(bordered->footprint().empty());
-  EXPECT_EQ(bordered->bounds(), (gfx::Rect{-5, -5, 305, 205}));
+  check_frames_without_title(*gliderlook::create_glider_look());
+  EXPECT_EQ(make_frame(WindowLook::bordered)->bounds(),
+            (gfx::Rect{-5, -5, 305, 205}));
   EXPECT_EQ(make_frame(WindowLook::titled, WindowFlag::not_resizable)->bounds(),
             (gfx::Rect{-5, -21, 305, 205}));
-  const auto bare = make_frame(WindowLook::no_border);
-  EXPECT_TRUE(bare->footprint().empty());
-  EXPECT_EQ(bare->bounds(), (gfx::Rect{0, 0, 300, 200}));
 }
 
 TEST(GliderWindowTest, ResizesByItsFrame) {
@@ -122,61 +120,26 @@ TEST(GliderWindowTest, ResizesByItsFrame) {
   //   the content; there are none for a fixed window.
   // Why it matters: an area over the close button would resize instead of
   //   close, one over the content would take the application's clicks.
-  for (const gfx::Size size : {gfx::Size{300, 200}, gfx::Size{4, 3}}) {
-    SCOPED_TRACE(size.w);
-    const auto frame = make_frame(WindowLook::titled, {}, size);
-    const gfx::Rect bounds = frame->bounds();
-    EXPECT_TRUE(bounds.contains(frame->resize_rect()));
-    for (const look::WindowDecorator::ResizeArea& area :
-         frame->resize_areas()) {
-      if (area.rect.is_empty()) {
-        continue;
-      }
-      EXPECT_TRUE(bounds.contains(area.rect));
-      EXPECT_FALSE(area.rect.intersects({0, 0, size.w, size.h}));
-      for (const Region button : {Region::close_button, Region::zoom_button,
-                                  Region::minimize_button}) {
-        EXPECT_FALSE(area.rect.intersects(frame->button_rect(button)));
-      }
-    }
-  }
+  check_resize_areas(
+      *gliderlook::create_glider_look(),
+      {{.where = {-4, -20}, .region = Region::left_top_corner},
+       {.where = {12, -20}, .region = Region::left_top_corner},
+       {.where = {-2, -5}, .region = Region::left_top_corner},
+       {.where = {150, -19}, .region = Region::top_border},
+       {.where = {295, -21}, .region = Region::right_top_corner},
+       {.where = {304, -5}, .region = Region::right_top_corner},
+       {.where = {-1, 100}, .region = Region::left_border},
+       {.where = {304, 100}, .region = Region::right_border},
+       {.where = {150, 204}, .region = Region::bottom_border},
+       {.where = {10, 204}, .region = Region::left_bottom_corner},
+       {.where = {-2, 190}, .region = Region::left_bottom_corner},
+       {.where = {290, 204}, .region = Region::right_bottom_corner},
+       {.where = {304, 190}, .region = Region::right_bottom_corner},
+       {.where = {150, -17}, .region = Region::none}});
   const auto frame = make_frame(WindowLook::titled);
-  const auto region_at = [&frame](gfx::Point where) {
-    for (const look::WindowDecorator::ResizeArea& area :
-         frame->resize_areas()) {
-      if (area.rect.contains(where)) {
-        return area.region;
-      }
-    }
-    return Region::none;
-  };
-  struct Corner {
-    gfx::Point where{};
-    Region region = Region::none;
-  };
-  for (const Corner& corner :
-       {Corner{.where = {-4, -20}, .region = Region::left_top_corner},
-        Corner{.where = {12, -20}, .region = Region::left_top_corner},
-        Corner{.where = {-2, -5}, .region = Region::left_top_corner},
-        Corner{.where = {150, -19}, .region = Region::top_border},
-        Corner{.where = {295, -21}, .region = Region::right_top_corner},
-        Corner{.where = {304, -5}, .region = Region::right_top_corner},
-        Corner{.where = {-1, 100}, .region = Region::left_border},
-        Corner{.where = {304, 100}, .region = Region::right_border},
-        Corner{.where = {150, 204}, .region = Region::bottom_border},
-        Corner{.where = {10, 204}, .region = Region::left_bottom_corner},
-        Corner{.where = {-2, 190}, .region = Region::left_bottom_corner},
-        Corner{.where = {290, 204}, .region = Region::right_bottom_corner},
-        Corner{.where = {304, 190}, .region = Region::right_bottom_corner}}) {
-    EXPECT_EQ(region_at(corner.where), corner.region)
-        << corner.where.x << ", " << corner.where.y;
-  }
-  EXPECT_EQ(region_at({150, -17}), Region::none);
   EXPECT_EQ(frame->region_at({150, -17}), Region::title_bar);
   EXPECT_TRUE(frame->resize_rect().contains({304, 204}));
   const auto fixed = make_frame(WindowLook::titled, WindowFlag::not_resizable);
-  EXPECT_TRUE(fixed->resize_areas().empty());
-  EXPECT_TRUE(fixed->resize_rect().is_empty());
   EXPECT_EQ(fixed->region_at({-2, 100}), Region::none);
 }
 

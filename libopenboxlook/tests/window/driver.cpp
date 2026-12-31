@@ -5,6 +5,7 @@
 #include <libopenboxlook/openbox_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frame_checks.hpp>
 #include <liblookcommon/testing/frames.hpp>
 #include <liblookcommon/testing/pixels.hpp>
 #include <liblookcommon/testing/text_systems.hpp>
@@ -34,6 +35,7 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::check_frames_without_title;
 using lookcommon::testing::color;
 using lookcommon::testing::draw_frame;
 using lookcommon::testing::pixel_at;
@@ -398,20 +400,15 @@ TEST(OpenboxWindowTest, FramesWindowsByTheirLook) {
   //   border has no frame at all.
   // Why it matters: menus and tool tips are windows without border; a frame
   //   around them would show in every application.
-  const auto bordered = make_frame(WindowLook::bordered);
-  EXPECT_TRUE(bordered->title_bar_rect().is_empty());
-  EXPECT_TRUE(bordered->button_rect(Region::close_button).is_empty());
-  EXPECT_FALSE(bordered->footprint().empty());
-  EXPECT_EQ(bordered->bounds(), (gfx::Rect{-1, -1, 301, 205}));
+  check_frames_without_title(*openboxlook::create_openbox_look());
+  EXPECT_EQ(make_frame(WindowLook::bordered)->bounds(),
+            (gfx::Rect{-1, -1, 301, 205}));
   const auto fixed = make_frame(WindowLook::titled, WindowFlag::not_resizable);
   EXPECT_EQ(fixed->bounds(), (gfx::Rect{-1, -17, 301, 205}));
   const test::Image image = drawn(*fixed);
   for (std::int32_t x = 0; x < 300; x++) {
     ASSERT_EQ(pixel_at(image, *fixed, x, 202), pixel_at(image, *fixed, 0, 202));
   }
-  const auto bare = make_frame(WindowLook::no_border);
-  EXPECT_TRUE(bare->footprint().empty());
-  EXPECT_EQ(bare->bounds(), (gfx::Rect{0, 0, 300, 200}));
 }
 
 TEST(OpenboxWindowTest, ResizesByTheHandle) {

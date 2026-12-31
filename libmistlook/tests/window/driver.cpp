@@ -5,6 +5,7 @@
 #include <libmistlook/mist_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frame_checks.hpp>
 #include <liblookcommon/testing/frames.hpp>
 #include <liblookcommon/testing/pixels.hpp>
 #include <liblookcommon/testing/text_systems.hpp>
@@ -35,6 +36,8 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::check_frames_without_title;
+using lookcommon::testing::check_resize_areas;
 using lookcommon::testing::color;
 using lookcommon::testing::draw_frame;
 using lookcommon::testing::SevenWideText;
@@ -84,14 +87,9 @@ TEST(MistWindowTest, FramesWindowsByTheirLook) {
   //   buttons; one without border has no frame at all.
   // Why it matters: menus and tool tips are windows without border; a frame
   //   around them would show in every application.
-  const auto bordered = make_frame(WindowLook::bordered);
-  EXPECT_TRUE(bordered->title_bar_rect().is_empty());
-  EXPECT_TRUE(bordered->button_rect(Region::close_button).is_empty());
-  EXPECT_FALSE(bordered->footprint().empty());
-  EXPECT_EQ(bordered->bounds(), (gfx::Rect{-1, -1, 301, 205}));
-  const auto bare = make_frame(WindowLook::no_border);
-  EXPECT_TRUE(bare->footprint().empty());
-  EXPECT_EQ(bare->bounds(), (gfx::Rect{0, 0, 300, 200}));
+  check_frames_without_title(*mistlook::create_mist_look());
+  EXPECT_EQ(make_frame(WindowLook::bordered)->bounds(),
+            (gfx::Rect{-1, -1, 301, 205}));
 }
 
 TEST(MistWindowTest, ResizesByItsFrame) {
@@ -103,25 +101,21 @@ TEST(MistWindowTest, ResizesByItsFrame) {
   //   the content; none for a fixed window.
   // Why it matters: an area over the close button would resize instead of
   //   close, one over the content would take the application's clicks.
-  for (const gfx::Size size : {gfx::Size{300, 200}, gfx::Size{4, 3}}) {
-    SCOPED_TRACE(size.w);
-    const auto frame = make_frame(WindowLook::titled);
-    frame->set_content_size(size);
-    const gfx::Rect bounds = frame->bounds();
-    EXPECT_TRUE(bounds.contains(frame->resize_rect()));
-    for (const look::WindowDecorator::ResizeArea& area :
-         frame->resize_areas()) {
-      if (area.rect.is_empty()) {
-        continue;
-      }
-      EXPECT_TRUE(bounds.contains(area.rect));
-      EXPECT_FALSE(area.rect.intersects({0, 0, size.w, size.h}));
-      for (const Region button : {Region::close_button, Region::zoom_button,
-                                  Region::minimize_button}) {
-        EXPECT_FALSE(area.rect.intersects(frame->button_rect(button)));
-      }
-    }
-  }
+  check_resize_areas(
+      *mistlook::create_mist_look(),
+      {{.where = {-0.5F, -18}, .region = Region::left_top_corner},
+       {.where = {12, -18}, .region = Region::left_top_corner},
+       {.where = {-0.5F, -10}, .region = Region::left_top_corner},
+       {.where = {150, -18}, .region = Region::top_border},
+       {.where = {295, -18.5F}, .region = Region::right_top_corner},
+       {.where = {260, -18.5F}, .region = Region::top_border},
+       {.where = {-0.5F, 100}, .region = Region::left_border},
+       {.where = {300.5F, 100}, .region = Region::right_border},
+       {.where = {150, 203}, .region = Region::bottom_border},
+       {.where = {-0.5F, 195}, .region = Region::left_bottom_corner},
+       {.where = {290, 201}, .region = Region::right_bottom_corner},
+       {.where = {300.5F, 203}, .region = Region::right_bottom_corner},
+       {.where = {300.5F, 190}, .region = Region::right_bottom_corner}});
   // Without buttons, the frame is as narrow as the content: narrower than the
   // bar below it is high.
   const auto narrow = make_frame(WindowLook::bordered);
@@ -130,35 +124,6 @@ TEST(MistWindowTest, ResizesByItsFrame) {
   for (const look::WindowDecorator::ResizeArea& area : narrow->resize_areas()) {
     EXPECT_TRUE(area.rect.is_empty() || narrow->bounds().contains(area.rect));
   }
-  const auto frame = make_frame(WindowLook::titled);
-  const auto region_at = [&frame](gfx::Point where) {
-    if (frame->resize_rect().contains(where)) {
-      return Region::right_bottom_corner;
-    }
-    for (const look::WindowDecorator::ResizeArea& area :
-         frame->resize_areas()) {
-      if (area.rect.contains(where)) {
-        return area.region;
-      }
-    }
-    return Region::none;
-  };
-  EXPECT_EQ(region_at({-0.5F, -18}), Region::left_top_corner);
-  EXPECT_EQ(region_at({12, -18}), Region::left_top_corner);
-  EXPECT_EQ(region_at({-0.5F, -10}), Region::left_top_corner);
-  EXPECT_EQ(region_at({150, -18}), Region::top_border);
-  EXPECT_EQ(region_at({295, -18.5F}), Region::right_top_corner);
-  EXPECT_EQ(region_at({260, -18.5F}), Region::top_border);
-  EXPECT_EQ(region_at({-0.5F, 100}), Region::left_border);
-  EXPECT_EQ(region_at({300.5F, 100}), Region::right_border);
-  EXPECT_EQ(region_at({150, 203}), Region::bottom_border);
-  EXPECT_EQ(region_at({-0.5F, 195}), Region::left_bottom_corner);
-  EXPECT_EQ(region_at({290, 201}), Region::right_bottom_corner);
-  EXPECT_EQ(region_at({300.5F, 203}), Region::right_bottom_corner);
-  EXPECT_EQ(region_at({300.5F, 190}), Region::right_bottom_corner);
-  const auto fixed = make_frame(WindowLook::titled, WindowFlag::not_resizable);
-  EXPECT_TRUE(fixed->resize_areas().empty());
-  EXPECT_TRUE(fixed->resize_rect().is_empty());
 }
 
 // The names of the measured colors in the patterns below; '_' is the content,

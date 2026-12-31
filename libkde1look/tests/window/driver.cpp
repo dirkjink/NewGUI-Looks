@@ -5,6 +5,7 @@
 #include <libkde1look/kde1_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frame_checks.hpp>
 #include <liblookcommon/testing/frames.hpp>
 #include <liblookcommon/testing/pixels.hpp>
 #include <libngui/gfx/point.hpp>
@@ -27,6 +28,8 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::check_frames_without_title;
+using lookcommon::testing::check_resize_areas;
 using lookcommon::testing::draw_frame;
 using lookcommon::testing::is_near;
 using lookcommon::testing::pixel_at;
@@ -72,14 +75,9 @@ TEST(Kde1WindowTest, FramesWindowsByTheirLook) {
   //   buttons; one without border has no frame at all.
   // Why it matters: menus and tool tips are windows without border; a frame
   //   around them would show in every application.
-  const auto bordered = make_frame(WindowLook::bordered);
-  EXPECT_TRUE(bordered->title_bar_rect().is_empty());
-  EXPECT_TRUE(bordered->button_rect(Region::close_button).is_empty());
-  EXPECT_FALSE(bordered->footprint().empty());
-  EXPECT_EQ(bordered->bounds(), (gfx::Rect{-4, -4, 304, 204}));
-  const auto bare = make_frame(WindowLook::no_border);
-  EXPECT_TRUE(bare->footprint().empty());
-  EXPECT_EQ(bare->bounds(), (gfx::Rect{0, 0, 300, 200}));
+  check_frames_without_title(*kde1look::create_kde1_look());
+  EXPECT_EQ(make_frame(WindowLook::bordered)->bounds(),
+            (gfx::Rect{-4, -4, 304, 204}));
 }
 
 TEST(Kde1WindowTest, ResizesByItsFrame) {
@@ -90,50 +88,21 @@ TEST(Kde1WindowTest, ResizesByItsFrame) {
   //   buttons, the title or the content; none for a fixed window.
   // Why it matters: an area over the close button would resize instead of
   //   close, one over the content would take the application's clicks.
-  for (const gfx::Size size : {gfx::Size{300, 200}, gfx::Size{4, 3}}) {
-    SCOPED_TRACE(size.w);
-    const auto frame = make_frame(WindowLook::titled);
-    frame->set_content_size(size);
-    const gfx::Rect bounds = frame->bounds();
-    EXPECT_TRUE(bounds.contains(frame->resize_rect()));
-    for (const look::WindowDecorator::ResizeArea& area :
-         frame->resize_areas()) {
-      if (area.rect.is_empty()) {
-        continue;
-      }
-      EXPECT_TRUE(bounds.contains(area.rect));
-      EXPECT_FALSE(area.rect.intersects({0, 0, size.w, size.h}));
-      EXPECT_FALSE(area.rect.intersects(frame->title_bar_rect()));
-    }
-  }
-  const auto frame = make_frame(WindowLook::titled);
-  const auto region_at = [&frame](gfx::Point where) {
-    if (frame->resize_rect().contains(where)) {
-      return Region::right_bottom_corner;
-    }
-    for (const look::WindowDecorator::ResizeArea& area :
-         frame->resize_areas()) {
-      if (area.rect.contains(where)) {
-        return area.region;
-      }
-    }
-    return Region::none;
-  };
-  EXPECT_EQ(region_at({-3, -22}), Region::left_top_corner);
-  EXPECT_EQ(region_at({15, -22}), Region::left_top_corner);
-  EXPECT_EQ(region_at({-3, -6}), Region::left_top_corner);
-  EXPECT_EQ(region_at({150, -22}), Region::top_border);
-  EXPECT_EQ(region_at({290, -22}), Region::right_top_corner);
-  EXPECT_EQ(region_at({-3, 100}), Region::left_border);
-  EXPECT_EQ(region_at({302, 100}), Region::right_border);
-  EXPECT_EQ(region_at({150, 202}), Region::bottom_border);
-  EXPECT_EQ(region_at({-3, 195}), Region::left_bottom_corner);
-  EXPECT_EQ(region_at({290, 202}), Region::right_bottom_corner);
-  EXPECT_EQ(region_at({302, 202}), Region::right_bottom_corner);
-  EXPECT_EQ(region_at({302, 190}), Region::right_bottom_corner);
-  const auto fixed = make_frame(WindowLook::titled, WindowFlag::not_resizable);
-  EXPECT_TRUE(fixed->resize_areas().empty());
-  EXPECT_TRUE(fixed->resize_rect().is_empty());
+  check_resize_areas(
+      *kde1look::create_kde1_look(),
+      {{.where = {-3, -22}, .region = Region::left_top_corner},
+       {.where = {15, -22}, .region = Region::left_top_corner},
+       {.where = {-3, -6}, .region = Region::left_top_corner},
+       {.where = {150, -22}, .region = Region::top_border},
+       {.where = {290, -22}, .region = Region::right_top_corner},
+       {.where = {-3, 100}, .region = Region::left_border},
+       {.where = {302, 100}, .region = Region::right_border},
+       {.where = {150, 202}, .region = Region::bottom_border},
+       {.where = {-3, 195}, .region = Region::left_bottom_corner},
+       {.where = {290, 202}, .region = Region::right_bottom_corner},
+       {.where = {302, 202}, .region = Region::right_bottom_corner},
+       {.where = {302, 190}, .region = Region::right_bottom_corner}},
+      gfx::Size{0, 0});
 }
 
 test::Image drawn(look::WindowDecorator& frame) {

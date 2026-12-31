@@ -5,6 +5,7 @@
 #include <libadwaitalook/adwaita_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frame_checks.hpp>
 #include <liblookcommon/testing/frames.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/extension/backend.hpp>
@@ -29,6 +30,9 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::check_button_row;
+using lookcommon::testing::check_frames_without_title;
+using lookcommon::testing::check_seven_resize_areas;
 
 std::unique_ptr<look::WindowDecorator> make_frame(WindowLook window_look,
                                                   WindowFlags flags = {}) {
@@ -49,19 +53,12 @@ TEST(AdwaitaWindowTest, PutsTheButtonsAtTheRight) {
   // Why it matters: it is the order of a GNOME with all three buttons
   //   (button-layout ":minimize,maximize,close"); users close windows without
   //   looking.
-  const auto frame = make_frame(WindowLook::titled);
-  EXPECT_EQ(middle(frame->button_rect(Region::close_button)),
-            (gfx::Point{277, -24}));
-  EXPECT_EQ(middle(frame->button_rect(Region::zoom_button)),
-            (gfx::Point{240, -24}));
-  EXPECT_EQ(middle(frame->button_rect(Region::minimize_button)),
-            (gfx::Point{203, -24}));
-  EXPECT_EQ(frame->title_bar_rect(), (gfx::Rect{-1, -48, 301, 0}));
-  EXPECT_EQ(frame->region_at({277, -24}), Region::close_button);
-  EXPECT_EQ(frame->region_at({240, -24}), Region::zoom_button);
-  EXPECT_EQ(frame->region_at({203, -24}), Region::minimize_button);
-  EXPECT_EQ(frame->region_at({100, -24}), Region::title_bar);
-  EXPECT_EQ(frame->region_at({150, 100}), Region::none);
+  check_button_row(*adwaitalook::create_adwaita_look(),
+                   {.minimize = {203, -24},
+                    .zoom = {240, -24},
+                    .close = {277, -24},
+                    .title_bar = {-1, -48, 301, 0},
+                    .title_text = {100, -24}});
 }
 
 TEST(AdwaitaWindowTest, ClosesTheGapOfAMissingButton) {
@@ -82,13 +79,7 @@ TEST(AdwaitaWindowTest, FramesWindowsByTheirLook) {
   //   no buttons; one without border has no frame at all.
   // Why it matters: menus and tool tips are windows without border; a frame
   //   around them would show in every application.
-  const auto bordered = make_frame(WindowLook::bordered);
-  EXPECT_TRUE(bordered->title_bar_rect().is_empty());
-  EXPECT_TRUE(bordered->button_rect(Region::close_button).is_empty());
-  EXPECT_FALSE(bordered->footprint().empty());
-  const auto bare = make_frame(WindowLook::no_border);
-  EXPECT_TRUE(bare->footprint().empty());
-  EXPECT_EQ(bare->bounds(), (gfx::Rect{0, 0, 300, 200}));
+  check_frames_without_title(*adwaitalook::create_adwaita_look());
 }
 
 TEST(AdwaitaWindowTest, ResizesAtEveryEdge) {
@@ -98,19 +89,7 @@ TEST(AdwaitaWindowTest, ResizesAtEveryEdge) {
   //   bounds and in none of the buttons; none for a fixed window.
   // Why it matters: an area over the close button would resize instead of
   //   close, one outside the bounds would get no mouse.
-  const auto frame = make_frame(WindowLook::titled);
-  ASSERT_EQ(frame->resize_areas().size(), 7U);
-  EXPECT_TRUE(frame->bounds().contains(frame->resize_rect()));
-  for (const look::WindowDecorator::ResizeArea& area : frame->resize_areas()) {
-    EXPECT_TRUE(frame->bounds().contains(area.rect));
-    for (const Region button :
-         {Region::close_button, Region::zoom_button, Region::minimize_button}) {
-      EXPECT_FALSE(area.rect.intersects(frame->button_rect(button)));
-    }
-  }
-  const auto fixed = make_frame(WindowLook::titled, WindowFlag::not_resizable);
-  EXPECT_TRUE(fixed->resize_areas().empty());
-  EXPECT_TRUE(fixed->resize_rect().is_empty());
+  check_seven_resize_areas(*adwaitalook::create_adwaita_look());
 }
 
 TEST(AdwaitaWindowTest, DrawsTheTitleBarOfTheTheme) {

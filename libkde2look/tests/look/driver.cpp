@@ -6,23 +6,20 @@
 
 #include <gtest/gtest.h>
 #include <liblookcommon/testing/controls.hpp>
+#include <liblookcommon/testing/look_checks.hpp>
 #include <liblookcommon/testing/pixels.hpp>
 #include <liblookcommon/testing/text_systems.hpp>
-#include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
 #include <libngui/gfx/display_list.hpp>
 #include <libngui/gfx/extension/backend.hpp>
-#include <libngui/gfx/image_registry.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/gfx/size.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/test/image.hpp>
-#include <libngui/test/look_calls.hpp>
 #include <libngui/text/text_system.hpp>
 
 #include <algorithm>
@@ -31,7 +28,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
-#include <functional>
 #include <limits>
 #include <optional>
 #include <string>
@@ -46,10 +42,14 @@ using look::ColorRole;
 using look::ControlState;
 using look::ControlStateFlags;
 using lookcommon::testing::button_drawing;
+using lookcommon::testing::check_focus_of_marks;
+using lookcommon::testing::check_line_sizes;
+using lookcommon::testing::check_odd_rectangles;
+using lookcommon::testing::check_registration;
+using lookcommon::testing::check_tool_button_icon;
 using lookcommon::testing::color;
 using lookcommon::testing::draw_control;
 using lookcommon::testing::Drawing;
-using lookcommon::testing::every_call;
 using lookcommon::testing::is_near;
 using lookcommon::testing::mark_drawing;
 using lookcommon::testing::OneGlyphText;
@@ -144,23 +144,8 @@ TEST(Kde2LookTest, RegistersOnceUnderItsId) {
   // Why it matters: applications name the look by its id; at a higher level
   //   the registry would refuse it on a simple backend and fall back to
   //   another look without a word.
-  look::LookRegistry registry;
-  ASSERT_TRUE(kde2look::register_kde2_look(registry).has_value());
-  const auto again = kde2look::register_kde2_look(registry);
-  if (again.has_value()) {
-    FAIL() << "registered twice";
-  }
-  EXPECT_EQ(again.error().code, ErrorCode::already_exists);
-
-  const auto found =
-      registry.find(kde2look::kde2_look_id, gfx::extension::Caps{});
-  if (!found.has_value()) {
-    FAIL() << found.error().message;
-  }
-  const look::LookInfo info = (*found)->info();
-  EXPECT_EQ(info.id, "kde2");
-  EXPECT_EQ(info.display_name, "KDE 2");
-  EXPECT_EQ(info.required, look::ConformanceLevel::c1);
+  check_registration(kde2look::register_kde2_look, kde2look::kde2_look_id,
+                     "kde2", "KDE 2");
 }
 
 TEST(Kde2LookTest, HasItsMeasuredColors) {
@@ -647,23 +632,7 @@ TEST(Kde2LookTest, MarksTheFocusOfCheckBoxes) {
   // Success criteria: more than five pixels inside the edge differ clearly.
   // Why it matters: in KDE the dots are around the label, which NewGUI draws
   //   without the look; without a sign in the box one would not find the focus.
-  for (const bool dark : {false, true}) {
-    for (const bool radio : {false, true}) {
-      for (const ControlStateFlags state :
-           {ControlStateFlags{}, ControlStateFlags(ControlState::activated)}) {
-        const test::Image without = mark(radio, state, dark);
-        const test::Image with =
-            mark(radio, state | ControlState::focused, dark);
-        int differing = 0;
-        for (std::int32_t i = 0; i < 13 * 13; i++) {
-          const int step = std::abs(with.at(i % 13, i / 13).g -
-                                    without.at(i % 13, i / 13).g);
-          differing += step > 40 ? 1 : 0;
-        }
-        EXPECT_GT(differing, 5) << dark << radio;
-      }
-    }
-  }
+  check_focus_of_marks(mark, 13);
 }
 
 TEST(Kde2LookTest, DrawsTheIconOfAToolButton) {
@@ -674,35 +643,8 @@ TEST(Kde2LookTest, DrawsTheIconOfAToolButton) {
   //   edge.
   // Why it matters: such a button has nothing but its icon; a look that leaves
   //   it out shows an empty tool bar.
-  const std::vector<std::uint8_t> red = [] {
-    std::vector<std::uint8_t> bytes;
-    for (int i = 0; i < 20 * 20; i++) {
-      bytes.insert(bytes.end(), {255, 0, 0, 255});
-    }
-    return bytes;
-  }();
-  gfx::ImageRegistry& images = gfx::ImageRegistry::get_default();
-  const auto icon =
-      images.add({.width = 20, .height = 20, .stride = 80, .bytes = red});
-  if (!icon.has_value()) {
-    FAIL() << icon.error().message;
-  }
-  const test::Image tool = drawn(
-      30, 30,
-      [&icon](const look::ControlLook& look, look::DrawContext& context,
-              gfx::Rect& rect) {
-        const gfx::Color base{};
-        const ControlStateFlags flat = ControlState::flat;
-        look.draw_button_frame(context, rect, base, base, flat);
-        look.draw_button_background(context, rect, base, flat);
-        look.draw_label(
-            context, "", *icon, rect, base, flat,
-            layout::Alignment{.horizontal = layout::HorizontalAlignment::center,
-                              .vertical = layout::VerticalAlignment::middle});
-      });
-  EXPECT_TRUE(is_near(tool.at(15, 15), rgb(0xFF0000)));
-  EXPECT_TRUE(is_near(tool.at(1, 1), paper));
-  EXPECT_TRUE(images.release(*icon).has_value());
+  check_tool_button_icon(*kde2look::create_kde2_look(),
+                         kde2look::kde2_palette(false), paper);
 }
 
 TEST(Kde2LookTest, SwitchesMoveTheirThumb) {
@@ -1699,26 +1641,12 @@ TEST(Kde2LookTest, ScalesWithTheFont) {
   //   13 and 40 x 16 times the font's size over 12, rounded.
   // Why it matters: sizes that ignored the font would cut the labels of a
   //   large font.
-  const auto look = kde2look::create_kde2_look();
-  const text::TextSystem& system = text::TextSystem::get_default();
-  const text::FontHeight font = system.height(text::FontRole::plain);
-  const float text_line = std::ceil(font.ascent + font.descent + font.leading);
-  const float factor = system.font_size(text::FontRole::plain) / 12;
-  const auto height = [&](look::ControlKind kind) {
-    return look->control_height(kind, system).value_or(-1);
-  };
-  EXPECT_EQ(height(look::ControlKind::button), text_line + 11);
-  EXPECT_EQ(height(look::ControlKind::menu_field), text_line + 7);
-  EXPECT_GE(height(look::ControlKind::text_control), text_line + 7);
-  EXPECT_EQ(height(look::ControlKind::check_box), std::round(13 * factor));
-  EXPECT_EQ(look->switch_size(system),
-            (gfx::Size{std::round(40 * factor), std::round(16 * factor)}));
-
-  const look::Insets insets = look->text_control_insets(system);
-  EXPECT_GE(insets.top, 2);
-  EXPECT_GE(
-      height(look::ControlKind::text_control) - insets.top - insets.bottom,
-      std::ceil(font.ascent + font.descent));
+  check_line_sizes(*kde2look::create_kde2_look(), {.button = 11,
+                                                   .menu_field = 7,
+                                                   .text_control = 7,
+                                                   .mark = 13,
+                                                   .switch_size = {40, 16},
+                                                   .inset = 2});
 }
 
 TEST(Kde2LookTest, KeepsWithinItsRectangle) {
@@ -1728,38 +1656,8 @@ TEST(Kde2LookTest, KeepsWithinItsRectangle) {
   // Success criteria: no operation the canvas has to discard.
   // Why it matters: views have any size while a window is laid out; a method
   //   that went on with such a rectangle would draw garbage or nothing at all.
-  const auto look = kde2look::create_kde2_look();
-  const float nan = std::numeric_limits<float>::quiet_NaN();
-  const float infinity = std::numeric_limits<float>::infinity();
-  const std::vector<gfx::Rect> rects{{5, 5, 5, 5},
-                                     {5, 5, 6, 6},
-                                     {nan, 0, 9, 9},
-                                     {0, 0, infinity, 9},
-                                     {9, 9, 0, 0}};
-  const gfx::extension::Caps caps;
-  const look::Palette palette = kde2look::kde2_palette(false);
-  for (const test::LookCall& call : every_call(*look)) {
-    for (const ControlState state :
-         {ControlState::focused, ControlState::clicked, ControlState::activated,
-          ControlState::hover, ControlState::disabled,
-          ControlState::default_button}) {
-      for (const gfx::Rect& given : rects) {
-        SCOPED_TRACE(std::string(call.name) + " state " +
-                     std::to_string(static_cast<unsigned>(state)) + " x0 " +
-                     std::to_string(given.x0) + " x1 " +
-                     std::to_string(given.x1));
-        gfx::Canvas canvas({0, 0, 100, 40});
-        look::DrawContext context{.canvas = canvas,
-                                  .caps = caps,
-                                  .palette = palette,
-                                  .text = text::TextSystem::get_default(),
-                                  .scale = 1};
-        gfx::Rect rect = given;
-        call.draw(context, rect, state);
-        EXPECT_EQ(canvas.discarded_operations(), 0U);
-      }
-    }
-  }
+  check_odd_rectangles(*kde2look::create_kde2_look(),
+                       {kde2look::kde2_palette(false)});
 }
 
 }  // namespace

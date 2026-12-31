@@ -164,13 +164,18 @@ if(LIBLOOKCOMMON_BUILD_TEST_LIBRARIES)
     target_sources(liblookcommon_test_helpers
       PRIVATE
         liblookcommon/testing/controls.cpp
+        liblookcommon/testing/frame_checks.cpp
         liblookcommon/testing/frames.cpp
+        liblookcommon/testing/look_checks.cpp
         liblookcommon/testing/pixels.cpp
       PUBLIC FILE_SET HEADERS
         BASE_DIRS ${PROJECT_SOURCE_DIR}
         FILES
           liblookcommon/testing/controls.hpp
+          liblookcommon/testing/empty_look.hpp
+          liblookcommon/testing/frame_checks.hpp
           liblookcommon/testing/frames.hpp
+          liblookcommon/testing/look_checks.hpp
           liblookcommon/testing/pixels.hpp
           liblookcommon/testing/text_systems.hpp
       PRIVATE FILE_SET private TYPE HEADERS

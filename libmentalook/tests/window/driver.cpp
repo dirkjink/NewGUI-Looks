@@ -5,6 +5,7 @@
 #include <libmentalook/menta_look.hpp>
 
 #include <gtest/gtest.h>
+#include <liblookcommon/testing/frame_checks.hpp>
 #include <liblookcommon/testing/frames.hpp>
 #include <libngui/gfx/point.hpp>
 #include <libngui/gfx/rect.hpp>
@@ -22,6 +23,9 @@ namespace {
 
 using namespace ngui;
 using Region = look::WindowDecorator::Region;
+using lookcommon::testing::check_button_row;
+using lookcommon::testing::check_frames_without_title;
+using lookcommon::testing::check_seven_resize_areas;
 using lookcommon::testing::draw_frame;
 
 std::unique_ptr<look::WindowDecorator> make_frame(WindowLook window_look,
@@ -42,19 +46,12 @@ TEST(MentaWindowTest, PutsTheButtonsAtTheRight) {
   //   the title bar is 30 high; every part answers to a click in its middle.
   // Why it matters: it is Marco's order; users close windows without
   // looking.
-  const auto frame = make_frame(WindowLook::titled);
-  EXPECT_EQ(middle(frame->button_rect(Region::close_button)),
-            (gfx::Point{281.5F, -16.5F}));
-  EXPECT_EQ(middle(frame->button_rect(Region::zoom_button)),
-            (gfx::Point{253.5F, -16.5F}));
-  EXPECT_EQ(middle(frame->button_rect(Region::minimize_button)),
-            (gfx::Point{225.5F, -16.5F}));
-  EXPECT_EQ(frame->title_bar_rect(), (gfx::Rect{0, -30, 300, 0}));
-  EXPECT_EQ(frame->region_at({281.5F, -16.5F}), Region::close_button);
-  EXPECT_EQ(frame->region_at({253.5F, -16.5F}), Region::zoom_button);
-  EXPECT_EQ(frame->region_at({225.5F, -16.5F}), Region::minimize_button);
-  EXPECT_EQ(frame->region_at({100, -11}), Region::title_bar);
-  EXPECT_EQ(frame->region_at({150, 100}), Region::none);
+  check_button_row(*mentalook::create_menta_look(),
+                   {.minimize = {225.5F, -16.5F},
+                    .zoom = {253.5F, -16.5F},
+                    .close = {281.5F, -16.5F},
+                    .title_bar = {0, -30, 300, 0},
+                    .title_text = {100, -11}});
 }
 
 TEST(MentaWindowTest, ClosesTheGapOfAMissingButton) {
@@ -75,14 +72,8 @@ TEST(MentaWindowTest, FramesWindowsByTheirLook) {
   //   no buttons; one without border has no frame at all.
   // Why it matters: menus and tool tips are windows without border; a frame
   //   around them would show in every application.
-  const auto bordered = make_frame(WindowLook::bordered);
-  EXPECT_TRUE(bordered->title_bar_rect().is_empty());
-  EXPECT_TRUE(bordered->button_rect(Region::close_button).is_empty());
-  EXPECT_FALSE(bordered->footprint().empty());
-  EXPECT_LT(bordered->bounds().x0, 0);
-  const auto bare = make_frame(WindowLook::no_border);
-  EXPECT_TRUE(bare->footprint().empty());
-  EXPECT_EQ(bare->bounds(), (gfx::Rect{0, 0, 300, 200}));
+  check_frames_without_title(*mentalook::create_menta_look());
+  EXPECT_LT(make_frame(WindowLook::bordered)->bounds().x0, 0);
 }
 
 TEST(MentaWindowTest, ResizesAtEveryEdge) {
@@ -92,19 +83,7 @@ TEST(MentaWindowTest, ResizesAtEveryEdge) {
   //   bounds and in none of the buttons; none for a fixed window.
   // Why it matters: an area over the close button would resize instead of
   //   close, one outside the bounds would get no mouse.
-  const auto frame = make_frame(WindowLook::titled);
-  ASSERT_EQ(frame->resize_areas().size(), 7U);
-  EXPECT_TRUE(frame->bounds().contains(frame->resize_rect()));
-  for (const look::WindowDecorator::ResizeArea& area : frame->resize_areas()) {
-    EXPECT_TRUE(frame->bounds().contains(area.rect));
-    for (const Region button :
-         {Region::close_button, Region::zoom_button, Region::minimize_button}) {
-      EXPECT_FALSE(area.rect.intersects(frame->button_rect(button)));
-    }
-  }
-  const auto fixed = make_frame(WindowLook::titled, WindowFlag::not_resizable);
-  EXPECT_TRUE(fixed->resize_areas().empty());
-  EXPECT_TRUE(fixed->resize_rect().is_empty());
+  check_seven_resize_areas(*mentalook::create_menta_look());
 }
 
 test::Image drawn(look::WindowDecorator& frame) {

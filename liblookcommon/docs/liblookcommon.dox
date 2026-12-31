@@ -13,8 +13,9 @@
 /// the drivers of their fuzz targets,
 /// lookcommon::testing::ControlLookFuzzer and
 /// lookcommon::testing::fuzz_window_decorator(), and the helpers of their
-/// functional tests, such as lookcommon::testing::draw_control() and
-/// lookcommon::testing::is_near().
+/// functional tests, such as lookcommon::testing::draw_control(),
+/// lookcommon::testing::is_near() and
+/// lookcommon::testing::check_resize_areas().
 ///
 /// Include the headers with the package prefix, as listed on each file's
 /// page: `#include <liblookcommon/drawing.hpp>`. In CMake:

@@ -6,28 +6,21 @@
 
 #include <gtest/gtest.h>
 #include <liblookcommon/testing/controls.hpp>
+#include <liblookcommon/testing/look_checks.hpp>
 #include <liblookcommon/testing/pixels.hpp>
-#include <libngui/error.hpp>
-#include <libngui/gfx/canvas.hpp>
 #include <libngui/gfx/color.hpp>
-#include <libngui/gfx/extension/backend.hpp>
-#include <libngui/gfx/image_registry.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
-#include <libngui/look/look_registry.hpp>
 #include <libngui/look/palette.hpp>
 #include <libngui/test/image.hpp>
-#include <libngui/test/look_calls.hpp>
 #include <libngui/text/text_system.hpp>
 
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
-#include <functional>
 #include <limits>
 #include <optional>
-#include <string>
 #include <vector>
 
 namespace {
@@ -37,10 +30,14 @@ using look::ColorRole;
 using look::ControlState;
 using look::ControlStateFlags;
 using lookcommon::testing::button_drawing;
+using lookcommon::testing::check_font_sizes;
+using lookcommon::testing::check_odd_rectangles;
+using lookcommon::testing::check_pressed_spinner_button;
+using lookcommon::testing::check_registration;
+using lookcommon::testing::check_tool_button_icon;
 using lookcommon::testing::color;
 using lookcommon::testing::draw_control;
 using lookcommon::testing::Drawing;
-using lookcommon::testing::every_call;
 using lookcommon::testing::is_near;
 using lookcommon::testing::pixel;
 using lookcommon::testing::rgb;
@@ -67,23 +64,8 @@ TEST(BreezeLookTest, RegistersOnceUnderItsId) {
   // Why it matters: applications name the look by its id; at a higher level
   //   the registry would refuse it on a simple backend and fall back to
   //   another look without a word.
-  look::LookRegistry registry;
-  ASSERT_TRUE(breezelook::register_breeze_look(registry).has_value());
-  const auto again = breezelook::register_breeze_look(registry);
-  if (again.has_value()) {
-    FAIL() << "registered twice";
-  }
-  EXPECT_EQ(again.error().code, ErrorCode::already_exists);
-
-  const auto found =
-      registry.find(breezelook::breeze_look_id, gfx::extension::Caps{});
-  if (!found.has_value()) {
-    FAIL() << found.error().message;
-  }
-  const look::LookInfo info = (*found)->info();
-  EXPECT_EQ(info.id, "breeze");
-  EXPECT_EQ(info.display_name, "Breeze");
-  EXPECT_EQ(info.required, look::ConformanceLevel::c1);
+  check_registration(breezelook::register_breeze_look,
+                     breezelook::breeze_look_id, "breeze", "Breeze");
 }
 
 TEST(BreezeLookTest, SuppliesTheThemesColors) {
@@ -370,35 +352,8 @@ TEST(BreezeLookTest, DrawsTheIconOfAToolButton) {
   //   edge.
   // Why it matters: such a button has nothing but its icon; a look that leaves
   //   it out shows an empty tool bar.
-  const std::vector<std::uint8_t> red = [] {
-    std::vector<std::uint8_t> bytes;
-    for (int i = 0; i < 20 * 20; i++) {
-      bytes.insert(bytes.end(), {255, 0, 0, 255});
-    }
-    return bytes;
-  }();
-  gfx::ImageRegistry& images = gfx::ImageRegistry::get_default();
-  const auto icon =
-      images.add({.width = 20, .height = 20, .stride = 80, .bytes = red});
-  if (!icon.has_value()) {
-    FAIL() << icon.error().message;
-  }
-  const test::Image tool = drawn(
-      false, 30, 30,
-      [&icon](const look::ControlLook& look, look::DrawContext& context,
-              gfx::Rect& rect) {
-        const gfx::Color base{};
-        const ControlStateFlags flat = ControlState::flat;
-        look.draw_button_frame(context, rect, base, base, flat);
-        look.draw_button_background(context, rect, base, flat);
-        look.draw_label(
-            context, "", *icon, rect, base, flat,
-            layout::Alignment{.horizontal = layout::HorizontalAlignment::center,
-                              .vertical = layout::VerticalAlignment::middle});
-      });
-  EXPECT_TRUE(is_near(tool.at(15, 15), rgb(0xFF0000)));
-  EXPECT_TRUE(is_near(tool.at(1, 1), rgb(0xEFF0F1)));
-  EXPECT_TRUE(images.release(*icon).has_value());
+  check_tool_button_icon(*breezelook::create_breeze_look(),
+                         breezelook::breeze_palette(false), rgb(0xEFF0F1));
 }
 
 TEST(BreezeLookTest, SwitchesMoveTheirThumb) {
@@ -639,24 +594,9 @@ TEST(BreezeLookTest, ShowsThePressedSpinnerButton) {
   //   than at rest; a disabled button does not show them.
   // Why it matters: The button repeats while the mouse holds it; without a sign
   //   of it one sees only the number run.
-  const auto button = [](ControlStateFlags flags) {
-    return drawn(false, 30, 30,
-                 [flags](const look::ControlLook& look,
-                         look::DrawContext& context, gfx::Rect& rect) {
-                   look.draw_spinner_button(context, rect, {}, flags,
-                                            look::Border::top |
-                                                look::Border::bottom |
-                                                look::Border::right);
-                 })
-        .at(15, 15);
-  };
-  const Rgba8 pressed = button(ControlState::activated);
-  EXPECT_TRUE(is_near(pressed, rgb(0xB9DCEE)));
-  EXPECT_TRUE(is_near(pressed, button(ControlState::clicked), 0));
-  EXPECT_FALSE(is_near(pressed, button({})));
-  const ControlStateFlags disabled = ControlState::disabled;
-  EXPECT_TRUE(
-      is_near(button(disabled | ControlState::activated), button(disabled), 0));
+  check_pressed_spinner_button(*breezelook::create_breeze_look(),
+                               breezelook::breeze_palette(false), {30, 30},
+                               rgb(0xB9DCEE));
 }
 
 TEST(BreezeLookTest, FramesTextFields) {
@@ -793,26 +733,13 @@ TEST(BreezeLookTest, ScalesWithTheFont) {
   //   has room for its line inside the border.
   // Why it matters: sizes that ignored the font would cut the labels of a
   //   large font.
-  const auto look = breezelook::create_breeze_look();
-  const text::TextSystem& system = text::TextSystem::get_default();
-  const float factor =
-      system.font_size(text::FontRole::plain) / (10.0F * 96 / 72);
-  const auto height = [&](look::ControlKind kind) {
-    return look->control_height(kind, system).value_or(-1);
-  };
-  EXPECT_EQ(height(look::ControlKind::button), std::round(34 * factor));
-  EXPECT_EQ(height(look::ControlKind::menu_field), std::round(32 * factor));
-  EXPECT_EQ(height(look::ControlKind::tab_bar), std::round(31 * factor));
-  EXPECT_EQ(height(look::ControlKind::check_box), std::round(16 * factor));
-  EXPECT_EQ(look->switch_size(system),
-            (gfx::Size{std::round(38 * factor), std::round(20 * factor)}));
-
-  const look::Insets insets = look->text_control_insets(system);
-  const text::FontHeight font = system.height(text::FontRole::plain);
-  EXPECT_GE(insets.top, 1);
-  EXPECT_GE(
-      height(look::ControlKind::text_control) - insets.top - insets.bottom,
-      std::ceil(font.ascent + font.descent));
+  check_font_sizes(*breezelook::create_breeze_look(), {.font = 10.0F * 96 / 72,
+                                                       .button = 34,
+                                                       .menu_field = 32,
+                                                       .tab_bar = 31,
+                                                       .mark = 16,
+                                                       .switch_size = {38, 20},
+                                                       .inset = 1});
 }
 
 TEST(BreezeLookTest, KeepsWithinItsRectangle) {
@@ -822,40 +749,9 @@ TEST(BreezeLookTest, KeepsWithinItsRectangle) {
   // Success criteria: no operation the canvas has to discard.
   // Why it matters: views have any size while a window is laid out; a method
   //   that went on with such a rectangle would draw garbage or nothing at all.
-  const auto look = breezelook::create_breeze_look();
-  const float nan = std::numeric_limits<float>::quiet_NaN();
-  const float infinity = std::numeric_limits<float>::infinity();
-  const std::vector<gfx::Rect> rects{{5, 5, 5, 5},
-                                     {5, 5, 6, 6},
-                                     {nan, 0, 9, 9},
-                                     {0, 0, infinity, 9},
-                                     {9, 9, 0, 0}};
-  const gfx::extension::Caps caps;
-  for (const bool dark : {false, true}) {
-    const look::Palette palette = breezelook::breeze_palette(dark);
-    for (const test::LookCall& call : every_call(*look)) {
-      for (const ControlState state :
-           {ControlState::focused, ControlState::clicked,
-            ControlState::activated, ControlState::hover,
-            ControlState::disabled, ControlState::default_button}) {
-        for (const gfx::Rect& given : rects) {
-          SCOPED_TRACE(std::string(call.name) + " state " +
-                       std::to_string(static_cast<unsigned>(state)) + " x0 " +
-                       std::to_string(given.x0) + " x1 " +
-                       std::to_string(given.x1));
-          gfx::Canvas canvas({0, 0, 100, 40});
-          look::DrawContext context{.canvas = canvas,
-                                    .caps = caps,
-                                    .palette = palette,
-                                    .text = text::TextSystem::get_default(),
-                                    .scale = 1};
-          gfx::Rect rect = given;
-          call.draw(context, rect, state);
-          EXPECT_EQ(canvas.discarded_operations(), 0U);
-        }
-      }
-    }
-  }
+  check_odd_rectangles(
+      *breezelook::create_breeze_look(),
+      {breezelook::breeze_palette(false), breezelook::breeze_palette(true)});
 }
 
 }  // namespace

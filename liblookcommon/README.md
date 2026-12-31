@@ -9,7 +9,7 @@ It holds what the looks draw with and what their tests have in common:
 | --- | --- |
 | `lookcommon::lookcommon` | what the looks draw with: parts of rectangles, lines, dots, triangles and patterns (`drawing.hpp`), colors (`colors.hpp`), soft shadows (`shadow.hpp`); and the base classes of their controls (`themed_control_look.hpp`) and window frames (`window_frame.hpp`) |
 | `lookcommon::testing` | the drivers `ControlLookFuzzer` and `fuzz_window_decorator()`, which turn a fuzz target's input into calls of a look and check what it leaves |
-| `lookcommon::test_helpers` | what the functional tests share: drawing controls and window frames into images, comparing colors, writing parts of an image as text, text systems with made-up fonts |
+| `lookcommon::test_helpers` | what the functional tests share: drawing controls and window frames into images, comparing colors, writing parts of an image as text, text systems with made-up fonts; and checks of what every look has to do (`look_checks.hpp`, `frame_checks.hpp`), which a test calls with the measured values of its look |
 | `lookcommon::fuzz_main` | the `main()` that replays a corpus in every test run, in place of libFuzzer |
 
 All are static libraries. `lookcommon::lookcommon` goes into every look and
