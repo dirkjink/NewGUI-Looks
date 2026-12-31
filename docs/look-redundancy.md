@@ -242,6 +242,11 @@ its measured values. This saved about 6,700 lines of code, less the checks and
 their own tests. The other test cases, which differ in what they look at, stay in
 the looks.
 
+The marks along a slider followed: all 60 looks with controls of their own
+computed their places in the same way, for a groove, a thumb or the edges of the
+bar. `hash_marks.hpp` returns the places, and each look keeps its colors and
+measures. This saved about 1,250 lines of code, tests included.
+
 | Step | Contents | Saving (lines of code) | Risk |
 | --- | --- | ---: | --- |
 | 1 | create the package, fuzz driver and `regression_main` | about 30,000 | low, no production code |

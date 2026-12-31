@@ -4,6 +4,7 @@
 
 #include <liblookcommon/colors.hpp>
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/hash_marks.hpp>
 #include <liblookcommon/shadow.hpp>
 #include <liblookcommon/testing/controls.hpp>
 #include <liblookcommon/testing/pixels.hpp>
@@ -22,10 +23,12 @@
 #include <libngui/text/text_system.hpp>
 
 #include <array>
+#include <cstdint>
 #include <functional>
 #include <limits>
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace {
 
@@ -259,6 +262,146 @@ TEST(PatternTest, DrawsTheWantedPixels) {
             }),
             "........\n..#.....\n...##...\n....#...\n........\n........\n"
             "........\n");
+}
+
+TEST(HashMarksTest, SpreadsThemFromEndToEnd) {
+  // What is tested: hash_marks_at() with three marks above, below, on both
+  //   sides and on none of a horizontal slider, and of a vertical one.
+  // Success criteria: the first mark is at the start of the bar, the last one
+  //   ends with it, the others are between them on whole pixels; those above
+  //   or left come first.
+  // Why it matters: the marks show the values of the slider; one beside its
+  //   place would point at another value.
+  HashMarks marks{.bar = {10, 0, 22, 20},
+                  .count = 3,
+                  .location = HashMarkLocation::top_or_left,
+                  .orientation = Orientation::horizontal,
+                  .length = 4};
+  const std::vector<gfx::Rect> above{
+      {10, 2, 11, 6}, {16, 2, 17, 6}, {21, 2, 22, 6}};
+  const std::vector<gfx::Rect> below{
+      {10, 14, 11, 18}, {16, 14, 17, 18}, {21, 14, 22, 18}};
+  EXPECT_EQ(hash_marks_at(marks, 2, 14), above);
+  marks.location = HashMarkLocation::bottom_or_right;
+  EXPECT_EQ(hash_marks_at(marks, 2, 14), below);
+  marks.location = HashMarkLocation::both;
+  std::vector<gfx::Rect> both = above;
+  both.insert(both.end(), below.begin(), below.end());
+  EXPECT_EQ(hash_marks_at(marks, 2, 14), both);
+  marks.location = HashMarkLocation::none;
+  EXPECT_TRUE(hash_marks_at(marks, 2, 14).empty());
+
+  marks.location = HashMarkLocation::top_or_left;
+  marks.orientation = Orientation::vertical;
+  marks.bar = {0, 10, 20, 22};
+  EXPECT_EQ(
+      hash_marks_at(marks, 2, 14),
+      (std::vector<gfx::Rect>{{2, 10, 6, 11}, {2, 16, 6, 17}, {2, 21, 6, 22}}));
+}
+
+TEST(HashMarksTest, KeepsTheirNumberWithinTheBar) {
+  // What is tested: hash_marks_at() for counts from below zero to the largest
+  //   one, with marks at least 2 and 3 apart, on a bar 13 long and on a very
+  //   long one; for bars without room for a mark and ones that are not finite.
+  // Success criteria: at least the two ends, at most as many as have room and
+  //   never more than 4096; none where a mark has no room.
+  // Why it matters: the application gives the count unchecked; a huge one
+  //   would draw for minutes.
+  constexpr std::int32_t huge = std::numeric_limits<std::int32_t>::max();
+  constexpr float infinite = std::numeric_limits<float>::infinity();
+  const auto number = [](gfx::Rect bar, std::int32_t count, float closest) {
+    return hash_marks_at({.bar = bar,
+                          .count = count,
+                          .location = HashMarkLocation::top_or_left,
+                          .length = 4,
+                          .closest = closest},
+                         0, 0)
+        .size();
+  };
+  constexpr gfx::Rect bar{0, 0, 13, 20};
+  EXPECT_EQ(number(bar, -1, 2), 2U);
+  EXPECT_EQ(number(bar, 0, 2), 2U);
+  EXPECT_EQ(number(bar, 5, 2), 5U);
+  EXPECT_EQ(number(bar, huge, 2), 7U);
+  EXPECT_EQ(number(bar, huge, 3), 5U);
+  EXPECT_EQ(number({0, 0, 100000, 20}, huge, 2), 4096U);
+  EXPECT_EQ(number({0, 0, 1, 20}, 5, 2), 0U);
+  EXPECT_EQ(number({0, 0, 13, 0}, 5, 2), 0U);
+  EXPECT_EQ(number({0, 0, infinite, 20}, 5, 2), 0U);
+}
+
+TEST(HashMarksTest, StandWhereTheLookHasThem) {
+  // What is tested: hash_marks_at_edges(), hash_marks_beside_groove() and
+  //   hash_marks_beside_thumb() of a horizontal slider 21 high and a vertical
+  //   one 21 wide, with a groove and a thumb 4 thick, whose place is 8.5.
+  // Success criteria: at the edges, the marks start and end with the bar; the
+  //   groove starts at 8, the thumb at 9, and the marks touch them.
+  // Why it matters: grooves and thumbs are drawn on whole pixels, each look in
+  //   its way; marks rounded the other way would leave a gap or overlap.
+  struct Place {
+    std::vector<gfx::Rect> marks;
+    float before;
+    float after;
+  };
+  for (const Orientation orientation :
+       {Orientation::horizontal, Orientation::vertical}) {
+    const bool horizontal = orientation == Orientation::horizontal;
+    SCOPED_TRACE(horizontal);
+    const HashMarks marks{
+        .bar = horizontal ? gfx::Rect{0, 0, 50, 21} : gfx::Rect{0, 0, 21, 50},
+        .count = 2,
+        .location = HashMarkLocation::both,
+        .orientation = orientation,
+        .length = 3};
+    const std::array<Place, 3> places{
+        {{.marks = hash_marks_at_edges(marks), .before = 0, .after = 18},
+         {.marks = hash_marks_beside_groove(marks, 4),
+          .before = 5,
+          .after = 12},
+         {.marks = hash_marks_beside_thumb(marks, 4),
+          .before = 6,
+          .after = 13}}};
+    for (const Place& place : places) {
+      EXPECT_EQ(place.marks, hash_marks_at(marks, place.before, place.after));
+      EXPECT_EQ(place.marks.size(), 4U);
+    }
+  }
+}
+
+TEST(HashMarksTest, DrawsThemInOneColorOrTwo) {
+  // What is tested: both draw_hash_marks(), the one with two colors for a
+  //   horizontal and a vertical slider.
+  // Success criteria: in one color the whole mark is red; in two the red line
+  //   is the left or the upper one, and the rest is blue.
+  // Why it matters: with the light line on the other side a raised mark would
+  //   look carved.
+  const gfx::Color blue = helpers::color(0x0000FF);
+  const std::array<gfx::Rect, 1> mark{{{2, 1, 5, 4}}};
+  const auto with_two = [&](Orientation orientation) {
+    return [&mark, &blue, orientation](gfx::Canvas& canvas) {
+      draw_hash_marks(canvas, mark, orientation, red, blue);
+    };
+  };
+  EXPECT_EQ(
+      red_pixels(
+          [&](gfx::Canvas& canvas) { draw_hash_marks(canvas, mark, red); }),
+      "........\n..###...\n..###...\n..###...\n........\n........\n........\n");
+  const auto blue_pixels = [&](Orientation orientation) {
+    return helpers::pattern(drawn(with_two(orientation)), {0, 0, 8, 7},
+                            helpers::rgb(0x0000FF));
+  };
+  EXPECT_EQ(
+      red_pixels(with_two(Orientation::horizontal)),
+      "........\n..#.....\n..#.....\n..#.....\n........\n........\n........\n");
+  EXPECT_EQ(
+      blue_pixels(Orientation::horizontal),
+      "........\n...##...\n...##...\n...##...\n........\n........\n........\n");
+  EXPECT_EQ(
+      red_pixels(with_two(Orientation::vertical)),
+      "........\n..###...\n........\n........\n........\n........\n........\n");
+  EXPECT_EQ(
+      blue_pixels(Orientation::vertical),
+      "........\n........\n..###...\n..###...\n........\n........\n........\n");
 }
 
 TEST(ColorsTest, ComputesWithChannels) {

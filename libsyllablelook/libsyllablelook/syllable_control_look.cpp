@@ -10,6 +10,7 @@
 #include <libsyllablelook/syllable_look.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/hash_marks.hpp>
 #include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
@@ -39,6 +40,9 @@
 
 namespace syllablelook::details {
 
+using lookcommon::draw_hash_marks;
+using lookcommon::hash_marks_beside_groove;
+using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
 using lookcommon::text_view_height;
@@ -598,53 +602,17 @@ void SyllableControlLook::draw_slider_hash_marks(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
     std::int32_t count, HashMarkLocation location, ControlStateFlags /*flags*/,
     layout::Orientation orientation) const {
-  // \a rect is the bar with the marks' length on either side
-  const bool horizontal = orientation == layout::Orientation::horizontal;
-  const float start = horizontal ? rect.x0 : rect.y0;
-  const float length =
-      (horizontal ? rect.width() : rect.height()) - (2 * line_width);
-  if (!has_area(rect) || !(length > 0) || !std::isfinite(length)) {
-    return;
-  }
-  // at least the two ends, at most every fourth pixel: the application's count
-  // is unbounded
-  constexpr float most = 4096;
-  const auto fit =
-      static_cast<std::int32_t>(std::min(std::floor(length / 4) + 1, most));
-  const std::int32_t marks =
-      std::clamp(count, std::int32_t{2}, std::max(fit, std::int32_t{2}));
-  const float step = length / static_cast<float>(marks - 1);
   const Theme theme = theme_of(context.palette);
-  // they stand beside the lane, each a dark line and a light one
-  const float middle =
-      horizontal ? (rect.y0 + rect.y1) / 2 : (rect.x0 + rect.x1) / 2;
-  const float side = std::floor(middle - (slider_lane / 2));
-  const auto draw_line = [&](float along, float across,
-                             const gfx::Color& color) {
-    fill(context.canvas,
-         horizontal ? gfx::Rect{along, across, along + line_width,
-                                across + tick_length}
-                    : gfx::Rect{across, along, across + tick_length,
-                                along + line_width},
-         color);
-  };
-  const auto draw_row = [&](float across) {
-    for (std::int32_t i = 0; i < marks; i++) {
-      const float along = std::round(start + (static_cast<float>(i) * step));
-      draw_line(along, across, theme.shadow);
-      draw_line(along + line_width, across, theme.light);
-    }
-  };
-  const auto has = [location](HashMarkLocation wanted) {
-    return (static_cast<std::uint32_t>(location) &
-            static_cast<std::uint32_t>(wanted)) != 0;
-  };
-  if (has(HashMarkLocation::top_or_left)) {
-    draw_row(side - tick_gap - tick_length);
-  }
-  if (has(HashMarkLocation::bottom_or_right)) {
-    draw_row(side + slider_lane + tick_gap);
-  }
+  const HashMarks marks{.bar = rect,
+                        .count = count,
+                        .location = location,
+                        .orientation = orientation,
+                        .length = tick_length,
+                        .width = 2 * line_width,
+                        .closest = 4};
+  draw_hash_marks(context.canvas,
+                  hash_marks_beside_groove(marks, slider_lane + (2 * tick_gap)),
+                  orientation, theme.shadow, theme.light);
 }
 
 // --- Switches ---

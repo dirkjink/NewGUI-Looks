@@ -10,6 +10,7 @@
 #include <libkeramiklook/private/keramik_window_decorator.hpp>
 
 #include <liblookcommon/drawing.hpp>
+#include <liblookcommon/hash_marks.hpp>
 #include <liblookcommon/themed_control_look.hpp>
 #include <libngui/error.hpp>
 #include <libngui/gfx/canvas.hpp>
@@ -38,6 +39,9 @@
 
 namespace keramiklook::details {
 
+using lookcommon::draw_hash_marks;
+using lookcommon::hash_marks_beside_thumb;
+using lookcommon::HashMarks;
 using lookcommon::is_on;
 using lookcommon::is_pressed;
 using lookcommon::text_view_height;
@@ -669,48 +673,17 @@ void KeramikControlLook::draw_slider_hash_marks(
     DrawContext& context, gfx::Rect& rect, const gfx::Color& /*base*/,
     std::int32_t count, HashMarkLocation location, ControlStateFlags /*flags*/,
     layout::Orientation orientation) const {
-  const bool horizontal = orientation == layout::Orientation::horizontal;
-  const float start = horizontal ? rect.x0 : rect.y0;
-  const float length = (horizontal ? rect.width() : rect.height()) - line_width;
-  if (!has_area(rect) || !(length > 0) || !std::isfinite(length)) {
-    return;
-  }
-  // at least the two ends, at most every third pixel: the application's count
-  // is unbounded
-  constexpr float closest = 3;
-  constexpr float most = 4096;
-  const auto fit = static_cast<std::int32_t>(
-      std::min(std::floor(length / closest) + 1, most));
-  const std::int32_t marks =
-      std::clamp(count, std::int32_t{2}, std::max(fit, std::int32_t{2}));
-  const float step = length / static_cast<float>(marks - 1);
   const gfx::Color color = theme_of(context.palette).text;
-  // they stand beside the thumb
-  const float middle =
-      horizontal ? (rect.y0 + rect.y1) / 2 : (rect.x0 + rect.x1) / 2;
-  const float frame_size = scaled(thumb_length, context.text);
-  const float side = std::round(middle - (frame_size / 2));
-  const auto draw_row = [&](float across) {
-    for (std::int32_t i = 0; i < marks; i++) {
-      const float along = std::round(start + (static_cast<float>(i) * step));
-      fill(context.canvas,
-           horizontal ? gfx::Rect{along, across, along + line_width,
-                                  across + tick_length}
-                      : gfx::Rect{across, along, across + tick_length,
-                                  along + line_width},
-           color);
-    }
-  };
-  const auto has = [location](HashMarkLocation wanted) {
-    return (static_cast<std::uint32_t>(location) &
-            static_cast<std::uint32_t>(wanted)) != 0;
-  };
-  if (has(HashMarkLocation::top_or_left)) {
-    draw_row(side - tick_length);
-  }
-  if (has(HashMarkLocation::bottom_or_right)) {
-    draw_row(side + frame_size);
-  }
+  const HashMarks marks{.bar = rect,
+                        .count = count,
+                        .location = location,
+                        .orientation = orientation,
+                        .length = tick_length,
+                        .closest = 3};
+  draw_hash_marks(
+      context.canvas,
+      hash_marks_beside_thumb(marks, scaled(thumb_length, context.text)),
+      color);
 }
 
 // --- Switches ---
