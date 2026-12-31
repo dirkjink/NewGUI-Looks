@@ -124,6 +124,7 @@ nav:
       - The look Syllable: syllable-look.md
       - Differences from the themes: differences.md
       - Redundant code in the look packages: look-redundancy.md
+      - Project size: project-size.md
       - Dependencies: dependencies.md
       # SECURITY.md stays in the
       # repository root, where GitHub expects it, and CONVENTION.md beside it.
