@@ -18,9 +18,10 @@
 
 namespace humanlook::details {
 
-/// The window frame of the look Human (docs/human-look.md, "Window frame"): a
-/// dark line with round corners, a title bar like glass with the title in its
-/// middle, and at its right end the buttons, light boxes with a sign.
+/// The window frame of the look Human (docs/looks/human-look.md, "Window
+/// frame"): a dark line with round corners, a title bar like glass with the
+/// title in its middle, and at its right end the buttons, light boxes with a
+/// sign.
 ///
 /// A button the window's flags take away is left out and the others move up.
 /// Windows without a title bar (bordered, modal) get the border alone, windows

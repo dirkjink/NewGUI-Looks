@@ -36,7 +36,7 @@
 #include <string>
 
 // The controls of the look Human: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/human-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/human-look.md.
 
 namespace humanlook::details {
 

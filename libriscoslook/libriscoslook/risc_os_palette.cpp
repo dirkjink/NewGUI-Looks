@@ -22,8 +22,8 @@ namespace {
 
 using details::hex;
 
-// A role and its colors (docs/risc-os-look.md, "Colors"): the light ones as
-// RISC OS comes with them, the dark ones the look's own.
+// A role and its colors (docs/looks/risc-os-look.md, "Colors"): the light ones
+// as RISC OS comes with them, the dark ones the look's own.
 struct Role {
   ColorRole which;
   gfx::Color light;

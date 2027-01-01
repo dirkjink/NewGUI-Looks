@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look KDE 2's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/kde2-look.md.
+// bars. All sizes and colors: docs/looks/kde2-look.md.
 
 namespace kde2look::details {
 

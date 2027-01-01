@@ -34,7 +34,7 @@
 
 // The controls of the look Workbench: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/workbench-look.md.
+// docs/looks/workbench-look.md.
 
 namespace workbenchlook::details {
 

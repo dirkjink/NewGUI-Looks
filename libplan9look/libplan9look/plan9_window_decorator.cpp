@@ -39,7 +39,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/plan9-look.md, "Window frame".
+// All sizes and colors: docs/looks/plan9-look.md, "Window frame".
 // The frame around the window, as wide as rio's
 constexpr float frame_width = 4;
 // The title, a tag of Acme, with the line below it

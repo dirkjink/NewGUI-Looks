@@ -19,9 +19,9 @@
 
 namespace xfcelook::details {
 
-/// The window frame of the look Xfce (docs/xfce-look.md, "Window frame"): a
-/// border in the color of windows inside a black line, pieces in the accent at
-/// its two lower corners, a title bar with the bold title on a tab in the
+/// The window frame of the look Xfce (docs/looks/xfce-look.md, "Window frame"):
+/// a border in the color of windows inside a black line, pieces in the accent
+/// at its two lower corners, a title bar with the bold title on a tab in the
 /// accent that hangs from its upper edge, and at the right end the signs of the
 /// buttons.
 ///

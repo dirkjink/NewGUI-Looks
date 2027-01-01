@@ -4,7 +4,7 @@
 
 # What the look ctwm is measured with: QEMU and NetBSD's live image, as the
 # configuration NetBSD gives its ctwm is in no package of any Linux. See
-# docs/ctwm-look.md, "Measuring again".
+# docs/looks/ctwm-look.md, "Measuring again".
 FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # The packages of a fixed day

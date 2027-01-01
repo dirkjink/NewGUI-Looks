@@ -36,7 +36,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/enlightenment-look.md, "Window frame".
+// All sizes and colors: docs/looks/enlightenment-look.md, "Window frame".
 // There is no line around the window.
 constexpr float title_bar_height = 23;
 

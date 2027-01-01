@@ -18,7 +18,7 @@
 #include <string_view>
 
 // The look Enlightenment 0.16's menus and lists. All sizes and colors:
-// docs/enlightenment16-look.md.
+// docs/looks/enlightenment16-look.md.
 
 namespace enlightenment16look::details {
 

@@ -9,4 +9,4 @@ title bar with fine stripes, light and dark, with any accent color.
 Fedora Core.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Bluecurve](../docs/bluecurve-look.md).
+[The look Bluecurve](../docs/looks/bluecurve-look.md).

@@ -72,7 +72,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with Syllable Desktop 0.6.7
-// (docs/syllable-look.md, "Colors").
+// (docs/looks/syllable-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xD3D3D3);
 constexpr Rgba8 green = rgb(0x00CC00);
 constexpr Rgba8 gray = rgb(0x646464);

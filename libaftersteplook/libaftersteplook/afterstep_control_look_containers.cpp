@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look AfterStep's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/afterstep-look.md.
+// bars. All sizes and colors: docs/looks/afterstep-look.md.
 
 namespace aftersteplook::details {
 

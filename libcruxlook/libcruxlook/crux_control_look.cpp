@@ -33,7 +33,7 @@
 #include <string>
 
 // The controls of the look Crux: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/crux-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/crux-look.md.
 
 namespace cruxlook::details {
 

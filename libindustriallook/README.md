@@ -8,4 +8,4 @@ steel blue title bar, light and dark, with any accent color.
 **Typical operating system:** Linux with Ximian Desktop 2.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Industrial](../docs/industrial-look.md).
+[The look Industrial](../docs/looks/industrial-look.md).

@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: MIT */
 
 /* Shows the controls, lists or windows of OS/2 at fixed places, to take
- * pictures of them (docs/os2-warp-look.md, "Measuring again"). The file C:\MODE
- * says which: controls, lists or frames. Writes the system's colors and sizes
- * to C:\VALUES. */
+ * pictures of them (docs/looks/os2-warp-look.md, "Measuring again"). The file
+ * C:\MODE says which: controls, lists or frames. Writes the system's colors and
+ * sizes to C:\VALUES. */
 
 #define INCL_WIN
 #define INCL_GPI

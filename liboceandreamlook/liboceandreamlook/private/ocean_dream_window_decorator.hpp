@@ -22,7 +22,7 @@
 
 namespace oceandreamlook::details {
 
-/// The window frame of the look Ocean Dream (docs/ocean-dream-look.md,
+/// The window frame of the look Ocean Dream (docs/looks/ocean-dream-look.md,
 /// "Window frame"): a border and a title bar as blue as the sea. That of the
 /// window with the focus has sand at the left and behind the title, and waves
 /// that run up on it. At the right are the buttons that minimize, maximize and

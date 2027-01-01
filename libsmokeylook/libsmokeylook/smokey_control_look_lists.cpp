@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look Smokey's menus and lists. All sizes and colors:
-// docs/smokey-look.md.
+// docs/looks/smokey-look.md.
 
 namespace smokeylook::details {
 

@@ -22,7 +22,7 @@ namespace {
 
 using details::hex;
 
-// A role and its color (docs/motif-look.md, "Colors").
+// A role and its color (docs/looks/motif-look.md, "Colors").
 struct Role {
   ColorRole which;
   gfx::Color color;

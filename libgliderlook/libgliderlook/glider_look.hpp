@@ -29,7 +29,7 @@ inline constexpr std::string_view glider_look_id = "glider";
 
 /// Makes the look Glider: controls, menus and window frames of GNOME's
 /// theme Glider in Debian 3.1. It is drawn from sizes and colors measured
-/// there (docs/glider-look.md), and contains no part of the theme.
+/// there (docs/looks/glider-look.md), and contains no part of the theme.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBGLIDERLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

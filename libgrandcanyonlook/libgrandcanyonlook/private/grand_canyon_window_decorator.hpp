@@ -22,7 +22,7 @@
 
 namespace grandcanyonlook::details {
 
-/// The window frame of the look Grand Canyon (docs/grand-canyon-look.md,
+/// The window frame of the look Grand Canyon (docs/looks/grand-canyon-look.md,
 /// "Window frame"): a thin border, a title bar in dusty rose with slanted
 /// streaks of light, and at the right the buttons of round glass that minimize,
 /// maximize and close.

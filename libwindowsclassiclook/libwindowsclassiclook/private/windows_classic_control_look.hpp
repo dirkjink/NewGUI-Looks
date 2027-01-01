@@ -46,8 +46,8 @@ using ngui::look::WindowDecorator;
 /// The look Windows Classic (create_windows_classic_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/windows-classic-look.md. Sizes belong to the font of 8 pt they were
-/// measured with and scale with NewGUI's plain font; lines and bars keep
+/// docs/looks/windows-classic-look.md. Sizes belong to the font of 8 pt they
+/// were measured with and scale with NewGUI's plain font; lines and bars keep
 /// theirs. What themes have in common is in its base class; disabled labels are
 /// drawn twice, embossed. Like every look it is const and without state after
 /// construction.

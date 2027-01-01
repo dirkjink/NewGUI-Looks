@@ -17,7 +17,7 @@
 
 namespace mistlook::details {
 
-/// The window frame of the look Mist (docs/mist-look.md, "Window frame"):
+/// The window frame of the look Mist (docs/looks/mist-look.md, "Window frame"):
 /// a black line around the window, a title bar in the accent with edges of
 /// light and shade, the title at its left and the signs of the buttons at its
 /// right end, and a narrow bar below the content.

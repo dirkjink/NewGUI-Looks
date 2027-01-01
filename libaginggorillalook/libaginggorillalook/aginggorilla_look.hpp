@@ -30,8 +30,8 @@ inline constexpr std::string_view aginggorilla_look_id = "aginggorilla";
 /// Makes the look AgingGorilla: the window frame that the window manager
 /// Metacity draws in its theme AgingGorilla, in Debian 3.1, and controls and
 /// menus designed from the same surfaces, lines and signs. It is drawn from
-/// sizes and colors measured there (docs/aginggorilla-look.md), and contains no
-/// part of the theme.
+/// sizes and colors measured there (docs/looks/aginggorilla-look.md), and
+/// contains no part of the theme.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBAGINGGORILLALOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

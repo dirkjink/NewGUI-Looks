@@ -69,7 +69,8 @@ test::Image drawn(float width, float height, const Drawing& draw,
 constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
-// The colors measured in KDE 2.2 in Debian 3.0 (docs/kde2-look.md, "Shades").
+// The colors measured in KDE 2.2 in Debian 3.0 (docs/looks/kde2-look.md,
+// "Shades").
 constexpr Rgba8 paper = rgb(0xDCDCDC);
 constexpr Rgba8 mid = rgb(0xB7B7B7);
 constexpr Rgba8 edge = rgb(0x4E4E4E);

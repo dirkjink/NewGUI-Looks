@@ -21,7 +21,7 @@
 #include <optional>
 
 // The look Greybird's menus and lists. All sizes and colors:
-// docs/greybird-look.md.
+// docs/looks/greybird-look.md.
 
 namespace greybirdlook::details {
 

@@ -18,10 +18,10 @@
 
 namespace plan9look::details {
 
-/// The window frame of the look Plan 9 (docs/plan9-look.md, "Window frame"):
-/// the wide, colored border of the window system rio, whose color tells the
-/// active window. rio has no titles; the title is a tag of the editor Acme
-/// within the border, with boxes like Acme's for the buttons.
+/// The window frame of the look Plan 9 (docs/looks/plan9-look.md, "Window
+/// frame"): the wide, colored border of the window system rio, whose color
+/// tells the active window. rio has no titles; the title is a tag of the editor
+/// Acme within the border, with boxes like Acme's for the buttons.
 ///
 /// A button the window's flags take away is left out and the others move up.
 /// Windows without a title bar (bordered, modal) get the border alone, windows

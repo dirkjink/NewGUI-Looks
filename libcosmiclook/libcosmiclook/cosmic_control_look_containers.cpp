@@ -22,7 +22,7 @@
 #include <cstdint>
 
 // The COSMIC look's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/cosmic-look.md.
+// bars. All sizes and colors: docs/looks/cosmic-look.md.
 
 namespace cosmiclook::details {
 

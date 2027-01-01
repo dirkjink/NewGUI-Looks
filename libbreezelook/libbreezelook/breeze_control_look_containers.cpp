@@ -23,7 +23,7 @@
 #include <optional>
 
 // The Breeze look's tabs, frames, separators, scroll bars and progress bars.
-// All sizes and colors: docs/breeze-look.md.
+// All sizes and colors: docs/looks/breeze-look.md.
 
 namespace breezelook::details {
 

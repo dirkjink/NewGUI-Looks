@@ -30,7 +30,7 @@ inline constexpr std::string_view waimea_look_id = "waimea";
 /// Makes the look Waimea: the window frame of the window manager Waimea in
 /// its default style, in Debian 3.1, and controls and
 /// menus designed from the same surfaces, lines and signs. It is drawn from
-/// sizes and colors measured there (docs/waimea-look.md), and contains no
+/// sizes and colors measured there (docs/looks/waimea-look.md), and contains no
 /// part of the theme.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBWAIMEALOOK_EXPORT

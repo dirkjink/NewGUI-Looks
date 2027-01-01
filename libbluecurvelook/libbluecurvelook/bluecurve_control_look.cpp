@@ -35,7 +35,8 @@
 #include <string>
 
 // The controls of the look Bluecurve: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/bluecurve-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/bluecurve-look.md.
 
 namespace bluecurvelook::details {
 

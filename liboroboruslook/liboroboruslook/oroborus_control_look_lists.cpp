@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look Oroborus's menus and lists. All sizes and colors:
-// docs/oroborus-look.md.
+// docs/looks/oroborus-look.md.
 
 namespace oroboruslook::details {
 

@@ -20,7 +20,7 @@
 #include <cmath>
 
 // The look Human's menus and lists. All sizes and colors:
-// docs/human-look.md.
+// docs/looks/human-look.md.
 
 namespace humanlook::details {
 

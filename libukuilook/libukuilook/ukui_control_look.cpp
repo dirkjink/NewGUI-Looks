@@ -33,7 +33,7 @@
 #include <string>
 
 // The controls of the look UKUI: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/ukui-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/ukui-look.md.
 
 namespace ukuilook::details {
 

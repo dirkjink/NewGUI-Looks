@@ -33,7 +33,8 @@
 #include <string>
 
 // The controls of the look Greybird: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/greybird-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/greybird-look.md.
 
 namespace greybirdlook::details {
 

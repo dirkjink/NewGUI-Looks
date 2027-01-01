@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/human-look.md, "Window frame".
+// All sizes and colors: docs/looks/human-look.md, "Window frame".
 // The frame around the window: a dark line, a light or dark edge, and the color
 // of the window
 constexpr float frame_width = 5;

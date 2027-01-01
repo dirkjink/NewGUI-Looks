@@ -30,7 +30,7 @@ inline constexpr std::string_view ctwm_look_id = "ctwm";
 /// Makes the look ctwm: the window frames of the window manager ctwm 4.1.0 as
 /// NetBSD configures it, around the controls of the look Athena, which NetBSD's
 /// own X11 programs have. The frame is drawn from measured sizes and colors
-/// (docs/ctwm-look.md) and contains no part of ctwm.
+/// (docs/looks/ctwm-look.md) and contains no part of ctwm.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBCTWMLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_ctwm_look();

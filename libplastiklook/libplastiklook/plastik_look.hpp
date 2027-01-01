@@ -29,7 +29,7 @@ inline constexpr std::string_view plastik_look_id = "plastik";
 
 /// Makes the look Plastik: the controls, menus, lists and window frames of
 /// KDE 3's style of that name. It is drawn from sizes measured in KDE 3.5
-/// (docs/plastik-look.md) and contains no part of it.
+/// (docs/looks/plastik-look.md) and contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBPLASTIKLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/qtcurve-look.md, "Window frame".
+// All sizes and colors: docs/looks/qtcurve-look.md, "Window frame".
 constexpr float frame_width = 4;
 constexpr float frame_radius = 6;
 // The title bar, whose upper rows are lighter

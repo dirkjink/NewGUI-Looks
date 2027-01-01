@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: MIT
 
 # Metacity 2.8.8 of Debian 3.1 on an X server without a screen, to measure the
-# look with run.sh (docs/aginggorilla-look.md, "Measuring again"). The packages
-# come from Debian's archive, which does not change any more; SHA256 has the
-# checksum of each.
+# look with run.sh (docs/looks/aginggorilla-look.md, "Measuring again"). The
+# packages come from Debian's archive, which does not change any more; SHA256
+# has the checksum of each.
 FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS packages
 
 COPY SHA256 /

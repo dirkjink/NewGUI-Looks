@@ -38,7 +38,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/cosmic-look.md, "Window frame".
+// All sizes and colors: docs/looks/cosmic-look.md, "Window frame".
 constexpr float title_bar_height = 48;
 // inside the line around the window
 constexpr float window_radius = 7;

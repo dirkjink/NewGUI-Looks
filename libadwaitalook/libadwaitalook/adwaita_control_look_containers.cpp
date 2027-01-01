@@ -23,7 +23,7 @@
 #include <optional>
 
 // The Adwaita look's tabs, frames, separators, scroll bars and progress bars.
-// All sizes and colors: docs/adwaita-look.md.
+// All sizes and colors: docs/looks/adwaita-look.md.
 
 namespace adwaitalook::details {
 

@@ -22,7 +22,7 @@ namespace {
 
 using details::hex;
 
-// A role and its colors (docs/gem-look.md, "Colors"): the light ones as
+// A role and its colors (docs/looks/gem-look.md, "Colors"): the light ones as
 // GEM comes with them, the dark ones the look's own.
 struct Role {
   ColorRole which;

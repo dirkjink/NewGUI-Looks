@@ -30,7 +30,7 @@ inline constexpr std::string_view enlightenment16_look_id = "enlightenment16";
 /// Makes the look Enlightenment 0.16: the controls, the menus and the window
 /// frame of the window manager Enlightenment 0.16 in its theme Winter, the one
 /// it starts with in Debian 3.1. It is drawn from sizes and colors measured
-/// there (docs/enlightenment16-look.md), and contains no part of them.
+/// there (docs/looks/enlightenment16-look.md), and contains no part of them.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBENLIGHTENMENT16LOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

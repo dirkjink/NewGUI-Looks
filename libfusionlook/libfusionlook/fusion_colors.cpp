@@ -10,7 +10,7 @@
 #include <cmath>
 
 // The rules by which the colors follow from each other. They fit what was
-// measured in light and in dark colors: docs/fusion-look.md, "Colors".
+// measured in light and in dark colors: docs/looks/fusion-look.md, "Colors".
 
 namespace fusionlook::details {
 

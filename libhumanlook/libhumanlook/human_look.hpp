@@ -29,7 +29,7 @@ inline constexpr std::string_view human_look_id = "human";
 
 /// Makes the look Human: the controls of Ubuntu's theme for GTK and the window
 /// frames of its theme for Metacity. It is drawn from sizes and colors measured
-/// in Ubuntu 8.04 (docs/human-look.md), and contains no part of it.
+/// in Ubuntu 8.04 (docs/looks/human-look.md), and contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBHUMANLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_human_look();

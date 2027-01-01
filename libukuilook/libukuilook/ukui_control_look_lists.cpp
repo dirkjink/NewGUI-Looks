@@ -20,7 +20,7 @@
 #include <optional>
 
 // The look UKUI's menus and lists. All sizes and colors:
-// docs/ukui-look.md.
+// docs/looks/ukui-look.md.
 
 namespace ukuilook::details {
 
@@ -30,8 +30,8 @@ using ngui::look::ControlState;
 namespace {
 
 // --- Menus ---
-// The menu's outline could not be measured (docs/ukui-look.md, "Menus"): it
-// has the radius of the desktop's settings, the line of a window, and the
+// The menu's outline could not be measured (docs/looks/ukui-look.md, "Menus"):
+// it has the radius of the desktop's settings, the line of a window, and the
 // shadow of a window without the focus.
 constexpr float menu_radius = 8;
 constexpr float menu_item_height = 36;

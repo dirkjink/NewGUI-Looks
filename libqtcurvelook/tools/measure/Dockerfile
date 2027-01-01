@@ -3,8 +3,9 @@
 # SPDX-License-Identifier: MIT
 
 # KDE 4.8 with the style and the window decoration QtCurve on an X server without
-# a screen, to measure the look with run.sh (docs/qtcurve-look.md, "Measuring
-# again"). The archive the packages come from does not change any more.
+# a screen, to measure the look with run.sh (docs/looks/qtcurve-look.md,
+# "Measuring again"). The archive the packages come from does not change any
+# more.
 FROM docker.io/debian/eol:wheezy@sha256:bddcd5525189f4afeb098fba34e3131c1483fe7f54aebfad9befcb481bd8f9ed
 
 RUN apt-get update \

@@ -34,7 +34,7 @@
 
 // The controls of the look OPEN LOOK: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/open-look-look.md.
+// docs/looks/open-look-look.md.
 
 namespace openlooklook::details {
 

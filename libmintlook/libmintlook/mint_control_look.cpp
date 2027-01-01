@@ -37,7 +37,7 @@
 // The controls of the Mint look: labels, buttons, check boxes, text fields,
 // sliders and switches. Menus and lists are in mint_control_look_lists.cpp,
 // tabs, frames and bars in mint_control_look_containers.cpp. All sizes and
-// colors: docs/mint-look.md.
+// colors: docs/looks/mint-look.md.
 
 namespace mintlook::details {
 

@@ -29,7 +29,7 @@ inline constexpr std::string_view os2_warp_look_id = "os2-warp";
 
 /// Makes the look OS/2 Warp: the controls, menus, lists and window frames of
 /// OS/2 Warp 4. It is drawn from sizes and colors measured there
-/// (docs/os2-warp-look.md) and contains no part of OS/2.
+/// (docs/looks/os2-warp-look.md) and contains no part of OS/2.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBOS2WARPLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

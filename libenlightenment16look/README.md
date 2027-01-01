@@ -10,4 +10,4 @@ accent color.
 **Typical operating system:** Linux and BSD with the window manager Enlightenment 0.16 instead of a desktop.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Enlightenment 0.16](../docs/enlightenment16-look.md).
+[The look Enlightenment 0.16](../docs/looks/enlightenment16-look.md).

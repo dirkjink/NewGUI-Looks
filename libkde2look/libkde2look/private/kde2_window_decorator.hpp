@@ -21,11 +21,11 @@
 
 namespace kde2look::details {
 
-/// The window frame of the look KDE 2 (docs/kde2-look.md, "Window frame"),
-/// after the one KWin 2 draws by default: a border in the color of windows
-/// inside a black line, with a thick lower edge by whose ends one resizes the
-/// window, and a title bar with a gradient in the accent, a pattern of dots
-/// after the title and square buttons at its right end.
+/// The window frame of the look KDE 2 (docs/looks/kde2-look.md, "Window
+/// frame"), after the one KWin 2 draws by default: a border in the color of
+/// windows inside a black line, with a thick lower edge by whose ends one
+/// resizes the window, and a title bar with a gradient in the accent, a pattern
+/// of dots after the title and square buttons at its right end.
 ///
 /// A button the window's flags take away is left out and the others move up.
 /// Windows without a title bar (bordered, modal) get the border alone, windows

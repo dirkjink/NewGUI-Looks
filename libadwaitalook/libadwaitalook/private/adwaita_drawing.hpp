@@ -36,7 +36,7 @@ inline constexpr float focus_gap = 1;
 /// The side of the theme's symbolic icons at its own font size.
 inline constexpr float icon_size = 16;
 
-// Colors several controls share (docs/adwaita-look.md)
+// Colors several controls share (docs/looks/adwaita-look.md)
 inline constexpr Ink border_shade{0.15F};
 inline constexpr Ink disabled_fill{0.05F};
 inline constexpr Ink disabled_text{0.5F};

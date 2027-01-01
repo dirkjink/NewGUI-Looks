@@ -35,7 +35,7 @@
 #include <string_view>
 
 // The controls of the look Xfce: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/xfce-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/xfce-look.md.
 
 namespace xfcelook::details {
 

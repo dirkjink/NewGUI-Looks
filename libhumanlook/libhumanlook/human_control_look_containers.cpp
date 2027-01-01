@@ -20,7 +20,7 @@
 #include <cstdint>
 
 // The look Human's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/human-look.md.
+// bars. All sizes and colors: docs/looks/human-look.md.
 
 namespace humanlook::details {
 

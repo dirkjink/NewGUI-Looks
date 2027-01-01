@@ -29,7 +29,7 @@ inline constexpr std::string_view smokey_look_id = "smokey";
 
 /// Makes the look Smokey: controls, menus and window frames of GNOME's theme
 /// Smokey Blue in Debian 3.1. It is drawn from sizes and colors measured there
-/// (docs/smokey-look.md), and contains no part of the theme.
+/// (docs/looks/smokey-look.md), and contains no part of the theme.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBSMOKEYLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

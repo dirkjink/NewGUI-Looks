@@ -39,7 +39,7 @@ inline constexpr float corner_radius = 3;
 /// The width of the ring of the keyboard focus, which lies outside the border.
 inline constexpr float focus_width = 2;
 
-// Colors several controls share (docs/elementary-look.md)
+// Colors several controls share (docs/looks/elementary-look.md)
 inline constexpr Shade border_shade{.light = hex(0xC8C8C8),
                                     .dark = hex(0x242424)};
 /// The border of what is not a control: groups, pages of tabs, menus.

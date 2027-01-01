@@ -16,7 +16,7 @@
 #include <cstdint>
 
 // The look OPEN LOOK's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/open-look-look.md.
+// bars. All sizes and colors: docs/looks/open-look-look.md.
 
 namespace openlooklook::details {
 

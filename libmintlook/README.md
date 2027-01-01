@@ -7,4 +7,4 @@ and as a plugin with the ID `mint`: the look of Linux Mint's Cinnamon desktop
 **Typical operating system:** Linux Mint.
 
 More about it, such as what was measured and where it differs from the original:
-[The Mint-Y look](../docs/mint-look.md).
+[The Mint-Y look](../docs/looks/mint-look.md).

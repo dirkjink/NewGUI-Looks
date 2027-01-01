@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Sawfish's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/sawfish-look.md.
+// bars. All sizes and colors: docs/looks/sawfish-look.md.
 
 namespace sawfishlook::details {
 

@@ -36,7 +36,7 @@ inline constexpr float line_width = 1;
 /// The radius of the corners of buttons, fields and progress bars.
 inline constexpr float corner_radius = 2;
 
-// Colors several controls share (docs/numix-look.md)
+// Colors several controls share (docs/looks/numix-look.md)
 inline constexpr Shade border_shade{.light = hex(0xB2B2B2),
                                     .dark = hex(0x404040)};
 /// The border of a button under the mouse or with the focus.

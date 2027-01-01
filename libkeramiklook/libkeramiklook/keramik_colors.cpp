@@ -10,7 +10,7 @@
 #include <cmath>
 
 // The rules by which the colors follow from each other. They fit what was
-// measured in light and in dark colors: docs/keramik-look.md, "Colors".
+// measured in light and in dark colors: docs/looks/keramik-look.md, "Colors".
 
 namespace keramiklook::details {
 

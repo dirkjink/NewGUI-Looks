@@ -8,4 +8,4 @@ libadwaita 1.8), light and dark, with any accent color.
 with an unchanged GNOME.
 
 More about it, such as what was measured and where it differs from the original:
-[The Adwaita look](../docs/adwaita-look.md).
+[The Adwaita look](../docs/looks/adwaita-look.md).

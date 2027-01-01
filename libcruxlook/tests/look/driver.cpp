@@ -66,7 +66,7 @@ test::Image drawn(float width, float height, const Drawing& draw,
 constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
-// The colors measured with GTK 2.6 in Debian 3.1 (docs/crux-look.md,
+// The colors measured with GTK 2.6 in Debian 3.1 (docs/looks/crux-look.md,
 // "Colors").
 constexpr Rgba8 paper = rgb(0xDDDDDD);
 constexpr Rgba8 ink = black;

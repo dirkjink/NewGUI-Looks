@@ -35,7 +35,7 @@
 
 // The controls of the look Windows Classic: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/windows-classic-look.md.
+// docs/looks/windows-classic-look.md.
 
 namespace windowsclassiclook::details {
 

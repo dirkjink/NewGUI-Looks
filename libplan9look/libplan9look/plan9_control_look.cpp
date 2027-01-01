@@ -32,7 +32,7 @@
 #include <string>
 
 // The controls of the look Plan 9: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/plan9-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/plan9-look.md.
 
 namespace plan9look::details {
 

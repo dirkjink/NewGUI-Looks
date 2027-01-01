@@ -29,8 +29,8 @@ inline constexpr std::string_view mist_look_id = "mist";
 
 /// Makes the look Mist: the controls and the window frame of Ximian's theme
 /// Mist for GTK 2 and the window manager Metacity. It is drawn from sizes and
-/// colors measured in Debian 3.1 (docs/mist-look.md), and contains no part of
-/// the theme.
+/// colors measured in Debian 3.1 (docs/looks/mist-look.md), and contains no
+/// part of the theme.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBMISTLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_mist_look();

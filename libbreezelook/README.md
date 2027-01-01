@@ -8,4 +8,4 @@ and as a plugin with the ID `breeze`: the look of the KDE Plasma desktop (Breeze
 with KDE Plasma.
 
 More about it, such as what was measured and where it differs from the original:
-[The Breeze look](../docs/breeze-look.md).
+[The Breeze look](../docs/looks/breeze-look.md).

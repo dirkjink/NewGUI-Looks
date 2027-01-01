@@ -29,8 +29,8 @@ inline constexpr std::string_view greybird_look_id = "greybird";
 
 /// Makes the look Greybird: the controls, menus, lists and window frames of
 /// the theme Greybird 3.23 for Xfce, light and dark. It is drawn from measured
-/// sizes and colors (docs/greybird-look.md) and contains no part of the theme
-/// itself.
+/// sizes and colors (docs/looks/greybird-look.md) and contains no part of the
+/// theme itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBGREYBIRDLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

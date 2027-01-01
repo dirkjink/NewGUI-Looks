@@ -30,7 +30,7 @@ inline constexpr std::string_view fluxbox_look_id = "fluxbox";
 /// Makes the look Fluxbox: the menus and the window frame of the window manager
 /// Fluxbox in its style Meta, the one it starts with in Debian 3.1, and
 /// controls made from the same parts. It is drawn from sizes and colors
-/// measured there (docs/fluxbox-look.md), and contains no part of them.
+/// measured there (docs/looks/fluxbox-look.md), and contains no part of them.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBFLUXBOXLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

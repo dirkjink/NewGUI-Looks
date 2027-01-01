@@ -20,7 +20,7 @@
 #include <cstdint>
 
 // The look Crux's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/crux-look.md.
+// bars. All sizes and colors: docs/looks/crux-look.md.
 
 namespace cruxlook::details {
 

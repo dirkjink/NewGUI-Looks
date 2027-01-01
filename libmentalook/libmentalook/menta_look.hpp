@@ -29,8 +29,8 @@ inline constexpr std::string_view menta_look_id = "menta";
 
 /// Makes the look Menta: the controls, menus, lists and window frames of
 /// the theme Menta 3.22 for MATE. It is drawn from measured
-/// sizes and colors (docs/menta-look.md) and contains no part of the theme
-/// itself.
+/// sizes and colors (docs/looks/menta-look.md) and contains no part of the
+/// theme itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBMENTALOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_menta_look();

@@ -39,7 +39,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/aginggorilla-look.md, "Window frame".
+// All sizes and colors: docs/looks/aginggorilla-look.md, "Window frame".
 // The border at the sides, below and above a window without a title bar: from
 // the outside a black line, one of two pixels, a gray and a light one
 constexpr float frame_width = 6;

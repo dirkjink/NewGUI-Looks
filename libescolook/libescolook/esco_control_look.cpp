@@ -33,7 +33,7 @@
 #include <string>
 
 // The controls of the look Esco: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/esco-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/esco-look.md.
 
 namespace escolook::details {
 

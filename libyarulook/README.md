@@ -7,4 +7,4 @@ as a plugin with the ID `yaru`: the look of the Ubuntu desktop (GTK 4, Ubuntu
 **Typical operating system:** Ubuntu, since 18.10.
 
 More about it, such as what was measured and where it differs from the original:
-[The Yaru look](../docs/yaru-look.md).
+[The Yaru look](../docs/looks/yaru-look.md).

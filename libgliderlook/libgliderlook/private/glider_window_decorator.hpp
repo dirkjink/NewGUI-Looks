@@ -22,10 +22,10 @@
 
 namespace gliderlook::details {
 
-/// The window frame of the look Glider (docs/glider-look.md, "Window frame"): a
-/// steel blue border and title bar that gets darker downwards, and at the right
-/// three small buttons that minimize, maximize and close. Without the focus all
-/// of it has the color of windows.
+/// The window frame of the look Glider (docs/looks/glider-look.md, "Window
+/// frame"): a steel blue border and title bar that gets darker downwards, and
+/// at the right three small buttons that minimize, maximize and close. Without
+/// the focus all of it has the color of windows.
 ///
 /// A button the window's flags take away is left out, and the others
 /// move up. Windows without a title bar (bordered, modal) get the frame alone,

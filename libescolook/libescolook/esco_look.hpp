@@ -30,7 +30,7 @@ inline constexpr std::string_view esco_look_id = "esco";
 /// Makes the look Esco: the window frame that the window manager Metacity draws
 /// in its theme Esco, in Debian 3.1, and controls and menus designed from the
 /// same surfaces, lines and signs. It is drawn from sizes and colors measured
-/// there (docs/esco-look.md), and contains no part of the theme.
+/// there (docs/looks/esco-look.md), and contains no part of the theme.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBESCOLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_esco_look();

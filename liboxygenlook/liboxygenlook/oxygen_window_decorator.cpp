@@ -41,7 +41,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/oxygen-look.md, "Window frame".
+// All sizes and colors: docs/looks/oxygen-look.md, "Window frame".
 constexpr float title_bar_height = 32;
 constexpr float window_radius = 3.5F;
 // The title bar: light in its middle, with a line of light above, which goes

@@ -20,7 +20,7 @@
 #include <cstdint>
 
 // The look Windows Classic's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/windows-classic-look.md.
+// bars. All sizes and colors: docs/looks/windows-classic-look.md.
 
 namespace windowsclassiclook::details {
 

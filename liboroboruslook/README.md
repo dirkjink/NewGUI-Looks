@@ -9,4 +9,4 @@ dark, with any accent color.
 **Typical operating system:** Linux and BSD with the window manager Oroborus instead of a desktop.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Oroborus](../docs/oroborus-look.md).
+[The look Oroborus](../docs/looks/oroborus-look.md).

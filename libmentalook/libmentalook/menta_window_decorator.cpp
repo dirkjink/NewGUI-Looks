@@ -39,7 +39,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/menta-look.md, "Window frame".
+// All sizes and colors: docs/looks/menta-look.md, "Window frame".
 // Without the line around the window, which lies outside the frame's rectangle
 constexpr float title_bar_height = 30;
 constexpr float window_radius = 4;

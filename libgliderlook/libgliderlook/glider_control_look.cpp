@@ -36,7 +36,7 @@
 
 // The controls of the look Glider: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/glider-look.md.
+// docs/looks/glider-look.md.
 
 namespace gliderlook::details {
 

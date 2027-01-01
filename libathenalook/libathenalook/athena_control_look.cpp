@@ -32,7 +32,8 @@
 #include <string>
 
 // The controls of the look Athena: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/athena-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/athena-look.md.
 
 namespace athenalook::details {
 

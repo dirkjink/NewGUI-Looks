@@ -33,7 +33,8 @@
 #include <string>
 
 // The controls of the look Oroborus: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/oroborus-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/oroborus-look.md.
 
 namespace oroboruslook::details {
 

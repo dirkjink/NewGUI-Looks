@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look Grand Canyon's menus and lists. All sizes and colors:
-// docs/grand-canyon-look.md.
+// docs/looks/grand-canyon-look.md.
 
 namespace grandcanyonlook::details {
 

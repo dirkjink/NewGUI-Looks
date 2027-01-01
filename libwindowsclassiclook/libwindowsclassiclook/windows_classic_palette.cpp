@@ -22,8 +22,8 @@ namespace {
 
 using details::hex;
 
-// A role and its colors (docs/windows-classic-look.md, "Colors"): the light
-// ones of the scheme "Windows Standard", the dark ones the look's own.
+// A role and its colors (docs/looks/windows-classic-look.md, "Colors"): the
+// light ones of the scheme "Windows Standard", the dark ones the look's own.
 struct Role {
   ColorRole which;
   gfx::Color light;

@@ -46,10 +46,11 @@ using ngui::look::WindowDecorator;
 /// The look KDE 1 (create_kde1_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/kde1-look.md. Sizes belong to the font of 12 pixels they were measured
-/// with and scale with NewGUI's plain font; lines and bars keep theirs. What
-/// themes have in common is in its base class; disabled labels are drawn twice,
-/// embossed. Like every look it is const and without state after construction.
+/// docs/looks/kde1-look.md. Sizes belong to the font of 12 pixels they were
+/// measured with and scale with NewGUI's plain font; lines and bars keep
+/// theirs. What themes have in common is in its base class; disabled labels are
+/// drawn twice, embossed. Like every look it is const and without state after
+/// construction.
 class Kde1ControlLook final : public ThemedControlLook {
  public:
   Kde1ControlLook();

@@ -35,7 +35,8 @@
 #include <string>
 
 // The controls of the look Ambiance: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/ambiance-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/ambiance-look.md.
 
 namespace ambiancelook::details {
 

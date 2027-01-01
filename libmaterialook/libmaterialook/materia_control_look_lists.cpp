@@ -21,7 +21,7 @@
 #include <optional>
 
 // The look Materia's menus and lists. All sizes and colors:
-// docs/materia-look.md.
+// docs/looks/materia-look.md.
 
 namespace materialook::details {
 

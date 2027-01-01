@@ -35,7 +35,8 @@
 #include <string_view>
 
 // The controls of the look ThinIce: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/thinice-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/thinice-look.md.
 
 namespace thinicelook::details {
 

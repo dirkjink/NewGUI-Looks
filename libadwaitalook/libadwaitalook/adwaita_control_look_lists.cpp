@@ -21,7 +21,7 @@
 #include <optional>
 
 // The Adwaita look's menus and lists. All sizes and colors:
-// docs/adwaita-look.md.
+// docs/looks/adwaita-look.md.
 
 namespace adwaitalook::details {
 

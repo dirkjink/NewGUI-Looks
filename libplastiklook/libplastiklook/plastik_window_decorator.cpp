@@ -42,7 +42,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/plastik-look.md, "Window frame".
+// All sizes and colors: docs/looks/plastik-look.md, "Window frame".
 // The frame: a dark line, a light or darker one, the color of the title bar,
 // and a line around the content.
 constexpr float frame_width = 4;

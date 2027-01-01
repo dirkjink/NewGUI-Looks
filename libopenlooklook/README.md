@@ -7,4 +7,4 @@ light and dark, with any accent color.
 **Typical operating system:** SunOS and early Solaris with OpenWindows.
 
 More about it, such as what was measured and where it differs from the original:
-[The look OPEN LOOK](../docs/open-look-look.md).
+[The look OPEN LOOK](../docs/looks/open-look-look.md).

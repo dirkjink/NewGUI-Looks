@@ -36,7 +36,7 @@
 
 // The controls of the look Enlightenment: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/enlightenment-look.md.
+// docs/looks/enlightenment-look.md.
 
 namespace enlightenmentlook::details {
 

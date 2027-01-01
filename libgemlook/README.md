@@ -7,4 +7,4 @@ desktop of the Atari ST, light and dark, with any accent color.
 **Typical operating system:** TOS, on Atari's ST computers.
 
 More about it, such as what was measured and where it differs from the original:
-[The look GEM](../docs/gem-look.md).
+[The look GEM](../docs/looks/gem-look.md).

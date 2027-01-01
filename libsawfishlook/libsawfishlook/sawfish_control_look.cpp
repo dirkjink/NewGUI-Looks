@@ -36,7 +36,8 @@
 #include <string_view>
 
 // The controls of the look Sawfish: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/sawfish-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/sawfish-look.md.
 
 namespace sawfishlook::details {
 

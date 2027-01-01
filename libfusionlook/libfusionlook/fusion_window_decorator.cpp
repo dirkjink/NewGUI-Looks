@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/fusion-look.md, "Window frame".
+// All sizes and colors: docs/looks/fusion-look.md, "Window frame".
 // The frame: a line, a lighter or darker one, and two in the window's color.
 constexpr float frame_width = 4;
 constexpr float frame_line = 0.478F;

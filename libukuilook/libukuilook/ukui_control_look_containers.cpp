@@ -22,7 +22,7 @@
 #include <optional>
 
 // The look UKUI's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/ukui-look.md.
+// bars. All sizes and colors: docs/looks/ukui-look.md.
 
 namespace ukuilook::details {
 

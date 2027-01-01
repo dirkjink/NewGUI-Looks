@@ -29,8 +29,8 @@ inline constexpr std::string_view deepin_look_id = "deepin";
 
 /// Makes the look Deepin: the controls, menus, lists and window frames of
 /// the Deepin desktop, light and dark. It is drawn from measured
-/// sizes and colors (docs/deepin-look.md) and contains no part of the theme
-/// itself.
+/// sizes and colors (docs/looks/deepin-look.md) and contains no part of the
+/// theme itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBDEEPINLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

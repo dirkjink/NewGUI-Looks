@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look Motif's menus and lists. All sizes and colors:
-// docs/motif-look.md.
+// docs/looks/motif-look.md.
 
 namespace motiflook::details {
 

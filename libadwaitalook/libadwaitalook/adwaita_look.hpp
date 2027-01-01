@@ -29,8 +29,8 @@ inline constexpr std::string_view adwaita_look_id = "adwaita";
 
 /// Makes the Adwaita look: the controls, menus, lists and window frames of the
 /// GNOME desktop (GTK 4 with libadwaita 1.8), light and dark. It is drawn from
-/// measured sizes and colors (docs/adwaita-look.md) and contains no part of
-/// the theme itself.
+/// measured sizes and colors (docs/looks/adwaita-look.md) and contains no part
+/// of the theme itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBADWAITALOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

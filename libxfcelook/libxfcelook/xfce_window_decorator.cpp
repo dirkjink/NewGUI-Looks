@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/xfce-look.md, "Window frame".
+// All sizes and colors: docs/looks/xfce-look.md, "Window frame".
 // The frame around the window: a black line, a light edge above and at the
 // left, a double darker one below and at the right, and the color of the window
 constexpr float frame_width = 6;

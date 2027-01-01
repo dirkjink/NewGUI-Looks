@@ -29,7 +29,7 @@ inline constexpr std::string_view crux_look_id = "crux";
 
 /// Makes the look Crux: the controls of Eazel's theme for GTK and the window
 /// frames of its theme for Metacity. It is drawn from sizes and colors measured
-/// in Debian 3.1 (docs/crux-look.md), and contains no part of it.
+/// in Debian 3.1 (docs/looks/crux-look.md), and contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBCRUXLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_crux_look();

@@ -10,4 +10,4 @@ accent color.
 **Typical operating system:** Linux and BSD with the window manager AfterStep instead of a desktop.
 
 More about it, such as what was measured and where it differs from the original:
-[The look AfterStep](../docs/afterstep-look.md).
+[The look AfterStep](../docs/looks/afterstep-look.md).

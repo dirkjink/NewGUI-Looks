@@ -36,7 +36,8 @@
 #include <string>
 
 // The controls of the look NeXTSTEP: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/nextstep-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/nextstep-look.md.
 
 namespace nextsteplook::details {
 

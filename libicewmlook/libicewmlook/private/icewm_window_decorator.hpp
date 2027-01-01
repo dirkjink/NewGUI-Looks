@@ -18,10 +18,10 @@
 
 namespace icewmlook::details {
 
-/// The window frame of the look IceWM (docs/icewm-look.md, "Window frame"):
-/// a frame with the edges of a button in the accent, and a title bar that gets
-/// from white to the color of titles, with the title at its left end and the
-/// buttons at its right one.
+/// The window frame of the look IceWM (docs/looks/icewm-look.md, "Window
+/// frame"): a frame with the edges of a button in the accent, and a title bar
+/// that gets from white to the color of titles, with the title at its left end
+/// and the buttons at its right one.
 ///
 /// A button the window's flags take away is left out and the others move up.
 /// Windows without a title bar (bordered, modal) get the frame alone, narrower

@@ -29,8 +29,8 @@ inline constexpr std::string_view open_look_look_id = "open-look";
 
 /// Makes the look OPEN LOOK: the controls, menus, lists and window frames of
 /// the OPEN LOOK interface as XView and olwm draw it. It is drawn from sizes
-/// and colors measured there (docs/open-look-look.md) and contains no part of
-/// them.
+/// and colors measured there (docs/looks/open-look-look.md) and contains no
+/// part of them.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBOPENLOOKLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

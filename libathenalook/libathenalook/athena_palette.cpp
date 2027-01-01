@@ -23,7 +23,7 @@ namespace {
 using details::hex;
 
 // The colors the X Toolkit exchanges with the option -rv, and what follows from
-// them (docs/athena-look.md, "Colors").
+// them (docs/looks/athena-look.md, "Colors").
 struct Colors {
   gfx::Color paper;
   gfx::Color ink;

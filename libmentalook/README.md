@@ -8,4 +8,4 @@ MATE desktop, light, with any accent color.
 default theme it is.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Menta](../docs/menta-look.md).
+[The look Menta](../docs/looks/menta-look.md).

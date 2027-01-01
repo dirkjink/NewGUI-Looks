@@ -42,7 +42,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/grand-canyon-look.md, "Window frame".
+// All sizes and colors: docs/looks/grand-canyon-look.md, "Window frame".
 // The border at the sides, below and above a window without a title bar: a line
 // and two pixels in the color of windows
 constexpr float frame_width = 3;

@@ -30,7 +30,7 @@ inline constexpr std::string_view windowmaker_look_id = "windowmaker";
 /// Makes the look Window Maker: the controls of the library WINGs and the
 /// menus and the window frame of the window manager Window Maker, in the colors
 /// of Debian 3.1. It is drawn from sizes and colors measured there
-/// (docs/windowmaker-look.md), and contains no part of them.
+/// (docs/looks/windowmaker-look.md), and contains no part of them.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBWINDOWMAKERLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

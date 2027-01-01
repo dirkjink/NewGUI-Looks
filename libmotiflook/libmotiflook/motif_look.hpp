@@ -29,8 +29,8 @@ inline constexpr std::string_view motif_look_id = "motif";
 
 /// Makes the look Motif: the controls, menus, lists and window frames of
 /// Motif 2.3 in the colors of the Common Desktop Environment (CDE). It is drawn
-/// from measured sizes and colors (docs/motif-look.md) and contains no part of
-/// Motif itself.
+/// from measured sizes and colors (docs/looks/motif-look.md) and contains no
+/// part of Motif itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBMOTIFLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_motif_look();

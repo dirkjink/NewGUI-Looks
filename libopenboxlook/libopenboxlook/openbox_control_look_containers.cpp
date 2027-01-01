@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Openbox's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/openbox-look.md.
+// bars. All sizes and colors: docs/looks/openbox-look.md.
 
 namespace openboxlook::details {
 

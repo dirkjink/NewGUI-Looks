@@ -20,7 +20,7 @@
 #include <optional>
 
 // The elementary look's menus and lists. All sizes and colors:
-// docs/elementary-look.md.
+// docs/looks/elementary-look.md.
 
 namespace elementarylook::details {
 

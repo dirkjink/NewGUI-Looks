@@ -25,7 +25,7 @@
 #include <optional>
 
 // The look Oxygen's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/oxygen-look.md.
+// bars. All sizes and colors: docs/looks/oxygen-look.md.
 
 namespace oxygenlook::details {
 

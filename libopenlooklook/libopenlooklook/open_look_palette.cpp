@@ -22,8 +22,8 @@ namespace {
 
 using details::hex;
 
-// A role and its colors (docs/open-look-look.md, "Colors"): the light ones as
-// OpenWindows comes with them, the dark ones the look's own.
+// A role and its colors (docs/looks/open-look-look.md, "Colors"): the light
+// ones as OpenWindows comes with them, the dark ones the look's own.
 struct Role {
   ColorRole which;
   gfx::Color light;

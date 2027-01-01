@@ -41,7 +41,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/glider-look.md, "Window frame".
+// All sizes and colors: docs/looks/glider-look.md, "Window frame".
 // The border at the sides, below and above a window without a title bar
 constexpr float frame_width = 5;
 constexpr float title_height = 21;

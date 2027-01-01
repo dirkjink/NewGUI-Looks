@@ -19,7 +19,7 @@ using lookcommon::shade;
 
 /// The color of what is drawn on a surface: its own with some black in it, or
 /// with some white if it is dark. All lines, edges and grips of the controls
-/// are such tones (docs/industrial-look.md, "Tones").
+/// are such tones (docs/looks/industrial-look.md, "Tones").
 /// \param surface The color of the surface.
 /// \param part How much black or white there is, 0 to 1.
 /// \return The tone, as opaque as \a surface.

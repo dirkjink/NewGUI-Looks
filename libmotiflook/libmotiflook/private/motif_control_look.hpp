@@ -46,10 +46,10 @@ using ngui::look::WindowDecorator;
 /// The look Motif (create_motif_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/motif-look.md. Sizes belong to the font of 10 pt they were measured
-/// with and scale with NewGUI's plain font; lines, radii and bars keep theirs.
-/// What themes have in common is in its base class. Like every look it is const
-/// and without state after construction.
+/// docs/looks/motif-look.md. Sizes belong to the font of 10 pt they were
+/// measured with and scale with NewGUI's plain font; lines, radii and bars keep
+/// theirs. What themes have in common is in its base class. Like every look it
+/// is const and without state after construction.
 class MotifControlLook final : public ThemedControlLook {
  public:
   MotifControlLook();

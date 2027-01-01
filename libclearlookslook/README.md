@@ -8,4 +8,4 @@ theme of GNOME 2 (Clearlooks-Phenix 7.0), light, with any accent color.
 Core 5.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Clearlooks](../docs/clearlooks-look.md).
+[The look Clearlooks](../docs/looks/clearlooks-look.md).

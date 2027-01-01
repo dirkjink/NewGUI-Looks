@@ -10,4 +10,4 @@ and gradients in the controls, light and dark, with any accent color.
 Metacity is.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Esco](../docs/esco-look.md).
+[The look Esco](../docs/looks/esco-look.md).

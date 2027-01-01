@@ -9,4 +9,4 @@ and dark, with any accent color for the active window. The controls come from
 **Typical operating system:** NetBSD.
 
 More about it, such as what was measured and where it differs from the original:
-[The look ctwm](../docs/ctwm-look.md).
+[The look ctwm](../docs/looks/ctwm-look.md).

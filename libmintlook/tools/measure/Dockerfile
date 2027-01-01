@@ -4,7 +4,7 @@
 
 # GTK 3 and GTK 4 with Linux Mint's theme Mint-Y and its window manager Muffin
 # in a fixed version of Fedora, to measure the theme with run.sh
-# (docs/mint-look.md, "Measuring again").
+# (docs/looks/mint-look.md, "Measuring again").
 # From Docker Hub: Dependabot may not ask Fedora's own registry.
 FROM docker.io/library/fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5
 

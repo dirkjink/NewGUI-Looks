@@ -64,7 +64,7 @@ test::Image drawn(float width, float height, const Drawing& draw) {
 
 // The pixels of \a area of \a image by the names of their colors, one line for
 // each row; '?' for any other color. The patterns below are those of the
-// original's pictures (docs/kde1-look.md, "Measuring again").
+// original's pictures (docs/looks/kde1-look.md, "Measuring again").
 std::string pattern(const test::Image& image, const gfx::Rect& area) {
   constexpr std::array<std::pair<char, std::uint32_t>, 9> names{
       {{'.', 0xC0C0C0},

@@ -43,7 +43,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/crux-look.md, "Window frame".
+// All sizes and colors: docs/looks/crux-look.md, "Window frame".
 // The frame around the window: a black line, three colored ones and a black
 // one, which is twice as wide at the right and below
 constexpr float frame_left = 5;

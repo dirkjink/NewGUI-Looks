@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Fluxbox's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/fluxbox-look.md.
+// bars. All sizes and colors: docs/looks/fluxbox-look.md.
 
 namespace fluxboxlook::details {
 

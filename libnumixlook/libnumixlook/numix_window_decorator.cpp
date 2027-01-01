@@ -38,7 +38,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/numix-look.md, "Window frame".
+// All sizes and colors: docs/looks/numix-look.md, "Window frame".
 // Without the line around the window, which lies outside the frame's rectangle
 constexpr float title_bar_height = 26;
 constexpr float window_radius = 1;

@@ -8,4 +8,4 @@ light and dark, with any accent color.
 install on any Linux.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Materia](../docs/materia-look.md).
+[The look Materia](../docs/looks/materia-look.md).

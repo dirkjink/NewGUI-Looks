@@ -18,10 +18,10 @@
 
 namespace bluecurvelook::details {
 
-/// The window frame of the look Bluecurve (docs/bluecurve-look.md, "Window
-/// frame"): a black line with round corners, a title bar with slanting stripes
-/// in the accent and the title in its middle, and at its right end the buttons
-/// on a pale surface.
+/// The window frame of the look Bluecurve (docs/looks/bluecurve-look.md,
+/// "Window frame"): a black line with round corners, a title bar with slanting
+/// stripes in the accent and the title in its middle, and at its right end the
+/// buttons on a pale surface.
 ///
 /// A button the window's flags take away is left out and the others move up.
 /// Windows without a title bar (bordered, modal) get the border alone, windows

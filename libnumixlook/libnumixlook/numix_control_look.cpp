@@ -33,7 +33,7 @@
 #include <string>
 
 // The controls of the look Numix: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/numix-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/numix-look.md.
 
 namespace numixlook::details {
 

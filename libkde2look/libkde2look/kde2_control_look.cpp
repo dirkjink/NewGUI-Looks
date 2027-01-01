@@ -35,7 +35,7 @@
 #include <string_view>
 
 // The controls of the look KDE 2: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/kde2-look.md.
+// fields, sliders and switches. All sizes and colors: docs/looks/kde2-look.md.
 
 namespace kde2look::details {
 

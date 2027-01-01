@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 # EmuTOS, the free rebuild of the system of the Atari ST, in the emulator Hatari,
-# to measure the look with run.sh (docs/gem-look.md, "Measuring again").
+# to measure the look with run.sh (docs/looks/gem-look.md, "Measuring again").
 FROM docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # The packages of a fixed day

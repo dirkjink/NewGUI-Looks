@@ -10,7 +10,7 @@
 #include <cmath>
 
 // The rules by which the colors follow from each other. They fit what was
-// measured with other colors, too: docs/qtcurve-look.md, "Shades".
+// measured with other colors, too: docs/looks/qtcurve-look.md, "Shades".
 
 namespace qtcurvelook::details {
 

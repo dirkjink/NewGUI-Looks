@@ -68,8 +68,8 @@ test::Image drawn(float width, float height, const Drawing& draw,
 constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
-// The colors measured with IceWM in Debian 3.1 (docs/icewm-look.md, "Colors"
-// and "Shades").
+// The colors measured with IceWM in Debian 3.1 (docs/looks/icewm-look.md,
+// "Colors" and "Shades").
 constexpr Rgba8 paper = rgb(0xDCD9D9);
 constexpr Rgba8 line = rgb(0x939191);
 constexpr Rgba8 gray = rgb(0x808080);
@@ -77,7 +77,7 @@ constexpr Rgba8 chosen = rgb(0xC1B9AF);
 constexpr Rgba8 dark_chosen = rgb(0x6B6257);
 
 // The names of the measured colors in the patterns of picture(). Those with
-// more than one row are the original's own pixels (docs/icewm-look.md,
+// more than one row are the original's own pixels (docs/looks/icewm-look.md,
 // "Measuring again").
 constexpr std::array<std::pair<char, Rgba8>, 8> names{{{'#', black},
                                                        {'W', white},

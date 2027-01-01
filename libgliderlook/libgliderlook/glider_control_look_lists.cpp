@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look Glider's menus and lists. All sizes and colors:
-// docs/glider-look.md.
+// docs/looks/glider-look.md.
 
 namespace gliderlook::details {
 

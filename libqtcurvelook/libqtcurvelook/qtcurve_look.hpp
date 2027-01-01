@@ -29,7 +29,7 @@ inline constexpr std::string_view qtcurve_look_id = "qtcurve";
 
 /// Makes the look QtCurve: the controls, menus, lists and window frames of
 /// the style QtCurve for KDE. It is drawn from sizes measured in KDE 4
-/// (docs/qtcurve-look.md) and contains no part of it.
+/// (docs/looks/qtcurve-look.md) and contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBQTCURVELOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

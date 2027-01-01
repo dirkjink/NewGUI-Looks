@@ -29,8 +29,8 @@ inline constexpr std::string_view thinice_look_id = "thinice";
 
 /// Makes the look ThinIce: the controls of the theme ThinIce for GTK 2 and the
 /// frame Simple of the window manager Metacity. It is drawn from sizes
-/// and colors measured in Debian 3.1 (docs/thinice-look.md), and contains no
-/// part of them.
+/// and colors measured in Debian 3.1 (docs/looks/thinice-look.md), and contains
+/// no part of them.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBTHINICELOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

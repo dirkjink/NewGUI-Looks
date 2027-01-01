@@ -34,7 +34,7 @@
 
 // The controls of the look GEM: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/gem-look.md.
+// docs/looks/gem-look.md.
 
 namespace gemlook::details {
 

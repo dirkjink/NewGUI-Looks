@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look Openbox's menus and lists. All sizes and colors:
-// docs/openbox-look.md.
+// docs/looks/openbox-look.md.
 
 namespace openboxlook::details {
 

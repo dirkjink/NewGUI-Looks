@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look OPEN LOOK's menus and lists. All sizes and colors:
-// docs/open-look-look.md.
+// docs/looks/open-look-look.md.
 
 namespace openlooklook::details {
 

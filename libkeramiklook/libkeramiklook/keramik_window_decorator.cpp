@@ -42,7 +42,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/keramik-look.md, "Window frame".
+// All sizes and colors: docs/looks/keramik-look.md, "Window frame".
 // The frame: a light line, two pale ones and a darker one at the sides, a
 // broader band below.
 constexpr float frame_width = 4;

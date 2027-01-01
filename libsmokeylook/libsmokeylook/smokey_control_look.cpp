@@ -34,7 +34,7 @@
 
 // The controls of the look Smokey: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/smokey-look.md.
+// docs/looks/smokey-look.md.
 
 namespace smokeylook::details {
 

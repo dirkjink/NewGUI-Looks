@@ -20,10 +20,10 @@
 
 namespace industriallook::details {
 
-/// The window frame of the look Industrial (docs/industrial-look.md, "Window
-/// frame"): two black lines around a border that is light at the left and dark
-/// at the right, a title bar with a gradient of the accent and the title in its
-/// middle, and at its right end the buttons, darker squares.
+/// The window frame of the look Industrial (docs/looks/industrial-look.md,
+/// "Window frame"): two black lines around a border that is light at the left
+/// and dark at the right, a title bar with a gradient of the accent and the
+/// title in its middle, and at its right end the buttons, darker squares.
 ///
 /// A button the window's flags take away is left out and the others move up.
 /// Windows without a title bar (bordered, modal) get the border alone, windows

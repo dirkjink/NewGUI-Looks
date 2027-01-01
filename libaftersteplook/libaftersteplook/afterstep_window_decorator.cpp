@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/afterstep-look.md, "Window frame".
+// All sizes and colors: docs/looks/afterstep-look.md, "Window frame".
 // A black line goes around the window; the title bar lies above the content and
 // a bar that resizes the window below it
 constexpr float frame_width = line_width;

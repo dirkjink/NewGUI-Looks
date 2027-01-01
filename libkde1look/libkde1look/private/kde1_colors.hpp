@@ -36,7 +36,7 @@ using lookcommon::mix;
 [[nodiscard]] ngui::gfx::Color text_on(const ngui::gfx::Color& color);
 
 /// The colors of a surface, its edges and what is disabled on it
-/// (docs/kde1-look.md, "Shades").
+/// (docs/looks/kde1-look.md, "Shades").
 struct Shades {
   ngui::gfx::Color surface{};   ///< The surface.
   ngui::gfx::Color light{};     ///< Where light falls on its edges.

@@ -38,7 +38,7 @@ gfx::Color over(const gfx::Color& color, const gfx::Color& under) {
 Shades shades_of(const gfx::Color& color) {
   // OS/2 has a color of its own for every edge. These rules give the measured
   // ones for its surface, CCCCCC, and go on from there to darker surfaces
-  // (docs/os2-warp-look.md, "Surfaces").
+  // (docs/looks/os2-warp-look.md, "Surfaces").
   const float mean = mean_of(color);
   constexpr float dark = 0.6275F;
   constexpr float groove = 0.9412F;

@@ -33,7 +33,8 @@
 #include <string>
 
 // The controls of the look Waimea: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/waimea-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/waimea-look.md.
 
 namespace waimealook::details {
 

@@ -62,7 +62,7 @@ struct Face {
 [[nodiscard]] Face plain_face(const ngui::gfx::Color& edges,
                               const ngui::gfx::Color& color, bool sunken);
 
-/// The colors of windows and controls (docs/glider-look.md, "Colors").
+/// The colors of windows and controls (docs/looks/glider-look.md, "Colors").
 struct Theme {
   bool dark = false;              ///< Whether windows are dark.
   ngui::gfx::Color accent{};      ///< What takes the place of #steel.

@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Waimea's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/waimea-look.md.
+// bars. All sizes and colors: docs/looks/waimea-look.md.
 
 namespace waimealook::details {
 

@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: MIT
 
 # Deepin's toolkit DTK 6 and its window manager, as Arch Linux packed them on a
-# fixed day, to measure the look with run.sh (docs/deepin-look.md, "Measuring
-# again"). Deepin's own image has no tags to fix a version with.
+# fixed day, to measure the look with run.sh (docs/looks/deepin-look.md,
+# "Measuring again"). Deepin's own image has no tags to fix a version with.
 FROM docker.io/library/archlinux:latest@sha256:ff915a70e9b20e35d4bd0b596df4d5955ad252c3df03b9fcc8f71890ea5ae334
 
 RUN echo 'Server=https://archive.archlinux.org/repos/2026/12/27/$repo/os/$arch' \

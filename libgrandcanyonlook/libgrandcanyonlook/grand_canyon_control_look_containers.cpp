@@ -24,7 +24,7 @@
 #include <utility>
 
 // The look Grand Canyon's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/grand-canyon-look.md.
+// bars. All sizes and colors: docs/looks/grand-canyon-look.md.
 
 namespace grandcanyonlook::details {
 

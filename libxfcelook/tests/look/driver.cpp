@@ -68,7 +68,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with GTK 2.6 and the theme of Xfce 4.0 in Debian 3.1
-// (docs/xfce-look.md, "Colors" and "Shades").
+// (docs/looks/xfce-look.md, "Colors" and "Shades").
 constexpr Rgba8 paper = rgb(0xEAE7E4);
 constexpr Rgba8 line = rgb(0xAAA29A);
 constexpr Rgba8 mid = rgb(0xD5D1CD);

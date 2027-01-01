@@ -29,7 +29,7 @@ inline constexpr ngui::gfx::Color smoke = hex(0x8A8AA0);
 inline constexpr ngui::gfx::Color white = hex(0xFFFFFF);
 inline constexpr ngui::gfx::Color black = hex(0x000000);
 
-/// The colors of windows and controls (docs/smokey-look.md, "Colors").
+/// The colors of windows and controls (docs/looks/smokey-look.md, "Colors").
 struct Theme {
   bool dark = false;              ///< Whether windows are dark.
   ngui::gfx::Color accent{};      ///< What takes the place of #smoke.

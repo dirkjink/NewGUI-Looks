@@ -39,7 +39,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/materia-look.md, "Window frame".
+// All sizes and colors: docs/looks/materia-look.md, "Window frame".
 // Without the border around the window, which has the title bar's color and
 // lies outside the frame's rectangle
 constexpr float title_bar_height = 32;

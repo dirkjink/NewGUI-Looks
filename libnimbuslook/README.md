@@ -9,4 +9,4 @@ in Java that use Nimbus, light and dark, with any accent color.
 theme of this name. Programs in Java can have it on every system.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Nimbus](../docs/nimbus-look.md).
+[The look Nimbus](../docs/looks/nimbus-look.md).

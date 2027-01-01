@@ -34,7 +34,7 @@
 #include <string>
 
 // The controls of the look Fusion: labels, buttons, check boxes, text fields,
-// sliders and switches. All sizes and colors: docs/fusion-look.md.
+// sliders and switches. All sizes and colors: docs/looks/fusion-look.md.
 
 namespace fusionlook::details {
 

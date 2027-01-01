@@ -17,7 +17,7 @@
 #include <cstdint>
 
 // The look Bluecurve's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/bluecurve-look.md.
+// bars. All sizes and colors: docs/looks/bluecurve-look.md.
 
 namespace bluecurvelook::details {
 

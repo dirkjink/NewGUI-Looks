@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look Syllable's menus and lists. All sizes and colors:
-// docs/syllable-look.md.
+// docs/looks/syllable-look.md.
 
 namespace syllablelook::details {
 

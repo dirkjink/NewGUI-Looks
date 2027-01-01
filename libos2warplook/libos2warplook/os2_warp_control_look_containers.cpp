@@ -22,7 +22,7 @@
 #include <cstdint>
 
 // The look OS/2 Warp's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/os2-warp-look.md.
+// bars. All sizes and colors: docs/looks/os2-warp-look.md.
 
 namespace os2warplook::details {
 

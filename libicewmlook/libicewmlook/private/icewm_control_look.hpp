@@ -46,10 +46,10 @@ using ngui::look::WindowDecorator;
 /// The look IceWM (create_icewm_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/icewm-look.md. Sizes belong to the font of 12 pixels they were measured
-/// with and scale with NewGUI's plain font; lines and bars keep theirs. What
-/// themes have in common is in its base class. Like every look it is const and
-/// without state after construction.
+/// docs/looks/icewm-look.md. Sizes belong to the font of 12 pixels they were
+/// measured with and scale with NewGUI's plain font; lines and bars keep
+/// theirs. What themes have in common is in its base class. Like every look it
+/// is const and without state after construction.
 class IceWMControlLook final : public ThemedControlLook {
  public:
   IceWMControlLook();

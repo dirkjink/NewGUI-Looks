@@ -69,7 +69,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with Esco in Debian 3.1, and those of windows
-// (docs/esco-look.md, "Colors").
+// (docs/looks/esco-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xDCDAD5);
 constexpr Rgba8 line = black;
 constexpr Rgba8 gray = rgb(0x7A766E);

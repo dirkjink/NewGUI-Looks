@@ -30,7 +30,7 @@ inline constexpr std::string_view sawfish_look_id = "sawfish";
 /// Makes the look Sawfish: the window frame of the window manager Sawfish in
 /// its theme microGUI, and controls and menus designed from the same surfaces,
 /// lines and signs. It is drawn from sizes and colors measured in Debian 3.1
-/// (docs/sawfish-look.md), and contains no part of the theme.
+/// (docs/looks/sawfish-look.md), and contains no part of the theme.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBSAWFISHLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

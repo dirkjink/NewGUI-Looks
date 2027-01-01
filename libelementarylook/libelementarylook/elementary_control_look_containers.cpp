@@ -25,7 +25,7 @@
 #include <optional>
 
 // The elementary look's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/elementary-look.md.
+// bars. All sizes and colors: docs/looks/elementary-look.md.
 
 namespace elementarylook::details {
 

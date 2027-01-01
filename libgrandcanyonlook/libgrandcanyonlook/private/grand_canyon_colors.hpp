@@ -28,7 +28,8 @@ inline constexpr ngui::gfx::Color dust = hex(0xD8C2AD);
 inline constexpr ngui::gfx::Color white = hex(0xFFFFFF);
 inline constexpr ngui::gfx::Color black = hex(0x000000);
 
-/// The colors of windows and controls (docs/grand-canyon-look.md, "Colors").
+/// The colors of windows and controls (docs/looks/grand-canyon-look.md,
+/// "Colors").
 struct Theme {
   bool dark = false;             ///< Whether windows are dark.
   ngui::gfx::Color accent{};     ///< What takes the place of #dust.

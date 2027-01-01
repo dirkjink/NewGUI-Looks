@@ -39,7 +39,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/nimbus-look.md, "Window frame".
+// All sizes and colors: docs/looks/nimbus-look.md, "Window frame".
 constexpr float frame_width = 6;
 constexpr float frame_radius = 3;
 // The title bar with its lines, and its buttons

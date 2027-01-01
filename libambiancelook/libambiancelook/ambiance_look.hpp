@@ -29,7 +29,7 @@ inline constexpr std::string_view ambiance_look_id = "ambiance";
 
 /// Makes the look Ambiance: the controls, menus, lists and window frames of
 /// Ubuntu's former theme Ambiance 24.04. It is drawn from measured sizes
-/// and colors (docs/ambiance-look.md) and contains no part of the theme
+/// and colors (docs/looks/ambiance-look.md) and contains no part of the theme
 /// itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBAMBIANCELOOK_EXPORT

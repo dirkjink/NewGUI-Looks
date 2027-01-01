@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Enlightenment 0.16's tabs, frames, separators, scroll bars and
-// progress bars. All sizes and colors: docs/enlightenment16-look.md.
+// progress bars. All sizes and colors: docs/looks/enlightenment16-look.md.
 
 namespace enlightenment16look::details {
 

@@ -9,4 +9,4 @@ any accent color.
 **Typical operating system:** Linux and BSD with the window manager Window Maker instead of a desktop.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Window Maker](../docs/windowmaker-look.md).
+[The look Window Maker](../docs/looks/windowmaker-look.md).

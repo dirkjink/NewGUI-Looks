@@ -15,7 +15,7 @@ using lookcommon::hex;
 using lookcommon::mix;
 
 /// A step on the way from black over \a color to white: the theme makes all
-/// colors of its accent so (docs/crux-look.md, "Tones").
+/// colors of its accent so (docs/looks/crux-look.md, "Tones").
 /// \param color The color.
 /// \param step 0 for black, 1 for \a color, 2 for white.
 /// \return The tone, as opaque as \a color.

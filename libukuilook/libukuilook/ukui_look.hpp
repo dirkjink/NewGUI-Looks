@@ -29,7 +29,7 @@ inline constexpr std::string_view ukui_look_id = "ukui";
 
 /// Makes the look UKUI: the controls, menus, lists and window frames of
 /// the UKUI desktop, light and dark. It is drawn from measured
-/// sizes and colors (docs/ukui-look.md) and contains no part of the theme
+/// sizes and colors (docs/looks/ukui-look.md) and contains no part of the theme
 /// itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBUKUILOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>

@@ -22,7 +22,7 @@ namespace {
 
 using details::hex;
 
-// A role and its colors (docs/os2-warp-look.md, "Colors"): the light
+// A role and its colors (docs/looks/os2-warp-look.md, "Colors"): the light
 // ones as OS/2 comes with them, the dark ones the look's own.
 struct Role {
   ColorRole which;

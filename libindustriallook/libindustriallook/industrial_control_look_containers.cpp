@@ -20,7 +20,7 @@
 #include <cstdint>
 
 // The look Industrial's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/industrial-look.md.
+// bars. All sizes and colors: docs/looks/industrial-look.md.
 
 namespace industriallook::details {
 

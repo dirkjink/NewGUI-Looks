@@ -8,4 +8,4 @@ title bar with round corners, light and dark, with any accent color.
 **Typical operating system:** Ubuntu, 2006 to 2010.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Human](../docs/human-look.md).
+[The look Human](../docs/looks/human-look.md).

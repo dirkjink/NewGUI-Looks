@@ -75,7 +75,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with Ocean Dream in Debian 3.1
-// (docs/ocean-dream-look.md, "Colors").
+// (docs/looks/ocean-dream-look.md, "Colors").
 constexpr Rgba8 paper = rgb(0xEEEEE0);
 constexpr Rgba8 water = rgb(0x5F7CA8);
 constexpr Rgba8 pale = rgb(0xF5F5F5);

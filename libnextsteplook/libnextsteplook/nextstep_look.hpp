@@ -29,8 +29,8 @@ inline constexpr std::string_view nextstep_look_id = "nextstep";
 
 /// Makes the look NeXTSTEP: the controls, menus, lists and window frames of
 /// NeXTSTEP, as GNUstep and the window manager Window Maker carry them on. It
-/// is drawn from measured sizes and colors (docs/nextstep-look.md) and contains
-/// no part of any of them.
+/// is drawn from measured sizes and colors (docs/looks/nextstep-look.md) and
+/// contains no part of any of them.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBNEXTSTEPLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

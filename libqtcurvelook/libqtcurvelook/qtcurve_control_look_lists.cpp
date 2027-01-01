@@ -19,7 +19,7 @@
 #include <cmath>
 
 // The look QtCurve's menus and lists. All sizes and colors:
-// docs/qtcurve-look.md.
+// docs/looks/qtcurve-look.md.
 
 namespace qtcurvelook::details {
 

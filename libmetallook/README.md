@@ -8,4 +8,4 @@ lines like programs in Java, light and dark, with any accent color.
 on every system.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Metal](../docs/metal-look.md).
+[The look Metal](../docs/looks/metal-look.md).

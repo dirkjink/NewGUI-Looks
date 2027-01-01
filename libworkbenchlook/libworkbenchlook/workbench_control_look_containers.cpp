@@ -18,7 +18,7 @@
 #include <cstdint>
 
 // The look Workbench's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/workbench-look.md.
+// bars. All sizes and colors: docs/looks/workbench-look.md.
 
 namespace workbenchlook::details {
 

@@ -20,7 +20,7 @@
 #include <cmath>
 
 // The look Industrial's menus and lists. All sizes and colors:
-// docs/industrial-look.md.
+// docs/looks/industrial-look.md.
 
 namespace industriallook::details {
 

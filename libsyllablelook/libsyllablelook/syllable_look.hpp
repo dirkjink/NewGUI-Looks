@@ -29,7 +29,7 @@ inline constexpr std::string_view syllable_look_id = "syllable";
 
 /// Makes the look Syllable: controls, menus and window frames of Syllable
 /// Desktop 0.6.7. It is drawn from sizes and colors measured there
-/// (docs/syllable-look.md), and contains no part of that system.
+/// (docs/looks/syllable-look.md), and contains no part of that system.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBSYLLABLELOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

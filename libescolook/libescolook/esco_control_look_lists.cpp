@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look Esco's menus and lists. All sizes and colors:
-// docs/esco-look.md.
+// docs/looks/esco-look.md.
 
 namespace escolook::details {
 

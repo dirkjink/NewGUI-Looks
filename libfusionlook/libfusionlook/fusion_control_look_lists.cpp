@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look Fusion's menus and lists. All sizes and colors:
-// docs/fusion-look.md.
+// docs/looks/fusion-look.md.
 
 namespace fusionlook::details {
 

@@ -29,7 +29,7 @@ inline constexpr std::string_view keramik_look_id = "keramik";
 
 /// Makes the look Keramik: the controls, menus, lists and window frames of
 /// KDE 3's style of that name. It is drawn from sizes measured in KDE 3.5
-/// (docs/keramik-look.md) and contains no part of it.
+/// (docs/looks/keramik-look.md) and contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBKERAMIKLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

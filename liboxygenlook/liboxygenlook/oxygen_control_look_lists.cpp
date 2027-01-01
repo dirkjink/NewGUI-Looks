@@ -21,7 +21,7 @@
 #include <optional>
 
 // The look Oxygen's menus and lists. All sizes and colors:
-// docs/oxygen-look.md.
+// docs/looks/oxygen-look.md.
 
 namespace oxygenlook::details {
 

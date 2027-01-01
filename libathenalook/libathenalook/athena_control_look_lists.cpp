@@ -15,7 +15,7 @@
 #include <cmath>
 
 // The look Athena's menus and lists. All sizes and colors:
-// docs/athena-look.md.
+// docs/looks/athena-look.md.
 
 namespace athenalook::details {
 

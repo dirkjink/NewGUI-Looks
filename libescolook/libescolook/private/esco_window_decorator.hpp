@@ -22,8 +22,8 @@
 
 namespace escolook::details {
 
-/// The window frame of the look Esco (docs/esco-look.md, "Window frame"): a
-/// frame in the accent with a light and a dark edge, a title bar with a
+/// The window frame of the look Esco (docs/looks/esco-look.md, "Window frame"):
+/// a frame in the accent with a light and a dark edge, a title bar with a
 /// gradient, the title on a white tab with a slanted side, and at the right the
 /// signs that minimize, maximize and close.
 ///

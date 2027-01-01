@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/openbox-look.md, "Window frame".
+// All sizes and colors: docs/looks/openbox-look.md, "Window frame".
 // A line goes around the window, others lie below the title bar and above the
 // handle
 constexpr float frame_width = line_width;

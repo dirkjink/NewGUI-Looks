@@ -35,7 +35,8 @@
 #include <string_view>
 
 // The controls of the look Raleigh: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/raleigh-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/raleigh-look.md.
 
 namespace raleighlook::details {
 

@@ -36,7 +36,8 @@
 #include <string_view>
 
 // The controls of the look Fluxbox: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/fluxbox-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/fluxbox-look.md.
 
 namespace fluxboxlook::details {
 

@@ -35,7 +35,7 @@ gfx::Color over(const gfx::Color& color, const gfx::Color& under) {
 Shades shades_of(const gfx::Color& color) {
   // The toolkit derives the colors of its edges from the window's, which the
   // user chooses. These rules give the measured ones for CCCCCC and go on from
-  // there to darker surfaces (docs/open-look-look.md, "Surfaces").
+  // there to darker surfaces (docs/looks/open-look-look.md, "Surfaces").
   const float mean = mean_of(color);
   constexpr float dark = 0.5F;
   constexpr float groove = 0.897F;

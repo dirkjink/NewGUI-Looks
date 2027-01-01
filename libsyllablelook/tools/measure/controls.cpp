@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT
 
 // Shows Syllable's controls in their states in one window, and behind it others
-// to measure the frames of windows (docs/syllable-look.md, "Measuring again").
-// Usage: controls controls|frames|sizes
+// to measure the frames of windows (docs/looks/syllable-look.md, "Measuring
+// again"). Usage: controls controls|frames|sizes
 
 #include <gui/button.h>
 #include <gui/checkbox.h>

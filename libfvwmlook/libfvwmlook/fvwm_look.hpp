@@ -30,7 +30,7 @@ inline constexpr std::string_view fvwm_look_id = "fvwm";
 /// Makes the look fvwm: the window frames of the window manager fvwm 2.2.5 as
 /// OpenBSD configures it, around the controls of the look Athena, which
 /// OpenBSD's own X11 programs have. The frame is drawn from measured sizes and
-/// colors (docs/fvwm-look.md) and contains no part of fvwm.
+/// colors (docs/looks/fvwm-look.md) and contains no part of fvwm.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBFVWMLOOK_EXPORT std::shared_ptr<const ngui::look::ControlLook>
 create_fvwm_look();

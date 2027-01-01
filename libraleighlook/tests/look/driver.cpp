@@ -69,7 +69,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with GTK 2.6 without a theme in Debian 3.1
-// (docs/raleigh-look.md, "Colors" and "Shades").
+// (docs/looks/raleigh-look.md, "Colors" and "Shades").
 constexpr Rgba8 paper = rgb(0xDCDAD5);
 constexpr Rgba8 line = rgb(0x9E9A91);
 constexpr Rgba8 mid = rgb(0xCFCDC8);

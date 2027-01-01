@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: MIT
 
 # Qt 6 with KDE's styles Breeze and Oxygen and KWin in a fixed version of
-# Fedora, to measure them with run.sh (docs/breeze-look.md and
-# docs/oxygen-look.md, "Measuring again").
+# Fedora, to measure them with run.sh (docs/looks/breeze-look.md and
+# docs/looks/oxygen-look.md, "Measuring again").
 # From Docker Hub: Dependabot may not ask Fedora's own registry.
 FROM docker.io/library/fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5
 

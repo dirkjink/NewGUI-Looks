@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Oroborus's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/oroborus-look.md.
+// bars. All sizes and colors: docs/looks/oroborus-look.md.
 
 namespace oroboruslook::details {
 

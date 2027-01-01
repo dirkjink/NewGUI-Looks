@@ -29,7 +29,7 @@ inline constexpr std::string_view risc_os_look_id = "risc-os";
 
 /// Makes the look RISC OS: the controls, menus, lists and window frames of
 /// RISC OS 5. It is drawn from sizes and colors measured there
-/// (docs/risc-os-look.md) and contains no part of it.
+/// (docs/looks/risc-os-look.md) and contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBRISCOSLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

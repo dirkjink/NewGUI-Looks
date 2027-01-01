@@ -34,7 +34,7 @@
 
 // The controls of the look RISC OS: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/risc-os-look.md.
+// docs/looks/risc-os-look.md.
 
 namespace riscoslook::details {
 

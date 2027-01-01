@@ -38,7 +38,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/elementary-look.md, "Window frame".
+// All sizes and colors: docs/looks/elementary-look.md, "Window frame".
 constexpr float title_bar_height = 24;
 constexpr float window_radius = 6;
 // the line around the window, outside it, over the shadow

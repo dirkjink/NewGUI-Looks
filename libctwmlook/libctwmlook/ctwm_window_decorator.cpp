@@ -41,7 +41,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/ctwm-look.md, "Window frame".
+// All sizes and colors: docs/looks/ctwm-look.md, "Window frame".
 // The edge around the window, of light and dark lines only
 constexpr float frame_width = 3;
 constexpr float line = 1;

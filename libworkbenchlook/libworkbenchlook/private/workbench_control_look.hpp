@@ -46,8 +46,8 @@ using ngui::look::WindowDecorator;
 /// The look Workbench (create_workbench_look()).
 ///
 /// It draws every control itself, from the sizes and colors in
-/// docs/workbench-look.md. Sizes belong to the font of 12 pixels they were
-/// measured with and scale with NewGUI's plain font; lines and bars keep
+/// docs/looks/workbench-look.md. Sizes belong to the font of 12 pixels they
+/// were measured with and scale with NewGUI's plain font; lines and bars keep
 /// theirs. What themes have in common is in its base class. Like every look it
 /// is const and without state after construction.
 class WorkbenchControlLook final : public ThemedControlLook {

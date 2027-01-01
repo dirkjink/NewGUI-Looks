@@ -24,7 +24,7 @@
 #include <span>
 
 // The look NeXTSTEP's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/nextstep-look.md.
+// bars. All sizes and colors: docs/looks/nextstep-look.md.
 
 namespace nextsteplook::details {
 

@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look Keramik's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/keramik-look.md.
+// bars. All sizes and colors: docs/looks/keramik-look.md.
 
 namespace keramiklook::details {
 

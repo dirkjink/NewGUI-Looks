@@ -20,7 +20,7 @@
 #include <optional>
 
 // The look Deepin's menus and lists. All sizes and colors:
-// docs/deepin-look.md.
+// docs/looks/deepin-look.md.
 
 namespace deepinlook::details {
 
@@ -30,9 +30,9 @@ using ngui::look::ControlState;
 namespace {
 
 // --- Menus ---
-// The menu's outline could not be measured (docs/deepin-look.md, "Menus"): it
-// has the shape of its items, the theme's line for frames, and the shadow of a
-// window without the focus.
+// The menu's outline could not be measured (docs/looks/deepin-look.md,
+// "Menus"): it has the shape of its items, the theme's line for frames, and the
+// shadow of a window without the focus.
 constexpr Shade menu_line{.light = hex(0x000000, 0.047F),
                           .dark = hex(0xFFFFFF, 0.098F)};
 constexpr float menu_item_height = 27;

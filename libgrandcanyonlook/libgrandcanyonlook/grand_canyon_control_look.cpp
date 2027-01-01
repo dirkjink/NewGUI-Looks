@@ -34,7 +34,7 @@
 
 // The controls of the look Grand Canyon: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/grand-canyon-look.md.
+// docs/looks/grand-canyon-look.md.
 
 namespace grandcanyonlook::details {
 

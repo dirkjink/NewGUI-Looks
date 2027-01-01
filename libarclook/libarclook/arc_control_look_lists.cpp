@@ -20,7 +20,7 @@
 #include <optional>
 
 // The look Arc's menus and lists. All sizes and colors:
-// docs/arc-look.md.
+// docs/looks/arc-look.md.
 
 namespace arclook::details {
 

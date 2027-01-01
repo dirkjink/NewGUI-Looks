@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // The look AgingGorilla's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/aginggorilla-look.md.
+// bars. All sizes and colors: docs/looks/aginggorilla-look.md.
 
 namespace aginggorillalook::details {
 

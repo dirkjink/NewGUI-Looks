@@ -9,4 +9,4 @@ and dark, with any accent color instead of the rose.
 **Typical operating system:** Linux and BSD with GNOME 2.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Grand Canyon](../docs/grand-canyon-look.md).
+[The look Grand Canyon](../docs/looks/grand-canyon-look.md).

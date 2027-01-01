@@ -20,7 +20,7 @@
 #include <cmath>
 
 // The look Bluecurve's menus and lists. All sizes and colors:
-// docs/bluecurve-look.md.
+// docs/looks/bluecurve-look.md.
 
 namespace bluecurvelook::details {
 

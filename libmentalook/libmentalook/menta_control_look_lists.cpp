@@ -20,7 +20,7 @@
 #include <optional>
 
 // The look Menta's menus and lists. All sizes and colors:
-// docs/menta-look.md.
+// docs/looks/menta-look.md.
 
 namespace mentalook::details {
 

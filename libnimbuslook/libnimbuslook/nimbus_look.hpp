@@ -29,7 +29,7 @@ inline constexpr std::string_view nimbus_look_id = "nimbus";
 
 /// Makes the look Nimbus: the controls, menus, lists and window frames of
 /// Java's look of this name. It is drawn from sizes measured in OpenJDK
-/// (docs/nimbus-look.md) and contains no part of it.
+/// (docs/looks/nimbus-look.md) and contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBNIMBUSLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

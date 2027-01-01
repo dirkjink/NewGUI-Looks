@@ -20,7 +20,7 @@
 #include <string_view>
 
 // The look Window Maker's menus and lists. All sizes and colors:
-// docs/windowmaker-look.md.
+// docs/looks/windowmaker-look.md.
 
 namespace windowmakerlook::details {
 

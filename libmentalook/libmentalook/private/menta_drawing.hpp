@@ -38,7 +38,7 @@ inline constexpr float line_width = 1;
 /// The radius of the corners of buttons, fields and tabs.
 inline constexpr float corner_radius = 3;
 
-// Colors several controls share (docs/menta-look.md)
+// Colors several controls share (docs/looks/menta-look.md)
 /// The lines around pages, groups, lists and menus.
 inline constexpr gfx::Color page_line = hex(0xAEAEAE);
 inline constexpr gfx::Color disabled_text = hex(0x7F7F7F);

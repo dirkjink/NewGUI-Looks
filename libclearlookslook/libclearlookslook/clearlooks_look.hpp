@@ -29,8 +29,8 @@ inline constexpr std::string_view clearlooks_look_id = "clearlooks";
 
 /// Makes the look Clearlooks: the controls, menus, lists and window frames of
 /// Clearlooks, once the default theme of GNOME 2. It is drawn from measured
-/// sizes and colors (docs/clearlooks-look.md) and contains no part of the theme
-/// itself.
+/// sizes and colors (docs/looks/clearlooks-look.md) and contains no part of the
+/// theme itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBCLEARLOOKSLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

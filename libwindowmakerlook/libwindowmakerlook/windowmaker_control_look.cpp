@@ -36,7 +36,8 @@
 #include <string_view>
 
 // The controls of the look Window Maker: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/windowmaker-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/windowmaker-look.md.
 
 namespace windowmakerlook::details {
 

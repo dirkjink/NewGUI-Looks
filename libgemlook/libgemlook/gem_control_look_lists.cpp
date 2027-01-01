@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look GEM's menus and lists. All sizes and colors:
-// docs/gem-look.md.
+// docs/looks/gem-look.md.
 
 namespace gemlook::details {
 

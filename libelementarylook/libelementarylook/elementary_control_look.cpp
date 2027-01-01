@@ -33,7 +33,8 @@
 #include <string>
 
 // The controls of the elementary look: labels, buttons, check boxes, text
-// fields, sliders and switches. All sizes and colors: docs/elementary-look.md.
+// fields, sliders and switches. All sizes and colors:
+// docs/looks/elementary-look.md.
 
 namespace elementarylook::details {
 

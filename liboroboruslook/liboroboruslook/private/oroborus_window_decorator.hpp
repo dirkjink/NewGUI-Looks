@@ -22,7 +22,7 @@
 
 namespace oroboruslook::details {
 
-/// The window frame of the look Oroborus (docs/oroborus-look.md, "Window
+/// The window frame of the look Oroborus (docs/looks/oroborus-look.md, "Window
 /// frame"): silver between a line around the window and one around the content,
 /// and a title bar with round buttons at its left end, which close, minimize
 /// and maximize, and a field with round ends behind the title.

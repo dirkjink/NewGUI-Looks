@@ -22,7 +22,7 @@ namespace {
 
 using details::hex;
 
-// A role and its colors (docs/serenityos-look.md, "Colors"): the light
+// A role and its colors (docs/looks/serenityos-look.md, "Colors"): the light
 // ones of the scheme "Default", the dark ones of "Dark".
 struct Role {
   ColorRole which;

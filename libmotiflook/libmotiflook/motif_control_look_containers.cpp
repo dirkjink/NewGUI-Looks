@@ -22,7 +22,7 @@
 #include <span>
 
 // The look Motif's tabs, frames, separators, scroll bars and progress
-// bars. All sizes and colors: docs/motif-look.md.
+// bars. All sizes and colors: docs/looks/motif-look.md.
 
 namespace motiflook::details {
 

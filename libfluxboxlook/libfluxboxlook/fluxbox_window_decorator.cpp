@@ -40,7 +40,7 @@ using Region = ngui::look::WindowDecorator::Region;
 
 namespace {
 
-// All sizes and colors: docs/fluxbox-look.md, "Window frame".
+// All sizes and colors: docs/looks/fluxbox-look.md, "Window frame".
 // A black line goes around the window, another one lies below the title bar and
 // above the bar that resizes the window
 constexpr float frame_width = line_width;

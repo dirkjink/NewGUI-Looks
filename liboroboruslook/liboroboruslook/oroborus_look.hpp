@@ -30,8 +30,8 @@ inline constexpr std::string_view oroborus_look_id = "oroborus";
 /// Makes the look Oroborus: the window frame of the window manager Oroborus in
 /// its theme pillage, the one it starts with in Debian 3.1, and controls and
 /// menus designed from the same surfaces, lines and signs. It is drawn from
-/// sizes and colors measured there (docs/oroborus-look.md), and contains no
-/// part of the theme.
+/// sizes and colors measured there (docs/looks/oroborus-look.md), and contains
+/// no part of the theme.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBOROBORUSLOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

@@ -11,68 +11,68 @@ with the P1204R0 layout. The template states and explains the rules
 
 | Page | Contents |
 | --- | --- |
-| [The Yaru look](yaru-look.md) | how to use it and look at it, what it measures, where it differs from the theme |
-| [The Adwaita look](adwaita-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The Breeze look](breeze-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The Mint-Y look](mint-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The elementary look](elementary-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The COSMIC look](cosmic-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Greybird](greybird-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Deepin](deepin-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look UKUI](ukui-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Menta](menta-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Enlightenment](enlightenment-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Arc](arc-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Materia](materia-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Numix](numix-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Ambiance](ambiance-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Clearlooks](clearlooks-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Oxygen](oxygen-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Motif](motif-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look NeXTSTEP](nextstep-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Athena](athena-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look fvwm](fvwm-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look ctwm](ctwm-look.md) | what it measures, where it differs from the theme, how to measure again |
-| [The look Windows Classic](windows-classic-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look OS/2 Warp](os2-warp-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look OPEN LOOK](open-look-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look RISC OS](risc-os-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Workbench](workbench-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look GEM](gem-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Metal](metal-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Fusion](fusion-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Plastik](plastik-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Keramik](keramik-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Plan 9](plan9-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Bluecurve](bluecurve-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look SerenityOS](serenityos-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Nimbus](nimbus-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Industrial](industrial-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Xfce](xfce-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Raleigh](raleigh-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look QtCurve](qtcurve-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look KDE 2](kde2-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Human](human-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Crux](crux-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look KDE 1](kde1-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Mist](mist-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look ThinIce](thinice-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look IceWM](icewm-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Window Maker](windowmaker-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Fluxbox](fluxbox-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Enlightenment 0.16](enlightenment16-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look AfterStep](afterstep-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Sawfish](sawfish-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Openbox](openbox-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Oroborus](oroborus-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Waimea](waimea-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Esco](esco-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Ocean Dream](ocean-dream-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look AgingGorilla](aginggorilla-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Smokey](smokey-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Grand Canyon](grand-canyon-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Glider](glider-look.md) | what it measures, where it differs from the original, how to measure again |
-| [The look Syllable](syllable-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The Yaru look](looks/yaru-look.md) | how to use it and look at it, what it measures, where it differs from the theme |
+| [The Adwaita look](looks/adwaita-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The Breeze look](looks/breeze-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The Mint-Y look](looks/mint-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The elementary look](looks/elementary-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The COSMIC look](looks/cosmic-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Greybird](looks/greybird-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Deepin](looks/deepin-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look UKUI](looks/ukui-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Menta](looks/menta-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Enlightenment](looks/enlightenment-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Arc](looks/arc-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Materia](looks/materia-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Numix](looks/numix-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Ambiance](looks/ambiance-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Clearlooks](looks/clearlooks-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Oxygen](looks/oxygen-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Motif](looks/motif-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look NeXTSTEP](looks/nextstep-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Athena](looks/athena-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look fvwm](looks/fvwm-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look ctwm](looks/ctwm-look.md) | what it measures, where it differs from the theme, how to measure again |
+| [The look Windows Classic](looks/windows-classic-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look OS/2 Warp](looks/os2-warp-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look OPEN LOOK](looks/open-look-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look RISC OS](looks/risc-os-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Workbench](looks/workbench-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look GEM](looks/gem-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Metal](looks/metal-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Fusion](looks/fusion-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Plastik](looks/plastik-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Keramik](looks/keramik-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Plan 9](looks/plan9-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Bluecurve](looks/bluecurve-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look SerenityOS](looks/serenityos-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Nimbus](looks/nimbus-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Industrial](looks/industrial-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Xfce](looks/xfce-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Raleigh](looks/raleigh-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look QtCurve](looks/qtcurve-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look KDE 2](looks/kde2-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Human](looks/human-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Crux](looks/crux-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look KDE 1](looks/kde1-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Mist](looks/mist-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look ThinIce](looks/thinice-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look IceWM](looks/icewm-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Window Maker](looks/windowmaker-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Fluxbox](looks/fluxbox-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Enlightenment 0.16](looks/enlightenment16-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look AfterStep](looks/afterstep-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Sawfish](looks/sawfish-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Openbox](looks/openbox-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Oroborus](looks/oroborus-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Waimea](looks/waimea-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Esco](looks/esco-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Ocean Dream](looks/ocean-dream-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look AgingGorilla](looks/aginggorilla-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Smokey](looks/smokey-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Grand Canyon](looks/grand-canyon-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Glider](looks/glider-look.md) | what it measures, where it differs from the original, how to measure again |
+| [The look Syllable](looks/syllable-look.md) | what it measures, where it differs from the original, how to measure again |
 | [Differences from the themes](differences.md) | where the looks differ from their themes, all in one place, ordered by control, with the reasons |
 | [Redundant code in the look packages](look-redundancy.md) | where the packages repeat each other, and a proposal for a common library |
 | [Dependencies](dependencies.md) | the submodules, their versions and licenses |

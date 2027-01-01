@@ -8,4 +8,4 @@ any accent color.
 **Typical operating system:** Linux with KDE 4 and the style QtCurve chosen.
 
 More about it, such as what was measured and where it differs from the original:
-[The look QtCurve](../docs/qtcurve-look.md).
+[The look QtCurve](../docs/looks/qtcurve-look.md).

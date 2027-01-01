@@ -22,8 +22,8 @@ namespace {
 
 using details::hex;
 
-// A role and its colors (docs/metal-look.md, "Colors"): the light ones are
-// those of Metal's theme Ocean, the dark ones the look's own.
+// A role and its colors (docs/looks/metal-look.md, "Colors"): the light ones
+// are those of Metal's theme Ocean, the dark ones the look's own.
 struct Role {
   ColorRole which;
   gfx::Color light;

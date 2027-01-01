@@ -8,4 +8,4 @@ accent color.
 **Typical operating system:** Linux and the BSDs with KDE 3.
 
 More about it, such as what was measured and where it differs from the original:
-[The look Plastik](../docs/plastik-look.md).
+[The look Plastik](../docs/looks/plastik-look.md).

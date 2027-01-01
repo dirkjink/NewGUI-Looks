@@ -21,7 +21,7 @@
 #include <optional>
 
 // The COSMIC look's menus and lists. All sizes and colors:
-// docs/cosmic-look.md.
+// docs/looks/cosmic-look.md.
 
 namespace cosmiclook::details {
 

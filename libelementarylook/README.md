@@ -7,4 +7,4 @@ library and as a plugin with the ID `elementary`: the look of elementary OS
 **Typical operating system:** elementary OS.
 
 More about it, such as what was measured and where it differs from the original:
-[The elementary look](../docs/elementary-look.md).
+[The elementary look](../docs/looks/elementary-look.md).

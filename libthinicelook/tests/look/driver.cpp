@@ -69,7 +69,7 @@ constexpr Rgba8 white = rgb(0xFFFFFF);
 constexpr Rgba8 black = rgb(0x000000);
 
 // The colors measured with the theme ThinIce in Debian 3.1
-// (docs/thinice-look.md, "Colors" and "Shades").
+// (docs/looks/thinice-look.md, "Colors" and "Shades").
 constexpr Rgba8 paper = rgb(0xD3D3DD);
 constexpr Rgba8 field = rgb(0xE5E5F7);
 constexpr Rgba8 line = rgb(0x8E8EA1);
@@ -79,7 +79,7 @@ constexpr Rgba8 gray = rgb(0x747474);
 constexpr Rgba8 chosen = rgb(0x336699);
 
 // The names of the measured colors in the patterns of picture(). Those with
-// more than one row are the original's own pixels (docs/thinice-look.md,
+// more than one row are the original's own pixels (docs/looks/thinice-look.md,
 // "Measuring again").
 constexpr std::array<std::pair<char, Rgba8>, 12> names{{{'#', black},
                                                         {'W', white},

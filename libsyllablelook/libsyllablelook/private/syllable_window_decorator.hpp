@@ -22,7 +22,7 @@
 
 namespace syllablelook::details {
 
-/// The window frame of the look Syllable (docs/syllable-look.md, "Window
+/// The window frame of the look Syllable (docs/looks/syllable-look.md, "Window
 /// frame"): the original's frame "Blue", a border and a title bar that gets
 /// lighter downwards, with the title at the left and three wide buttons that
 /// minimize, maximize and close at the right. Without the focus it is gray.

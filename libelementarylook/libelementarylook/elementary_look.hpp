@@ -29,7 +29,7 @@ inline constexpr std::string_view elementary_look_id = "elementary";
 
 /// Makes the elementary look: the controls, menus, lists and window frames of
 /// elementary OS (stylesheet 8.2), light and dark. It is drawn from measured
-/// sizes and colors (docs/elementary-look.md) and contains no part of the
+/// sizes and colors (docs/looks/elementary-look.md) and contains no part of the
 /// stylesheet itself.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBELEMENTARYLOOK_EXPORT

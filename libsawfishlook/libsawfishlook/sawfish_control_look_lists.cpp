@@ -16,7 +16,7 @@
 #include <cmath>
 
 // The look Sawfish's menus and lists. All sizes and colors:
-// docs/sawfish-look.md.
+// docs/looks/sawfish-look.md.
 
 namespace sawfishlook::details {
 

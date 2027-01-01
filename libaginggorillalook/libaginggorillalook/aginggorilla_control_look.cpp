@@ -34,7 +34,7 @@
 
 // The controls of the look AgingGorilla: labels, buttons, check boxes, text
 // fields, sliders and switches. All sizes and colors:
-// docs/aginggorilla-look.md.
+// docs/looks/aginggorilla-look.md.
 
 namespace aginggorillalook::details {
 

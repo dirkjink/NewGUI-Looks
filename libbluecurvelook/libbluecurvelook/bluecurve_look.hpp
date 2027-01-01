@@ -29,8 +29,8 @@ inline constexpr std::string_view bluecurve_look_id = "bluecurve";
 
 /// Makes the look Bluecurve: the controls of Red Hat's theme for GTK and the
 /// window frames of the theme for its window manager. It is drawn from sizes
-/// and colors measured in Fedora Core 3 (docs/bluecurve-look.md), and contains
-/// no part of it.
+/// and colors measured in Fedora Core 3 (docs/looks/bluecurve-look.md), and
+/// contains no part of it.
 /// \return The look; without state, so that it can be shared between windows.
 [[nodiscard]] LIBBLUECURVELOOK_EXPORT
     std::shared_ptr<const ngui::look::ControlLook>

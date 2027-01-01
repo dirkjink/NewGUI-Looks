@@ -17,7 +17,7 @@
 #include <cmath>
 
 // The look KDE 1's menus and lists. All sizes and colors:
-// docs/kde1-look.md.
+// docs/looks/kde1-look.md.
 
 namespace kde1look::details {
 

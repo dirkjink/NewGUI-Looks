@@ -26,7 +26,7 @@ using details::hex;
 using details::light_gray;
 using details::white;
 
-// A role and its color (docs/nextstep-look.md, "Colors").
+// A role and its color (docs/looks/nextstep-look.md, "Colors").
 struct Role {
   ColorRole which;
   gfx::Color color;

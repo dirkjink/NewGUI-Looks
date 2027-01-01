@@ -8,4 +8,4 @@ striped title in the accent, light and dark, with any accent color.
 **Typical operating system:** Linux with GNOME, where one could choose it as a theme.
 
 More about it, such as what was measured and where it differs from the original:
-[The look ThinIce](../docs/thinice-look.md).
+[The look ThinIce](../docs/looks/thinice-look.md).
