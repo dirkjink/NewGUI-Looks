@@ -181,8 +181,9 @@ NGUI_LOOK_PATH=<directory of ngui-look-yaru.so> NGUI_CONTROL_LOOK=yaru NGUI_WIND
 ```
 
 The window frames can come from another look than the controls, if both are
-there. This draws the controls as Yaru and the frames in the shape of Motif's;
-the colors of the frames remain Yaru's:
+there. This draws the controls as Yaru and the frames in the shape of Motif's.
+The colors of the frames remain Yaru's, because an application has one palette,
+that of the look of its controls:
 
 ```sh
 NGUI_LOOK_PATH=<directory of both plugins> NGUI_CONTROL_LOOK=yaru NGUI_WINDOW_FRAMES=look:motif <application>
@@ -191,7 +192,7 @@ NGUI_LOOK_PATH=<directory of both plugins> NGUI_CONTROL_LOOK=yaru NGUI_WINDOW_FR
 In code that is `Application::set_window_frames(WindowFrames::look, "motif")`.
 If no look with that ID is registered, each window has the frame of its own look.
 
-![Six windows with a button and a check box: Yaru and Motif with their own frames, each with the frame of the other in its own colors, Yaru with its own frame since the look named is unknown, and Yaru with Motif's frame chosen in code](docs/images/frames-of-another-look.png)
+![Six windows with a button and a check box. Above: the look Yaru with its own frame, the look Motif with its own frame, and the look Yaru with the frame of Motif in Yaru's colors. Below: the look Motif with the frame of Yaru in Motif's colors, the look Yaru with its own frame since the look named for the frame is unknown, and the look Yaru with the frame of Motif chosen in code](docs/images/frames-of-another-look.png)
 
 Linked into the application:
 
