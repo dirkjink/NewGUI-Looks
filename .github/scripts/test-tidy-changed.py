@@ -194,13 +194,25 @@ class SelectionTests(unittest.TestCase):
         sources, _ = tidy.affected_sources({"pkg/pkg/b.x.hpp"}, specs)
         self.assertEqual(sources, {"pkg/pkg/main.cpp"})
 
-    def test_every_source_leaves_out_foreign_code(self):
-        root = Path("/work")
-        build = root / "build/tidy"
-        own = {root / "libfoo/libfoo/a.cpp", build / "libfoo/generated/libfoo/b.cpp"}
-        foreign = {root / "external/bar/a.cpp", root / "third_party/baz/a.cpp",
-                   build / "external/bar/generated/b.cpp", Path("/usr/src/c.cpp")}
-        self.assertEqual(tidy.every_source(own | foreign, build, root), own)
+    def test_every_file_is_what_the_build_analyzes(self):
+        Path("CMakeLists.txt").write_text(
+            "cmake_minimum_required(VERSION 3.28...4.4)\n"
+            "project(workspace LANGUAGES CXX)\n"
+            "add_library(own STATIC a.cpp \"b c.cpp\" generated.cpp)\n"
+            "set_source_files_properties(generated.cpp PROPERTIES SKIP_LINTING ON)\n"
+            "add_library(foreign STATIC foreign.cpp)\n"
+            "set_target_properties(foreign PROPERTIES CXX_CLANG_TIDY \"\")\n")
+        for name in ("a.cpp", "b c.cpp", "generated.cpp", "foreign.cpp"):
+            Path(name).write_text("")
+        build = (self.root / "build").resolve()
+        for options, expected in (([], set()),
+                                  (["-DCMAKE_CXX_CLANG_TIDY=clang-tidy;--quiet"],
+                                   {"a.cpp", "b c.cpp"})):
+            with self.subTest(options):
+                subprocess.run(["cmake", "-S", ".", "-B", str(build), "-G", "Ninja",
+                                *options], check=True, capture_output=True)
+                self.assertEqual(tidy.analyzed_by_build(build),
+                                 {(self.root / name).resolve() for name in expected})
 
     def test_shards_cover_every_file_once(self):
         for length in (0, 1, 3, 4, 10):
