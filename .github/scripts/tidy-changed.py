@@ -26,9 +26,10 @@ vcpkg.json and build files change neither the flags nor the dependencies
 of the real build.
 
 A change to the build or to clang-tidy's configuration can change the
-findings of every file; then the script analyzes every file that
-compile_commands.json compiles, foreign code excepted: the files on which a
-build of the preset runs clang-tidy. These are .clang-tidy, CMakePresets.json, the vcpkg manifest and
+findings of every file; then the script analyzes every file on which a build
+of the preset runs clang-tidy. Ninja's build graph names them if
+CMAKE_C_CLANG_TIDY and CMAKE_CXX_CLANG_TIDY are set at configure time; the
+rest of the build is left to other jobs. These are .clang-tidy, CMakePresets.json, the vcpkg manifest and
 configuration, overlay ports, this script and the layout discovery it
 uses (layout.py), and the build files of the root or of a library package
 (below).
@@ -86,6 +87,7 @@ import fnmatch
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path, PurePosixPath
@@ -439,19 +441,19 @@ def compiled_files(build_dir: Path) -> set[Path]:
     return compiled
 
 
-def every_source(compiled: set[Path], build_dir: Path, root: Path) -> set[Path]:
-    """The files of \a compiled on which a build runs clang-tidy: those of the
-    source tree \a root and those generated in \a build_dir, except foreign
-    code, whose files the build directory has at the path of their package."""
-
-    def is_own(path: Path) -> bool:
-        for tree in (build_dir, root):
-            if path.is_relative_to(tree):
-                place = path.relative_to(tree).as_posix()
-                return not place.startswith(SKIPPED_DIRECTORIES)
-        return False
-
-    return {path for path in compiled if is_own(path)}
+def analyzed_by_build(build_dir: Path) -> set[Path]:
+    """The files on which a build of \a build_dir runs clang-tidy, from the
+    commands of Ninja's build graph. Foreign code (rule DEP-9) and generated
+    sources (SKIP_LINTING, rule QA-12) have none there."""
+    analyzed: set[Path] = set()
+    for command in ninja(build_dir, "commands"):
+        if "--tidy=" not in command:
+            continue
+        for argument in shlex.split(command):
+            if argument.startswith("--source="):
+                source = argument.removeprefix("--source=")
+                analyzed.add((build_dir / source).resolve())
+    return analyzed
 
 
 def shard_of(text: str) -> tuple[int, int]:
@@ -592,10 +594,14 @@ def main() -> int:
 
     compiled = compiled_files(build_dir)
     selected = sorted(
-        every_source(compiled, build_dir, root)
+        analyzed_by_build(build_dir)
         if whole
         else affected_files(changed, scopes, compiled, generated, build_dir, root)
     )
+    if whole and not selected:
+        print("the build runs clang-tidy on no file: configure it with "
+              "CMAKE_CXX_CLANG_TIDY", file=sys.stderr)
+        return 2
     if not selected:
         print("No compiled file is affected: nothing to analyze")
         return 0
