@@ -39,6 +39,13 @@ of the scripts and workflows, is a file of the template's repository.
   that a package must not depend on the workspace, still holds: the functions are
   installed with `liblookcommon`, which every look needs anyway, so each look
   still builds on its own.
+- On `main`, the Build workflow runs at night and not on every push. A night
+  without a new commit skips the jobs that build, test or scan; on Mondays
+  everything runs. This deviates from
+  [QA-9](https://dirkjink.github.io/cmake-canonical/spec/quality/#qa-9), because
+  a run on `main` takes the runners from open pull requests, which were already
+  checked before the merge. The price: a conflict between two pull requests that
+  pass on their own is found up to a day later.
 - [Dependencies](docs/dependencies.md) lists the submodules, and where one
   deviates from the rules.
 
