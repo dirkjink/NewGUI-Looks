@@ -9,10 +9,18 @@
 #include <gtest/gtest.h>
 #include <liblookcommon/testing/controls.hpp>
 #include <liblookcommon/testing/pixels.hpp>
+#include <liblookcommon/testing/text_systems.hpp>
+#include <libngui/app_defs.hpp>
+#include <libngui/gfx/canvas.hpp>
+#include <libngui/gfx/display_list.hpp>
+#include <libngui/gfx/extension/backend.hpp>
+#include <libngui/gfx/glyph_run.hpp>
+#include <libngui/gfx/path.hpp>
 #include <libngui/gfx/rect.hpp>
 #include <libngui/interface_defs.hpp>
 #include <libngui/look/control_look.hpp>
 #include <libngui/look/look_registry.hpp>
+#include <libngui/message.hpp>
 #include <libngui/test/image.hpp>
 #include <libngui/text/text_system.hpp>
 #include <libngui/view.hpp>
@@ -24,9 +32,12 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace {
 using namespace ngui;
@@ -36,6 +47,50 @@ using look::ListKind;
 using lookcommon::testing::draw_control;
 using lookcommon::testing::is_near;
 using widgets::OutlineListView;
+
+std::vector<gfx::GlyphRunRecord> runs_of(View& view,
+                                         const text::TextSystem& system) {
+  gfx::Canvas canvas(view.bounds());
+  const gfx::extension::Caps caps;
+  const auto palette = jugendstil_palette(false);
+  look::DrawContext ctx{.canvas = canvas,
+                        .caps = caps,
+                        .palette = palette,
+                        .text = system,
+                        .scale = 1};
+  view.draw(ctx);
+  std::vector<gfx::GlyphRunRecord> runs;
+  const auto list = canvas.finish();
+  for (const gfx::Op op : list->ops()) {
+    if (op.code() == gfx::OpCode::draw_glyph_run) {
+      runs.push_back(op.as<gfx::GlyphRunRecord>());
+    }
+  }
+  return runs;
+}
+
+// Every glyph has an empty outline, as a color bitmap has.
+class BitmapText final : public lookcommon::testing::SevenWideText {
+ public:
+  explicit BitmapText(bool blank) : blank_(blank) {}
+  [[nodiscard]] text::ShapedText shape(std::string_view value,
+                                       text::FontRole role) const override {
+    auto shaped = SevenWideText::shape(value, role);
+    shaped.text = std::string(value.size(), blank_ ? ' ' : 'x');
+    for (std::uint32_t i = 0; i < value.size(); ++i) {
+      shaped.clusters.push_back(i);
+    }
+    return shaped;
+  }
+  [[nodiscard]] std::optional<gfx::Path> glyph_outline(
+      gfx::FontId /*font*/, std::uint32_t /*glyph*/,
+      float /*size*/) const override {
+    return gfx::Path{};
+  }
+
+ private:
+  bool blank_;
+};
 
 class JugendstilTreeTest : public ::testing::Test {
  protected:
@@ -276,5 +331,127 @@ TEST_F(JugendstilTreeTest, FitsTheScrollBarsToTheVisibleTree) {
   EXPECT_GT(vertical->bounds().height(), 0);
   EXPECT_GT(vertical->frame().x0, tree->frame().x1);
   EXPECT_GT(horizontal->frame().y0, tree->frame().y1);
+}
+
+TEST_F(JugendstilTreeTest, LetsGoOfAListTakenOut) {
+  // What is tested: taking the list out of its frame, destroyed or kept.
+  // Success criteria: layout, drawing and both buttons' messages work without
+  // the list. A list that is kept retains its place and selection.
+  // Why it matters: the list is public, and a stale pointer to it would make
+  // the next layout use freed memory.
+  for (const bool keep : {false, true}) {
+    const auto frame = example::flower_archive();
+    frame->resize_to(490, 310);
+    frame->layout(true);
+    auto* tree = dynamic_cast<OutlineListView*>(frame->find_view("archive"));
+    ASSERT_NE(tree, nullptr);
+    auto taken = tree->remove_self();
+    ASSERT_NE(taken, nullptr);
+    const auto place = taken->frame();
+    if (!keep) {
+      taken.reset();
+    }
+    for (const auto* name : {"tree_horizontal", "tree_vertical"}) {
+      const auto* bar =
+          dynamic_cast<widgets::ScrollBar*>(frame->find_view(name));
+      ASSERT_NE(bar, nullptr);
+      EXPECT_EQ(bar->target(), nullptr);
+    }
+    frame->resize_to(600, 400);
+    frame->layout(true);
+    (void)runs_of(*frame, text::TextSystem::get_default());
+    for (const auto code : {four_char_code("JCLR"), four_char_code("JTOP")}) {
+      Message message(code);
+      frame->message_received(&message);
+    }
+    if (keep) {
+      EXPECT_EQ(taken->frame(), place);
+      EXPECT_EQ(tree->current_selection(), 2);
+    }
+  }
+}
+
+TEST_F(JugendstilTreeTest, DrawsEntriesInAnOrdinaryList) {
+  // What is tested: an entry and a StringItem in a plain OutlineListView.
+  // Success criteria: both have the same row and the same baseline.
+  // Why it matters: the factory promises items for any outline list.
+  const lookcommon::testing::SevenWideText system;
+  std::vector<gfx::Rect> rows;
+  std::vector<float> baselines;
+  for (const bool entry : {false, true}) {
+    OutlineListView list("plain");
+    list.resize_to(300, 200);
+    ASSERT_TRUE(list.add_item(
+        entry ? create_tree_item({.label = "Iris", .detail = "Iris sibirica"})
+              : std::make_unique<widgets::StringItem>("Iris")));
+    list.item_at(0)->update(&list, system, nullptr);
+    const auto runs = runs_of(list, system);
+    ASSERT_EQ(runs.size(), 1U);
+    rows.push_back(list.item_frame(0));
+    baselines.push_back(runs.front().origin.y);
+  }
+  EXPECT_EQ(rows[0], rows[1]);
+  EXPECT_EQ(baselines[0], baselines[1]);
+  EXPECT_GT(baselines[1], rows[1].y0 + 5);
+}
+
+TEST_F(JugendstilTreeTest, TogglesABranchThatSkipsALevel) {
+  // What is tested: invoking a folder whose only child is two levels deeper.
+  // Success criteria: each invocation closes or opens the branch.
+  // Why it matters: the row shows a folder, so Enter must work on it.
+  auto tree = create_tree("sparse");
+  ASSERT_TRUE(tree->add_item(create_tree_item({.label = "Flowers"})));
+  ASSERT_TRUE(tree->add_item(create_tree_item({.label = "Iris", .level = 2})));
+  tree->select(0);
+  EXPECT_TRUE(tree->invoke());
+  EXPECT_EQ(tree->count_items(), 1);
+  EXPECT_TRUE(tree->invoke());
+  EXPECT_EQ(tree->count_items(), 2);
+}
+
+TEST_F(JugendstilTreeTest, KeepsShiftAndWheelHorizontal) {
+  // What is tested: Shift and the wheel up to and beyond both ends.
+  // Success criteria: the horizontal bar reaches each end and the vertical
+  // bar never moves.
+  // Why it matters: one notch too many must not lose the reader's row.
+  auto frame = example::flower_archive();
+  frame->resize_to(300, 210);
+  frame->layout(true);
+  auto* tree = dynamic_cast<OutlineListView*>(frame->find_view("archive"));
+  ASSERT_NE(tree, nullptr);
+  tree->frame_resized(tree->bounds().width(), tree->bounds().height());
+  auto* across = tree->scroll_bar(layout::Orientation::horizontal);
+  auto* down = tree->scroll_bar(layout::Orientation::vertical);
+  ASSERT_NE(across, nullptr);
+  ASSERT_NE(down, nullptr);
+  ASSERT_GT(across->range().max, 0);
+  ASSERT_GT(down->range().max, 20);
+  down->set_value(10);
+  for (const float notch : {1.0F, -1.0F}) {
+    for (int i = 0; i < 100; ++i) {
+      Message wheel(msg_mouse_wheel_changed);
+      ASSERT_TRUE(wheel.add_float("be:wheel_delta_y", notch));
+      ASSERT_TRUE(add_modifiers(wheel, Modifier::shift));
+      tree->message_received(&wheel);
+    }
+    EXPECT_EQ(across->value(), notch > 0 ? across->range().max : 0);
+    EXPECT_EQ(down->value(), 10);
+  }
+}
+
+TEST_F(JugendstilTreeTest, DrawsBitmapGlyphsInDetails) {
+  // What is tested: a detail whose glyphs have empty outlines.
+  // Success criteria: visible characters are drawn as a glyph run beside the
+  // label's; spaces alone still take the slanted path.
+  // Why it matters: an emoji has no outline and would vanish from the row.
+  for (const bool blank : {false, true}) {
+    const BitmapText system(blank);
+    auto tree = create_tree("emoji");
+    tree->resize_to(500, 60);
+    ASSERT_TRUE(
+        tree->add_item(create_tree_item({.label = "Mohn", .detail = "abc"})));
+    tree->item_at(0)->update(tree.get(), system, nullptr);
+    EXPECT_EQ(runs_of(*tree, system).size(), blank ? 1U : 2U);
+  }
 }
 }  // namespace

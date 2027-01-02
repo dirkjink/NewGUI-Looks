@@ -33,6 +33,7 @@
 #include <libngui/window.hpp>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -119,24 +120,7 @@ class Entry final : public StringItem {
         flower_(data.flower) {}
 
   void update(View* owner, const text::TextSystem& system,
-              const text::Font* custom) override {
-    if (!styled(*owner)) {
-      StringItem::update(owner, system, custom);
-      return;
-    }
-    const auto font = label_font(system, custom);
-    const auto grid = metrics(font.size, owner->bounds().width());
-    const auto label = system.string_width(text(), entry_font(font, custom));
-    float width = label;
-    const bool stacked = !detail_.empty() && grid.stack(outline_level());
-    if (!detail_.empty()) {
-      const auto detail = system.string_width(detail_, detail_font(font));
-      width =
-          stacked ? std::max(label, detail) : label + detail + (2 * grid.gap);
-    }
-    set_width(std::ceil(width + grid.margin + (2 * grid.scale)));
-    set_height(std::ceil((stacked ? 54.F : 36.F) * grid.scale));
-  }
+              const text::Font* custom) override;
   [[nodiscard]] std::string accessible_name() const override {
     return detail_.empty() ? text() : text() + ", " + detail_;
   }
@@ -245,13 +229,30 @@ void slant(gfx::Path& into, const gfx::Path& from, gfx::Point origin) {
   }
 }
 
+// Whether a glyph without an outline stands for a space. The prefixes cover
+// the no-break, typographic and ideographic spaces; the visible characters
+// that share them have outlines.
+bool is_blank(const text::ShapedText& shaped, std::size_t glyph) {
+  if (glyph >= shaped.clusters.size() ||
+      shaped.clusters.at(glyph) >= shaped.text.size()) {
+    return false;
+  }
+  const auto rest =
+      std::string_view(shaped.text).substr(shaped.clusters.at(glyph));
+  return std::ranges::any_of(
+      std::to_array<std::string_view>(
+          {" ", "\t", "\xC2\xA0", "\xE2\x80", "\xE2\x81", "\xE3\x80\x80"}),
+      [rest](std::string_view space) { return rest.starts_with(space); });
+}
+
 bool write_slanted(DrawContext& ctx, const text::ShapedText& shaped,
                    gfx::Point origin, gfx::Color ink_color) {
   gfx::Path line;
   for (std::size_t i = 0; i < shaped.glyphs.size(); ++i) {
     const auto glyph = ctx.text.glyph_outline(
         shaped.font_of(i), shaped.glyphs.at(i), shaped.size_px);
-    if (!glyph) {
+    // A color bitmap, such as an emoji, has an empty outline.
+    if (!glyph || (glyph->verbs().empty() && !is_blank(shaped, i))) {
       return false;
     }
     const auto at = shaped.positions.at(i);
@@ -505,10 +506,9 @@ class TreeList final : public OutlineListView {
         float step = 0;
         bar->get_steps(&step, nullptr);
         const auto delta = step * message->get_float("be:wheel_delta_y", 0);
-        const auto value = bar->value();
-        if ((delta > 0 && value < bar->range().max) ||
-            (delta < 0 && value > bar->range().min)) {
-          bar->set_value(value + delta);
+        // Also at either end: the list must not start to scroll vertically.
+        if (delta != 0 && bar->range().min < bar->range().max) {
+          bar->set_value(bar->value() + delta);
           return;
         }
       }
@@ -553,7 +553,7 @@ class TreeList final : public OutlineListView {
         styled(*this)) {
       auto* item = item_at(current_selection());
       if (item != nullptr && current_selection(1) < 0 &&
-          count_items_under(item, true) > 0) {
+          count_items_under(item, false) > 0) {
         expand_or_collapse(item, !item->is_expanded());
         return {};
       }
@@ -578,6 +578,27 @@ class TreeList final : public OutlineListView {
   }
   std::int32_t hover_ = -1;
 };
+
+void Entry::update(View* owner, const text::TextSystem& system,
+                   const text::Font* custom) {
+  // Any other list draws the entry as a plain StringItem, which needs the
+  // baseline and the size that StringItem measures.
+  if (!styled(*owner) || dynamic_cast<const TreeList*>(owner) == nullptr) {
+    StringItem::update(owner, system, custom);
+    return;
+  }
+  const auto font = label_font(system, custom);
+  const auto grid = metrics(font.size, owner->bounds().width());
+  const auto label = system.string_width(text(), entry_font(font, custom));
+  float width = label;
+  const bool stacked = !detail_.empty() && grid.stack(outline_level());
+  if (!detail_.empty()) {
+    const auto detail = system.string_width(detail_, detail_font(font));
+    width = stacked ? std::max(label, detail) : label + detail + (2 * grid.gap);
+  }
+  set_width(std::ceil(width + grid.margin + (2 * grid.scale)));
+  set_height(std::ceil((stacked ? 54.F : 36.F) * grid.scale));
+}
 }  // namespace
 
 std::unique_ptr<ngui::widgets::OutlineListView> create_tree(

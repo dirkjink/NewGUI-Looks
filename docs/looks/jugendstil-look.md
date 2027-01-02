@@ -103,7 +103,9 @@ ngui::text::TextSystem::set_default(nullptr);
 Keep `styled` alive until all windows have closed. The adapter follows the
 current look. It preserves explicit view fonts and the application's choice
 of text size. Selecting a different look restores its own typography.
-Setting `NGUI_SYSTEM_FONTS=on` gives the system font priority.
+Setting `NGUI_SYSTEM_FONTS=on` gives the system font priority. A plugin that
+links NewGUI statically cannot see this setting and keeps drawing labels and
+window titles in its own fonts; use the same shared build, as described above.
 
 The package installs separate SIL Open Font License 1.1 notices for
 [Federant](https://github.com/google/fonts/blob/main/ofl/federant/OFL.txt)
@@ -196,8 +198,9 @@ between children and parents. Double-click and Enter toggle a branch
 when the application has no invocation message. Collapsing a branch
 containing the selected item moves the single selection to the parent,
 as in other NewGUI outlines. Escape and the upper right button clear the
-selection. Shift and the mouse wheel scroll horizontally. The flower in
-the lower right returns both scroll bars to the origin.
+selection. Shift and the mouse wheel scroll horizontally while the rows are
+wider than the view. The flower in the lower right returns both scroll bars
+to the origin.
 
 ## Colors {#colors}
 
