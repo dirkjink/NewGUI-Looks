@@ -35,7 +35,7 @@ set(all_looks
   metal fusion plastik keramik plan9 bluecurve serenityos nimbus industrial
   xfce raleigh qtcurve kde2 human crux kde1 mist thinice icewm windowmaker
   fluxbox enlightenment16 afterstep sawfish openbox oroborus waimea esco
-  oceandream aginggorilla smokey grandcanyon glider syllable menta)
+  oceandream aginggorilla smokey grandcanyon glider syllable menta jugendstil)
 if(NEWGUI_LOOKS STREQUAL "all")
   set(looks ${all_looks})
 else()
@@ -301,4 +301,7 @@ if("syllable" IN_LIST looks)
 endif()
 if("menta" IN_LIST looks)
   add_subdirectory(libmentalook)
+endif()
+if("jugendstil" IN_LIST looks)
+  add_subdirectory(libjugendstillook)
 endif()

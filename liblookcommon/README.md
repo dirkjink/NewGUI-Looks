@@ -51,7 +51,7 @@ its measures, where the buttons are, and what everything looks like.
 | Class | Resizes | Looks |
 | --- | --- | --- |
 | `WindowFrame` | on a visible frame | 39, such as Fluxbox, Motif and Windows Classic |
-| `ShadowFrame` | in the shadow around the window | 17, such as Breeze, Arc and Yaru |
+| `ShadowFrame` | in the shadow around the window | 18, such as Breeze, Jugendstil and Yaru |
 | `ThinFrame` | on the frame, and outside it where that is a mere line | 6, such as Fusion and Plastik |
 
 **What stays in a look's tests:** what makes up the look, such as its palette,

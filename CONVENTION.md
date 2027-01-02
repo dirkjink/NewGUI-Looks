@@ -35,7 +35,7 @@ of the scripts and workflows, is a file of the template's repository.
   [LAY-5](https://dirkjink.github.io/cmake-canonical/spec/layout/#lay-5),
   [CMK-11](https://dirkjink.github.io/cmake-canonical/spec/cmake/#cmk-11) and
   [CMK-16](https://dirkjink.github.io/cmake-canonical/spec/cmake/#cmk-16),
-  because 62 packages differ only in their names and files. The reason for LAY-5,
+  because 63 packages differ only in their names and files. The reason for LAY-5,
   that a package must not depend on the workspace, still holds: the functions are
   installed with `liblookcommon`, which every look needs anyway, so each look
   still builds on its own.

@@ -19,7 +19,7 @@ plugins to load.
 
 ## The looks
 
-The 62 looks are grouped by what they look like. Below the tables they are listed
+The 63 looks are grouped by what they look like. Below the tables they are listed
 once more [by origin](#by-origin) and [by time](#by-time).
 
 ### Flat and modern
@@ -139,6 +139,12 @@ picture.
 | [Smokey](docs/looks/smokey-look.md) | `smokey` | `libsmokeylook` | the theme Smokey Blue of GNOME 2.8, measured in Debian 3.1: a title bar in smoky blue with slanted streaks of light, window buttons of round glass, controls like smoked glass in gray that turn blue under the mouse, fine stripes, light and dark, with any accent color instead of the blue | Linux and BSD with GNOME 2 |
 | [Grand Canyon](docs/looks/grand-canyon-look.md) | `grand-canyon` | `libgrandcanyonlook` | the theme Grand Canyon of GNOME 2.8, measured in Debian 3.1: round sand-colored surfaces with a spot of light in their corner, a dusty rose for what is under the mouse, on or chosen, and a title bar of rose glass with streaks of light, light and dark, with any accent color instead of the rose | Linux and BSD with GNOME 2 |
 
+### Art Nouveau
+
+| Look | ID | Package | What it is | Typical operating system |
+| --- | --- | --- | --- | --- |
+| [Jugendstil](docs/looks/jugendstil-look.md) | `jugendstil` | `libjugendstillook` | an original design with Federant titles, Federo labels, poppies, curling leaves and gold lines on ivory or deep green, with any accent color | Any system running NewGUI |
+
 ### By origin
 
 Where the look was at home, or who made it.
@@ -154,6 +160,7 @@ Where the look was at home, or who made it.
 | X11 and commercial Unix | [Athena](docs/looks/athena-look.md), [Motif](docs/looks/motif-look.md), [OPEN LOOK](docs/looks/open-look-look.md) |
 | Operating systems of their own | [NeXTSTEP](docs/looks/nextstep-look.md), [Windows Classic](docs/looks/windows-classic-look.md), [OS/2 Warp](docs/looks/os2-warp-look.md), [RISC OS](docs/looks/risc-os-look.md), [Workbench](docs/looks/workbench-look.md), [GEM](docs/looks/gem-look.md), [Plan 9](docs/looks/plan9-look.md), [SerenityOS](docs/looks/serenityos-look.md), [Syllable](docs/looks/syllable-look.md) |
 | Java | [Metal](docs/looks/metal-look.md), [Nimbus](docs/looks/nimbus-look.md) |
+| Original to NewGUI | [Jugendstil](docs/looks/jugendstil-look.md) |
 
 ### By time
 
@@ -166,10 +173,12 @@ window managers and themes are still available today.
 | The 2010s | [Ambiance](docs/looks/ambiance-look.md), [Oxygen](docs/looks/oxygen-look.md), [QtCurve](docs/looks/qtcurve-look.md), [Arc](docs/looks/arc-look.md), [Materia](docs/looks/materia-look.md), [Numix](docs/looks/numix-look.md) |
 | The 2000s | [Clearlooks](docs/looks/clearlooks-look.md), [Human](docs/looks/human-look.md), [Raleigh](docs/looks/raleigh-look.md), [Industrial](docs/looks/industrial-look.md), [Mist](docs/looks/mist-look.md), [ThinIce](docs/looks/thinice-look.md), [Crux](docs/looks/crux-look.md), [Glider](docs/looks/glider-look.md), [Ocean Dream](docs/looks/ocean-dream-look.md), [Smokey](docs/looks/smokey-look.md), [Grand Canyon](docs/looks/grand-canyon-look.md), [Esco](docs/looks/esco-look.md), [AgingGorilla](docs/looks/aginggorilla-look.md), [Bluecurve](docs/looks/bluecurve-look.md), [Plastik](docs/looks/plastik-look.md), [Keramik](docs/looks/keramik-look.md), [KDE 2](docs/looks/kde2-look.md), [Xfce](docs/looks/xfce-look.md), [IceWM](docs/looks/icewm-look.md), [Window Maker](docs/looks/windowmaker-look.md), [Fluxbox](docs/looks/fluxbox-look.md), [Enlightenment 0.16](docs/looks/enlightenment16-look.md), [AfterStep](docs/looks/afterstep-look.md), [Sawfish](docs/looks/sawfish-look.md), [Openbox](docs/looks/openbox-look.md), [Oroborus](docs/looks/oroborus-look.md), [Waimea](docs/looks/waimea-look.md), [Syllable](docs/looks/syllable-look.md) |
 | The 1990s and before | [KDE 1](docs/looks/kde1-look.md), [Windows Classic](docs/looks/windows-classic-look.md), [OS/2 Warp](docs/looks/os2-warp-look.md), [Workbench](docs/looks/workbench-look.md), [NeXTSTEP](docs/looks/nextstep-look.md), [Motif](docs/looks/motif-look.md), [OPEN LOOK](docs/looks/open-look-look.md), [Athena](docs/looks/athena-look.md), [GEM](docs/looks/gem-look.md) |
+| Contemporary design for NewGUI | [Jugendstil](docs/looks/jugendstil-look.md) |
 
-The looks are original code written from measurements of the themes. They contain
-no part of the themes and toolkits, most of which are under the GPL, the LGPL or
-the MPL; the page of each look names what was measured and its license.
+All looks are original code. For looks based on existing themes, the page of
+each look describes the measurements and names the license of the theme.
+Those looks contain no part of the themes or toolkits. Jugendstil was designed
+for NewGUI.
 
 ## Using a look
 
@@ -255,6 +264,7 @@ NewGUI-Looks/
 ├── libdeepinlook/            # the look Deepin: library and plugin
 ├── libukuilook/              # the look UKUI: library and plugin
 ├── libmentalook/             # the look Menta: library and plugin
+├── libjugendstillook/        # the Jugendstil library and plugin
 ├── libenlightenmentlook/     # the look Enlightenment: library and plugin
 ├── libarclook/               # the look Arc: library and plugin
 ├── libmaterialook/           # the look Materia: library and plugin
@@ -331,6 +341,9 @@ The workspace is set up from the template
 [cmake-canonical](https://github.com/dirkjink/cmake-canonical), which states and
 explains the rules; [CONVENTION.md](CONVENTION.md) leads to them.
 [Dependencies](docs/dependencies.md) lists the submodules. How to contribute:
-[CONTRIBUTING.md](CONTRIBUTING.md). License: [MIT](LICENSE), stated in every
-file. The docs site, with the test evidence, the coverage report and the API
+[CONTRIBUTING.md](CONTRIBUTING.md). The code uses the [MIT license](LICENSE).
+Jugendstil includes [Federant](libjugendstillook/data/fonts/Federant-OFL.txt)
+and [Federo](libjugendstillook/data/fonts/Federo-OFL.txt), both under the
+SIL Open Font License 1.1.
+The docs site, with the test evidence, the coverage report and the API
 reference, is published at <https://dirkjink.github.io/NewGUI-Looks/>.

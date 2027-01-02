@@ -8,7 +8,7 @@
 # hooks and plugins it does not reimplement, without an error. Links that
 # leave docs/ are therefore written as GitHub URLs in the documents.
 site_name: newgui-looks
-site_description: "Looks for NewGUI as libraries and look plugins: controls, colors and window frames as the desktops of Linux draw them"
+site_description: "Libraries and plugins for NewGUI with the controls, colors and window frames of desktop themes and an original Art Nouveau design"
 site_url: https://dirkjink.github.io/NewGUI-Looks/
 repo_url: https://github.com/dirkjink/NewGUI-Looks
 repo_name: dirkjink/NewGUI-Looks
@@ -122,6 +122,7 @@ nav:
       - The look Grand Canyon: looks/grand-canyon-look.md
       - The look Glider: looks/glider-look.md
       - The look Syllable: looks/syllable-look.md
+      - The look Jugendstil: looks/jugendstil-look.md
       - Differences from the themes: differences.md
       - Redundant code in the look packages: look-redundancy.md
       - Project size: project-size.md
@@ -204,3 +205,4 @@ nav:
       - "API reference: libgrandcanyonlook": https://dirkjink.github.io/NewGUI-Looks/api/libgrandcanyonlook/
       - "API reference: libgliderlook": https://dirkjink.github.io/NewGUI-Looks/api/libgliderlook/
       - "API reference: libsyllablelook": https://dirkjink.github.io/NewGUI-Looks/api/libsyllablelook/
+      - "API reference: libjugendstillook": https://dirkjink.github.io/NewGUI-Looks/api/libjugendstillook/

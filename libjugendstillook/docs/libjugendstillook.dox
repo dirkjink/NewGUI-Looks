@@ -1,0 +1,34 @@
+// SPDX-FileCopyrightText: 2026 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+/// \mainpage libjugendstillook API reference
+///
+/// libjugendstillook is Jugendstil, a floral Art Nouveau look for
+/// NewGUI: controls, colors and window frame. An application
+/// registers it with jugendstillook::register_jugendstil_look() and chooses it by its ID,
+/// jugendstillook::jugendstil_look_id, or loads the plugin ngui-look-jugendstil.
+///
+/// Window titles use Federant Regular and control labels use Federo Regular.
+/// Both fonts are embedded. For menus, lists, headings and editable text,
+/// wrap the application's text system
+/// with jugendstillook::with_jugendstil_fonts() before opening any windows.
+///
+/// For an outline with curved branches and child counts, use
+/// jugendstillook::create_tree() with jugendstillook::create_tree_item().
+/// Add the optional header and scroll bars with jugendstillook::frame_tree().
+/// These functions are declared in `libjugendstillook/jugendstil_tree.hpp`.
+///
+/// Include the headers with the package prefix, as listed on each file's
+/// page: `#include <libjugendstillook/jugendstil_look.hpp>`. In CMake:
+///
+/// \code{.cmake}
+/// find_package(libjugendstillook 0.1 CONFIG REQUIRED)
+/// target_link_libraries(app PRIVATE jugendstillook::jugendstillook)
+/// \endcode
+///
+/// The layout, the conventions and the test evidence are on the
+/// <a href="../../">documentation site</a>.
+
+/// \namespace jugendstillook
+/// \brief The look Jugendstil for NewGUI.
