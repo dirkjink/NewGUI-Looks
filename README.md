@@ -184,7 +184,8 @@ for NewGUI.
 
 Without changing the application, as a plugin (it must be built with the same
 compiler and NewGUI version as the application, and both must use NewGUI as a
-shared library, or [icons on buttons are missing](docs/looks/yaru-look.md#plugin-icons)):
+shared library, or [icons on buttons are missing](docs/looks/yaru-look.md#plugin-icons)
+and [Jugendstil ignores the system font setting](docs/looks/jugendstil-look.md#fonts)):
 
 ```sh
 NGUI_LOOK_PATH=<directory of ngui-look-yaru.so> NGUI_CONTROL_LOOK=yaru NGUI_WINDOW_FRAMES=look <application>

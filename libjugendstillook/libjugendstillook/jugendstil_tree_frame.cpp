@@ -211,19 +211,40 @@ class TreeFrame final : public View {
       : View("tree_frame", ngui::ViewFlag::will_draw |
                                ngui::ViewFlag::frame_events |
                                ngui::ViewFlag::full_update_on_resize),
-        title_(title),
-        list_(list.get()) {
+        title_(title) {
     set_view_color(std::nullopt);
     set_explicit_min_size({240, 180});
     set_explicit_preferred_size({838, 471});
-    list_->set_accessible_name(title);
+    list->set_accessible_name(title);
+    // list_ names a child: invalidate_layout() runs in here already.
+    auto* const added = list.get();
     add_child(std::move(list));
-    horizontal_ = add_child(std::make_unique<TreeBar>(
-        "tree_horizontal", list_, 0, 0, Orientation::horizontal));
-    vertical_ = add_child(std::make_unique<TreeBar>("tree_vertical", list_, 0,
-                                                    0, Orientation::vertical));
+    list_ = added;
+    auto across = std::make_unique<TreeBar>("tree_horizontal", list_, 0, 0,
+                                            Orientation::horizontal);
+    horizontal_ = across.get();
+    add_child(std::move(across));
+    auto down = std::make_unique<TreeBar>("tree_vertical", list_, 0, 0,
+                                          Orientation::vertical);
+    vertical_ = down.get();
+    add_child(std::move(down));
     clear_ = add_child(std::make_unique<Action>(false));
     home_ = add_child(std::make_unique<Action>(true));
+  }
+
+  // NewGUI calls this after an application took a child out. The list may be
+  // destroyed next, so the frame and its bars must let go of it here.
+  void invalidate_layout(bool descendants = false) override {
+    if (list_ != nullptr && list_->parent() != this) {
+      const View* const released = std::exchange(list_, nullptr);
+      for (auto* bar : {horizontal_, vertical_}) {
+        if (bar != nullptr && bar->target() == released) {
+          bar->set_target(static_cast<View*>(nullptr));
+        }
+      }
+      invalidate();
+    }
+    View::invalidate_layout(descendants);
   }
 
   void do_layout() override {
@@ -234,6 +255,9 @@ class TreeFrame final : public View {
     place(vertical_, right, top + (4 * u), bar, bottom - top - (9 * u));
     place(clear_, box.x1 - (57 * u), 12 * u, 44 * u, 44 * u);
     place(home_, right, bottom, bar, bar);
+    if (list_ == nullptr) {
+      return;
+    }
     const auto padding = box.width() < 460 * u ? 6 * u : 14 * u;
     place(list_, (13 * u) + padding, top + (18 * u),
           right - (18 * u) - (2 * padding), bottom - top - (37 * u));
@@ -255,7 +279,7 @@ class TreeFrame final : public View {
                            .radii = gfx::Radii::uniform(18.71F * u)};
     canvas.fill_rrect(shape, {.color = paper(ctx.palette)});
     heading(ctx, frame, box, title_);
-    const auto edge = list_->is_focus() ? focus : enamel;
+    const auto edge = list_ != nullptr && list_->is_focus() ? focus : enamel;
     canvas.stroke_rrect(shape, {.color = edge, .stroke_width = 3 * u});
     canvas.stroke_rrect({.rect = box.inset_by_copy(4.6F * u, 4.6F * u),
                          .radii = gfx::Radii::uniform(16 * u)},
@@ -268,10 +292,14 @@ class TreeFrame final : public View {
   void message_received(ngui::Message* message) override {
     switch (message->what) {
       case clear_selection:
-        list_->deselect_all();
+        if (list_ != nullptr) {
+          list_->deselect_all();
+        }
         return;
       case scroll_home:
-        list_->scroll_to({0, 0});
+        if (list_ != nullptr) {
+          list_->scroll_to({0, 0});
+        }
         return;
       default:
         View::message_received(message);
@@ -280,11 +308,12 @@ class TreeFrame final : public View {
 
  private:
   std::string title_;
-  OutlineListView* list_;
-  View* horizontal_;
-  View* vertical_;
-  View* clear_;
-  View* home_;
+  // The application may take the list out; the other children are the frame's.
+  OutlineListView* list_ = nullptr;
+  ScrollBar* horizontal_ = nullptr;
+  ScrollBar* vertical_ = nullptr;
+  View* clear_ = nullptr;
+  View* home_ = nullptr;
 };
 }  // namespace
 
