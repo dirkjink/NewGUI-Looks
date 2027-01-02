@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2027 The NewGUI Authors
+#
+# SPDX-License-Identifier: MIT
+
+"""Extract only the reusable vector motifs from Jugendstil-TreeView.svg.
+
+The title, tree structure, row backgrounds, guides, labels, counts and scroll
+positions are drawn by NewGUI. Neither the embedded web font nor the script
+is part of the import.
+"""
+
+import math
+from pathlib import Path
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+from svg_curves import color, ellipse, path, transform
+
+
+def shapes(node, references, transforms=(), opacity=1.0):
+    attrs = node.attrib
+    tag = node.tag.split("}")[-1]
+    transforms += tuple((op, list(map(float, re.split(r"[\s,]+", args))))
+                        for op, args in re.findall(r"(\w+)\(([^)]+)\)", attrs.get("transform", "")))
+    opacity *= float(attrs.get("opacity", 1))
+    if tag == "g":
+        for child in node:
+            yield from shapes(child, references, transforms, opacity)
+    elif tag == "use":
+        target = attrs["{http://www.w3.org/1999/xlink}href"]
+        yield from shapes(references[target], references, transforms, opacity)
+    elif tag in ("path", "ellipse", "circle"):
+        commands = path(attrs["d"]) if tag == "path" else ellipse(attrs)
+        verbs, coordinates = [], []
+        for verb, points in commands:
+            verbs.append(verb)
+            for point in points:
+                coordinates.extend(round(128 * v) for v in transform(point, transforms))
+        if not all(-32768 <= v < 32768 for v in coordinates):
+            raise ValueError(f"{tag}: coordinate out of range")
+        determinant = 1.0
+        for op, args in transforms:
+            if op == "scale":
+                determinant *= args[0] * args[-1]
+            elif op == "matrix":
+                a, b, c, d = args[:4]
+                determinant *= a * d - b * c
+        width = float(attrs.get("stroke-width", 1)) * math.sqrt(abs(determinant))
+        yield "".join(verbs), coordinates, attrs, width, opacity
+    else:
+        raise ValueError(f"Unexpected element {tag}")
+
+
+def motifs(view, refs):
+    header, rows, horizontal, vertical = view[3], view[10], view[11], view[12]
+    if (header[11].text != "Blütenarchiv" or rows[0][3].text != "Naturstudien"
+            or rows[7][3].text != "Sommergarten"):
+        raise ValueError("Check motif positions against the saved tree")
+    yield "left_cap", header[:6], ()
+    yield "right_cap", [header[7]], (("translate", [-838, 0]),)
+    yield "clear", [header[8]], (("translate", [-803, -34]),)
+    yield "spray", [header[9][2]], ()
+    yield "divider", [header[14]], (("translate", [-419, -68]),)
+    yield "home", [view[8]], (("translate", [-812, -445]),)
+    for key, row, x in [("folder_open", rows[0], 55), ("folder_closed", rows[7], 89)]:
+        yield key, [row[2]], (("translate", [-x, -18]),)
+    # The five symbols are centered in a 28 pixel row icon. The water lily
+    # sits a little lower, and the poppy is turned eight degrees.
+    flowers = [("poppy", 167), ("iris", 163), ("lily", 173),
+               ("cornflower", 149), ("sunflower", 155)]
+    size = 28 * 0.93
+    for i, (key, width) in enumerate(flowers):
+        yield key, [refs[f"#fest-blume{i}"]], (
+            ("translate", [0, size * 0.07 if i == 2 else 0]),
+            ("rotate", [-8 if i == 0 else 0]), ("scale", [size / width]))
+    yield "vine", [horizontal[1][1]], (("scale", [0.609, 0.573]),)
+    yield "arrow", [horizontal[2][5][1][1]], (("translate", [-17, -16]),)
+    yield "feather", [horizontal[2][6][4][0]], ()
+    for key, bar, origin in [("red_seal", horizontal, 230.519), ("violet_seal", vertical, 70.385)]:
+        yield key, [bar[2][6][5]], (("translate", [-origin, -16]),)
+
+
+def generate(source):
+    svg = ET.parse(source).getroot()
+    if svg.get("viewBox") != "0 0 838 471":
+        raise ValueError("Expected the original 838 by 471 viewBox")
+    refs = {"#" + el.get("id"): el for el in svg.iter() if el.get("id")}
+    records, coords, drawings = [], [], []
+    for key, nodes, transforms in motifs(refs["#ansicht"], refs):
+        first, xy = len(records), len(coords)
+        for node in nodes:
+            for verbs, points, attrs, width, alpha in shapes(node, refs, transforms):
+                fill = color(attrs.get("fill", "none"))
+                edge = color(attrs.get("stroke", "none"))
+                records.append(f'    {{.verbs = "{verbs}", .fill = {fill}, .stroke = {edge}, '
+                               f'.width = {width:.4f}F, .opacity = {alpha:.3f}F}},')
+                coords.extend(points)
+        drawings.append(f"inline constexpr Drawing {key}{{.first = {first}, "
+                        f".count = {len(records)-first}, .xy = {xy}}};")
+    if len(coords) >= 65536:
+        raise ValueError("Update the coordinate index type")
+    print("""// SPDX-FileCopyrightText: 2027 The NewGUI Authors
+//
+// SPDX-License-Identifier: MIT
+
+// Generated by tools/import-treeview.py from Jugendstil-TreeView.svg.
+// Local path coordinates in 1/128 pixels. Zero paint means none.
+// clang-format off
+#pragma once
+
+#include <array>
+#include <cstdint>
+#include <string_view>
+
+namespace jugendstillook::details::tree_art {
+
+struct Shape {
+  std::string_view verbs;
+  std::uint32_t fill;
+  std::uint32_t stroke;
+  float width;
+  float opacity;
+};
+
+struct Drawing {
+  std::uint16_t first;
+  std::uint16_t count;
+  std::uint16_t xy;
+};
+""")
+    print("\n".join(drawings))
+    print(f"\ninline constexpr std::array<Shape, {len(records)}> shapes{{{{")
+    print("\n".join(records))
+    print("}};\n")
+    print(f"inline constexpr std::array<std::int16_t, {len(coords)}> coordinates{{")
+    for start in range(0, len(coords), 12):
+        print("    " + ", ".join(map(str, coords[start:start+12])) + ",")
+    print("};\n\n}  // namespace jugendstillook::details::tree_art\n// clang-format on")
+
+
+if __name__ == "__main__":
+    generate(Path(sys.argv[1]))

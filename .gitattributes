@@ -11,3 +11,6 @@
 
 # Fuzz corpus files are inputs, exact to the byte: no line-ending conversion.
 **/fuzz/corpus/** binary
+
+# Preserve the original font bytes embedded in the Jugendstil library and plugin.
+libjugendstillook/data/fonts/*.ttf binary

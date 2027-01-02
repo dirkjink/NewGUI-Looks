@@ -78,7 +78,8 @@
         "LIBGRANDCANYONLOOK_BUILD_API_DOCS": "ON",
         "LIBGLIDERLOOK_BUILD_API_DOCS": "ON",
         "LIBSYLLABLELOOK_BUILD_API_DOCS": "ON",
-        "LIBMENTALOOK_BUILD_API_DOCS": "ON"
+        "LIBMENTALOOK_BUILD_API_DOCS": "ON",
+        "LIBJUGENDSTILLOOK_BUILD_API_DOCS": "ON"
       }
     },
     {
@@ -149,7 +150,8 @@
         "LIBGRANDCANYONLOOK_FUZZING": "ON",
         "LIBGLIDERLOOK_FUZZING": "ON",
         "LIBSYLLABLELOOK_FUZZING": "ON",
-        "LIBMENTALOOK_FUZZING": "ON"
+        "LIBMENTALOOK_FUZZING": "ON",
+        "LIBJUGENDSTILLOOK_FUZZING": "ON"
       }
     }
   ],
@@ -221,7 +223,8 @@
         "libgrandcanyonlook_api_docs",
         "libgliderlook_api_docs",
         "libsyllablelook_api_docs",
-        "libmentalook_api_docs"
+        "libmentalook_api_docs",
+        "libjugendstillook_api_docs"
       ]
     },
     {

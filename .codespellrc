@@ -8,5 +8,6 @@ check-hidden = true
 # Generated or foreign trees, as .gitignore lists them: a local run after a
 # build must not read build output, vcpkg's installed ports or the
 # generated pages.
-skip = ./build,./site,./.git,./.cache,./third_party,./external,./workspaces/*/build,./vcpkg_installed,./workspaces/*/vcpkg_installed,./docs/tests,./docs/project,./.github/scripts/__pycache__,./cmake-build-*,./.idea,Cargo.lock
+# The English dictionaries flag ordinary German words in the redundancy report.
+skip = ./build,./site,./.git,./.cache,./third_party,./external,./workspaces/*/build,./vcpkg_installed,./workspaces/*/vcpkg_installed,./docs/tests,./docs/project,./.github/scripts/__pycache__,./cmake-build-*,./.idea,Cargo.lock,./bericht-look-redundanz.md
 ignore-words-list = intoto,opton,trough
